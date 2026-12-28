@@ -140,7 +140,7 @@ func _level_height(zoom: float) -> float:
 func _follow_level(a: Vector2, b: Vector2) -> void:
 	var cam: Camera2D = stage.cam
 	var height := ground.position.y - minf(a.y, b.y) + HEADROOM
-	var wanted := minf(1.0, minf(480.0 / (absf(a.x - b.x) + 152.0), Backdrop.FEET_Y / height))
+	var wanted := minf(1.0, minf(480.0 / (absf(a.x - b.x) + 152.0), (Backdrop.FEET_Y - Backdrop.COVERED) / height))
 	var zoom := minf(wanted, lerpf(cam.zoom.x, wanted, 1.0 - exp(-4.68 * TICK)))
 	var half := 240.0 / zoom
 	var x := lerpf(cam.position.x, (a.x + b.x) * 0.5, 1.0 - exp(-10.46 * TICK))

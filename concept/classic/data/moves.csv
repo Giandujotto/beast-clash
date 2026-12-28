@@ -18,7 +18,7 @@ dune_titan;normal_up;A↑;Cornata ascendente;8;9;5;17;85;1.2;0;TA;Solleva il cap
 dune_titan;normal_down;A↓;Schianto a terra;9;13;3;23;52;1.1;0;T;Batti il suolo, polvere solo visiva.
 dune_titan;normal_backward;A←;Colpo di coda;8;9;6;18;150;1;0;TA;Ruota la mazza caudale. Copre i due lati e colpisce una volta.
 dune_titan;special_neutral;B;Ruggito stordente;0;19;10;37;;0;300;T;Raggio 58 px. Stordisci per 24 tick senza lancio e concedi immunità al solo ruggito per 120 tick dal contatto.
-dune_titan;special_forward;B→;Carica sotterranea;16;40;15;30;40;1.6;180;T;Scava per 0,60 s e avanza di 64 px. Riemergi con le corna. In Rage infliggi 18 PV.
+dune_titan;special_forward;B→;Carica sotterranea;16;40;15;30;40;1.6;180;T;Scava per 0,60 s fino a 162 px. Mira oltre il rivale al momento di entrare e girati alla riemersione. In Rage infliggi 18 PV.
 dune_titan;special_up;B↑;Eruzione verticale;12;13;7;35;85;1.4;0;TA;Impulso 260 px/s verso l’alto. Polvere solo se parte dal suolo.
 dune_titan;special_down;B↓;Imboscata;13;54;7;25;75;1.5;240;T;Resta sotto terra per 0,80 s. Colpisci sui due lati al ritorno, raggio 46 px. In Rage infliggi 15 PV.
 dune_titan;special_backward;B←;Raffica di sabbia;7;10;8;22;155;1.1;0;TA;La mazza caudale alza sabbia sui due lati. La nube e la coda condividono un solo impatto.
@@ -30,11 +30,11 @@ storm_fang;normal_forward;A→;Zampata pesante;10;11;5;20;36;1.2;0;TA;Alza la za
 storm_fang;normal_up;A↑;Artiglio ascendente;8;8;6;16;80;1.1;0;TA;Solleva il busto e porta gli artigli sopra il muso.
 storm_fang;normal_down;A↓;Falciata bassa;6;6;5;14;28;0.85;0;T;Allunga una zampa rasoterra davanti al corpo.
 storm_fang;normal_backward;A←;Frusta caudale;9;10;6;19;148;1.15;0;TA;Solleva la coda ad arco e copri il settore posteriore.
-storm_fang;special_neutral;B;Accumulo;0;25;1;15;;0.0;45;T;Abbassati e illumina la criniera. Assegna una carica solo al tick attivo. Nessuna hitbox, nessuno stordimento. Interrompibile.
-storm_fang;special_forward;B→;Assalto voltaico;11;10;10;23;32;1.25;75;TA;Balza in avanti di 56 px nei tick attivi. Colpisci con spalla e zampe come un solo impatto.
-storm_fang;special_up;B↑;Balzo tonante;9;9;9;26;78;1.15;0;TA;Impulso verso l’alto di 265 px/s e in avanti di 65 px/s. Artigli attivi durante la salita. Una volta per fase aerea, poi caduta. Si ripristina a terra o a inizio round.
-storm_fang;special_down;B↓;Schianto elettrico;14;19;6;30;70;1.45;150;T;Solleva entrambe le zampe e colpisci il suolo. Scarica simmetrica larga 80 px e alta 24 px, centrata ai piedi.
-storm_fang;special_backward;B←;Coda voltaica;8;9;7;20;145;1.1;60;TA;Arretra di 24 px e spazza con la coda su entrambi i lati. Un solo impatto.
+storm_fang;special_neutral;B;Accumulo;0;25;1;15;;0;45;T;Tieni B da fermo per completare tre cariche. Puoi interromperti fra le tacche. In stato elettrificato premi B di nuovo per lanciare tre sfere convergenti da 10 danni complessivi.
+storm_fang;special_forward;B→;Zampe del tuono;6;10;10;23;32;1.25;75;TA;Avanza e premi ancora B fino a due volte per 6, 6 e 10 danni. Da elettrificato ogni zampata lascia una scarica dopo 0,35 s.
+storm_fang;special_up;B↑;Luna crescente;9;9;9;26;78;1.15;0;TA;Balzo ascendente. In stato elettrificato scaglia anche una lama diagonale. Una volta per volo.
+storm_fang;special_down;B↓;Schianto tonante;14;19;6;30;70;1.45;150;T;Colpisci il suolo su entrambi i lati. In stato elettrificato generi due onde basse.
+storm_fang;special_backward;B←;Passo del fulmine;8;9;7;20;145;1.1;60;TA;Colpisci e arretra. Entro 1,5 s premi di nuovo indietro e B per tornare alla scia. Da elettrificato la scia esplode al ritorno o alla scadenza.
 storm_fang;chain_2;A·A;Artiglio rapido;4;5;4;12;0;0.2;0;T;Seconda pressione dopo il primo impatto. Avanza di 5 px e trattieni il rivale vicino.
 storm_fang;chain_3;A·A·A;Zampa tonante;7;8;5;21;22;1.35;0;T;Terza pressione. Colpo frontale che separa i due combattenti. Fine della catena.
 storm_fang;air_down;↓A;Zanna discendente;8;8;6;17;-60;1.1;0;A;Colpisci davanti e sotto il corpo durante il salto. Il pavimento ferma il lancio verso il basso.

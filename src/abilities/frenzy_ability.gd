@@ -1,8 +1,6 @@
 extends DetailedAbility
-## Frenesia: da 70 PV in giu' (80 di danno) corre di piu' e carica piu' forte, ma una carica a
+## Frenesia: da 70 PV in giu' corre di piu' e carica piu' forte, ma una carica a
 ## vuoto si paga. La carica a segno puo' proseguire nella rotazione.
-
-const THRESHOLD := 80.0
 
 var _spin_queued := false
 
@@ -12,7 +10,7 @@ func reset() -> void:
 
 
 func is_frenzied() -> bool:
-	return fighter.percent >= THRESHOLD
+	return fighter.hit_points() <= GameSession.CLASSIC_RULES.frenzy_hp
 
 
 func run_factor() -> float:
@@ -49,8 +47,8 @@ func follow_up() -> AttackData:
 	return fighter.data.special_down if _spin_queued else null
 
 
-func icons() -> Vector2i:
-	return Vector2i(int(is_frenzied()), 1)
+func status() -> String:
+	return "FURIA" if is_frenzied() else ""
 
 
 func tint() -> Color:

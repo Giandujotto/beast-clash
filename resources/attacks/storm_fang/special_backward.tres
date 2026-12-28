@@ -5,12 +5,11 @@
 
 [resource]
 script = ExtResource("2_b8ej4")
-display_name = "Coda voltaica"
+display_name = "Passo del fulmine"
 animation = &"special_backward"
 slot = &"special_backward"
 cooldown = 60
 cooldown_from_active = true
-uses_charge = true
 startup = 9
 active = 7
 recovery = 20
@@ -22,8 +21,8 @@ knockback_scaling = 0.77
 launch_multiplier = 1.1
 outward = true
 launch_angle = 35.0
-hitbox_size = Vector2(118, 35)
-hitbox_offset = Vector2(0, -17.5)
+hitbox_size = Vector2(106, 31)
+hitbox_offset = Vector2(0, -15.5)
 impulse = Vector2(-205.71428, 0)
 impulse_frame = 9
 hold_impulse = true

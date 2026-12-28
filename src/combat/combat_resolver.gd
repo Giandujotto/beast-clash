@@ -36,7 +36,8 @@ func resolve(fighters: Array[Fighter], projectiles: Array[Projectile], zones: Ar
 		for target in fighters:
 			if target == attacker or not (target.can_be_reached() if attack.grab else target.can_be_hit()) or not attacker.runner.can_hit(target):
 				continue
-			if not attacker.runner.overlaps(attacker.position, attacker.facing, target.hurtbox()):
+			if not target.hurtboxes().any(func(box: Rect2) -> bool:
+					return attacker.runner.overlaps(attacker.position, attacker.facing, box)):
 				continue
 			var hit := _make_hit(attack, attacker, target, attacker.facing,
 				attack.hitbox_at(attacker.position, attacker.facing), attacker.runner.bonus_damage)
@@ -61,9 +62,9 @@ func resolve(fighters: Array[Fighter], projectiles: Array[Projectile], zones: Ar
 			continue
 		for target in fighters:
 			if target != projectile.shooter and target.can_be_hit() \
-					and projectile.rect().intersects(target.hurtbox()):
+					and target.hurtboxes().any(projectile.touches):
 				projectile.expired = true
-				hits.append(_make_hit(projectile.attack, projectile.shooter, target, projectile.facing,
+				hits.append(_make_hit(projectile.attack, projectile.shooter, target, projectile.side_for(target),
 					projectile.rect(), projectile.bonus_damage))
 				if projectile.volley > 0:
 					for other in projectiles:
@@ -75,7 +76,8 @@ func resolve(fighters: Array[Fighter], projectiles: Array[Projectile], zones: Ar
 			continue
 		for target in fighters:
 			if target != zone.source and target.can_be_hit() \
-					and zone.position.distance_to(zone.position.clamp(target.hurtbox().position, target.hurtbox().end)) <= zone.width * 0.5:
+					and target.hurtboxes().any(func(box: Rect2) -> bool:
+						return zone.position.distance_to(zone.position.clamp(box.position, box.end)) <= zone.width * 0.5):
 				var side := signf(target.position.x - zone.position.x)
 				if side == 0.0:
 					side = signf(target.position.x - zone.source.position.x)
@@ -110,7 +112,7 @@ func _resolve_grabs(grabs: Array[Hit], hits: Array[Hit]) -> void:
 func _intercept_projectiles(fighters: Array[Fighter], projectiles: Array[Projectile]) -> void:
 	for projectile in projectiles:
 		for fighter in fighters:
-			if not projectile.expired and fighter.is_alive() and fighter.ability.intercept(projectile):
+			if not projectile.expired and projectile.can_be_reflected() and fighter.is_alive() and fighter.ability.intercept(projectile):
 				intercepted.emit(projectile.position, fighter)
 				break
 
@@ -120,7 +122,7 @@ func _clash_projectiles(projectiles: Array[Projectile]) -> void:
 		for j in range(i + 1, projectiles.size()):
 			var a := projectiles[i]
 			var b := projectiles[j]
-			if a.volley > 0 and b.volley > 0:
+			if a.volley > 0 and b.volley > 0 or not (a.can_be_reflected() and b.can_be_reflected()):
 				continue # Pietre e palle di fuoco si incrociano senza annullarsi: ognuna puo' ancora colpire.
 			if a.shooter != b.shooter and not a.expired and not b.expired \
 					and a.rect().intersects(b.rect()):
@@ -139,6 +141,9 @@ func _make_hit(attack: AttackData, source: Fighter, target: Fighter, facing: int
 	if attack.outward and target.position.x != source.position.x:
 		hit.facing = int(signf(target.position.x - source.position.x))
 	hit.bonus = bonus
-	hit.at = hitbox.intersection(target.hurtbox()).get_center() if hitbox.intersects(target.hurtbox()) \
-		else target.center()
+	hit.at = target.hurtboxes()[0].get_center() if target.is_burrowed() else target.center()
+	for box in target.hurtboxes():
+		if hitbox.intersects(box):
+			hit.at = hitbox.intersection(box).get_center()
+			break
 	return hit

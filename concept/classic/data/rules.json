@@ -10,10 +10,9 @@
     640,
     800
   ],
-  "arena_width": 640,
+  "arena_width": 800,
   "floor_y": 203,
   "starting_gap": 108,
-  "round_hp": 150,
   "wins": 2,
   "timer": false,
   "ring_out": false,
@@ -45,7 +44,6 @@
   },
   "rage_enabled": true,
   "rage_ticks": 360,
-  "frenzy_damage_taken": 80,
   "universal_block": false,
   "universal_parry": false,
   "universal_grab": false,
@@ -54,5 +52,85 @@
   "roar_tick": 13,
   "glide_ticks": 84,
   "glide_speed": 22,
-  "tempo": 0.8
+  "tempo": 0.8,
+  "cut_poses": {
+    "savage_rex": [
+      0,
+      1,
+      12,
+      2,
+      2,
+      3,
+      12,
+      1,
+      0
+    ],
+    "dune_titan": [
+      0,
+      1,
+      12,
+      2,
+      2,
+      3,
+      12,
+      1,
+      0
+    ],
+    "ember_wing": [
+      0,
+      3,
+      1,
+      16,
+      16,
+      2,
+      3,
+      1,
+      0
+    ],
+    "storm_fang": [
+      0,
+      8,
+      1,
+      2,
+      11,
+      2,
+      1,
+      0,
+      40
+    ]
+  },
+  "roar_origins": {
+    "savage_rex": [
+      16,
+      -55
+    ],
+    "dune_titan": [
+      24,
+      -49
+    ],
+    "ember_wing": [
+      39,
+      -37
+    ],
+    "storm_fang": [
+      42,
+      -52
+    ]
+  },
+  "electric": {
+    "charges": 3,
+    "ticks": 720,
+    "speed": 1.1,
+    "echo_delay": 21,
+    "mark_ticks": 90
+  },
+  "frenzy_hp": 70,
+  "dig_limit": 162,
+  "dig_min": 84,
+  "buried_box": [
+    -19,
+    19,
+    0,
+    9
+  ]
 }

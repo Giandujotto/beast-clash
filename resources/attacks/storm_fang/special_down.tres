@@ -5,13 +5,12 @@
 
 [resource]
 script = ExtResource("1_nyea3")
-display_name = "Schianto elettrico"
+display_name = "Schianto tonante"
 animation = &"special_down"
 slot = &"special_down"
 usable_in_air = false
 cooldown = 150
 cooldown_from_active = true
-uses_charge = true
 startup = 19
 active = 6
 recovery = 30

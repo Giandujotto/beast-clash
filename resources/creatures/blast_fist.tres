@@ -23,18 +23,19 @@
 [sub_resource type="Resource" id="Resource_kmhhg"]
 script = ExtResource("14_wcdop")
 walk_speed = 87.0
-run_speed = 145.0
+run_speed = 152.0
 acceleration = 570.0
 deceleration = 720.0
-jump_force = 235.0
-air_jump_force = 235.0
-gravity = 765.0
+jump_force = 214.0
+air_jump_force = 214.0
+gravity = 760.0
 max_fall_speed = 350.0
-air_control = 0.55
-air_speed = 120.0
+air_control = 0.46
+air_speed = 126.0
 max_charges = 2
 restore_air_on_hit = false
-weight = 119.0
+max_hp = 156.0
+weight = 124.0
 hurtbox_size = Vector2(43, 39)
 
 [resource]
@@ -42,6 +43,11 @@ script = ExtResource("8_j0q2a")
 id = &"blast_fist"
 display_name = "BLAST FIST"
 tagline = "Pugile esplosivo"
+real_name = "Brachydios"
+role = "Trappole a tempo"
+passive_name = "Capsule"
+passive_text = "Con →B marchi il rivale. Con ↓B piazzi una capsula a terra. Esplode dopo 1,5 s."
+rage_text = "Recuperi una capsula, fino a un massimo di due."
 sort_order = 14
 theme_color = Color(0.61960787, 0.8509804, 0.29803923, 1)
 stats = SubResource("Resource_kmhhg")

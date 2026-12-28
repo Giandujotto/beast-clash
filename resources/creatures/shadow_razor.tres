@@ -23,16 +23,17 @@
 [sub_resource type="Resource" id="Resource_pp0pw"]
 script = ExtResource("14_qbm8g")
 walk_speed = 122.0
-run_speed = 202.0
+run_speed = 196.0
 acceleration = 860.0
 deceleration = 920.0
-jump_force = 254.0
-air_jump_force = 254.0
-gravity = 690.0
-air_control = 0.82
-air_speed = 168.0
+jump_force = 242.0
+air_jump_force = 242.0
+gravity = 680.0
+air_control = 0.76
+air_speed = 163.0
 restore_air_on_hit = false
-weight = 82.0
+max_hp = 134.0
+weight = 80.0
 hurtbox_size = Vector2(38, 27)
 
 [resource]
@@ -40,6 +41,11 @@ script = ExtResource("8_0xwep")
 id = &"shadow_razor"
 display_name = "SHADOW RAZOR"
 tagline = "Lama notturna"
+real_name = "Nargacuga"
+role = "Schivata e contrattacco"
+passive_name = "Passo ombra"
+passive_text = "Con ↓B anticipa un colpo diretto per contrattaccare. I proiettili passano."
+rage_text = "Il contrattacco infligge 2 danni extra."
 sort_order = 10
 theme_color = Color(0.7411765, 0.5647059, 1, 1)
 stats = SubResource("Resource_pp0pw")

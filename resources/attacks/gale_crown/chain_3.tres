@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_g8yks")
-display_name = "Raffica d’ala"
+display_name = "Raffica d'ala"
 animation = &"normal_forward"
 slot = &"chain_3"
 usable_in_air = false

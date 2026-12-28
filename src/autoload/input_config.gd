@@ -17,10 +17,10 @@ const DEADZONE := 0.5
 
 const DEFAULT_KEYS: Array[Dictionary] = [
 	{&"up": [KEY_W], &"down": [KEY_S], &"left": [KEY_A], &"right": [KEY_D],
-		&"normal": [KEY_J], &"special": [KEY_K], &"jump": [KEY_L], &"dodge": ["key:%d:1" % KEY_SHIFT]},
+		&"normal": [KEY_J], &"special": [KEY_K], &"jump": [KEY_L], &"dodge": [KEY_H]},
 	{&"up": [KEY_UP], &"down": [KEY_DOWN], &"left": [KEY_LEFT], &"right": [KEY_RIGHT],
 		&"normal": [KEY_1, KEY_KP_1], &"special": [KEY_2, KEY_KP_2],
-		&"jump": [KEY_3, KEY_KP_3], &"dodge": ["key:%d:2" % KEY_SHIFT]},
+		&"jump": [KEY_3, KEY_KP_3], &"dodge": [KEY_0, KEY_KP_0]},
 ]
 ## Pulsanti come "btn:<indice>", assi come "axis:<indice>:<segno>".
 const DEFAULT_PAD := {
@@ -46,8 +46,7 @@ func reset_to_defaults(save := true) -> void:
 		for action in ACTIONS:
 			var codes: Array[String] = []
 			for key: Variant in DEFAULT_KEYS[player][action]:
-				# I tasti Maiusc sono testi con il lato: 1 sinistro, 2 destro.
-				codes.append(key if key is String else "key:%d" % key)
+				codes.append("key:%d" % key)
 			codes.append_array(DEFAULT_PAD[action])
 			_set_codes(player, action, codes)
 	if save:

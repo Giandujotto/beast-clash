@@ -23,17 +23,18 @@
 [sub_resource type="Resource" id="Resource_1lhyk"]
 script = ExtResource("14_n6hiw")
 walk_speed = 88.0
-run_speed = 144.0
+run_speed = 149.0
 acceleration = 540.0
 deceleration = 640.0
-jump_force = 222.0
-air_jump_force = 222.0
-gravity = 730.0
+jump_force = 221.0
+air_jump_force = 221.0
+gravity = 735.0
 max_fall_speed = 335.0
-air_control = 0.47
-air_speed = 120.0
+air_control = 0.48
+air_speed = 124.0
 restore_air_on_hit = false
-weight = 114.0
+max_hp = 152.0
+weight = 118.0
 hurtbox_size = Vector2(55, 26)
 
 [resource]
@@ -41,6 +42,11 @@ script = ExtResource("8_j563d")
 id = &"abyss_leviathan"
 display_name = "ABYSS LEVIATHAN"
 tagline = "Signore delle maree"
+real_name = "Lagiacrus"
+role = "Controllo del terreno"
+passive_name = "Campo conduttivo"
+passive_text = "Crea fino a due pozze. Con ↓B scarichi elettricità in entrambe, con un solo impatto."
+rage_text = "Le nuove pozze durano 5 s."
 sort_order = 12
 theme_color = Color(0.2, 0.60784316, 0.79607844, 1)
 stats = SubResource("Resource_1lhyk")

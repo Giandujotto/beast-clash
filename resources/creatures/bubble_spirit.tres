@@ -23,17 +23,18 @@
 [sub_resource type="Resource" id="Resource_o85j2"]
 script = ExtResource("14_rdd5x")
 walk_speed = 104.0
-run_speed = 174.0
+run_speed = 175.0
 acceleration = 660.0
 deceleration = 760.0
-jump_force = 250.0
-air_jump_force = 250.0
-gravity = 650.0
+jump_force = 236.0
+air_jump_force = 236.0
+gravity = 655.0
 max_fall_speed = 310.0
-air_control = 0.8
-air_speed = 144.0
+air_control = 0.72
+air_speed = 145.0
 restore_air_on_hit = false
-weight = 87.0
+max_hp = 138.0
+weight = 85.0
 hurtbox_size = Vector2(38, 30)
 
 [resource]
@@ -41,6 +42,11 @@ script = ExtResource("8_c4mu1")
 id = &"bubble_spirit"
 display_name = "BUBBLE SPIRIT"
 tagline = "Rana delle bolle"
+real_name = "Mizutsune"
+role = "Attrito e mobilità"
+passive_name = "Pista di schiuma"
+passive_text = "Sulla tua scia di bolle corri il 12% più veloce e il rivale fatica a frenare."
+rage_text = "Le nuove scie durano 4 s."
 sort_order = 13
 theme_color = Color(0.9647059, 0.6, 0.77254903, 1)
 stats = SubResource("Resource_o85j2")

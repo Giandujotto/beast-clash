@@ -26,18 +26,18 @@ region = Rect2(124, 698, 36, 36)
 [sub_resource type="Resource" id="Resource_dekpa"]
 script = ExtResource("13_b4rcs")
 walk_speed = 108.0
-run_speed = 178.0
+run_speed = 166.0
 acceleration = 720.0
 deceleration = 780.0
-jump_force = 232.0
-air_jump_force = 232.0
-gravity = 760.0
+jump_force = 235.0
+air_jump_force = 235.0
+gravity = 730.0
 max_fall_speed = 350.0
-air_control = 0.58
-air_speed = 125.0
-max_charges = 2
+air_speed = 138.0
+max_charges = 3
 restore_air_on_hit = false
-weight = 108.0
+max_hp = 148.0
+weight = 110.0
 hurtbox_size = Vector2(46, 31)
 
 [resource]
@@ -45,9 +45,15 @@ script = ExtResource("6_w0223")
 id = &"storm_fang"
 display_name = "STORM FANG"
 tagline = "Predatore di tuono"
+real_name = "Zinogre"
+role = "Pressione elettrica"
+passive_name = "Fulgore"
+passive_text = "Tieni lo speciale da fermo. Alla terza carica sei elettrificato per 12 s. Corsa +10% e speciali potenziate."
+rage_text = "Accumulo si prepara in 20 tick. Se sei elettrificato, il timer si ferma durante la Rage."
 sort_order = 6
 theme_color = Color(0.28235295, 0.8039216, 0.92156863, 1)
 stats = SubResource("Resource_dekpa")
+body_boxes = Array[Rect2]([Rect2(-20, -17, 51, 17), Rect2(-24, -40, 48, 30), Rect2(17, -37, 22, 22)])
 sprite_frames = ExtResource("17_05pe6")
 sprite_origin = Vector2(96, 105)
 portrait_region = Rect2(104, 68, 36, 36)
@@ -60,7 +66,7 @@ animation_names = Dictionary[StringName, StringName]({
 timed_frames = true
 detailed_motion = true
 stride = Dictionary[StringName, float]({
-&"run": 44.5,
+&"run": 41.5,
 &"walk": 45.0
 })
 portrait = SubResource("AtlasTexture_w0223")

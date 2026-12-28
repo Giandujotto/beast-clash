@@ -23,17 +23,18 @@
 [sub_resource type="Resource" id="Resource_5mxs3"]
 script = ExtResource("14_cxa4k")
 walk_speed = 93.0
-run_speed = 155.0
+run_speed = 163.0
 acceleration = 580.0
 deceleration = 690.0
-jump_force = 240.0
-air_jump_force = 240.0
-gravity = 655.0
+jump_force = 239.0
+air_jump_force = 239.0
+gravity = 690.0
 max_fall_speed = 320.0
-air_control = 0.79
-air_speed = 129.0
+air_control = 0.66
+air_speed = 135.0
 restore_air_on_hit = false
-weight = 105.0
+max_hp = 146.0
+weight = 107.0
 hurtbox_size = Vector2(44, 37)
 
 [resource]
@@ -41,6 +42,11 @@ script = ExtResource("8_e81r3")
 id = &"plague_eclipse"
 display_name = "PLAGUE ECLIPSE"
 tagline = "Falena lunare"
+real_name = "Gore Magala"
+role = "Marchi e pressione"
+passive_name = "Eclisse"
+passive_text = "I normali lasciano sigilli. Con tre sigilli usa ↓B per trasformarti e potenziare i normali."
+rage_text = "Ogni normale a segno applica due sigilli."
 sort_order = 17
 theme_color = Color(0.6862745, 0.5137255, 0.95686275, 1)
 stats = SubResource("Resource_5mxs3")

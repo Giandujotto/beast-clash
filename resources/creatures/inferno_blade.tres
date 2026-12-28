@@ -22,17 +22,18 @@
 
 [sub_resource type="Resource" id="Resource_q8iy0"]
 script = ExtResource("14_ku4mo")
-run_speed = 138.0
+run_speed = 143.0
 acceleration = 495.0
 deceleration = 640.0
-jump_force = 222.0
-air_jump_force = 222.0
-gravity = 745.0
-air_control = 0.43
-air_speed = 115.0
+jump_force = 214.0
+air_jump_force = 214.0
+gravity = 775.0
+air_control = 0.38
+air_speed = 119.0
 max_charges = 2
 restore_air_on_hit = false
-weight = 128.0
+max_hp = 158.0
+weight = 132.0
 hurtbox_size = Vector2(47, 38)
 
 [resource]
@@ -40,6 +41,11 @@ script = ExtResource("8_ospf8")
 id = &"inferno_blade"
 display_name = "INFERNO BLADE"
 tagline = "Mantide di ossidiana"
+real_name = "Glavenus"
+role = "Portata e temperatura"
+passive_name = "Tempra"
+passive_text = "B alza la temperatura fino a 2. Le speciali guadagnano 1 o 3 danni e al massimo spendono un livello."
+rage_text = "La lama mantiene la temperatura durante la Rage."
 sort_order = 15
 theme_color = Color(1, 0.5176471, 0.30980393, 1)
 stats = SubResource("Resource_q8iy0")

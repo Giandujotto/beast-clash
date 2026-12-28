@@ -5,9 +5,19 @@ extends Resource
 @export var id: StringName
 @export var display_name := ""
 @export var tagline := ""
+@export_group("Bestiario")
+## Nome mostrato ai giocatori con title(); se manca si usa display_name.
+@export var real_name := ""
+@export var role := ""
+@export var passive_name := ""
+@export_multiline var passive_text := ""
+@export_multiline var rage_text := ""
+@export_group("")
 @export var sort_order := 0
 @export var theme_color := Color.WHITE
 @export var stats: CreatureStats
+## Parti vulnerabili rispetto ai piedi, rivolte a destra. Vuoto = tutto il corpo solido.
+@export var body_boxes: Array[Rect2] = []
 @export var sprite_frames: SpriteFrames
 ## Posizione dei piedi dentro il fotogramma.
 @export var sprite_origin := Vector2(64, 80)
@@ -59,6 +69,11 @@ var _merged_from: SpriteFrames
 @export var special_down: AttackData
 @export var special_forward: AttackData
 @export var special_back: AttackData
+
+
+## Nome da mostrare ai giocatori. Gli id restano quelli interni.
+func title() -> String:
+	return real_name.to_upper() if real_name else display_name
 
 
 func get_attack(button: AttackData.AttackButton, direction: AttackData.Direction) -> AttackData:

@@ -16,42 +16,26 @@ const TITAN := "res://creatures/dune_titan/creature.tres"
 ## in pixel dal centro del corpo, ring = raggio, shot = [velocita', durata, diametro],
 ## none = nessuna hitbox. Dove manca box vale la tabella di docs/combat.md.
 const FIGHTERS := {
-	# Aree e distanze della simulazione di concept/beta; grafica, effetti e suoni li assegna detailed_art.gd.
-	# "band" = colpi frontali da 14 px sopra il suolo a 4 sopra il corpo, "both" = un impatto sui due lati.
-	"ember_wing": {"ability": "glide", "band": true, "moves": {
-		"normal_neutral": {"reach": 45}, "normal_forward": {"adv": 16, "reach": 50}, "normal_up": {"box": [0, 43, 53, -41.5]},
-		"normal_down": {"box": [0, 50, 13, -6.5]}, "normal_backward": {"box": [-54, 54, 24, -12], "both": true},
-		"special_neutral": {"fire": true}, "special_forward": {"adv": 70, "falls": true, "reach": 41},
-		"special_up": {"up": [0, 285], "reach": 46}, "special_down": {"box": [0, 52, 61, 21.5]},
-		"special_backward": {"adv": -28, "falls": true, "box": [0, 55, 40, -20]}}},
-	"dune_titan": {"ability": "burrow", "band": true, "moves": {
-		"normal_neutral": {"reach": 48}, "normal_forward": {"adv": 18, "reach": 55}, "normal_up": {"box": [0, 45, 53, -41.5]},
-		"normal_down": {"box": [0, 51, 13, -6.5]}, "normal_backward": {"box": [-58, 58, 24, -12], "both": true},
-		"special_neutral": {"ring": 58, "ring_y": -24},
-		"special_forward": {"burrow": [4, 40], "burrow_advance": 64.0 * 60 / 36, "reach": 47},
-		"special_up": {"up": [0, 260], "reach": 45},
-		"special_down": {"burrow": [6, 54], "ring": 46, "ring_y": -17, "outward": true},
-		"special_backward": {"box": [-56, 56, 44, -22], "both": true}}},
-	"storm_fang": {"ability": "charge", "band": true, "moves": {
-		"normal_neutral": {"reach": 45}, "normal_forward": {"adv": 14, "reach": 55}, "normal_up": {"box": [0, 46, 53, -41.5]},
-		"normal_down": {"adv": 11, "box": [0, 49, 13, -6.5]}, "normal_backward": {"box": [-54, 54, 24, -12], "both": true},
-		"special_neutral": {"none": true, "gain": true}, "special_forward": {"adv": 56, "falls": true, "reach": 49},
-		"special_up": {"up": [0, 265], "leap": 65.0 * 7 / 60, "steady": true, "reach": 45},
-		"special_down": {"box": [-40, 40, 24, -12], "outward": true},
-		"special_backward": {"adv": -24, "falls": true, "box": [-59, 59, 35, -17.5], "both": true}}},
+	# Le aree di queste quattro stanno in "hit_shape"; grafica, effetti e suoni li assegna detailed_art.gd.
+	"ember_wing": {"ability": "glide", "moves": {
+		"normal_forward": {"adv": 16}, "special_neutral": {"fire": true}, "special_forward": {"adv": 70, "falls": true},
+		"special_up": {"up": [0, 285]}, "special_backward": {"adv": -28, "falls": true}}},
+	"dune_titan": {"ability": "burrow", "air": 0.76, "moves": {
+		"normal_forward": {"adv": 18}, "special_forward": {"burrow": [4, 40], "crosses": true},
+		"special_up": {"up": [0, 260]}, "special_down": {"burrow": [6, 54]}}},
+	"storm_fang": {"ability": "charge", "charges": 3, "moves": {
+		"normal_forward": {"adv": 14}, "normal_down": {"adv": 11}, "special_neutral": {"gain": false},
+		"special_forward": {"adv": 56, "falls": true},
+		"special_up": {"up": [0, 265], "leap": 65.0 * 7 / 60, "steady": true},
+		"special_backward": {"adv": -24, "falls": true}}},
 	"abyss_leviathan": {"ability": "pools", "tag": "Signore delle maree", "element": F.LIGHTNING, "moves": {
 		"normal_forward": {"box": [14, 52, 16, -14]}, "normal_down": {"adv": 14},
 		"special_neutral": {"shot": [180, 30, 14]}, "special_forward": {"adv": 62},
 		"special_up": {"up": [0, 250]}, "special_down": {"ring": 38, "outward": true},
 		"special_backward": {"box": [-48, 0, 20, -13]}}},
-	"savage_rex": {"ability": "frenzy", "tag": "Pressione a terra", "element": F.NONE, "band": true, "moves": {
-		"normal_neutral": {"reach": 45}, "normal_forward": {"adv": 20, "reach": 49},
-		"normal_up": {"box": [0, 39, 53, -41.5]}, "normal_down": {"adv": 16, "box": [0, 48, 13, -6.5]},
-		"normal_backward": {"box": [-53, 53, 24, -12], "outward": true},
-		"special_neutral": {"ring": 48, "ring_y": -24, "outward": true, "plain": true},
-		"special_forward": {"adv": 96, "falls": true, "reach": 35},
-		"special_up": {"up": [0, 248], "leap": 94.0 * 7 / 60, "steady": true, "reach": 43},
-		"special_down": {"ring": 42, "outward": true, "plain": true}, "special_backward": {"rocks": true}}},
+	"savage_rex": {"ability": "frenzy", "tag": "Pressione a terra", "element": F.NONE, "moves": {
+		"normal_forward": {"adv": 20}, "normal_down": {"adv": 16}, "special_forward": {"adv": 96, "falls": true},
+		"special_up": {"up": [0, 248], "leap": 94.0 * 7 / 60, "steady": true}, "special_backward": {"rocks": true}}},
 	"blast_fist": {"ability": "capsules", "charges": 2, "tag": "Pugile esplosivo", "element": F.FIRE, "moves": {
 		"normal_forward": {"adv": 12}, "special_neutral": {"none": true, "gain": true},
 		"special_forward": {"adv": 32}, "special_up": {"up": [0, 258]}, "special_down": {"none": true},
@@ -128,7 +112,15 @@ func _import(entry: Dictionary, look: Dictionary) -> Error:
 	creature.ability = load("res://src/abilities/%s_ability.gd" % look.ability)
 	if look.has("tag"):
 		creature.tagline = look.tag
-	_fill_stats(creature, entry, look, existed)
+	_fill_stats(creature, entry, look)
+	creature.real_name = entry.get("real", "")
+	creature.role = _plain(entry.role)
+	creature.passive_name = entry.ability
+	creature.passive_text = _plain(entry.get("passive", ""))
+	creature.rage_text = _plain(entry.get("rage", ""))
+	creature.body_boxes = [] as Array[Rect2]
+	for box: Array in entry.get("body_boxes", []):
+		creature.body_boxes.append(_box(box))
 	var folder := "res://creatures/dune_titan" if id == "dune_titan" else "res://assets/creatures/%s" % id
 	# La grafica gia' assegnata non si tocca.
 	if creature.sprite_frames == null and ResourceLoader.exists(folder + "/sprite_frames.tres"):
@@ -162,11 +154,12 @@ func _import(entry: Dictionary, look: Dictionary) -> Error:
 	return ResourceSaver.save(creature, path)
 
 
-func _fill_stats(creature: CreatureData, entry: Dictionary, look: Dictionary, existed: bool) -> void:
+func _fill_stats(creature: CreatureData, entry: Dictionary, look: Dictionary) -> void:
 	if creature.stats == null:
 		creature.stats = CreatureStats.new()
 	var stats := creature.stats
 	var source: Dictionary = entry.stats
+	stats.max_hp = source.hp
 	stats.weight = source.weight
 	stats.walk_speed = source.move_speed
 	stats.run_speed = source.run_speed
@@ -185,15 +178,14 @@ func _fill_stats(creature: CreatureData, entry: Dictionary, look: Dictionary, ex
 		var rules: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(RULES))
 		stats.glide_frames = int(rules.glide_ticks)
 		stats.glide_fall_speed = rules.glide_speed
-	if not existed:
-		stats.air_speed = roundf(stats.run_speed * 0.83)
-		stats.max_charges = look.get("charges", 0)
+	stats.air_speed = roundf(stats.run_speed * look.get("air", 0.83))
+	stats.max_charges = look.get("charges", 0)
 
 
 func _fill_attack(attack: AttackData, move: Dictionary, shape: Dictionary, entry: Dictionary,
 		look: Dictionary, fresh: bool) -> void:
 	attack.slot = move.id
-	attack.display_name = move.name
+	attack.display_name = _plain(move.name)
 	attack.damage = move.damage
 	attack.startup = int(move.startup)
 	attack.active = int(move.active)
@@ -218,6 +210,8 @@ func _fill_attack(attack: AttackData, move: Dictionary, shape: Dictionary, entry
 			attack.burrow_start = 0
 			attack.burrow_end = 0
 	_apply_shape(attack, shape, entry)
+	if move.has("hit_shape"):
+		_set_hit_shape(attack, move.hit_shape)
 
 
 func _default_shape(attack: AttackData, move: Dictionary, entry: Dictionary, look: Dictionary) -> void:
@@ -253,8 +247,6 @@ func _default_shape(attack: AttackData, move: Dictionary, entry: Dictionary, loo
 func _apply_shape(attack: AttackData, shape: Dictionary, entry: Dictionary) -> void:
 	var w: float = entry.hurtbox_wh[0]
 	var h: float = entry.hurtbox_wh[1]
-	if shape.has("reach"):
-		_set_band(attack, shape.reach, h)
 	if shape.has("box"):
 		var box: Array = shape.box
 		attack.circular = false
@@ -265,19 +257,13 @@ func _apply_shape(attack: AttackData, shape: Dictionary, entry: Dictionary) -> v
 		attack.circular = true
 		attack.hitbox_size = Vector2.ONE * shape.ring * 2.0
 		attack.hitbox_offset = Vector2(0, shape.get("ring_y", -h / 2))
-		if entry.id != "dune_titan" and not shape.has("plain"):
-			attack.effect = F.SHOCKWAVE
+		attack.effect = F.SHOCKWAVE
 	if shape.has("none"):
 		attack.hitbox_size = Vector2.ZERO
 		attack.hitbox_offset = Vector2.ZERO
 		attack.effect = F.NONE
 	attack.grants_charge = shape.get("gain", attack.grants_charge)
 	attack.outward = shape.get("outward", false)
-	if shape.has("both"):
-		# Il verso lo decide la posizione del bersaglio: l'angolo va contato in avanti.
-		attack.outward = true
-		if attack.launch_angle > 120.0:
-			attack.launch_angle = 180.0 - attack.launch_angle
 	attack.area_blast = shape.get("area", false)
 	attack.grab = shape.get("grab", false)
 	attack.active_gravity_scale = shape.get("active_gravity", 1.0)
@@ -311,7 +297,10 @@ func _apply_shape(attack: AttackData, shape: Dictionary, entry: Dictionary) -> v
 	if shape.has("burrow"):
 		attack.burrow_start = shape.burrow[0]
 		attack.burrow_end = shape.burrow[1]
-		attack.burrow_advance = shape.get("burrow_advance", 0.0)
+		attack.burrow_range = Vector2.ZERO
+		if shape.has("crosses"):
+			var rules: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(RULES))
+			attack.burrow_range = Vector2(rules.dig_min, rules.dig_limit)
 	if shape.has("shot"):
 		var shot := ProjectileData.new()
 		shot.speed = Vector2(shape.shot[0], 0)
@@ -340,11 +329,30 @@ func _apply_shape(attack: AttackData, shape: Dictionary, entry: Dictionary) -> v
 		attack.counter = answer
 
 
-## Colpo frontale: dal perno in avanti, sopra la testa di chi e' sottoterra.
-func _set_band(attack: AttackData, reach: float, body: float) -> void:
-	attack.circular = false
-	attack.hitbox_size = Vector2(reach, body + 4.0 - 14.0)
-	attack.hitbox_offset = Vector2(reach * 0.5, -(body + 4.0 + 14.0) * 0.5)
+## Dai dati [sinistra, destra, basso, alto] al rettangolo, con le altezze negative di Godot.
+func _box(sides: Array) -> Rect2:
+	return Rect2(sides[0], -sides[3], sides[1] - sides[0], sides[3] - sides[2])
+
+
+## Area del colpo rispetto ai piedi: quattro numeri = rettangolo, tre = cerchio (x, altezza, raggio), null = nessuna.
+func _set_hit_shape(attack: AttackData, shape: Variant) -> void:
+	attack.cone_length = 0.0
+	attack.circular = shape != null and shape.size() == 3
+	attack.hitbox_size = Vector2.ZERO
+	attack.hitbox_offset = Vector2.ZERO
+	if shape == null:
+		return
+	if attack.circular:
+		attack.hitbox_size = Vector2.ONE * shape[2] * 2.0
+		attack.hitbox_offset = Vector2(shape[0], -shape[1])
+	else:
+		var box := _box(shape)
+		attack.hitbox_size = box.size
+		attack.hitbox_offset = box.get_center()
+	# Il verso lo decide la posizione del bersaglio: l'angolo va contato in avanti.
+	attack.outward = true
+	if attack.launch_angle > 120.0:
+		attack.launch_angle = 180.0 - attack.launch_angle
 
 
 func _fireball() -> ProjectileData:
@@ -374,7 +382,13 @@ func _import_rules() -> Error:
 	var path := "res://resources/classic_rules.tres"
 	var source: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(RULES))
 	var rules: ClassicRules = load(path) if ResourceLoader.exists(path) else ClassicRules.new()
-	rules.round_hp = source.round_hp
+	rules.frenzy_hp = source.frenzy_hp
+	rules.buried_box = _box(source.buried_box)
+	rules.electric_charges = int(source.electric.charges)
+	rules.electric_ticks = int(source.electric.ticks)
+	rules.electric_speed = source.electric.speed
+	rules.electric_echo = int(source.electric.echo_delay)
+	rules.electric_mark = int(source.electric.mark_ticks)
 	rules.wins = int(source.wins)
 	rules.starting_gap = source.starting_gap
 	rules.hitstop = int(source.hitstop)
@@ -406,7 +420,7 @@ func _import_tech(creature: CreatureData, move: Dictionary, entry: Dictionary) -
 	if fresh:
 		attack = AttackData.new()
 	attack.slot = move.id
-	attack.display_name = move.name
+	attack.display_name = _plain(move.name)
 	attack.damage = move.damage
 	attack.startup = int(move.startup)
 	attack.active = int(move.active)
@@ -432,15 +446,16 @@ func _import_tech(creature: CreatureData, move: Dictionary, entry: Dictionary) -
 			# Da 15 px sopra i piedi a 34 px sotto.
 			attack.hitbox_size.y = 49.0
 			attack.hitbox_offset.y = 9.5
-	if FIGHTERS[entry.id].has("band"):
-		if move.id == "air_down":
-			attack.hitbox_size.x = move.reach
-			attack.hitbox_offset.x = move.reach * 0.5
-		else:
-			_set_band(attack, move.reach, entry.hurtbox_wh[1])
+	if move.has("hit_shape"):
+		_set_hit_shape(attack, move.hit_shape)
 	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
 	var error := ResourceSaver.save(attack, path)
 	if error == OK:
 		attack.take_over_path(path)
 		creature.set(move.id, attack)
 	return error
+
+
+## Il carattere del gioco non ha l'apostrofo tipografico.
+func _plain(text: String) -> String:
+	return text.replace("\u2019", "'")

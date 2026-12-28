@@ -15,8 +15,9 @@ func _draw() -> void:
 func show_idle() -> void:
     body.stop()
     body.sprite_frames = Catalog.get_idle(Catalog.IDs[current], large)
-    body.play(&"idle")
-    $Title.text = "%02d / 14     %s      %s" % [current+1, Catalog.NAMES[current], Catalog.SIZES[int(large)]]
+    if body.sprite_frames:
+        body.play(&"idle")
+    $Title.text = "%02d / 14     %s      %s" % [current+1, Catalog.NAMES[current], Catalog.SIZES[int(large)] if body.sprite_frames else "solo grande"]
 
 func _unhandled_key_input(event: InputEvent) -> void:
     if event is InputEventKey and event.pressed and not event.echo:
@@ -29,11 +30,11 @@ func _unhandled_key_input(event: InputEvent) -> void:
                 show_idle()
             KEY_F:
                 body.flip_h = not body.flip_h
-            KEY_SPACE:
+            KEY_SPACE when body.sprite_frames:
                 if body.is_playing():
                     body.pause()
                 else:
                     body.play(&"idle")
-            KEY_UP, KEY_DOWN:
+            KEY_UP, KEY_DOWN when body.sprite_frames:
                 body.pause()
                 body.frame = posmod(body.frame + (1 if event.keycode == KEY_UP else -1), 16)

@@ -2,8 +2,6 @@ class_name AttackData
 extends Resource
 ## Configurazione completa di una singola mossa. I tempi sono in frame (60 FPS).
 
-const CHARGE_BONUS := 2.0
-
 enum AttackButton { NORMAL, SPECIAL }
 enum Direction { NEUTRAL, UP, DOWN, FORWARD, BACK }
 enum Effect { NONE, SLASH, BITE, FIRE, LIGHTNING, IMPACT, SPIKES, WIND, SAND, SHOCKWAVE, ORB, ROCK, FLAME }
@@ -23,8 +21,6 @@ enum Effect { NONE, SLASH, BITE, FIRE, LIGHTNING, IMPACT, SPIKES, WIND, SAND, SH
 @export var cooldown_from_active := false
 ## Accumula una carica al primo frame attivo; bloccata quando le cariche sono al massimo.
 @export var grants_charge := false
-## Consuma una carica (se c'e') al primo frame attivo, anche a vuoto, e infligge CHARGE_BONUS in piu'.
-@export var uses_charge := false
 
 @export_group("Tempi")
 @export_range(1, 60) var startup := 6
@@ -91,13 +87,14 @@ enum Effect { NONE, SLASH, BITE, FIRE, LIGHTNING, IMPACT, SPIKES, WIND, SAND, SH
 
 @export_group("Scavo")
 ## Tra burrow_start (incluso) e burrow_end (escluso) la creatura e' sottoterra: nascosta, confinata
-## sul terreno e colpibile solo nel terzo inferiore. Uguali = nessuno scavo.
+## sul terreno e colpibile solo nella scia (ClassicRules.buried_box). Uguali = nessuno scavo.
 @export var burrow_start := 0
 @export var burrow_end := 0
 ## Velocita' con cui il giocatore puo' spostarsi sottoterra.
 @export var burrow_speed := 0.0
-## Avanzamento automatico sottoterra, in px/s.
-@export var burrow_advance := 0.0
+## Se diverso da zero, all'inizio dello scavo si fissa il tragitto per sbucare oltre il rivale:
+## minimo e massimo in pixel.
+@export var burrow_range := Vector2.ZERO
 
 @export_group("Effetti")
 ## Quanti fotogrammi dell'animazione coprono startup (x) e active (y); zero = un terzo ciascuno.
@@ -153,14 +150,15 @@ func cone_at(origin: Vector2, facing: int) -> PackedVector2Array:
 	return points
 
 
-func overlaps(origin: Vector2, facing: int, target: Rect2) -> bool:
+## "grow" allarga di altrettanti pixel cerchi e rettangoli.
+func overlaps(origin: Vector2, facing: int, target: Rect2, grow := 0.0) -> bool:
 	if cone_length > 0.0:
 		var box := PackedVector2Array([target.position, Vector2(target.end.x, target.position.y),
 			target.end, Vector2(target.position.x, target.end.y)])
 		return not Geometry2D.intersect_polygons(cone_at(origin, facing), box).is_empty()
-	var hitbox := hitbox_at(origin, facing)
+	var hitbox := hitbox_at(origin, facing).grow(grow)
 	if not circular:
-		return hitbox.intersects(target)
+		return hitbox.intersects(target, true)
 	var center := hitbox.get_center()
 	var nearest := center.clamp(target.position, target.end)
 	return ((nearest - center) / (hitbox.size * 0.5)).length() <= 1.0

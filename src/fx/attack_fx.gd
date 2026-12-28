@@ -2,6 +2,10 @@ class_name AttackFx
 extends Node2D
 ## Disegna l'effetto dell'attacco in corso di un Fighter, sempre allineato alla sua hitbox.
 
+const SOLID := Color("ffe39a")
+const VULNERABLE := Color("63dcff")
+const HIT := Color("ff4962")
+
 var fighter: Fighter
 var show_boxes := false
 
@@ -29,11 +33,6 @@ func _draw() -> void:
 			paint(self, area, attack.effect, attack.effect_color, runner.frame, side)
 		if runner.bonus_damage > 0.0 and attack.effect != AttackData.Effect.NONE:
 			paint(self, area.grow(6), AttackData.Effect.LIGHTNING, attack.effect_color, runner.frame, side)
-		if show_boxes:
-			if attack.cone_length > 0.0:
-				draw_colored_polygon(attack.cone_at(fighter.position, fighter.facing), Color(1, 0, 0, 0.45))
-			else:
-				draw_rect(area, Color(1, 0, 0, 0.45))
 	if fighter.state == Fighter.State.CHARGE:
 		_draw_charge()
 	if fighter.is_burrowed() and runner.attack.effect == AttackData.Effect.SAND:
@@ -43,7 +42,34 @@ func _draw() -> void:
 	if fighter.is_alive():
 		fighter.ability.draw(self)
 	if show_boxes and fighter.is_alive():
-		draw_rect(fighter.hurtbox(), Color(0, 1, 0, 0.3))
+		_draw_boxes()
+
+
+## F1: corpo solido in giallo, parti vulnerabili in azzurro, colpi in rosso.
+func _draw_boxes() -> void:
+	if not fighter.is_burrowed():
+		draw_rect(fighter.hurtbox(), SOLID, false, 1.0)
+	for box in fighter.hurtboxes():
+		draw_rect(box, Color(VULNERABLE, 0.2))
+		draw_rect(box, VULNERABLE, false, 1.0)
+	var runner := fighter.runner
+	if runner.is_active() and runner.attack.has_hitbox():
+		var attack := runner.attack
+		var area := attack.hitbox_at(fighter.position, fighter.facing).grow(runner.reach_bonus)
+		if attack.cone_length > 0.0:
+			draw_colored_polygon(attack.cone_at(fighter.position, fighter.facing), Color(HIT, 0.4))
+		elif attack.circular:
+			draw_arc(area.get_center(), area.size.x * 0.5, 0.0, TAU, 48, HIT, 1.0)
+		else:
+			draw_rect(area, Color(HIT, 0.2))
+			draw_rect(area, HIT, false, 1.0)
+	for projectile in fighter.battle.projectiles:
+		if projectile.shooter != fighter or projectile is Bolt and projectile.delay > 0:
+			continue
+		if projectile is Bolt or projectile.attack.projectile.single_hit:
+			draw_arc(projectile.position, projectile.rect().size.x * 0.5, 0.0, TAU, 32, HIT, 1.0)
+		else:
+			draw_rect(projectile.rect(), HIT, false, 1.0)
 
 
 static func _lingers(runner: AttackRunner) -> bool:

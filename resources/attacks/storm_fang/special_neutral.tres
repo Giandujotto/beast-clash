@@ -11,7 +11,6 @@ slot = &"special_neutral"
 usable_in_air = false
 cooldown = 45
 cooldown_from_active = true
-grants_charge = true
 startup = 25
 active = 1
 recovery = 15

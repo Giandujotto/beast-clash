@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_ema3h")
-display_name = "Tuffo d’acciaio"
+display_name = "Tuffo d'acciaio"
 animation = &"normal_down"
 slot = &"air_down"
 usable_on_ground = false

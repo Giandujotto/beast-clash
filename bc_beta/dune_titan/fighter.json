@@ -8,22 +8,19 @@
     40
   ],
   "stats": {
-    "weight": 150,
-    "move_speed": 75,
-    "run_speed": 125,
-    "acceleration": 450,
-    "deceleration": 600,
-    "jump_force": 230,
-    "gravity": 700,
+    "weight": 144,
+    "run_speed": 132,
+    "jump_force": 205,
+    "gravity": 745,
     "max_fall_speed": 320,
-    "air_control": 0.45,
+    "air_control": 0.34,
     "max_jumps": 2,
-    "hp": 150
+    "hp": 164
   },
   "design": "Minaccia la corsia con le corna. Scava per evitare i colpi alti e riemergi sotto il rivale. I colpi bassi possono fermarti.",
   "ability": "Scavo",
-  "rule": "Durante le due immersioni riduci la hurtbox al terzo inferiore. Mantieni vulnerabilità ai colpi bassi e alla zona a terra. La scia mostra la posizione reale. Resta entro i bordi con tutto il corpo. Un colpo interrompe lo scavo e ripristina lo sprite.",
-  "rage": "Le riemersioni aggiungono 2 punti di danno.",
+  "rule": "Attraversa il rivale in scavo con →B e riemergi verso di lui. Solo la scia a terra resta vulnerabile.",
+  "rage": "Carica sotterranea e Imboscata infliggono 2 danni extra.",
   "test": "Verifica lo scavo vicino ai muri. Contrasta la scia con ↓A e prova il ruggito a distanza ravvicinata.",
   "moves": [
     {
@@ -47,7 +44,13 @@
       "timing": "8/5/15",
       "launch": "30° ×1,0",
       "chain_opener": true,
-      "reach": 48
+      "reach": 50,
+      "hit_shape": [
+        11,
+        50,
+        17,
+        36
+      ]
     },
     {
       "id": "normal_forward",
@@ -70,7 +73,13 @@
       "timing": "10/5/20",
       "launch": "35° ×1,3",
       "chargeable": true,
-      "reach": 55
+      "reach": 55,
+      "hit_shape": [
+        6,
+        55,
+        14,
+        39
+      ]
     },
     {
       "id": "normal_up",
@@ -92,7 +101,13 @@
       "desc": "Solleva il capo sopra il dorso.",
       "timing": "9/5/17",
       "launch": "85° ×1,2",
-      "reach": 45
+      "reach": 46,
+      "hit_shape": [
+        3,
+        46,
+        16,
+        64
+      ]
     },
     {
       "id": "normal_down",
@@ -114,7 +129,13 @@
       "desc": "Batti il suolo, polvere solo visiva.",
       "timing": "13/3/23",
       "launch": "52° ×1,1",
-      "reach": 51
+      "reach": 51,
+      "hit_shape": [
+        4,
+        51,
+        0,
+        15
+      ]
     },
     {
       "id": "normal_backward",
@@ -136,7 +157,13 @@
       "desc": "Ruota la mazza caudale. Copre i due lati e colpisce una volta.",
       "timing": "9/6/18",
       "launch": "150° ×1,0",
-      "reach": 58
+      "reach": 54,
+      "hit_shape": [
+        -54,
+        53,
+        5,
+        29
+      ]
     },
     {
       "id": "special_neutral",
@@ -158,7 +185,12 @@
       "desc": "Raggio 58 px. Stordisci per 24 tick senza lancio e concedi immunità al solo ruggito per 120 tick dal contatto.",
       "timing": "19/10/37",
       "launch": "—",
-      "reach": 58
+      "reach": 58,
+      "hit_shape": [
+        0,
+        24,
+        58
+      ]
     },
     {
       "id": "special_forward",
@@ -173,14 +205,20 @@
       "cooldown": 180,
       "target_poses": 12,
       "use": "T",
-      "behavior": "Scava per 0,60 s e avanza di 64 px. Riemergi con le corna. In Rage infliggi 18 PV.",
+      "behavior": "Scava per 0,60 s fino a 162 px. Mira oltre il rivale al momento di entrare e girati alla riemersione. In Rage infliggi 18 PV.",
       "key": "B→",
       "code": "02-S1",
       "where": "Terra",
-      "desc": "Scava per 0,60 s e avanza di 64 px. Riemergi con le corna. In Rage infliggi 18 PV.",
+      "desc": "Scava per 0,60 s fino a 162 px. Mira oltre il rivale al momento di entrare e girati alla riemersione. In Rage infliggi 18 PV.",
       "timing": "40/15/30",
       "launch": "40° ×1,6",
-      "reach": 47
+      "reach": 48,
+      "hit_shape": [
+        -9,
+        48,
+        0,
+        56
+      ]
     },
     {
       "id": "special_up",
@@ -202,7 +240,13 @@
       "desc": "Impulso 260 px/s verso l’alto. Polvere solo se parte dal suolo.",
       "timing": "13/7/35",
       "launch": "85° ×1,4",
-      "reach": 45
+      "reach": 46,
+      "hit_shape": [
+        2,
+        46,
+        13,
+        60
+      ]
     },
     {
       "id": "special_down",
@@ -224,7 +268,12 @@
       "desc": "Resta sotto terra per 0,80 s. Colpisci sui due lati al ritorno, raggio 46 px. In Rage infliggi 15 PV.",
       "timing": "54/7/25",
       "launch": "75° ×1,5",
-      "reach": 46
+      "reach": 46,
+      "hit_shape": [
+        0,
+        17,
+        46
+      ]
     },
     {
       "id": "special_backward",
@@ -246,64 +295,22 @@
       "desc": "La mazza caudale alza sabbia sui due lati. La nube e la coda condividono un solo impatto.",
       "timing": "10/8/22",
       "launch": "155° ×1,1",
-      "reach": 56
+      "reach": 55,
+      "hit_shape": [
+        -55,
+        55,
+        0,
+        26
+      ]
     }
   ],
   "num": "02",
   "play": "Minaccia la corsia con le corna. Scava per evitare i colpi alti e riemergi sotto il rivale. I colpi bassi possono fermarti.",
-  "passive": "Con B→ e B↓ resta colpibile solo il terzo inferiore del corpo. La scia mostra la posizione reale. Un colpo basso o a terra annulla lo scavo e ripristina la sagoma. Tutto il corpo deve restare sul piano, quindi il centro si ferma a 28 px dal muro.",
-  "base_rage": "Le due riemersioni infliggono +2 danni. Carica sotterranea sale a 18, Imboscata a 15.",
+  "passive": "Attraversa il rivale in scavo con →B e riemergi verso di lui. Solo la scia a terra resta vulnerabile.",
+  "base_rage": "Carica sotterranea e Imboscata infliggono 2 danni extra.",
   "visual": "Vapore dalle narici e occhi rossi.",
-  "future": "Possibile seconda carica concatenata. Da precisare se valga per B→ e con quale costo.",
-  "question": "Come trovi il tempo di stordimento e la vulnerabilità ai colpi bassi durante lo scavo?",
   "alias": "Dune Titan",
   "poses": 112,
-  "parameters": [
-    [
-      "PV",
-      150
-    ],
-    [
-      "Peso",
-      150
-    ],
-    [
-      "Cammino",
-      75
-    ],
-    [
-      "Corsa",
-      125
-    ],
-    [
-      "Accel.",
-      450
-    ],
-    [
-      "Frenata",
-      600
-    ],
-    [
-      "Salto",
-      230
-    ],
-    [
-      "Gravità",
-      700
-    ],
-    [
-      "Caduta",
-      320
-    ],
-    [
-      "Aria",
-      "0,45"
-    ],
-    [
-      "Corpo",
-      "56×40"
-    ]
-  ],
   "tech": [
     {
       "id": "chain_2",
@@ -320,11 +327,17 @@
       "angle_deg": 0,
       "kb": 0.2,
       "launch": "0° ×0,2",
-      "reach": 48,
+      "reach": 49,
       "cooldown": 0,
       "target_poses": 6,
       "desc": "Seconda pressione dopo il primo impatto. Avanza di 5 px e trattieni il rivale vicino.",
-      "input": "A·A"
+      "input": "A·A",
+      "hit_shape": [
+        4,
+        49,
+        12,
+        39
+      ]
     },
     {
       "id": "chain_3",
@@ -341,11 +354,17 @@
       "angle_deg": 22,
       "kb": 1.35,
       "launch": "22° ×1,35",
-      "reach": 52,
+      "reach": 54,
       "cooldown": 0,
       "target_poses": 8,
       "desc": "Terza pressione. Colpo frontale che separa i due combattenti. Fine della catena.",
-      "input": "A·A·A"
+      "input": "A·A·A",
+      "hit_shape": [
+        3,
+        54,
+        10,
+        43
+      ]
     },
     {
       "id": "air_down",
@@ -362,13 +381,40 @@
       "angle_deg": -60,
       "kb": 1.1,
       "launch": "-60° ×1,1",
-      "reach": 45,
+      "reach": 46,
       "cooldown": 0,
       "target_poses": 8,
       "desc": "Colpisci davanti e sotto il corpo durante il salto. Il pavimento ferma il lancio verso il basso.",
-      "input": "↓A"
+      "input": "↓A",
+      "hit_shape": [
+        -8,
+        46,
+        -30,
+        18
+      ]
     }
   ],
   "route": "Morso → Colpo di spalla → Incornata doppia · 19 PV base. Con ↑A o ↓A al terzo comando chiudi con Cornata ascendente o Schianto a terra.",
-  "charged": "Cornata · da 10 a 15,0 PV a piena carica."
+  "charged": "Cornata · da 10 a 15,0 PV a piena carica.",
+  "real": "Diablos",
+  "body_boxes": [
+    [
+      -16,
+      22,
+      0,
+      16
+    ],
+    [
+      -24,
+      22,
+      10,
+      38
+    ],
+    [
+      17,
+      39,
+      22,
+      36
+    ]
+  ]
 }

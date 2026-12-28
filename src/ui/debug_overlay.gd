@@ -9,7 +9,7 @@ var _labels: Array[Label] = []
 func _ready() -> void:
 	for player in battle.fighters.size():
 		var label := UiKit.label("", 10, GameSession.PLAYER_COLORS[player])
-		label.position = Vector2(4 if player == 0 else 304, 2)
+		label.position = Vector2(4 if player == 0 else 304, 52)
 		add_child(label)
 		_labels.append(label)
 
@@ -23,7 +23,7 @@ static func describe(fighter: Fighter) -> String:
 	var runner := fighter.runner
 	var lines: Array[String] = [
 		"%s %s %d" % [Fighter.State.keys()[fighter.state], "→" if fighter.facing > 0 else "←", fighter.state_frame],
-		"VEL %d,%d  DANNO %.1f" % [fighter.velocity.x, fighter.velocity.y, fighter.percent],
+		"VEL %d,%d  PV %.1f/%d" % [fighter.velocity.x, fighter.velocity.y, fighter.hit_points(), fighter.stats.max_hp],
 		"CATENA %d  SCHIVATA %d" % [fighter.chain_stage, fighter.dodge_cooldown],
 		"SALTI %d VOLO %d PLANATA %d" % [fighter.jumps_left, fighter.flight_left, fighter.glide_left],
 		"RISORSE %d/%d  RABBIA %d" % [fighter.ability.icons().x, fighter.ability.icons().y, fighter.rage_left],

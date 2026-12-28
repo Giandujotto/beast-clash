@@ -33,8 +33,6 @@ const HITSTUN_AIR_DRAG := 0.992
 const RESPAWN_INVULNERABILITY := 90
 ## Spinta dei primi due colpi della catena, in px/s.
 const CHAIN_PUSH := 14.0
-## Avanzamento tra uno speciale e il suo seguito, in pixel.
-const FOLLOW_UP_STEP := 16.0
 const GRAB_HOLD_FRAMES := 8
 const GRAB_IMMUNITY := 60
 const RAGE_PERCENT := 100.0
@@ -156,11 +154,25 @@ func set_charges(amount: int) -> void:
 	charges_changed.emit()
 
 
+## Corpo solido, usato per separazione e muri.
 func hurtbox() -> Rect2:
 	var size := stats.hurtbox_size
-	if is_burrowed():
-		size.y /= 3.0
 	return Rect2(position - Vector2(size.x * 0.5, size.y), size)
+
+
+## Parti che i colpi possono raggiungere, in coordinate globali.
+func hurtboxes() -> Array[Rect2]:
+	var result: Array[Rect2] = []
+	if is_burrowed():
+		var trail := GameSession.CLASSIC_RULES.buried_box
+		result.append(Rect2(position + trail.position, trail.size))
+	elif data.body_boxes.is_empty():
+		result.append(hurtbox())
+	else:
+		for box in data.body_boxes:
+			var left := box.position.x if facing > 0 else -box.end.x
+			result.append(Rect2(position + Vector2(left, box.position.y), box.size))
+	return result
 
 
 func center() -> Vector2:
@@ -184,9 +196,9 @@ func is_evading() -> bool:
 	return state == State.DODGE and state_frame >= rules.dodge_safe.x and state_frame <= rules.dodge_safe.y
 
 
-## Punti vita rimasti nel round (solo Classic).
+## Punti vita rimasti nel round.
 func hit_points() -> float:
-	return maxf(rules.round_hp - percent, 0.0)
+	return maxf(stats.max_hp - percent, 0.0)
 
 
 ## Il colpo in corso e' il primo o il secondo di una catena.
@@ -246,7 +258,7 @@ func tick() -> void:
 			_tick_grab()
 		visual.refresh()
 		return
-	if rules and state in [State.IDLE, State.WALK, State.RUN, State.JUMP_SQUAT, State.AIR, State.LAND]:
+	if rules and is_free():
 		_face_rival()
 	match state:
 		State.IDLE, State.WALK, State.RUN:
@@ -280,6 +292,7 @@ func tick() -> void:
 func receive_hit(attack: AttackData, source_facing: int, bonus_damage := 0.0, link := false) -> void:
 	var damage := (attack.damage + bonus_damage) * ability.incoming_factor()
 	percent = minf(percent + damage, 999.0)
+	ability.on_hurt()
 	_check_rage()
 	# In Classic il fermo immagine e' di tutta la partita e lo gestisce Battle.
 	var stop := 0 if rules else Knockback.hitstop_frames(damage)
@@ -398,7 +411,7 @@ func update_rage() -> bool:
 		if rage_left == 0:
 			glide_reserve = 0
 	var left := hit_points()
-	if not GameSession.rage_enabled or _rage_used or left <= 0.0 or left >= rules.round_hp * rules.rage_hp_ratio:
+	if not GameSession.rage_enabled or _rage_used or left <= 0.0 or left >= stats.max_hp * rules.rage_hp_ratio:
 		return false
 	_rage_used = true
 	rage_left = rules.rage_ticks
@@ -507,7 +520,7 @@ func _tick_ground() -> void:
 
 func _tick_jump_squat() -> void:
 	# L'attacco ha la precedenza sul salto: SU + attacco funziona anche da terra.
-	# In Classic il salto ha un tasto suo: l'attacco premuto adesso esce in aria.
+	# In Classic il salto e' gia' deciso: l'attacco premuto adesso esce in aria.
 	if rules == null and _try_attack():
 		return
 	if state_frame < JUMP_SQUAT_FRAMES:
@@ -587,8 +600,8 @@ func _tick_attack() -> void:
 		elif attack.stop_after_hold and runner.frame == attack.startup + attack.active:
 			velocity.x = 0.0
 	if runner.is_burrowed():
-		if attack.burrow_advance > 0.0:
-			velocity.x = facing * attack.burrow_advance
+		if attack.burrow_range != Vector2.ZERO:
+			velocity.x = facing * runner.burrow_speed
 		elif attack.burrow_speed > 0.0:
 			velocity.x = _move_direction() * attack.burrow_speed
 		return
@@ -606,10 +619,6 @@ func _tick_attack() -> void:
 func _update_charges(attack: AttackData) -> void:
 	if attack.grants_charge:
 		charges = mini(charges + 1, stats.max_charges)
-		charges_changed.emit()
-	elif attack.uses_charge and charges > 0:
-		charges -= 1
-		runner.bonus_damage = AttackData.CHARGE_BONUS
 		charges_changed.emit()
 
 
@@ -642,11 +651,12 @@ func _try_attack() -> bool:
 		return false
 	for button: AttackData.AttackButton in [AttackData.AttackButton.SPECIAL, AttackData.AttackButton.NORMAL]:
 		var action := &"special" if button == AttackData.AttackButton.SPECIAL else &"normal"
-		if not input.is_buffered(action):
+		var pressed := input.is_buffered(action)
+		if not pressed and not (button == AttackData.AttackButton.SPECIAL and ability.repeats_special()):
 			continue
-		var aim := input.aim_at_press(action)
+		var aim := input.aim_at_press(action) if pressed else Vector2.ZERO
 		var attack := _resolve_attack(button, aim)
-		if not _can_use(attack):
+		if not _can_use(attack) and not ability.forces(attack):
 			continue
 		input.consume(&"normal")
 		input.consume(&"special")
@@ -796,6 +806,8 @@ func _queue_follow_up() -> void:
 	if not _follow_up_queued:
 		_follow_up_queued = true
 		_follow_up_aim = int(input.aim_at_press(&"normal").y)
+		if _follow_up_aim < 0:
+			input.consume(&"up") # Mira del finale, non un salto.
 	input.consume(&"normal")
 
 
@@ -813,7 +825,8 @@ func _continue_chain() -> bool:
 	velocity.x = 0.0
 	_begin_attack(next, Vector2.ZERO)
 	chain_stage = stage
-	runner.chain_area = _chain_reach(next)
+	if data.body_boxes.is_empty():
+		runner.chain_area = _chain_reach(next)
 	return true
 
 
@@ -822,13 +835,13 @@ func in_contact_window() -> bool:
 	return rules != null and _contact_frame >= 0 and runner.frame + 1 - _contact_frame <= rules.chain_window
 
 
-## Seguito speciale deciso dall'abilita': parte dall'inizio, con un passo di raccordo.
+## Seguito speciale deciso dall'abilita', che stabilisce anche quando puo' partire e il passo di raccordo.
 func _continue_special() -> bool:
 	var next := ability.follow_up()
-	if next == null or not controls_enabled or not is_on_floor() or not _can_use(next):
+	if next == null or not controls_enabled or not ability.follow_up_ready(next):
 		return false
 	input.consume(&"special")
-	position.x += facing * FOLLOW_UP_STEP
+	position.x += facing * ability.follow_up_step()
 	velocity.x = 0.0
 	_begin_attack(next, Vector2.ZERO)
 	return true
@@ -842,6 +855,25 @@ func _chain_reach(attack: AttackData) -> Rect2:
 	if attack == data.normal_down:
 		return Rect2(0, -13, reach, 13)
 	return Rect2(0, -stats.hurtbox_size.y - 4.0, reach, stats.hurtbox_size.y + 4.0)
+
+
+## Inizio dello scavo, dopo che entrambi si sono mossi: il tragitto si decide una volta e non insegue.
+func aim_burrow(rival: Fighter) -> void:
+	if not is_burrowed() or runner.attack.burrow_range == Vector2.ZERO or runner.burrow_speed > 0.0 \
+			or runner.frame != runner.attack.burrow_start:
+		return
+	var beyond := (rival.position.x - position.x) * facing + 2.0 \
+		+ (stats.hurtbox_size.x + rival.stats.hurtbox_size.x) * 0.5
+	var length := clampf(beyond, runner.attack.burrow_range.x, runner.attack.burrow_range.y)
+	var pace := length / (runner.attack.burrow_end - runner.attack.burrow_start)
+	runner.burrow_speed = pace / _delta()
+	position.x += facing * pace
+	keep_inside()
+
+
+## Senza mosse, colpi o prese in corso.
+func is_free() -> bool:
+	return state in [State.IDLE, State.WALK, State.RUN, State.JUMP_SQUAT, State.AIR, State.LAND]
 
 
 ## Muri laterali: il corpo resta dentro il terreno e perde la spinta verso l'esterno.
@@ -950,11 +982,11 @@ func _steer_in_air(factor: float) -> void:
 
 
 func _jump_requested() -> bool:
-	return input.is_buffered(&"jump") or (rules == null and input.is_buffered(&"up"))
+	return input.is_buffered(&"jump") or input.is_buffered(&"up")
 
 
 func _jump_held() -> bool:
-	return input.is_held(&"jump") or (rules == null and input.is_held(&"up"))
+	return input.is_held(&"jump") or input.is_held(&"up")
 
 
 func _consume_jump() -> void:

@@ -1,0 +1,554 @@
+[
+  {
+    "id": "ember_wing"
+  },
+  {
+    "id": "dune_titan"
+  },
+  {
+    "id": "savage_rex"
+  },
+  {
+    "id": "shadow_razor",
+    "real": "Nargacuga",
+    "ability": "Passo ombra",
+    "role": "Schivata e contrattacco",
+    "passive": "Con ↓B anticipa un colpo diretto per contrattaccare. I proiettili passano.",
+    "rage": "Il contrattacco infligge 2 danni extra.",
+    "stats": {
+      "weight": 80,
+      "run_speed": 196,
+      "jump_force": 242,
+      "gravity": 680,
+      "max_fall_speed": 340,
+      "air_control": 0.76,
+      "max_jumps": 2,
+      "hp": 134
+    },
+    "moves": [
+      {
+        "name": "Graffio",
+        "damage": 4
+      },
+      {
+        "name": "Falce",
+        "damage": 7
+      },
+      {
+        "name": "Taglio a V",
+        "damage": 7
+      },
+      {
+        "name": "Scivolata",
+        "damage": 6
+      },
+      {
+        "name": "Calcio doppio",
+        "damage": 8
+      },
+      {
+        "name": "Spine",
+        "damage": 5
+      },
+      {
+        "name": "Scatto tagliente",
+        "damage": 10
+      },
+      {
+        "name": "Salto acrobatico",
+        "damage": 8
+      },
+      {
+        "name": "Passo ombra",
+        "damage": 11
+      },
+      {
+        "name": "Frustata evasiva",
+        "damage": 7
+      }
+    ]
+  },
+  {
+    "id": "storm_fang"
+  },
+  {
+    "id": "blast_fist",
+    "real": "Brachydios",
+    "ability": "Capsule",
+    "role": "Trappole a tempo",
+    "passive": "Con →B marchi il rivale. Con ↓B piazzi una capsula a terra. Esplode dopo 1,5 s.",
+    "rage": "Recuperi una capsula, fino a un massimo di due.",
+    "stats": {
+      "weight": 124,
+      "run_speed": 152,
+      "jump_force": 214,
+      "gravity": 760,
+      "max_fall_speed": 350,
+      "air_control": 0.46,
+      "max_jumps": 2,
+      "hp": 156
+    },
+    "moves": [
+      {
+        "name": "Diretto",
+        "damage": 5
+      },
+      {
+        "name": "Gancio",
+        "damage": 10
+      },
+      {
+        "name": "Montante",
+        "damage": 8
+      },
+      {
+        "name": "Martello",
+        "damage": 9
+      },
+      {
+        "name": "Gomito",
+        "damage": 7
+      },
+      {
+        "name": "Ricarica",
+        "damage": 0
+      },
+      {
+        "name": "Diretto a tempo",
+        "damage": 10
+      },
+      {
+        "name": "Montante detonante",
+        "damage": 11
+      },
+      {
+        "name": "Mina esplosiva",
+        "damage": 0
+      },
+      {
+        "name": "Esplosione evasiva",
+        "damage": 8
+      }
+    ]
+  },
+  {
+    "id": "inferno_blade",
+    "real": "Glavenus",
+    "ability": "Tempra",
+    "role": "Portata e temperatura",
+    "passive": "B alza la temperatura fino a 2. Le speciali guadagnano 1 o 3 danni e al massimo spendono un livello.",
+    "rage": "La lama mantiene la temperatura durante la Rage.",
+    "stats": {
+      "weight": 132,
+      "run_speed": 143,
+      "jump_force": 214,
+      "gravity": 775,
+      "max_fall_speed": 340,
+      "air_control": 0.38,
+      "max_jumps": 2,
+      "hp": 158
+    },
+    "moves": [
+      {
+        "name": "Punta",
+        "damage": 6
+      },
+      {
+        "name": "Fendente",
+        "damage": 11
+      },
+      {
+        "name": "Gancio alto",
+        "damage": 9
+      },
+      {
+        "name": "Falce bassa",
+        "damage": 8
+      },
+      {
+        "name": "Dorso della lama",
+        "damage": 10
+      },
+      {
+        "name": "Affilatura",
+        "damage": 0
+      },
+      {
+        "name": "Fendente incendiario",
+        "damage": 13
+      },
+      {
+        "name": "Taglio ascendente",
+        "damage": 10
+      },
+      {
+        "name": "Ghigliottina",
+        "damage": 15
+      },
+      {
+        "name": "Cerchio di brace",
+        "damage": 11
+      }
+    ]
+  },
+  {
+    "id": "bubble_spirit",
+    "real": "Mizutsune",
+    "ability": "Pista di schiuma",
+    "role": "Attrito e mobilità",
+    "passive": "Sulla tua scia di bolle corri il 12% più veloce e il rivale fatica a frenare.",
+    "rage": "Le nuove scie durano 4 s.",
+    "stats": {
+      "weight": 85,
+      "run_speed": 175,
+      "jump_force": 236,
+      "gravity": 655,
+      "max_fall_speed": 310,
+      "air_control": 0.72,
+      "max_jumps": 2,
+      "hp": 138
+    },
+    "moves": [
+      {
+        "name": "Lingua",
+        "damage": 5
+      },
+      {
+        "name": "Schiaffo",
+        "damage": 7
+      },
+      {
+        "name": "Bolla alta",
+        "damage": 7
+      },
+      {
+        "name": "Slittata",
+        "damage": 6
+      },
+      {
+        "name": "Calcio palmato",
+        "damage": 8
+      },
+      {
+        "name": "Bolla lenta",
+        "damage": 7
+      },
+      {
+        "name": "Surf",
+        "damage": 10
+      },
+      {
+        "name": "Rimbalzo",
+        "damage": 8
+      },
+      {
+        "name": "Pista di schiuma",
+        "damage": 0
+      },
+      {
+        "name": "Spruzzo inverso",
+        "damage": 8
+      }
+    ]
+  },
+  {
+    "id": "abyss_leviathan",
+    "real": "Lagiacrus",
+    "ability": "Campo conduttivo",
+    "role": "Controllo del terreno",
+    "passive": "Crea fino a due pozze. Con ↓B scarichi elettricità in entrambe, con un solo impatto.",
+    "rage": "Le nuove pozze durano 5 s.",
+    "stats": {
+      "weight": 118,
+      "run_speed": 149,
+      "jump_force": 221,
+      "gravity": 735,
+      "max_fall_speed": 335,
+      "air_control": 0.48,
+      "max_jumps": 2,
+      "hp": 152
+    },
+    "moves": [
+      {
+        "name": "Beccata",
+        "damage": 5
+      },
+      {
+        "name": "Collo elastico",
+        "damage": 9
+      },
+      {
+        "name": "Pinna alta",
+        "damage": 8
+      },
+      {
+        "name": "Risacca",
+        "damage": 6
+      },
+      {
+        "name": "Timone",
+        "damage": 8
+      },
+      {
+        "name": "Sfera acquatica",
+        "damage": 6
+      },
+      {
+        "name": "Carica serpentina",
+        "damage": 12
+      },
+      {
+        "name": "Geyser",
+        "damage": 9
+      },
+      {
+        "name": "Scarica di marea",
+        "damage": 12
+      },
+      {
+        "name": "Frustata acquatica",
+        "damage": 8
+      }
+    ]
+  },
+  {
+    "id": "gale_crown",
+    "real": "Kushala Daora",
+    "ability": "Vela di ritorno",
+    "role": "Deviazione e correnti",
+    "passive": "↓B genera un anello che rimanda il primo proiettile. Le trappole lo attraversano.",
+    "rage": "Il prossimo anello attivato dura circa 2,4 s.",
+    "stats": {
+      "weight": 98,
+      "run_speed": 159,
+      "jump_force": 252,
+      "gravity": 640,
+      "max_fall_speed": 310,
+      "air_control": 0.79,
+      "max_jumps": 2,
+      "hp": 144
+    },
+    "moves": [
+      {
+        "name": "Becco di prua",
+        "damage": 5
+      },
+      {
+        "name": "Vela tesa",
+        "damage": 9
+      },
+      {
+        "name": "Spirale alta",
+        "damage": 8
+      },
+      {
+        "name": "Nastro basso",
+        "damage": 7
+      },
+      {
+        "name": "Bandiera",
+        "damage": 8
+      },
+      {
+        "name": "Lama di pressione",
+        "damage": 6
+      },
+      {
+        "name": "Fronte di vento",
+        "damage": 10
+      },
+      {
+        "name": "Ascensore d’aria",
+        "damage": 8
+      },
+      {
+        "name": "Vela di ritorno",
+        "damage": 0
+      },
+      {
+        "name": "Risucchio",
+        "damage": 7
+      }
+    ]
+  },
+  {
+    "id": "solar_ram",
+    "real": "Teostra",
+    "ability": "Fornace solare",
+    "role": "Gestione del calore",
+    "passive": "Accendi tre fiamme con B o i normali a segno. ↓B le consuma tutte per esplodere.",
+    "rage": "Accendi una fiamma, fino a un massimo di tre.",
+    "stats": {
+      "weight": 125,
+      "run_speed": 151,
+      "jump_force": 229,
+      "gravity": 715,
+      "max_fall_speed": 345,
+      "air_control": 0.53,
+      "max_jumps": 2,
+      "hp": 156
+    },
+    "moves": [
+      {
+        "name": "Incisivo",
+        "damage": 6
+      },
+      {
+        "name": "Corno solare",
+        "damage": 10
+      },
+      {
+        "name": "Meridiana",
+        "damage": 9
+      },
+      {
+        "name": "Zoccolo di cenere",
+        "damage": 8
+      },
+      {
+        "name": "Calcio rovente",
+        "damage": 9
+      },
+      {
+        "name": "Mantice",
+        "damage": 0
+      },
+      {
+        "name": "Cometa",
+        "damage": 12
+      },
+      {
+        "name": "Colonna solare",
+        "damage": 10
+      },
+      {
+        "name": "Mezzogiorno",
+        "damage": 19
+      },
+      {
+        "name": "Scia di cenere",
+        "damage": 8
+      }
+    ]
+  },
+  {
+    "id": "spike_tyrant",
+    "real": "Nergigante",
+    "ability": "Ricrescita",
+    "role": "Difesa e consumo di spine",
+    "passive": "Una spina ricresce ogni 3 s. Ogni spina riduce i danni del 3%, fino a tre spine.",
+    "rage": "Le spine ricrescono al doppio della velocità.",
+    "stats": {
+      "weight": 139,
+      "run_speed": 146,
+      "jump_force": 211,
+      "gravity": 766,
+      "max_fall_speed": 345,
+      "air_control": 0.39,
+      "max_jumps": 2,
+      "hp": 162
+    },
+    "moves": [
+      {
+        "name": "Becco",
+        "damage": 6
+      },
+      {
+        "name": "Scudo",
+        "damage": 11
+      },
+      {
+        "name": "Cresta",
+        "damage": 9
+      },
+      {
+        "name": "Pestone",
+        "damage": 9
+      },
+      {
+        "name": "Coda ferrata",
+        "damage": 10
+      },
+      {
+        "name": "Scheggia",
+        "damage": 8
+      },
+      {
+        "name": "Frana",
+        "damage": 13
+      },
+      {
+        "name": "Colonna",
+        "damage": 10
+      },
+      {
+        "name": "Rottura",
+        "damage": 10
+      },
+      {
+        "name": "Guscio rotante",
+        "damage": 10
+      }
+    ]
+  },
+  {
+    "id": "plague_eclipse",
+    "real": "Gore Magala",
+    "ability": "Eclisse",
+    "role": "Marchi e pressione",
+    "passive": "I normali lasciano sigilli. Con tre sigilli usa ↓B per trasformarti e potenziare i normali.",
+    "rage": "Ogni normale a segno applica due sigilli.",
+    "stats": {
+      "weight": 107,
+      "run_speed": 163,
+      "jump_force": 239,
+      "gravity": 690,
+      "max_fall_speed": 320,
+      "air_control": 0.66,
+      "max_jumps": 2,
+      "hp": 146
+    },
+    "moves": [
+      {
+        "name": "Antenna",
+        "damage": 5
+      },
+      {
+        "name": "Ala lunare",
+        "damage": 8
+      },
+      {
+        "name": "Falce alta",
+        "damage": 8
+      },
+      {
+        "name": "Velo",
+        "damage": 7
+      },
+      {
+        "name": "Polvere",
+        "damage": 8
+      },
+      {
+        "name": "Orbita",
+        "damage": 8
+      },
+      {
+        "name": "Oscuramento",
+        "damage": 11
+      },
+      {
+        "name": "Ascesa lunare",
+        "damage": 9
+      },
+      {
+        "name": "Metamorfosi",
+        "damage": 0
+      },
+      {
+        "name": "Ombra inversa",
+        "damage": 9
+      }
+    ]
+  }
+]

@@ -10,6 +10,8 @@ var bonus_damage := 0.0
 var extra_recovery := 0
 var impulse_scale := 1.0
 var reach_bonus := 0.0
+## Velocita' sottoterra, decisa quando si fissa il tragitto.
+var burrow_speed := 0.0
 var extra_areas: Array[Rect2] = []
 ## Area relativa ai piedi e al verso, aggiunta ai seguiti della catena.
 var chain_area := Rect2()
@@ -65,6 +67,7 @@ func _clear_modifiers() -> void:
 	extra_recovery = 0
 	impulse_scale = 1.0
 	reach_bonus = 0.0
+	burrow_speed = 0.0
 	extra_areas = []
 	chain_area = Rect2()
 
@@ -79,7 +82,7 @@ func skip_to_recovery(frames: int) -> void:
 
 
 func overlaps(origin: Vector2, facing: int, target: Rect2) -> bool:
-	if attack.overlaps(origin, facing, target.grow(reach_bonus)):
+	if attack.overlaps(origin, facing, target, reach_bonus):
 		return true
 	if chain_area.has_area():
 		var area := chain_area

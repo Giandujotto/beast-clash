@@ -8,23 +8,20 @@
     31
   ],
   "stats": {
-    "weight": 108,
-    "move_speed": 108,
-    "run_speed": 178,
-    "acceleration": 720,
-    "deceleration": 780,
-    "jump_force": 232,
-    "gravity": 760,
+    "weight": 110,
+    "run_speed": 166,
+    "jump_force": 235,
+    "gravity": 730,
     "max_fall_speed": 350,
-    "air_control": 0.58,
+    "air_control": 0.6,
     "max_jumps": 2,
-    "hp": 150
+    "hp": 148
   },
-  "design": "Crea spazio per caricare la criniera, poi spendi l’elettricità con un assalto o uno schianto ravvicinato.",
-  "ability": "Accumulo",
-  "rule": "Premi speciale senza direzione a terra per ottenere una tacca. Massimo due. Ogni speciale offensiva spende una tacca al primo tick attivo per infliggere 2 PV extra, anche se manca. I normali conservano la carica.",
-  "rage": "Riduci di 5 tick la preparazione di Accumulo.",
-  "test": "A due tacche la ricarica è bloccata. Interrompi prima del primo tick attivo e controlla che nessuna tacca venga persa.",
+  "design": "Crea spazio con un passo indietro e carica la criniera. Quando si illumina, incalza con le zampe.",
+  "ability": "Fulgore",
+  "rule": "Tieni lo speciale da fermo. Alla terza carica sei elettrificato per 12 s. Corsa +10% e speciali potenziate.",
+  "rage": "Accumulo si prepara in 20 tick. Se sei elettrificato, il timer si ferma durante la Rage.",
+  "test": "Controlla le tre tacche, la trasformazione e la fine dello stato dopo 720 tick attivi.",
   "moves": [
     {
       "id": "normal_neutral",
@@ -47,7 +44,13 @@
       "timing": "5/4/11",
       "launch": "25° ×0,8",
       "chain_opener": true,
-      "reach": 45
+      "reach": 47,
+      "hit_shape": [
+        9,
+        47,
+        14,
+        38
+      ]
     },
     {
       "id": "normal_forward",
@@ -70,7 +73,13 @@
       "timing": "11/5/20",
       "launch": "36° ×1,2",
       "chargeable": true,
-      "reach": 55
+      "reach": 56,
+      "hit_shape": [
+        6,
+        56,
+        10,
+        35
+      ]
     },
     {
       "id": "normal_up",
@@ -92,7 +101,13 @@
       "desc": "Solleva il busto e porta gli artigli sopra il muso.",
       "timing": "8/6/16",
       "launch": "80° ×1,1",
-      "reach": 46
+      "reach": 46,
+      "hit_shape": [
+        0,
+        46,
+        16,
+        61
+      ]
     },
     {
       "id": "normal_down",
@@ -114,7 +129,13 @@
       "desc": "Allunga una zampa rasoterra davanti al corpo.",
       "timing": "6/5/14",
       "launch": "28° ×0,85",
-      "reach": 49
+      "reach": 53,
+      "hit_shape": [
+        4,
+        53,
+        0,
+        14
+      ]
     },
     {
       "id": "normal_backward",
@@ -136,7 +157,13 @@
       "desc": "Solleva la coda ad arco e copri il settore posteriore.",
       "timing": "10/6/19",
       "launch": "148° ×1,15",
-      "reach": 54
+      "reach": 51,
+      "hit_shape": [
+        -51,
+        49,
+        3,
+        28
+      ]
     },
     {
       "id": "special_neutral",
@@ -151,20 +178,21 @@
       "cooldown": 45,
       "target_poses": 11,
       "use": "T",
-      "behavior": "Abbassati e illumina la criniera. Assegna una carica solo al tick attivo. Nessuna hitbox, nessuno stordimento. Interrompibile.",
+      "behavior": "Tieni B da fermo per completare tre cariche. Puoi interromperti fra le tacche. In stato elettrificato premi B di nuovo per lanciare tre sfere convergenti da 10 danni complessivi.",
       "key": "B",
       "code": "03-S0",
       "where": "Terra",
-      "desc": "Abbassati e illumina la criniera. Assegna una carica solo al tick attivo. Nessuna hitbox, nessuno stordimento. Interrompibile.",
+      "desc": "Tieni B da fermo per completare tre cariche. Puoi interromperti fra le tacche. In stato elettrificato premi B di nuovo per lanciare tre sfere convergenti da 10 danni complessivi.",
       "timing": "25/1/15",
       "launch": "—",
-      "reach": 0
+      "reach": 0,
+      "hit_shape": null
     },
     {
       "id": "special_forward",
       "input": "B→",
-      "name": "Assalto voltaico",
-      "damage": 11,
+      "name": "Zampe del tuono",
+      "damage": 6,
       "startup": 10,
       "active": 10,
       "recovery": 23,
@@ -173,19 +201,25 @@
       "cooldown": 75,
       "target_poses": 11,
       "use": "TA",
-      "behavior": "Balza in avanti di 56 px nei tick attivi. Colpisci con spalla e zampe come un solo impatto.",
+      "behavior": "Avanza e premi ancora B fino a due volte per 6, 6 e 10 danni. Da elettrificato ogni zampata lascia una scarica dopo 0,35 s.",
       "key": "B→",
       "code": "03-S1",
       "where": "Entrambi",
-      "desc": "Balza in avanti di 56 px nei tick attivi. Colpisci con spalla e zampe come un solo impatto.",
+      "desc": "Avanza e premi ancora B fino a due volte per 6, 6 e 10 danni. Da elettrificato ogni zampata lascia una scarica dopo 0,35 s.",
       "timing": "10/10/23",
       "launch": "32° ×1,25",
-      "reach": 49
+      "reach": 54,
+      "hit_shape": [
+        3,
+        54,
+        10,
+        36
+      ]
     },
     {
       "id": "special_up",
       "input": "B↑",
-      "name": "Balzo tonante",
+      "name": "Luna crescente",
       "damage": 9,
       "startup": 9,
       "active": 9,
@@ -195,19 +229,25 @@
       "cooldown": 0,
       "target_poses": 12,
       "use": "TA",
-      "behavior": "Impulso verso l’alto di 265 px/s e in avanti di 65 px/s. Artigli attivi durante la salita. Una volta per fase aerea, poi caduta. Ripristina a terra o a inizio round.",
+      "behavior": "Balzo ascendente. In stato elettrificato scaglia anche una lama diagonale. Una volta per volo.",
       "key": "B↑",
       "code": "03-S2",
       "where": "Entrambi",
-      "desc": "Impulso verso l’alto di 265 px/s e in avanti di 65 px/s. Artigli attivi durante la salita. Una volta per fase aerea, poi caduta. Si ripristina a terra o a inizio round.",
+      "desc": "Balzo ascendente. In stato elettrificato scaglia anche una lama diagonale. Una volta per volo.",
       "timing": "9/9/26",
       "launch": "78° ×1,15",
-      "reach": 45
+      "reach": 49,
+      "hit_shape": [
+        1,
+        49,
+        13,
+        61
+      ]
     },
     {
       "id": "special_down",
       "input": "B↓",
-      "name": "Schianto elettrico",
+      "name": "Schianto tonante",
       "damage": 14,
       "startup": 19,
       "active": 6,
@@ -217,19 +257,25 @@
       "cooldown": 150,
       "target_poses": 13,
       "use": "T",
-      "behavior": "Solleva entrambe le zampe e colpisci il suolo. Scarica simmetrica larga 80 px e alta 24 px, centrata ai piedi.",
+      "behavior": "Colpisci il suolo su entrambi i lati. In stato elettrificato generi due onde basse.",
       "key": "B↓",
       "code": "03-S3",
       "where": "Terra",
-      "desc": "Solleva entrambe le zampe e colpisci il suolo. Scarica simmetrica larga 80 px e alta 24 px, centrata ai piedi.",
+      "desc": "Colpisci il suolo su entrambi i lati. In stato elettrificato generi due onde basse.",
       "timing": "19/6/30",
       "launch": "70° ×1,45",
-      "reach": 40
+      "reach": 40,
+      "hit_shape": [
+        -40,
+        40,
+        0,
+        24
+      ]
     },
     {
       "id": "special_backward",
       "input": "B←",
-      "name": "Coda voltaica",
+      "name": "Passo del fulmine",
       "damage": 8,
       "startup": 9,
       "active": 7,
@@ -239,71 +285,29 @@
       "cooldown": 60,
       "target_poses": 10,
       "use": "TA",
-      "behavior": "Arretra di 24 px e spazza con la coda su entrambi i lati. Un solo impatto.",
+      "behavior": "Colpisci e arretra. Entro 1,5 s premi di nuovo indietro e B per tornare alla scia. Da elettrificato la scia esplode al ritorno o alla scadenza.",
       "key": "B←",
       "code": "03-S4",
       "where": "Entrambi",
-      "desc": "Arretra di 24 px e spazza con la coda su entrambi i lati. Un solo impatto.",
+      "desc": "Colpisci e arretra. Entro 1,5 s premi di nuovo indietro e B per tornare alla scia. Da elettrificato la scia esplode al ritorno o alla scadenza.",
       "timing": "9/7/20",
       "launch": "145° ×1,1",
-      "reach": 59
+      "reach": 53,
+      "hit_shape": [
+        -53,
+        53,
+        0,
+        31
+      ]
     }
   ],
   "num": "03",
-  "play": "Crea spazio per caricare la criniera, poi spendi l’elettricità con un assalto o uno schianto ravvicinato.",
-  "passive": "Premi speciale senza direzione a terra per ottenere una tacca. Massimo due. Ogni speciale offensiva spende una tacca al primo tick attivo per infliggere 2 PV extra, anche se manca. I normali conservano la carica.",
-  "base_rage": "Accumulo si prepara in 20 tick anziché 25. La ricarica resta di 45 tick.",
+  "play": "Crea spazio con un passo indietro e carica la criniera. Quando si illumina, incalza con le zampe.",
+  "passive": "Tieni lo speciale da fermo. Alla terza carica sei elettrificato per 12 s. Corsa +10% e speciali potenziate.",
+  "base_rage": "Accumulo si prepara in 20 tick. Se sei elettrificato, il timer si ferma durante la Rage.",
   "visual": "Criniera luminosa e scariche elettriche.",
-  "future": "Possibili fulmini laterali con B↓. Portata e numero di impatti restano aperti.",
-  "question": "Come trovi il tempo di Accumulo e la lettura delle due cariche?",
   "alias": "Storm Fang",
   "poses": 123,
-  "parameters": [
-    [
-      "PV",
-      150
-    ],
-    [
-      "Peso",
-      108
-    ],
-    [
-      "Cammino",
-      108
-    ],
-    [
-      "Corsa",
-      178
-    ],
-    [
-      "Accel.",
-      720
-    ],
-    [
-      "Frenata",
-      780
-    ],
-    [
-      "Salto",
-      232
-    ],
-    [
-      "Gravità",
-      760
-    ],
-    [
-      "Caduta",
-      350
-    ],
-    [
-      "Aria",
-      "0,58"
-    ],
-    [
-      "Corpo",
-      "46×31"
-    ]
-  ],
   "tech": [
     {
       "id": "chain_2",
@@ -324,7 +328,13 @@
       "cooldown": 0,
       "target_poses": 8,
       "desc": "Seconda pressione dopo il primo impatto. Avanza di 5 px e trattieni il rivale vicino.",
-      "input": "A·A"
+      "input": "A·A",
+      "hit_shape": [
+        2,
+        48,
+        12,
+        43
+      ]
     },
     {
       "id": "chain_3",
@@ -341,11 +351,17 @@
       "angle_deg": 22,
       "kb": 1.35,
       "launch": "22° ×1,35",
-      "reach": 52,
+      "reach": 53,
       "cooldown": 0,
       "target_poses": 9,
       "desc": "Terza pressione. Colpo frontale che separa i due combattenti. Fine della catena.",
-      "input": "A·A·A"
+      "input": "A·A·A",
+      "hit_shape": [
+        2,
+        53,
+        10,
+        34
+      ]
     },
     {
       "id": "air_down",
@@ -362,13 +378,40 @@
       "angle_deg": -60,
       "kb": 1.1,
       "launch": "-60° ×1,1",
-      "reach": 43,
+      "reach": 52,
       "cooldown": 0,
       "target_poses": 8,
       "desc": "Colpisci davanti e sotto il corpo durante il salto. Il pavimento ferma il lancio verso il basso.",
-      "input": "↓A"
+      "input": "↓A",
+      "hit_shape": [
+        -6,
+        52,
+        -30,
+        18
+      ]
     }
   ],
   "route": "Morso lampo → Artiglio rapido → Zampa tonante · 16 PV base. Con ↑A o ↓A al terzo comando chiudi con Artiglio ascendente o Falciata bassa.",
-  "charged": "Zampata pesante · da 10 a 15,0 PV a piena carica."
+  "charged": "Zampata pesante · da 10 a 15,0 PV a piena carica.",
+  "real": "Zinogre",
+  "body_boxes": [
+    [
+      -20,
+      31,
+      0,
+      17
+    ],
+    [
+      -24,
+      24,
+      10,
+      40
+    ],
+    [
+      17,
+      39,
+      15,
+      37
+    ]
+  ]
 }

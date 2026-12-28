@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_la3eg")
-display_name = "Ascensore d’aria"
+display_name = "Ascensore d'aria"
 animation = &"special_up"
 slot = &"special_up"
 air_uses = 1

@@ -4,8 +4,10 @@ extends Node2D
 ## Solo grafica: legge inquadratura e tick, non tocca la simulazione.
 
 const Module := preload("res://bc_beta/stages/Arena.gd")
-## Riga dello schermo su cui poggiano i piedi: sopra ci sta il fondale, sotto il piano e i pannelli.
-const FEET_Y := 170
+## Riga dello schermo su cui poggiano i piedi: sopra ci sta il fondale, sotto il piano e la fascia di stato.
+const FEET_Y := 190
+## Righe coperte in alto dai pannelli.
+const COVERED := 41
 
 ## Le tracce si leggono una volta sola.
 static var _module: RefCounted

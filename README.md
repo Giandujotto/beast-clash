@@ -10,32 +10,50 @@ Apri `project.godot` con Godot 4.8 e premi F5. Una copia portable dell'editor è
 
 | | Giocatore 1 | Giocatore 2 | Controller |
 |---|---|---|---|
-| Su (mira) | W | ↑ | croce o leva su |
+| Su (salto e mira) | W | ↑ | croce o leva su |
 | Giù, sinistra, destra | S, A, D | ↓, ←, → | croce o leva |
 | Attacco normale | J | 1 (anche tastierino) | X |
 | Attacco speciale | K | 2 (anche tastierino) | B |
 | Salto | L | 3 (anche tastierino) | A |
-| Schivata | Maiusc sinistro | Maiusc destro | RB o RT |
+| Schivata | H | 0 (anche tastierino) | RB o RT |
 
+- W e ↑ saltano come L e 3. Su + attacco nello stesso istante dà la mossa alta, senza salto. Tenere premuto non spende il secondo salto.
 - Corsa: doppio tocco nella direzione. Pausa: Esc o Start.
 - Il primo controller è del giocatore 1, il secondo del giocatore 2.
 - Tutto si rimappa dal menu **Comandi**; le scelte vengono salvate.
 - Direzione + attacco cambia mossa. In diagonale prevalgono su e giù; due direzioni opposte si annullano.
 - I lottatori guardano sempre l'avversario: "indietro" è la direzione che se ne allontana.
 - F2 in battaglia sostituisce il disegno animato con le pose statiche di `modelli_base/` (solo debug, spento all'avvio). Le collisioni non cambiano. `modelli_base/Prova.tscn` (F6) le mostra tutte, anche in taglia grande.
-- F1 mostra hitbox (rosso), hurtbox (verde) e i dati interni (stato, velocità, ricariche, risorse), solo nelle build di debug.
+- F1 mostra i colpi (rosso), le parti vulnerabili (azzurro), il corpo solido (giallo) e i dati interni (stato, velocità, ricariche, risorse), solo nelle build di debug.
 
 ## Modalità Classic
 
 È la modalità del gioco. Regole in `resources/classic_rules.tres`, generate da `concept/classic/data/rules.json`.
 
-- **Round:** 150 PV, vince chi ne prende due. Nessun tempo limite. Con un doppio KO il round si ripete senza punti.
+- **Round:** ogni creatura ha i propri PV (tabella sotto), vince chi ne prende due. Nessun tempo limite. Con un doppio KO il round si ripete senza punti.
 - **Muri:** i bordi del terreno sono muri. Non ci sono espulsioni e i corpi non si attraversano, tranne saltando sopra o passando sottoterra.
 - **Catena:** attacco, attacco, attacco. Ogni seguito parte solo se il colpo precedente è andato a segno e il tasto è stato premuto entro 8 tick dall'impatto. Il terzo si può mirare con su o giù.
 - **Carica:** a terra, tieni avanti + attacco. Dopo 8 tick il danno cresce fino a +50% al tick 36, quando parte da solo. Un colpo subito la interrompe.
 - **Aereo basso:** in salto, giù + attacco.
 - **Schivata:** solo a terra, 42 px in 22 tick, con ricarica di 60. È invulnerabile dal tick 3 all'8, ma non alle prese. Si spegne nella scelta dell'arena.
 - **Spinta:** non dipende dai danni già subiti e ha un tetto di 250 px/s.
+
+| ID | Nome mostrato | PV |
+|---|---|---|
+| `dune_titan` | Diablos | 164 |
+| `spike_tyrant` | Nergigante | 162 |
+| `inferno_blade` | Glavenus | 158 |
+| `blast_fist` | Brachydios | 156 |
+| `solar_ram` | Teostra | 156 |
+| `savage_rex` | Tigrex | 154 |
+| `abyss_leviathan` | Lagiacrus | 152 |
+| `thunder_ape` | - | 150 |
+| `storm_fang` | Zinogre | 148 |
+| `plague_eclipse` | Gore Magala | 146 |
+| `gale_crown` | Kushala Daora | 144 |
+| `ember_wing` | Rathalos | 142 |
+| `bubble_spirit` | Mizutsune | 138 |
+| `shadow_razor` | Nargacuga | 134 |
 
 Le regole di espulsione precedenti restano nel codice (`GameSession.classic = false`), solo per i loro test.
 
@@ -138,17 +156,18 @@ godot --headless --script res://tools/import_roster.gd
 godot --headless --script res://tools/detailed_art.gd
 ```
 
-Il set precedente di Ember Wing resta in `res://Pyrax/`, visibile con `Pyrax/Preview.tscn` (F6), ma il gioco non lo usa più, salvo il ritratto e la scintilla d'impatto.
+I set precedenti di Ember Wing, Dune Titan e Storm Fang sono stati tolti: si recuperano dal primo commit (`98dcd05`). In `res://Pyrax/` restano solo il ritratto di Ember Wing e la scintilla d'impatto, ancora in uso.
 
 ### Meccaniche configurabili
 
 - **Stordimento** (`stun_frames`): il bersaglio è immune per 2 secondi dal contatto.
-- **Scavo** (`burrow_*`): colpibile solo nel terzo inferiore, mai oltre il bordo né dietro il rivale.
+- **Zone del corpo** (`body_boxes`): tre aree vulnerabili (coda, corpo, testa) per i quattro set completi; le altre creature hanno un rettangolo solo. Il corpo solido (`hurtbox_size`) serve a muri e distanza.
+- **Scavo** (`burrow_*`): sottoterra è colpibile solo la scia a terra. Con `burrow_range` passa sotto il rivale e sbuca dall'altra parte, girato verso di lui; se manca lo spazio esce prima.
 - **Veleno** (`Fighter.poison`): 1 PV al secondo; un nuovo colpo conserva la durata maggiore, senza sommare.
 - **Presa** (`grab`), **contrattacco** (`counter`), **esplosione ad area** (`area_blast`), **lancio verso l'esterno** (`outward`).
 - **Abilità individuale** (`ability` nella scheda): uno script piccolo in `src/abilities/`, uno per lottatore, con risorse mai condivise.
-- **Planata** (`glide_frames`): tieni premuto salto mentre scendi, da libero.
-- **Cariche** (`max_charges`, `grants_charge`, `uses_charge`): tacche mostrate nel pannello del giocatore.
+- **Planata** (`glide_frames`): tieni premuto salto o su mentre scendi, da libero.
+- **Cariche** (`max_charges`, `grants_charge`): tacche mostrate nel pannello del giocatore.
 - **Ricarica** (`cooldown_from_active`): parte dal primo frame attivo invece che dalla fine della mossa.
 - **Lancio del kit** (`launch_multiplier` = KB): `min(720, (92 + 6·danno + 1,85·percentuale)·KB·√(100/peso))`. Se è 0 valgono `base_knockback` e `knockback_scaling`.
 - **Rage** (`GameSession.rage_enabled`, attiva): una volta per round, con meno di metà dei PV. La partita si ferma per 54 tick con un primo piano, poi 6 secondi con il bonus proprio della creatura; tempo rimasto nel pannello. Soglia e durate sono in `concept/classic/data/rules.json`, pose, punto del ruggito e intonazione in `src/ui/rage_cut.gd` (senza una voce si usa l'attesa). Richiesta originale e prova nel browser in `concept/rage/`.
@@ -167,13 +186,17 @@ Undici lottatori usano ancora una **posa statica** (`static_pose`, da `modelli_b
 
 Duplica una cartella in `creatures/`, cambia `id` e `sort_order` in `creature.tres`: entra nel registro da sola. Per vederla nella selezione serve anche un'icona in `bc_portraits/` (vedi sotto).
 
+### Bestiario e selezione
+
+La selezione è anche il bestiario: sinistra e destra sfogliano le 13 creature, su e giù cambiano pagina (scheda, statistiche, mosse), anche dopo la conferma. I valori sono quelli con cui si combatte. Testi e PV vengono da `concept/classic/data/roster.json`; richiesta originale, catalogo e prova nel browser sono in `concept/tuono/`. I nomi mostrati (`real_name`) sono quelli di Monster Hunter: vanno cambiati prima di pubblicare.
+
 ### Icone di selezione
 
-`bc_portraits/` contiene le 13 icone della griglia, in formato 28 e 84 pixel (il gioco usa 28), con ordine, posizioni e spostamenti del cursore in `Portraits.gd`. Richiesta originale e prova nel browser sono in `concept/icone/`. Thunder Ape resta nel gioco e nei dati, ma non è nella griglia. Il pannello in battaglia usa ancora i ritratti 36×36 delle creature.
+`bc_portraits/` contiene le 13 icone, in formato 28 e 84 pixel (il gioco usa 28, nella selezione e nei pannelli di battaglia), con il loro ordine in `Portraits.gd`. Richiesta originale e prova nel browser sono in `concept/icone/`. Thunder Ape resta nel gioco e nei dati, ma non è nella selezione: in battaglia usa il proprio ritratto.
 
 ### Animazioni di attesa
 
-`bc_idle/` contiene le 14 attese consegnate, senza modifiche (16 disegni ciascuna). La proprietà `idle_set` della creatura sostituisce solo l'animazione da ferma; statistiche, mosse e altre animazioni restano le sue. Per scollegarla da una creatura, o ricollegarla con `si`:
+`bc_idle/` contiene le attese consegnate (16 disegni ciascuna): tutte e 14 in taglia grande, dieci in taglia standard. Ember Wing, Dune Titan, Storm Fang e Savage Rex hanno l'attesa nel loro set animato. La proprietà `idle_set` della creatura sostituisce solo l'animazione da ferma; statistiche, mosse e altre animazioni restano le sue. Per scollegarla da una creatura, o ricollegarla con `si`:
 
 ```
 godot --headless --script res://tools/use_idle.gd -- no solar_ram
@@ -191,7 +214,7 @@ Dopo le creature si sceglie l'arena: sinistra e destra cambiano paesaggio, su e 
 | Windward Plains | `plains` | Sabbia, erba e lampi |
 
 - `bc_beta/stages/` è il modulo consegnato: fondali, piani, tracce degli effetti ed elenco `stages.json`. In `Arena.gd` sono adattate solo le fasce dei pannelli e il tremolio.
-- `src/match/backdrop.gd` lo disegna dietro alla partita. I piedi stanno sempre alla riga 170 dello schermo; nei salti alti l'inquadratura allarga invece di salire (`src/match/arena.gd`).
+- `src/match/backdrop.gd` lo disegna dietro alla partita. I piedi stanno sempre alla riga 190 dello schermo; nei salti alti l'inquadratura allarga invece di salire (`src/match/arena.gd`).
 - Gli effetti seguono i tick della partita: si fermano in pausa e nel primo piano della Rage. `SFONDI ANIMATI` nel menu principale li spegne fino alla chiusura del gioco.
 - Piano, muri e punti di partenza sono gli stessi di prima, letti da `bc_arenas/`. Quei sei paesaggi e "Collina al tramonto" restano come risorse, fuori dalla scelta: `GameSession.set_stage("giada", 640)` li usa ancora.
 - Nell'esportazione aggiungi `*.json` ai filtri delle risorse.
@@ -210,7 +233,7 @@ La seconda forma esegue solo i test con quei testi nel nome.
 
 ### DUNE TITAN
 
-Carica sotterranea: 36 tick sotto terra, 64 px in tutto. Imboscata: 48 tick sul posto. Sottoterra solo il terzo inferiore è colpibile. I colpi medi e la palla di fuoco passano sopra, un colpo basso lo interrompe.
+Carica sotterranea: 36 tick sotto terra, da 84 a 162 px. Passa sotto il rivale e riemerge alle sue spalle, girata verso di lui; contro un muro esce dal lato libero. Imboscata: 48 tick sul posto. Sottoterra è colpibile solo la scia a terra. I colpi medi e la palla di fuoco passano sopra, un colpo basso lo interrompe.
 
 | Direzione | Attacco normale | Attacco speciale |
 |---|---|---|
@@ -234,9 +257,13 @@ Planata: tieni premuto salto mentre scendi, 84 tick per volo a 22 px/s, più 15 
 
 ### STORM FANG
 
-Accumulo: una tacca dopo 25 tick (20 in Rage), massimo due. Ogni speciale offensiva ne spende una al primo tick attivo, anche a vuoto, per +2 danni; se viene interrotta prima, la tacca resta. I normali non spendono. Le tacche si azzerano al KO e a ogni round.
+Accumulo: una tacca dopo 25 tick (20 in Rage); tenendo premuto lo speciale si ripete. Alla terza tacca è **elettrificato** per 12 secondi: corsa +10% e speciali potenziate da sfere, onde, lama e impulsi. In Rage il tempo si ferma. Finita l'energia le tacche tornano a zero, come al KO e a ogni round.
 
-Disegni e tempi sono in `bc_beta/storm_fang/`, gli effetti elettrici in `src/abilities/charge_ability.gd`. Richiesta originale e prova nel browser: `concept/folgore/`.
+- **Accumulo da elettrificato:** tre sfere, un colpo solo.
+- **Assalto voltaico:** fino a tre zampate, una per ogni pressione di speciale.
+- **Coda voltaica:** lascia una scia; ripetendo il comando si torna a quel punto, anche in ricarica.
+
+Disegni e tempi sono in `bc_beta/storm_fang/`, gli effetti elettrici in `src/abilities/charge_ability.gd`. Le scariche sono in `src/combat/bolt.gd`. Richiesta originale e prova nel browser: `concept/tuono/` (la versione precedente è in `concept/folgore/`).
 
 | Direzione | Attacco normale | Attacco speciale |
 |---|---|---|

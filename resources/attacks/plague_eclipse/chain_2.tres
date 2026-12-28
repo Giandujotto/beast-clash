@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_t1whe")
-display_name = "Graffio d’ombra"
+display_name = "Graffio d'ombra"
 animation = &"normal_neutral"
 slot = &"chain_2"
 usable_in_air = false

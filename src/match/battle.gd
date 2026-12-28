@@ -45,6 +45,8 @@ var input_overrides: Array[FighterInput] = []
 var _resolver := CombatResolver.new()
 var _shake := 0.0
 var _volleys := 0
+## Chi era sottoterra alla fine dell'ultimo movimento.
+var _buried: Array[bool] = [false, false]
 ## Segno di (posizione del secondo - posizione del primo): i corpi non si attraversano.
 var _order := 1.0
 var _debug: DebugOverlay
@@ -117,8 +119,8 @@ func set_test_models(enabled: bool) -> void:
 		return
 	var missing: Array[String] = []
 	for fighter in fighters:
-		if not fighter.visual.has_model() and fighter.data.display_name not in missing:
-			missing.append(fighter.data.display_name)
+		if not fighter.visual.has_model() and fighter.data.title() not in missing:
+			missing.append(fighter.data.title())
 	var text := "MODELLI DI PROVA (F2)"
 	if not missing.is_empty():
 		text += " - SENZA MODELLO: " + ", ".join(missing)
@@ -141,6 +143,7 @@ func step() -> void:
 	_apply_ground_effects()
 	for fighter in fighters:
 		fighter.tick()
+	_aim_burrows()
 	_separate_fighters()
 	_raise_dust()
 	for projectile in projectiles:
@@ -190,8 +193,7 @@ func _add_fighter(player: int) -> void:
 	fighter.charges_changed.connect(func() -> void:
 		if fighter.charges > 0 and fighter.runner.is_running() and fighter.runner.attack.grants_charge:
 			particles.burst(fighter.center(), 24, 150.0, fighter.data.theme_color)
-			if fighter.runner.attack.sound == null:
-				Sfx.play(&"special"))
+			Sfx.play(&"special"))
 	fighter.jumped.connect(func() -> void:
 		particles.burst(fighter.position, 6, 60.0, Color("c9b8d8"))
 		Sfx.play(&"jump"))
@@ -313,19 +315,37 @@ func _raise_dust() -> void:
 
 
 func _on_projectile_requested(attack: AttackData, fighter: Fighter) -> void:
-	if attack.projectile.single_hit:
-		_volleys += 1
+	var group := next_volley() if attack.projectile.single_hit else 0
 	for i in attack.projectile.amount():
 		var projectile := Projectile.new()
 		_projectile_layer.add_child(projectile)
 		projectile.launch(fighter, attack, i)
-		projectile.volley = _volleys if attack.projectile.single_hit else 0
+		projectile.volley = group
 		projectiles.append(projectile)
+
+
+## Numero comune a tutto cio' che conta come un colpo solo.
+func next_volley() -> int:
+	_volleys += 1
+	return _volleys
+
+
+func add_bolt(bolt: Bolt) -> void:
+	_projectile_layer.add_child(bolt)
+	projectiles.append(bolt)
+
+
+## Toglie le scariche di un lottatore, a fine round.
+func clear_bolts(source: Fighter) -> void:
+	for projectile: Projectile in projectiles.duplicate():
+		if projectile is Bolt and projectile.shooter == source:
+			projectiles.erase(projectile)
+			projectile.queue_free()
 
 
 func _remove_expired_projectiles() -> void:
 	for projectile in projectiles.duplicate():
-		if projectile.expired or arena.is_out(projectile.position) \
+		if projectile.expired or projectile.is_spent() or arena.is_out(projectile.position) \
 				or arena.ground.has_point(projectile.position):
 			projectile.shooter.ability.on_projectile_end(projectile)
 			particles.burst(projectile.position, 8, 90.0, projectile.attack.effect_color)
@@ -345,9 +365,6 @@ func _on_hit_landed(at: Vector2, attack: AttackData, target: Fighter) -> void:
 		impact.columns = attack.impact_columns
 		impact.position = at.round()
 		_effects_layer.add_child(impact)
-	# Il colpo caricato sprigiona piu' scintille.
-	if attack.uses_charge and fighters[1 - target.player].runner.bonus_damage > 0.0:
-		particles.burst(at, 30, 260.0, attack.effect_color)
 	particles.burst(at, 8 + int(attack.damage * 1.5), 110.0 + attack.damage * 9.0, attack.effect_color)
 	_shake = maxf(_shake, attack.damage * 0.28)
 	if attack.hit_sound:
@@ -443,16 +460,21 @@ func _simulate_classic() -> void:
 	for fighter in fighters:
 		fighter.tick()
 		fighter.keep_inside()
+	_aim_burrows()
+	_surface_all()
 	_separate_bodies()
+	for fighter in fighters:
+		_buried[fighter.player] = fighter.is_burrowed()
 	_raise_dust()
 	for projectile in projectiles:
 		projectile.tick()
-		if projectile.volley > 0 and _touches_arena(projectile.position):
+		if projectile.stops_at_arena() and _touches_arena(projectile.position):
 			projectile.expired = true
 	for zone in zones:
 		zone.tick()
 	if phase == Phase.FIGHTING:
 		_resolver.resolve(fighters, projectiles, zones)
+	_surface_all() # Chi viene colpito mentre scava torna subito in superficie.
 	_remove_expired_zones()
 	_stop_projectiles_at_walls()
 	_remove_expired_projectiles()
@@ -510,10 +532,12 @@ func _spawn_point(player: int) -> Vector2:
 
 
 ## I corpi non si compenetrano e mantengono l'ordine; chi e' al muro resta fermo e si sposta l'altro.
-## Si cambia lato solo saltando sopra la testa: anche chi scava resta dalla sua parte.
+## Si cambia lato saltando sopra la testa o passando sottoterra.
 func _separate_bodies() -> void:
 	var a := fighters[0]
 	var b := fighters[1]
+	if a.is_burrowed() or b.is_burrowed():
+		return
 	var over := a.position.y - a.stats.hurtbox_size.y >= b.position.y \
 		or b.position.y - b.stats.hurtbox_size.y >= a.position.y
 	if not over:
@@ -528,6 +552,42 @@ func _separate_bodies() -> void:
 			right.position.x = left.position.x + gap
 	if a.position.x != b.position.x:
 		_order = signf(b.position.x - a.position.x)
+
+
+func _aim_burrows() -> void:
+	for fighter in fighters:
+		fighter.aim_burrow(fighters[1 - fighter.player])
+		fighter.ability.settle(fighters[1 - fighter.player])
+
+
+func _surface_all() -> void:
+	for fighter in fighters:
+		if _buried[fighter.player] and not fighter.is_burrowed():
+			_buried[fighter.player] = false
+			_surface(fighter, fighters[1 - fighter.player])
+
+
+## Riemersione: rivolti al rivale e, se i corpi si toccano, sul lato di uscita o su quello libero.
+## Il rivale non si sposta.
+func _surface(fighter: Fighter, rival: Fighter) -> void:
+	var gap := (fighter.stats.hurtbox_size.x + rival.stats.hurtbox_size.x) * 0.5
+	var half := fighter.stats.hurtbox_size.x * 0.5
+	var side := signf(fighter.position.x - rival.position.x)
+	if side == 0.0:
+		side = float(fighter.facing)
+	var height := arena.ground.position.y - rival.position.y
+	if not rival.is_burrowed() and height < fighter.stats.hurtbox_size.y \
+			and absf(fighter.position.x - rival.position.x) < gap:
+		var exit := rival.position.x + side * gap
+		if exit < arena.ground.position.x + half or exit > arena.ground.end.x - half:
+			side = -side
+		fighter.position.x = rival.position.x + side * gap
+		fighter.keep_inside()
+	fighter.facing = -int(side)
+	if rival.is_free():
+		rival.facing = int(side)
+	if fighters[0].position.x != fighters[1].position.x:
+		_order = signf(fighters[1].position.x - fighters[0].position.x)
 
 
 ## Un lancio alle spalle porta il bersaglio dall'altra parte di chi lo tiene.
@@ -585,6 +645,7 @@ func _start_round() -> void:
 	projectiles.clear()
 	freeze = 0
 	_order = 1.0
+	_buried = [false, false]
 	for fighter in fighters:
 		fighter.controls_enabled = false
 		fighter.spawn(_spawn_point(fighter.player), 1 if fighter.player == 0 else -1)

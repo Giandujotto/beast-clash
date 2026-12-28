@@ -26,18 +26,20 @@ region = Rect2(23, 14, 36, 36)
 [sub_resource type="Resource" id="Resource_eox2n"]
 script = ExtResource("13_iiu8a")
 walk_speed = 96.0
-run_speed = 156.0
+run_speed = 151.0
 acceleration = 520.0
 deceleration = 650.0
-jump_force = 245.0
-air_jump_force = 245.0
-gravity = 625.0
+jump_force = 250.0
+air_jump_force = 250.0
+gravity = 640.0
 max_fall_speed = 300.0
-air_control = 0.85
+air_control = 0.82
+air_speed = 125.0
 glide_frames = 84
 glide_fall_speed = 22.0
 restore_air_on_hit = false
-weight = 92.0
+max_hp = 142.0
+weight = 90.0
 hurtbox_size = Vector2(46, 36)
 
 [resource]
@@ -45,9 +47,15 @@ script = ExtResource("6_5jh4j")
 id = &"ember_wing"
 display_name = "EMBER WING"
 tagline = "Viverna di brace"
+real_name = "Rathalos"
+role = "Controllo aereo"
+passive_name = "Planata"
+passive_text = "In discesa tieni premuto salto per planare fino a 1,4 s. Gli artigli infliggono veleno."
+rage_text = "Ottieni 0,25 s extra di planata da usare durante la Rage."
 sort_order = 5
 theme_color = Color(0.9490196, 0.41960785, 0.3137255, 1)
 stats = SubResource("Resource_eox2n")
+body_boxes = Array[Rect2]([Rect2(-15, -15, 33, 15), Rect2(-21, -38, 41, 27), Rect2(16, -35, 18, 14)])
 sprite_frames = ExtResource("17_0rtik")
 sprite_origin = Vector2(96, 105)
 portrait_region = Rect2(100, 62, 36, 36)
@@ -60,7 +68,7 @@ animation_names = Dictionary[StringName, StringName]({
 timed_frames = true
 detailed_motion = true
 stride = Dictionary[StringName, float]({
-&"run": 39.0,
+&"run": 37.75,
 &"walk": 40.0
 })
 portrait = SubResource("AtlasTexture_5jh4j")

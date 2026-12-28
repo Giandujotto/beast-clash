@@ -9,22 +9,22 @@
       36
     ],
     "stats": {
-      "weight": 92,
+      "weight": 90,
       "move_speed": 96,
-      "run_speed": 156,
+      "run_speed": 151,
       "acceleration": 520,
       "deceleration": 650,
-      "jump_force": 245,
-      "gravity": 625,
+      "jump_force": 250,
+      "gravity": 640,
       "max_fall_speed": 300,
-      "air_control": 0.85,
+      "air_control": 0.82,
       "max_jumps": 2,
-      "hp": 150
+      "hp": 142
     },
     "design": "Tieni la distanza con le palle di fuoco, plana oltre l’avversario e puniscilo con gli artigli velenosi.",
     "ability": "Planata",
-    "rule": "Tieni premuto salto in discesa per planare fino a 1,4 s per volo. La riserva si ripristina a terra. Gli artigli possono avvelenare per 1 PV al secondo.",
-    "rage": "Budget di planata +15 tick alla prima attivazione.",
+    "rule": "In discesa tieni premuto salto per planare fino a 1,4 s. Gli artigli infliggono veleno.",
+    "rage": "Ottieni 0,25 s extra di planata da usare durante la Rage.",
     "test": "Controlla la durata della planata. Prova il veleno prima con un solo affondo, poi con la carica volante.",
     "moves": [
       {
@@ -48,7 +48,13 @@
         "timing": "6/4/13",
         "launch": "30° ×0,9",
         "chain_opener": true,
-        "reach": 45
+        "reach": 41,
+        "hit_shape": [
+          10,
+          41,
+          17,
+          37
+        ]
       },
       {
         "id": "normal_forward",
@@ -71,7 +77,13 @@
         "timing": "10/5/19",
         "launch": "35° ×1,2",
         "chargeable": true,
-        "reach": 50
+        "reach": 44,
+        "hit_shape": [
+          7,
+          44,
+          13,
+          39
+        ]
       },
       {
         "id": "normal_up",
@@ -93,7 +105,13 @@
         "desc": "Descrivi un arco sopra la testa col bordo dell’ala.",
         "timing": "9/6/18",
         "launch": "82° ×1,1",
-        "reach": 43
+        "reach": 40,
+        "hit_shape": [
+          3,
+          40,
+          16,
+          58
+        ]
       },
       {
         "id": "normal_down",
@@ -115,7 +133,13 @@
         "desc": "Porta la punta della coda da dietro fino a terra davanti alle zampe.",
         "timing": "11/7/18",
         "launch": "22° ×1,0",
-        "reach": 50
+        "reach": 50,
+        "hit_shape": [
+          4,
+          50,
+          0,
+          13
+        ]
       },
       {
         "id": "normal_backward",
@@ -137,7 +161,13 @@
         "desc": "Giro di coda con la punta spinosa. Copre i due lati con un solo impatto.",
         "timing": "10/5/20",
         "launch": "150° ×1,2",
-        "reach": 54
+        "reach": 50,
+        "hit_shape": [
+          -50,
+          46,
+          3,
+          23
+        ]
       },
       {
         "id": "special_neutral",
@@ -159,7 +189,8 @@
         "desc": "Al primo tick attivo genera un proiettile dalla bocca. Velocità 200 px/s, durata 54 tick. Distruggilo al primo impatto o fuori arena. Nessun danno aggiuntivo al muso.",
         "timing": "18/1/25",
         "launch": "35° ×1,15",
-        "reach": 7
+        "reach": 7,
+        "hit_shape": null
       },
       {
         "id": "special_forward",
@@ -181,7 +212,13 @@
         "desc": "Avanza in volo per 70 px. Gli artigli avvelenano per 5 s. Un solo impatto diretto.",
         "timing": "15/13/27",
         "launch": "38° ×1,4",
-        "reach": 41
+        "reach": 43,
+        "hit_shape": [
+          3,
+          43,
+          13,
+          39
+        ]
       },
       {
         "id": "special_up",
@@ -203,7 +240,13 @@
         "desc": "Applica un impulso verticale di 285 px/s verso l’alto e colpisci con le ali. Una volta per fase aerea, poi caduta.",
         "timing": "11/9/28",
         "launch": "84° ×1,25",
-        "reach": 46
+        "reach": 40,
+        "hit_shape": [
+          1,
+          40,
+          13,
+          53
+        ]
       },
       {
         "id": "special_down",
@@ -225,7 +268,13 @@
         "desc": "Solo in aria. Frena e soffia fuoco verso il basso e in avanti fino a 52 px.",
         "timing": "14/10/26",
         "launch": "-55° ×1,3",
-        "reach": 52
+        "reach": 56,
+        "hit_shape": [
+          10,
+          56,
+          -52,
+          10
+        ]
       },
       {
         "id": "special_backward",
@@ -247,64 +296,24 @@
         "desc": "Arretra di 28 px mentre esplode una fiammata davanti al petto. Mantieni il verso iniziale.",
         "timing": "10/6/22",
         "launch": "40° ×1,0",
-        "reach": 55
+        "reach": 56,
+        "hit_shape": [
+          14,
+          56,
+          10,
+          39
+        ]
       }
     ],
     "num": "01",
     "play": "Tieni la distanza con le palle di fuoco, plana oltre l’avversario e puniscilo con gli artigli velenosi.",
-    "passive": "Tieni premuto salto in discesa per planare fino a 1,4 s per volo. La riserva si ripristina a terra. Gli artigli possono avvelenare per 1 PV al secondo.",
-    "base_rage": "Una riserva extra di 15 tick porta il massimo a 1,65 s durante la Rage.",
+    "passive": "In discesa tieni premuto salto per planare fino a 1,4 s. Gli artigli infliggono veleno.",
+    "base_rage": "Ottieni 0,25 s extra di planata da usare durante la Rage.",
     "visual": "Fiamme tra le fauci.",
     "future": "La beta usa gli artigli velenosi. Le varianti delle speciali in Rage restano da valutare.",
     "question": "Come ti trovi con il veleno da 3 e 5 secondi, la planata e la fiammata in discesa?",
     "alias": "Ember Wing / Pyrax",
     "poses": 119,
-    "parameters": [
-      [
-        "PV",
-        150
-      ],
-      [
-        "Peso",
-        92
-      ],
-      [
-        "Cammino",
-        96
-      ],
-      [
-        "Corsa",
-        156
-      ],
-      [
-        "Accel.",
-        520
-      ],
-      [
-        "Frenata",
-        650
-      ],
-      [
-        "Salto",
-        245
-      ],
-      [
-        "Gravità",
-        625
-      ],
-      [
-        "Caduta",
-        300
-      ],
-      [
-        "Aria",
-        "0,85"
-      ],
-      [
-        "Corpo",
-        "46×36"
-      ]
-    ],
     "tech": [
       {
         "id": "chain_2",
@@ -325,7 +334,13 @@
         "cooldown": 0,
         "target_poses": 7,
         "desc": "Seconda pressione dopo il primo impatto. Avanza di 5 px e trattieni il rivale vicino.",
-        "input": "A·A"
+        "input": "A·A",
+        "hit_shape": [
+          3,
+          48,
+          13,
+          40
+        ]
       },
       {
         "id": "chain_3",
@@ -342,11 +357,17 @@
         "angle_deg": 22,
         "kb": 1.35,
         "launch": "22° ×1,35",
-        "reach": 52,
+        "reach": 53,
         "cooldown": 0,
         "target_poses": 8,
         "desc": "Terza pressione. Colpo frontale che separa i due combattenti. Fine della catena.",
-        "input": "A·A·A"
+        "input": "A·A·A",
+        "hit_shape": [
+          0,
+          53,
+          11,
+          42
+        ]
       },
       {
         "id": "air_down",
@@ -363,11 +384,17 @@
         "angle_deg": -60,
         "kb": 1.1,
         "launch": "-60° ×1,1",
-        "reach": 42,
+        "reach": 43,
         "cooldown": 0,
         "target_poses": 9,
         "desc": "Colpisci davanti e sotto il corpo durante il salto. Il pavimento ferma il lancio verso il basso.",
-        "input": "↓A"
+        "input": "↓A",
+        "hit_shape": [
+          -8,
+          43,
+          -30,
+          17
+        ]
       }
     ],
     "route": "Morso → Unghiata → Colpo d’ala · 17 PV base. Con ↑A o ↓A al terzo comando chiudi con Ala ascendente o Spazzata bassa.",
@@ -376,7 +403,28 @@
       "normal_forward": 180,
       "special_forward": 300,
       "period": 60
-    }
+    },
+    "real": "Rathalos",
+    "body_boxes": [
+      [
+        -15,
+        18,
+        0,
+        15
+      ],
+      [
+        -21,
+        20,
+        11,
+        38
+      ],
+      [
+        16,
+        34,
+        21,
+        35
+      ]
+    ]
   },
   {
     "id": "dune_titan",
@@ -388,22 +436,22 @@
       40
     ],
     "stats": {
-      "weight": 150,
+      "weight": 144,
       "move_speed": 75,
-      "run_speed": 125,
+      "run_speed": 132,
       "acceleration": 450,
       "deceleration": 600,
-      "jump_force": 230,
-      "gravity": 700,
+      "jump_force": 205,
+      "gravity": 745,
       "max_fall_speed": 320,
-      "air_control": 0.45,
+      "air_control": 0.34,
       "max_jumps": 2,
-      "hp": 150
+      "hp": 164
     },
     "design": "Minaccia la corsia con le corna. Scava per evitare i colpi alti e riemergi sotto il rivale. I colpi bassi possono fermarti.",
     "ability": "Scavo",
-    "rule": "Durante le due immersioni riduci la hurtbox al terzo inferiore. Mantieni vulnerabilità ai colpi bassi e alla zona a terra. La scia mostra la posizione reale. Resta entro i bordi con tutto il corpo. Un colpo interrompe lo scavo e ripristina lo sprite.",
-    "rage": "Le riemersioni aggiungono 2 punti di danno.",
+    "rule": "Attraversa il rivale in scavo con →B e riemergi verso di lui. Solo la scia a terra resta vulnerabile.",
+    "rage": "Carica sotterranea e Imboscata infliggono 2 danni extra.",
     "test": "Verifica lo scavo vicino ai muri. Contrasta la scia con ↓A e prova il ruggito a distanza ravvicinata.",
     "moves": [
       {
@@ -427,7 +475,13 @@
         "timing": "8/5/15",
         "launch": "30° ×1,0",
         "chain_opener": true,
-        "reach": 48
+        "reach": 50,
+        "hit_shape": [
+          11,
+          50,
+          17,
+          36
+        ]
       },
       {
         "id": "normal_forward",
@@ -450,7 +504,13 @@
         "timing": "10/5/20",
         "launch": "35° ×1,3",
         "chargeable": true,
-        "reach": 55
+        "reach": 55,
+        "hit_shape": [
+          6,
+          55,
+          14,
+          39
+        ]
       },
       {
         "id": "normal_up",
@@ -472,7 +532,13 @@
         "desc": "Solleva il capo sopra il dorso.",
         "timing": "9/5/17",
         "launch": "85° ×1,2",
-        "reach": 45
+        "reach": 46,
+        "hit_shape": [
+          3,
+          46,
+          16,
+          64
+        ]
       },
       {
         "id": "normal_down",
@@ -494,7 +560,13 @@
         "desc": "Batti il suolo, polvere solo visiva.",
         "timing": "13/3/23",
         "launch": "52° ×1,1",
-        "reach": 51
+        "reach": 51,
+        "hit_shape": [
+          4,
+          51,
+          0,
+          15
+        ]
       },
       {
         "id": "normal_backward",
@@ -516,7 +588,13 @@
         "desc": "Ruota la mazza caudale. Copre i due lati e colpisce una volta.",
         "timing": "9/6/18",
         "launch": "150° ×1,0",
-        "reach": 58
+        "reach": 54,
+        "hit_shape": [
+          -54,
+          53,
+          5,
+          29
+        ]
       },
       {
         "id": "special_neutral",
@@ -538,7 +616,12 @@
         "desc": "Raggio 58 px. Stordisci per 24 tick senza lancio e concedi immunità al solo ruggito per 120 tick dal contatto.",
         "timing": "19/10/37",
         "launch": "—",
-        "reach": 58
+        "reach": 58,
+        "hit_shape": [
+          0,
+          24,
+          58
+        ]
       },
       {
         "id": "special_forward",
@@ -553,14 +636,20 @@
         "cooldown": 180,
         "target_poses": 12,
         "use": "T",
-        "behavior": "Scava per 0,60 s e avanza di 64 px. Riemergi con le corna. In Rage infliggi 18 PV.",
+        "behavior": "Scava per 0,60 s fino a 162 px. Mira oltre il rivale al momento di entrare e girati alla riemersione. In Rage infliggi 18 PV.",
         "key": "B→",
         "code": "02-S1",
         "where": "Terra",
-        "desc": "Scava per 0,60 s e avanza di 64 px. Riemergi con le corna. In Rage infliggi 18 PV.",
+        "desc": "Scava per 0,60 s fino a 162 px. Mira oltre il rivale al momento di entrare e girati alla riemersione. In Rage infliggi 18 PV.",
         "timing": "40/15/30",
         "launch": "40° ×1,6",
-        "reach": 47
+        "reach": 48,
+        "hit_shape": [
+          -9,
+          48,
+          0,
+          56
+        ]
       },
       {
         "id": "special_up",
@@ -582,7 +671,13 @@
         "desc": "Impulso 260 px/s verso l’alto. Polvere solo se parte dal suolo.",
         "timing": "13/7/35",
         "launch": "85° ×1,4",
-        "reach": 45
+        "reach": 46,
+        "hit_shape": [
+          2,
+          46,
+          13,
+          60
+        ]
       },
       {
         "id": "special_down",
@@ -604,7 +699,12 @@
         "desc": "Resta sotto terra per 0,80 s. Colpisci sui due lati al ritorno, raggio 46 px. In Rage infliggi 15 PV.",
         "timing": "54/7/25",
         "launch": "75° ×1,5",
-        "reach": 46
+        "reach": 46,
+        "hit_shape": [
+          0,
+          17,
+          46
+        ]
       },
       {
         "id": "special_backward",
@@ -626,64 +726,24 @@
         "desc": "La mazza caudale alza sabbia sui due lati. La nube e la coda condividono un solo impatto.",
         "timing": "10/8/22",
         "launch": "155° ×1,1",
-        "reach": 56
+        "reach": 55,
+        "hit_shape": [
+          -55,
+          55,
+          0,
+          26
+        ]
       }
     ],
     "num": "02",
     "play": "Minaccia la corsia con le corna. Scava per evitare i colpi alti e riemergi sotto il rivale. I colpi bassi possono fermarti.",
-    "passive": "Con B→ e B↓ resta colpibile solo il terzo inferiore del corpo. La scia mostra la posizione reale. Un colpo basso o a terra annulla lo scavo e ripristina la sagoma. Tutto il corpo deve restare sul piano, quindi il centro si ferma a 28 px dal muro.",
-    "base_rage": "Le due riemersioni infliggono +2 danni. Carica sotterranea sale a 18, Imboscata a 15.",
+    "passive": "Attraversa il rivale in scavo con →B e riemergi verso di lui. Solo la scia a terra resta vulnerabile.",
+    "base_rage": "Carica sotterranea e Imboscata infliggono 2 danni extra.",
     "visual": "Vapore dalle narici e occhi rossi.",
     "future": "Possibile seconda carica concatenata. Da precisare se valga per B→ e con quale costo.",
     "question": "Come trovi il tempo di stordimento e la vulnerabilità ai colpi bassi durante lo scavo?",
     "alias": "Dune Titan",
     "poses": 112,
-    "parameters": [
-      [
-        "PV",
-        150
-      ],
-      [
-        "Peso",
-        150
-      ],
-      [
-        "Cammino",
-        75
-      ],
-      [
-        "Corsa",
-        125
-      ],
-      [
-        "Accel.",
-        450
-      ],
-      [
-        "Frenata",
-        600
-      ],
-      [
-        "Salto",
-        230
-      ],
-      [
-        "Gravità",
-        700
-      ],
-      [
-        "Caduta",
-        320
-      ],
-      [
-        "Aria",
-        "0,45"
-      ],
-      [
-        "Corpo",
-        "56×40"
-      ]
-    ],
     "tech": [
       {
         "id": "chain_2",
@@ -700,11 +760,17 @@
         "angle_deg": 0,
         "kb": 0.2,
         "launch": "0° ×0,2",
-        "reach": 48,
+        "reach": 49,
         "cooldown": 0,
         "target_poses": 6,
         "desc": "Seconda pressione dopo il primo impatto. Avanza di 5 px e trattieni il rivale vicino.",
-        "input": "A·A"
+        "input": "A·A",
+        "hit_shape": [
+          4,
+          49,
+          12,
+          39
+        ]
       },
       {
         "id": "chain_3",
@@ -721,11 +787,17 @@
         "angle_deg": 22,
         "kb": 1.35,
         "launch": "22° ×1,35",
-        "reach": 52,
+        "reach": 54,
         "cooldown": 0,
         "target_poses": 8,
         "desc": "Terza pressione. Colpo frontale che separa i due combattenti. Fine della catena.",
-        "input": "A·A·A"
+        "input": "A·A·A",
+        "hit_shape": [
+          3,
+          54,
+          10,
+          43
+        ]
       },
       {
         "id": "air_down",
@@ -742,15 +814,42 @@
         "angle_deg": -60,
         "kb": 1.1,
         "launch": "-60° ×1,1",
-        "reach": 45,
+        "reach": 46,
         "cooldown": 0,
         "target_poses": 8,
         "desc": "Colpisci davanti e sotto il corpo durante il salto. Il pavimento ferma il lancio verso il basso.",
-        "input": "↓A"
+        "input": "↓A",
+        "hit_shape": [
+          -8,
+          46,
+          -30,
+          18
+        ]
       }
     ],
     "route": "Morso → Colpo di spalla → Incornata doppia · 19 PV base. Con ↑A o ↓A al terzo comando chiudi con Cornata ascendente o Schianto a terra.",
-    "charged": "Cornata · da 10 a 15,0 PV a piena carica."
+    "charged": "Cornata · da 10 a 15,0 PV a piena carica.",
+    "real": "Diablos",
+    "body_boxes": [
+      [
+        -16,
+        22,
+        0,
+        16
+      ],
+      [
+        -24,
+        22,
+        10,
+        38
+      ],
+      [
+        17,
+        39,
+        22,
+        36
+      ]
+    ]
   },
   {
     "id": "storm_fang",
@@ -762,23 +861,23 @@
       31
     ],
     "stats": {
-      "weight": 108,
+      "weight": 110,
       "move_speed": 108,
-      "run_speed": 178,
+      "run_speed": 166,
       "acceleration": 720,
       "deceleration": 780,
-      "jump_force": 232,
-      "gravity": 760,
+      "jump_force": 235,
+      "gravity": 730,
       "max_fall_speed": 350,
-      "air_control": 0.58,
+      "air_control": 0.6,
       "max_jumps": 2,
-      "hp": 150
+      "hp": 148
     },
-    "design": "Crea spazio per caricare la criniera, poi spendi l’elettricità con un assalto o uno schianto ravvicinato.",
-    "ability": "Accumulo",
-    "rule": "Premi speciale senza direzione a terra per ottenere una tacca. Massimo due. Ogni speciale offensiva spende una tacca al primo tick attivo per infliggere 2 PV extra, anche se manca. I normali conservano la carica.",
-    "rage": "Riduci di 5 tick la preparazione di Accumulo.",
-    "test": "A due tacche la ricarica è bloccata. Interrompi prima del primo tick attivo e controlla che nessuna tacca venga persa.",
+    "design": "Crea spazio con un passo indietro e carica la criniera. Quando si illumina, incalza con le zampe.",
+    "ability": "Fulgore",
+    "rule": "Tieni lo speciale da fermo. Alla terza carica sei elettrificato per 12 s. Corsa +10% e speciali potenziate.",
+    "rage": "Accumulo si prepara in 20 tick. Se sei elettrificato, il timer si ferma durante la Rage.",
+    "test": "Controlla le tre tacche, la trasformazione e la fine dello stato dopo 720 tick attivi.",
     "moves": [
       {
         "id": "normal_neutral",
@@ -801,7 +900,13 @@
         "timing": "5/4/11",
         "launch": "25° ×0,8",
         "chain_opener": true,
-        "reach": 45
+        "reach": 47,
+        "hit_shape": [
+          9,
+          47,
+          14,
+          38
+        ]
       },
       {
         "id": "normal_forward",
@@ -824,7 +929,13 @@
         "timing": "11/5/20",
         "launch": "36° ×1,2",
         "chargeable": true,
-        "reach": 55
+        "reach": 56,
+        "hit_shape": [
+          6,
+          56,
+          10,
+          35
+        ]
       },
       {
         "id": "normal_up",
@@ -846,7 +957,13 @@
         "desc": "Solleva il busto e porta gli artigli sopra il muso.",
         "timing": "8/6/16",
         "launch": "80° ×1,1",
-        "reach": 46
+        "reach": 46,
+        "hit_shape": [
+          0,
+          46,
+          16,
+          61
+        ]
       },
       {
         "id": "normal_down",
@@ -868,7 +985,13 @@
         "desc": "Allunga una zampa rasoterra davanti al corpo.",
         "timing": "6/5/14",
         "launch": "28° ×0,85",
-        "reach": 49
+        "reach": 53,
+        "hit_shape": [
+          4,
+          53,
+          0,
+          14
+        ]
       },
       {
         "id": "normal_backward",
@@ -890,7 +1013,13 @@
         "desc": "Solleva la coda ad arco e copri il settore posteriore.",
         "timing": "10/6/19",
         "launch": "148° ×1,15",
-        "reach": 54
+        "reach": 51,
+        "hit_shape": [
+          -51,
+          49,
+          3,
+          28
+        ]
       },
       {
         "id": "special_neutral",
@@ -905,20 +1034,21 @@
         "cooldown": 45,
         "target_poses": 11,
         "use": "T",
-        "behavior": "Abbassati e illumina la criniera. Assegna una carica solo al tick attivo. Nessuna hitbox, nessuno stordimento. Interrompibile.",
+        "behavior": "Tieni B da fermo per completare tre cariche. Puoi interromperti fra le tacche. In stato elettrificato premi B di nuovo per lanciare tre sfere convergenti da 10 danni complessivi.",
         "key": "B",
         "code": "03-S0",
         "where": "Terra",
-        "desc": "Abbassati e illumina la criniera. Assegna una carica solo al tick attivo. Nessuna hitbox, nessuno stordimento. Interrompibile.",
+        "desc": "Tieni B da fermo per completare tre cariche. Puoi interromperti fra le tacche. In stato elettrificato premi B di nuovo per lanciare tre sfere convergenti da 10 danni complessivi.",
         "timing": "25/1/15",
         "launch": "—",
-        "reach": 0
+        "reach": 0,
+        "hit_shape": null
       },
       {
         "id": "special_forward",
         "input": "B→",
-        "name": "Assalto voltaico",
-        "damage": 11,
+        "name": "Zampe del tuono",
+        "damage": 6,
         "startup": 10,
         "active": 10,
         "recovery": 23,
@@ -927,19 +1057,25 @@
         "cooldown": 75,
         "target_poses": 11,
         "use": "TA",
-        "behavior": "Balza in avanti di 56 px nei tick attivi. Colpisci con spalla e zampe come un solo impatto.",
+        "behavior": "Avanza e premi ancora B fino a due volte per 6, 6 e 10 danni. Da elettrificato ogni zampata lascia una scarica dopo 0,35 s.",
         "key": "B→",
         "code": "03-S1",
         "where": "Entrambi",
-        "desc": "Balza in avanti di 56 px nei tick attivi. Colpisci con spalla e zampe come un solo impatto.",
+        "desc": "Avanza e premi ancora B fino a due volte per 6, 6 e 10 danni. Da elettrificato ogni zampata lascia una scarica dopo 0,35 s.",
         "timing": "10/10/23",
         "launch": "32° ×1,25",
-        "reach": 49
+        "reach": 54,
+        "hit_shape": [
+          3,
+          54,
+          10,
+          36
+        ]
       },
       {
         "id": "special_up",
         "input": "B↑",
-        "name": "Balzo tonante",
+        "name": "Luna crescente",
         "damage": 9,
         "startup": 9,
         "active": 9,
@@ -949,19 +1085,25 @@
         "cooldown": 0,
         "target_poses": 12,
         "use": "TA",
-        "behavior": "Impulso verso l’alto di 265 px/s e in avanti di 65 px/s. Artigli attivi durante la salita. Una volta per fase aerea, poi caduta. Ripristina a terra o a inizio round.",
+        "behavior": "Balzo ascendente. In stato elettrificato scaglia anche una lama diagonale. Una volta per volo.",
         "key": "B↑",
         "code": "03-S2",
         "where": "Entrambi",
-        "desc": "Impulso verso l’alto di 265 px/s e in avanti di 65 px/s. Artigli attivi durante la salita. Una volta per fase aerea, poi caduta. Si ripristina a terra o a inizio round.",
+        "desc": "Balzo ascendente. In stato elettrificato scaglia anche una lama diagonale. Una volta per volo.",
         "timing": "9/9/26",
         "launch": "78° ×1,15",
-        "reach": 45
+        "reach": 49,
+        "hit_shape": [
+          1,
+          49,
+          13,
+          61
+        ]
       },
       {
         "id": "special_down",
         "input": "B↓",
-        "name": "Schianto elettrico",
+        "name": "Schianto tonante",
         "damage": 14,
         "startup": 19,
         "active": 6,
@@ -971,19 +1113,25 @@
         "cooldown": 150,
         "target_poses": 13,
         "use": "T",
-        "behavior": "Solleva entrambe le zampe e colpisci il suolo. Scarica simmetrica larga 80 px e alta 24 px, centrata ai piedi.",
+        "behavior": "Colpisci il suolo su entrambi i lati. In stato elettrificato generi due onde basse.",
         "key": "B↓",
         "code": "03-S3",
         "where": "Terra",
-        "desc": "Solleva entrambe le zampe e colpisci il suolo. Scarica simmetrica larga 80 px e alta 24 px, centrata ai piedi.",
+        "desc": "Colpisci il suolo su entrambi i lati. In stato elettrificato generi due onde basse.",
         "timing": "19/6/30",
         "launch": "70° ×1,45",
-        "reach": 40
+        "reach": 40,
+        "hit_shape": [
+          -40,
+          40,
+          0,
+          24
+        ]
       },
       {
         "id": "special_backward",
         "input": "B←",
-        "name": "Coda voltaica",
+        "name": "Passo del fulmine",
         "damage": 8,
         "startup": 9,
         "active": 7,
@@ -993,71 +1141,31 @@
         "cooldown": 60,
         "target_poses": 10,
         "use": "TA",
-        "behavior": "Arretra di 24 px e spazza con la coda su entrambi i lati. Un solo impatto.",
+        "behavior": "Colpisci e arretra. Entro 1,5 s premi di nuovo indietro e B per tornare alla scia. Da elettrificato la scia esplode al ritorno o alla scadenza.",
         "key": "B←",
         "code": "03-S4",
         "where": "Entrambi",
-        "desc": "Arretra di 24 px e spazza con la coda su entrambi i lati. Un solo impatto.",
+        "desc": "Colpisci e arretra. Entro 1,5 s premi di nuovo indietro e B per tornare alla scia. Da elettrificato la scia esplode al ritorno o alla scadenza.",
         "timing": "9/7/20",
         "launch": "145° ×1,1",
-        "reach": 59
+        "reach": 53,
+        "hit_shape": [
+          -53,
+          53,
+          0,
+          31
+        ]
       }
     ],
     "num": "03",
-    "play": "Crea spazio per caricare la criniera, poi spendi l’elettricità con un assalto o uno schianto ravvicinato.",
-    "passive": "Premi speciale senza direzione a terra per ottenere una tacca. Massimo due. Ogni speciale offensiva spende una tacca al primo tick attivo per infliggere 2 PV extra, anche se manca. I normali conservano la carica.",
-    "base_rage": "Accumulo si prepara in 20 tick anziché 25. La ricarica resta di 45 tick.",
+    "play": "Crea spazio con un passo indietro e carica la criniera. Quando si illumina, incalza con le zampe.",
+    "passive": "Tieni lo speciale da fermo. Alla terza carica sei elettrificato per 12 s. Corsa +10% e speciali potenziate.",
+    "base_rage": "Accumulo si prepara in 20 tick. Se sei elettrificato, il timer si ferma durante la Rage.",
     "visual": "Criniera luminosa e scariche elettriche.",
     "future": "Possibili fulmini laterali con B↓. Portata e numero di impatti restano aperti.",
     "question": "Come trovi il tempo di Accumulo e la lettura delle due cariche?",
     "alias": "Storm Fang",
     "poses": 123,
-    "parameters": [
-      [
-        "PV",
-        150
-      ],
-      [
-        "Peso",
-        108
-      ],
-      [
-        "Cammino",
-        108
-      ],
-      [
-        "Corsa",
-        178
-      ],
-      [
-        "Accel.",
-        720
-      ],
-      [
-        "Frenata",
-        780
-      ],
-      [
-        "Salto",
-        232
-      ],
-      [
-        "Gravità",
-        760
-      ],
-      [
-        "Caduta",
-        350
-      ],
-      [
-        "Aria",
-        "0,58"
-      ],
-      [
-        "Corpo",
-        "46×31"
-      ]
-    ],
     "tech": [
       {
         "id": "chain_2",
@@ -1078,7 +1186,13 @@
         "cooldown": 0,
         "target_poses": 8,
         "desc": "Seconda pressione dopo il primo impatto. Avanza di 5 px e trattieni il rivale vicino.",
-        "input": "A·A"
+        "input": "A·A",
+        "hit_shape": [
+          2,
+          48,
+          12,
+          43
+        ]
       },
       {
         "id": "chain_3",
@@ -1095,11 +1209,17 @@
         "angle_deg": 22,
         "kb": 1.35,
         "launch": "22° ×1,35",
-        "reach": 52,
+        "reach": 53,
         "cooldown": 0,
         "target_poses": 9,
         "desc": "Terza pressione. Colpo frontale che separa i due combattenti. Fine della catena.",
-        "input": "A·A·A"
+        "input": "A·A·A",
+        "hit_shape": [
+          2,
+          53,
+          10,
+          34
+        ]
       },
       {
         "id": "air_down",
@@ -1116,15 +1236,42 @@
         "angle_deg": -60,
         "kb": 1.1,
         "launch": "-60° ×1,1",
-        "reach": 43,
+        "reach": 52,
         "cooldown": 0,
         "target_poses": 8,
         "desc": "Colpisci davanti e sotto il corpo durante il salto. Il pavimento ferma il lancio verso il basso.",
-        "input": "↓A"
+        "input": "↓A",
+        "hit_shape": [
+          -6,
+          52,
+          -30,
+          18
+        ]
       }
     ],
     "route": "Morso lampo → Artiglio rapido → Zampa tonante · 16 PV base. Con ↑A o ↓A al terzo comando chiudi con Artiglio ascendente o Falciata bassa.",
-    "charged": "Zampata pesante · da 10 a 15,0 PV a piena carica."
+    "charged": "Zampata pesante · da 10 a 15,0 PV a piena carica.",
+    "real": "Zinogre",
+    "body_boxes": [
+      [
+        -20,
+        31,
+        0,
+        17
+      ],
+      [
+        -24,
+        24,
+        10,
+        40
+      ],
+      [
+        17,
+        39,
+        15,
+        37
+      ]
+    ]
   },
   {
     "id": "abyss_leviathan",
@@ -1136,22 +1283,22 @@
       26
     ],
     "stats": {
-      "weight": 114,
+      "weight": 118,
       "move_speed": 88,
-      "run_speed": 144,
+      "run_speed": 149,
       "acceleration": 540,
       "deceleration": 640,
-      "jump_force": 222,
-      "gravity": 730,
+      "jump_force": 221,
+      "gravity": 735,
       "max_fall_speed": 335,
-      "air_control": 0.47,
+      "air_control": 0.48,
       "max_jumps": 2,
-      "hp": 150
+      "hp": 152
     },
     "design": "Piazza le pozze lungo le vie di fuga. Puoi colpire due zone lontane nello stesso istante in cui proteggi i piedi.",
     "ability": "Campo conduttivo",
     "rule": "Conserva al massimo due pozze personali larghe 44 px per 240 tick. La terza sostituisce la più vecchia. B giù consuma le proprie pozze e colpisce anche lì, fino a 26 px dal suolo. Impatto unico tra tutte le zone.",
-    "rage": "Le nuove pozze durano 300 tick.",
+    "rage": "Le nuove pozze durano 5 s.",
     "test": "Piazza tre pozze, controlla che restino le ultime due. Sovrapponi onda e pozza e verifica un solo danno.",
     "moves": [
       {
@@ -1369,59 +1516,13 @@
     ],
     "num": "04",
     "play": "Piazza le pozze lungo le vie di fuga. Puoi colpire due zone lontane nello stesso istante in cui proteggi i piedi.",
-    "passive": "Massimo 2 pozze proprie, larghe 44 px e attive per 240 tick (4 s). La terza sostituisce la più vecchia. B↓ le consuma e colpisce anche sopra ogni pozza fino a 26 px di altezza. Anche nelle sovrapposizioni il bersaglio subisce un solo colpo.",
-    "base_rage": "Le pozze create durante la Rage durano 300 tick (5 s) invece di 240.",
+    "passive": "Crea fino a due pozze. Con ↓B scarichi elettricità in entrambe, con un solo impatto.",
+    "base_rage": "Le nuove pozze durano 5 s.",
     "visual": "Spine dorsali elettrificate.",
     "future": "Nessuna speciale alternativa definita.",
     "question": "Nel vecchio testo A usa un becco e A↑ una pinna. Vuoi morso e dorsali? B↓ deve consumare tutte le pozze?",
     "alias": "Abyss Leviathan",
     "poses": 122,
-    "parameters": [
-      [
-        "PV",
-        150
-      ],
-      [
-        "Peso",
-        114
-      ],
-      [
-        "Cammino",
-        88
-      ],
-      [
-        "Corsa",
-        144
-      ],
-      [
-        "Accel.",
-        540
-      ],
-      [
-        "Frenata",
-        640
-      ],
-      [
-        "Salto",
-        222
-      ],
-      [
-        "Gravità",
-        730
-      ],
-      [
-        "Caduta",
-        335
-      ],
-      [
-        "Aria",
-        "0,47"
-      ],
-      [
-        "Corpo",
-        "55×26"
-      ]
-    ],
     "tech": [
       {
         "id": "chain_2",
@@ -1485,7 +1586,8 @@
       }
     ],
     "route": "Beccata → Sferzata → Coda di risacca · 16 PV base. Con ↑A o ↓A al terzo comando chiudi con Pinna alta o Risacca.",
-    "charged": "Collo elastico · da 9 a 13,5 PV a piena carica."
+    "charged": "Collo elastico · da 9 a 13,5 PV a piena carica.",
+    "real": "Lagiacrus"
   },
   {
     "id": "savage_rex",
@@ -1497,22 +1599,22 @@
       34
     ],
     "stats": {
-      "weight": 117,
+      "weight": 121,
       "move_speed": 104,
-      "run_speed": 195,
+      "run_speed": 184,
       "acceleration": 640,
       "deceleration": 510,
-      "jump_force": 226,
-      "gravity": 790,
+      "jump_force": 220,
+      "gravity": 780,
       "max_fall_speed": 360,
-      "air_control": 0.4,
+      "air_control": 0.42,
       "max_jumps": 2,
-      "hp": 150
+      "hp": 154
     },
     "design": "Alterna le cariche con il lancio delle pietre. Vicino al rivale punisci con urlo o rotazione.",
     "ability": "Frenesia",
-    "rule": "A 70 PV o meno, corsa +12% e carica da 16 PV. A vuoto la carica recupera in 34 tick.",
-    "rage": "La rotazione guadagna 6 px di raggio.",
+    "rule": "A 70 PV o meno corri il 12% più veloce. La carica sale a 16 danni, ma mancarla ti espone.",
+    "rage": "Rotazione selvaggia guadagna 6 px di raggio.",
     "test": "Carica a vuoto, urlo sui due lati, rocce, salto singolo e Frenesia a 70 PV.",
     "moves": [
       {
@@ -1536,7 +1638,13 @@
         "timing": "6/4/14",
         "launch": "28° ×0.95",
         "chain_opener": true,
-        "reach": 45
+        "reach": 46,
+        "hit_shape": [
+          9,
+          46,
+          13,
+          36
+        ]
       },
       {
         "id": "normal_forward",
@@ -1559,7 +1667,13 @@
         "timing": "10/6/20",
         "launch": "30° ×1.25",
         "chargeable": true,
-        "reach": 49
+        "reach": 50,
+        "hit_shape": [
+          6,
+          50,
+          10,
+          34
+        ]
       },
       {
         "id": "normal_up",
@@ -1581,7 +1695,13 @@
         "desc": "Alza il muso e intercetta i salti.",
         "timing": "10/5/19",
         "launch": "78° ×1.15",
-        "reach": 39
+        "reach": 41,
+        "hit_shape": [
+          2,
+          41,
+          16,
+          55
+        ]
       },
       {
         "id": "normal_down",
@@ -1603,7 +1723,13 @@
         "desc": "Scivola per 16 px. Colpisce fino a 13 px dal suolo.",
         "timing": "9/6/18",
         "launch": "20° ×1",
-        "reach": 48
+        "reach": 49,
+        "hit_shape": [
+          3,
+          49,
+          0,
+          13
+        ]
       },
       {
         "id": "normal_backward",
@@ -1625,7 +1751,13 @@
         "desc": "La coda avvolge il corpo. Copre i due lati a bassa quota, un solo impatto.",
         "timing": "9/5/19",
         "launch": "32° ×1.1",
-        "reach": 53
+        "reach": 46,
+        "hit_shape": [
+          -45,
+          46,
+          3,
+          26
+        ]
       },
       {
         "id": "special_neutral",
@@ -1647,7 +1779,12 @@
         "desc": "Onda su entrambi i lati, centrata 24 px sopra il suolo. Un impatto entro il raggio.",
         "timing": "16/7/27",
         "launch": "55° ×1.2",
-        "reach": 48
+        "reach": 48,
+        "hit_shape": [
+          0,
+          24,
+          48
+        ]
       },
       {
         "id": "special_forward",
@@ -1669,7 +1806,13 @@
         "desc": "Scatto fino a 96 px. Si ferma al primo impatto o al muro. Dopo un colpo riuscito accoda ↓B entro 8 tick per la rotazione.",
         "timing": "13/17/28",
         "launch": "32° ×1.5",
-        "reach": 35
+        "reach": 44,
+        "hit_shape": [
+          1,
+          44,
+          8,
+          31
+        ]
       },
       {
         "id": "special_up",
@@ -1691,7 +1834,13 @@
         "desc": "Balza in avanti e in alto. Impulso 248 px/s, componente orizzontale 94 px/s nei tick attivi. Una volta per fase aerea.",
         "timing": "11/9/30",
         "launch": "75° ×1.1",
-        "reach": 43
+        "reach": 42,
+        "hit_shape": [
+          0,
+          42,
+          12,
+          54
+        ]
       },
       {
         "id": "special_down",
@@ -1713,7 +1862,12 @@
         "desc": "Giro completo, colpisce sui due lati. Centro a 17 px da terra. Raggio 48 px con Rage attiva.",
         "timing": "14/10/25",
         "launch": "48° ×1.3",
-        "reach": 42
+        "reach": 42,
+        "hit_shape": [
+          0,
+          17,
+          42
+        ]
       },
       {
         "id": "special_backward",
@@ -1735,64 +1889,19 @@
         "desc": "Raschia il terreno e lancia tre pietre su traiettorie diverse. Una sola può infliggere danno allo stesso bersaglio per lancio. Nessun impatto diretto della zampa.",
         "timing": "20/1/32",
         "launch": "28° ×1.1",
-        "reach": 6
+        "reach": 6,
+        "hit_shape": null
       }
     ],
     "num": "05",
     "play": "Alterna le cariche con il lancio delle pietre. Vicino al rivale punisci con urlo o rotazione.",
-    "passive": "A 70 PV o meno, corsa +12% e carica da 16 PV. A vuoto la carica recupera in 34 tick.",
-    "base_rage": "Il raggio di Rotazione selvaggia passa da 42 a 48 px. La Frenesia resta indipendente.",
+    "passive": "A 70 PV o meno corri il 12% più veloce. La carica sale a 16 danni, ma mancarla ti espone.",
+    "base_rage": "Rotazione selvaggia guadagna 6 px di raggio.",
     "visual": "Vene rosse pulsanti.",
     "future": "Nessuna speciale alternativa definita.",
     "question": "Confermi la Frenesia a 70 PV residui? Vuoi sostituire lo Scalcio con una codata?",
     "alias": "Savage Rex",
     "poses": 121,
-    "parameters": [
-      [
-        "PV",
-        150
-      ],
-      [
-        "Peso",
-        117
-      ],
-      [
-        "Cammino",
-        104
-      ],
-      [
-        "Corsa",
-        195
-      ],
-      [
-        "Accel.",
-        640
-      ],
-      [
-        "Frenata",
-        510
-      ],
-      [
-        "Salto",
-        226
-      ],
-      [
-        "Gravità",
-        790
-      ],
-      [
-        "Caduta",
-        360
-      ],
-      [
-        "Aria",
-        "0,4"
-      ],
-      [
-        "Corpo",
-        "50×34"
-      ]
-    ],
     "tech": [
       {
         "id": "chain_2",
@@ -1809,12 +1918,18 @@
         "angle_deg": 0,
         "kb": 0.2,
         "launch": "0° ×0.2",
-        "reach": 48,
+        "reach": 49,
         "cooldown": 0,
         "target_poses": 6,
         "desc": "Seconda pressione dopo il morso. Tiene il rivale a portata.",
         "behavior": "Seconda pressione dopo il morso. Tiene il rivale a portata.",
-        "input": "A·A"
+        "input": "A·A",
+        "hit_shape": [
+          3,
+          49,
+          12,
+          39
+        ]
       },
       {
         "id": "chain_3",
@@ -1831,12 +1946,18 @@
         "angle_deg": 22,
         "kb": 1.35,
         "launch": "22° ×1.35",
-        "reach": 52,
+        "reach": 53,
         "cooldown": 0,
         "target_poses": 8,
         "desc": "Terza pressione. Distende l’ala anteriore e separa i combattenti.",
         "behavior": "Terza pressione. Distende l’ala anteriore e separa i combattenti.",
-        "input": "A·A·A"
+        "input": "A·A·A",
+        "hit_shape": [
+          3,
+          53,
+          12,
+          37
+        ]
       },
       {
         "id": "air_down",
@@ -1853,12 +1974,18 @@
         "angle_deg": -60,
         "kb": 1.1,
         "launch": "-60° ×1.1",
-        "reach": 42,
+        "reach": 44,
         "cooldown": 0,
         "target_poses": 7,
         "desc": "In aria colpisce davanti e sotto il muso. Recupero conservato a terra.",
         "behavior": "In aria colpisce davanti e sotto il muso. Recupero conservato a terra.",
-        "input": "↓A"
+        "input": "↓A",
+        "hit_shape": [
+          -8,
+          44,
+          -30,
+          17
+        ]
       }
     ],
     "route": "Morso lampo → Secondo morso → Zampata in corsa · 17 PV. Finale ↑A da 19 PV o ↓A da 17 PV in totale.",
@@ -1877,7 +2004,28 @@
       "gravity": 490,
       "ttl": 65,
       "radius": 6
-    }
+    },
+    "real": "Tigrex",
+    "body_boxes": [
+      [
+        -20,
+        28,
+        0,
+        15
+      ],
+      [
+        -23,
+        23,
+        9,
+        33
+      ],
+      [
+        17,
+        37,
+        11,
+        29
+      ]
+    ]
   },
   {
     "id": "blast_fist",
@@ -1889,22 +2037,22 @@
       39
     ],
     "stats": {
-      "weight": 119,
+      "weight": 124,
       "move_speed": 87,
-      "run_speed": 145,
+      "run_speed": 152,
       "acceleration": 570,
       "deceleration": 720,
-      "jump_force": 235,
-      "gravity": 765,
+      "jump_force": 214,
+      "gravity": 760,
       "max_fall_speed": 350,
-      "air_control": 0.55,
+      "air_control": 0.46,
       "max_jumps": 2,
-      "hp": 150
+      "hp": 156
     },
     "design": "Costringi l’avversario a scegliere tra restare vicino a una mina e farsi marchiare sul corpo.",
     "ability": "Capsule",
     "rule": "Inizia con una capsula, massimo due. B avanti spende una capsula solo a contatto per fissare un marchio. B giù ne richiede una alla posa. Una sola miccia per proprietario, la nuova sostituisce la vecchia. Dopo 90 tick esplode per 6 danni, 68°, KB 1.05 e raggio 30 px. Avviso a 20 tick dalla fine.",
-    "rage": "Ottieni una capsula all’attivazione, rispettando il limite.",
+    "rage": "Recuperi una capsula, fino a un massimo di due.",
     "test": "Sostituisci una mina con un marchio. Al tick 90 della prima non esplode nulla. Il marchio esplode una volta.",
     "moves": [
       {
@@ -2122,59 +2270,13 @@
     ],
     "num": "06",
     "play": "Costringi l’avversario a scegliere tra restare vicino a una mina e farsi marchiare sul corpo.",
-    "passive": "Parti con 1 capsula, massimo 2. B→ ne spende una solo al contatto per il marchio, B↓ alla posa della mina. Una sola miccia per giocatore. La nuova annulla la vecchia. Dopo 90 tick esplode per 6 danni, 68°, ×1,05, raggio 30 px. Avviso 20 tick prima.",
-    "base_rage": "Ottieni 1 capsula all’attivazione, senza superare 2.",
+    "passive": "Con →B marchi il rivale. Con ↓B piazzi una capsula a terra. Esplode dopo 1,5 s.",
+    "base_rage": "Recuperi una capsula, fino a un massimo di due.",
     "visual": "Melma dal verde all’arancione.",
     "future": "Nessuna speciale alternativa definita.",
     "question": "Il testo usa chele, guscio e capsule. Quali colpi vuoi affidare ai pugni o al corno? Manteniamo una sola miccia?",
     "alias": "Blast Fist",
     "poses": 118,
-    "parameters": [
-      [
-        "PV",
-        150
-      ],
-      [
-        "Peso",
-        119
-      ],
-      [
-        "Cammino",
-        87
-      ],
-      [
-        "Corsa",
-        145
-      ],
-      [
-        "Accel.",
-        570
-      ],
-      [
-        "Frenata",
-        720
-      ],
-      [
-        "Salto",
-        235
-      ],
-      [
-        "Gravità",
-        765
-      ],
-      [
-        "Caduta",
-        350
-      ],
-      [
-        "Aria",
-        "0,55"
-      ],
-      [
-        "Corpo",
-        "43×39"
-      ]
-    ],
     "tech": [
       {
         "id": "chain_2",
@@ -2238,7 +2340,8 @@
       }
     ],
     "route": "Diretto → Sinistro → Gancio roccioso · 16 PV base. Con ↑A o ↓A al terzo comando chiudi con Montante o Martello.",
-    "charged": "Gancio · da 10 a 15,0 PV a piena carica."
+    "charged": "Gancio · da 10 a 15,0 PV a piena carica.",
+    "real": "Brachydios"
   },
   {
     "id": "shadow_razor",
@@ -2250,22 +2353,22 @@
       27
     ],
     "stats": {
-      "weight": 82,
+      "weight": 80,
       "move_speed": 122,
-      "run_speed": 202,
+      "run_speed": 196,
       "acceleration": 860,
       "deceleration": 920,
-      "jump_force": 254,
-      "gravity": 690,
+      "jump_force": 242,
+      "gravity": 680,
       "max_fall_speed": 340,
-      "air_control": 0.82,
+      "air_control": 0.76,
       "max_jumps": 2,
-      "hp": 150
+      "hp": 134
     },
     "design": "Entra ed esci dalla portata avversaria. Il contrattacco premia chi legge il momento del colpo diretto.",
     "ability": "Passo ombra",
     "rule": "Durante i 5 tick attivi di B giù intercetta il primo colpo diretto, annullalo e passa subito al contrattacco di 4 tick. Nessuna risposta a prese, proiettili o trappole. Se manca subisci il recupero completo.",
-    "rage": "Il contrattacco infligge 2 danni in più.",
+    "rage": "Il contrattacco infligge 2 danni extra.",
     "test": "Colpisci al primo e ultimo tick della finestra, poi un tick dopo. Ripeti con proiettile e presa, che devono passare.",
     "moves": [
       {
@@ -2483,59 +2586,13 @@
     ],
     "num": "07",
     "play": "Entra ed esci dalla portata avversaria. Il contrattacco premia chi legge il momento del colpo diretto.",
-    "passive": "Nei 5 tick attivi di B↓ annulli il primo colpo diretto e rispondi per 4 tick. Prese, proiettili, trappole e detonazioni ad area passano. A vuoto recuperi in 24 tick, dopo una risposta in 12. Lo scatto B→ resta vulnerabile.",
-    "base_rage": "La risposta di Passo ombra passa da 11 a 13 danni.",
+    "passive": "Con ↓B anticipa un colpo diretto per contrattaccare. I proiettili passano.",
+    "base_rage": "Il contrattacco infligge 2 danni extra.",
     "visual": "Occhi rossi con scia luminosa.",
     "future": "Nessuna speciale alternativa definita.",
     "question": "La Falce originaria usa un orecchio. Vuoi la lama dell’ala? B↓ deve rispondere solo al corpo a corpo?",
     "alias": "Shadow Razor",
     "poses": 114,
-    "parameters": [
-      [
-        "PV",
-        150
-      ],
-      [
-        "Peso",
-        82
-      ],
-      [
-        "Cammino",
-        122
-      ],
-      [
-        "Corsa",
-        202
-      ],
-      [
-        "Accel.",
-        860
-      ],
-      [
-        "Frenata",
-        920
-      ],
-      [
-        "Salto",
-        254
-      ],
-      [
-        "Gravità",
-        690
-      ],
-      [
-        "Caduta",
-        340
-      ],
-      [
-        "Aria",
-        "0,82"
-      ],
-      [
-        "Corpo",
-        "38×27"
-      ]
-    ],
     "tech": [
       {
         "id": "chain_2",
@@ -2599,7 +2656,8 @@
       }
     ],
     "route": "Graffio → Taglio incrociato → Frusta notturna · 15 PV base. Con ↑A o ↓A al terzo comando chiudi con Taglio a V o Scivolata.",
-    "charged": "Falce · da 7 a 10,5 PV a piena carica."
+    "charged": "Falce · da 7 a 10,5 PV a piena carica.",
+    "real": "Nargacuga"
   },
   {
     "id": "inferno_blade",
@@ -2611,22 +2669,22 @@
       38
     ],
     "stats": {
-      "weight": 128,
+      "weight": 132,
       "move_speed": 80,
-      "run_speed": 138,
+      "run_speed": 143,
       "acceleration": 495,
       "deceleration": 640,
-      "jump_force": 222,
-      "gravity": 745,
+      "jump_force": 214,
+      "gravity": 775,
       "max_fall_speed": 340,
-      "air_control": 0.43,
+      "air_control": 0.38,
       "max_jumps": 2,
-      "hp": 150
+      "hp": 158
     },
     "design": "Tieni il rivale alla distanza della lama e scegli quando investire il calore in un fendente.",
     "ability": "Tempra",
     "rule": "Temperatura iniziale 0. B neutro aumenta di un livello fino a 2. Ogni speciale offensiva ottiene +1 o +3 danni a livello 1 o 2, fissati al primo tick attivo. A livello 2 la mossa consuma un livello anche a vuoto. Perdi un livello dopo 300 tick senza variazioni e riavvia il timer.",
-    "rage": "Il raffreddamento si sospende finché dura la Rabbia.",
+    "rage": "La lama mantiene la temperatura durante la Rage.",
     "test": "Affila due volte. Un fendente incandescente fa 16 e lascia un livello, il successivo fa 14.",
     "moves": [
       {
@@ -2844,59 +2902,13 @@
     ],
     "num": "08",
     "play": "Tieni il rivale alla distanza della lama e scegli quando investire il calore in un fendente.",
-    "passive": "Parti a livello 0. B porta la lama fino a 2. Le speciali offensive fissano il bonus al primo tick attivo. Al livello 1 ottieni +1 danno, al 2 ottieni +3 e spendi 1 livello anche a vuoto. Dopo 300 tick senza variazioni perdi 1 livello e il conto riparte.",
-    "base_rage": "Si sospende il raffreddamento naturale. La spesa di calore al livello 2 resta attiva.",
+    "passive": "B alza la temperatura fino a 2. Le speciali guadagnano 1 o 3 danni e al massimo spendono un livello.",
+    "base_rage": "La lama mantiene la temperatura durante la Rage.",
     "visual": "Coda incandescente.",
     "future": "Nessuna speciale alternativa definita.",
     "question": "Vuoi usare la punta della coda al posto del pungiglione? La lama deve perdere calore anche se manca?",
     "alias": "Inferno Blade",
     "poses": 134,
-    "parameters": [
-      [
-        "PV",
-        150
-      ],
-      [
-        "Peso",
-        128
-      ],
-      [
-        "Cammino",
-        80
-      ],
-      [
-        "Corsa",
-        138
-      ],
-      [
-        "Accel.",
-        495
-      ],
-      [
-        "Frenata",
-        640
-      ],
-      [
-        "Salto",
-        222
-      ],
-      [
-        "Gravità",
-        745
-      ],
-      [
-        "Caduta",
-        340
-      ],
-      [
-        "Aria",
-        "0,43"
-      ],
-      [
-        "Corpo",
-        "47×38"
-      ]
-    ],
     "tech": [
       {
         "id": "chain_2",
@@ -2960,7 +2972,8 @@
       }
     ],
     "route": "Punta → Taglio di ritorno → Fendente di punta · 19 PV base. Con ↑A o ↓A al terzo comando chiudi con Gancio alto o Falce bassa.",
-    "charged": "Fendente · da 11 a 16,5 PV a piena carica."
+    "charged": "Fendente · da 11 a 16,5 PV a piena carica.",
+    "real": "Glavenus"
   },
   {
     "id": "thunder_ape",
@@ -3333,22 +3346,22 @@
       30
     ],
     "stats": {
-      "weight": 87,
+      "weight": 85,
       "move_speed": 104,
-      "run_speed": 174,
+      "run_speed": 175,
       "acceleration": 660,
       "deceleration": 760,
-      "jump_force": 250,
-      "gravity": 650,
+      "jump_force": 236,
+      "gravity": 655,
       "max_fall_speed": 310,
-      "air_control": 0.8,
+      "air_control": 0.72,
       "max_jumps": 2,
-      "hp": 150
+      "hp": 138
     },
     "design": "Crea una pista su cui tu corri più forte e il rivale fatica a fermarsi. Sfruttala per allungare Surf.",
     "ability": "Pista di schiuma",
     "rule": "Una sola striscia di 88 px per 180 tick. Sul tratto l’avversario a terra frena al 45% e accelera al 75%. Mantieni invariati lancio e hitstun. Il proprietario ottiene +12% di corsa. Più piste non moltiplicano lo stesso bonus.",
-    "rage": "Le piste nuove durano 240 tick.",
+    "rage": "Le nuove scie durano 4 s.",
     "test": "Frena da 120 px/s su terreno normale e con schiuma. Sulla pista l’avversario impiega più tempo. Verifica il ripristino in uscita.",
     "moves": [
       {
@@ -3566,59 +3579,13 @@
     ],
     "num": "10",
     "play": "Crea una pista su cui tu corri più forte e il rivale fatica a fermarsi. Sfruttala per allungare Surf.",
-    "passive": "Una pista di 88 px dura 180 tick (3 s). Il rivale a terra frena al 45% e accelera al 75% del normale. Tu corri il 12% più forte. Lancio e stordimento restano invariati. I bonus non si sommano e finiscono uscendo dalla schiuma.",
-    "base_rage": "Le nuove piste durano 240 tick (4 s) anziché 180.",
+    "passive": "Sulla tua scia di bolle corri il 12% più veloce e il rivale fatica a frenare.",
+    "base_rage": "Le nuove scie durano 4 s.",
     "visual": "Pinne rosse e bolle iridescenti.",
     "future": "Nessuna speciale alternativa definita.",
     "question": "Lingua e Calcio palmato vengono dal primo modello. Preferisci muso e coda? Quanto deve durare la pista?",
     "alias": "Bubble Spirit",
     "poses": 116,
-    "parameters": [
-      [
-        "PV",
-        150
-      ],
-      [
-        "Peso",
-        87
-      ],
-      [
-        "Cammino",
-        104
-      ],
-      [
-        "Corsa",
-        174
-      ],
-      [
-        "Accel.",
-        660
-      ],
-      [
-        "Frenata",
-        760
-      ],
-      [
-        "Salto",
-        250
-      ],
-      [
-        "Gravità",
-        650
-      ],
-      [
-        "Caduta",
-        310
-      ],
-      [
-        "Aria",
-        "0,8"
-      ],
-      [
-        "Corpo",
-        "38×30"
-      ]
-    ],
     "tech": [
       {
         "id": "chain_2",
@@ -3682,7 +3649,8 @@
       }
     ],
     "route": "Lingua → Giro di pinna → Coda a ventaglio · 16 PV base. Con ↑A o ↓A al terzo comando chiudi con Bolla alta o Slittata.",
-    "charged": "Schiaffo · da 7 a 10,5 PV a piena carica."
+    "charged": "Schiaffo · da 7 a 10,5 PV a piena carica.",
+    "real": "Mizutsune"
   },
   {
     "id": "spike_tyrant",
@@ -3694,22 +3662,22 @@
       42
     ],
     "stats": {
-      "weight": 143,
+      "weight": 139,
       "move_speed": 84,
-      "run_speed": 143,
+      "run_speed": 146,
       "acceleration": 510,
       "deceleration": 640,
-      "jump_force": 220,
-      "gravity": 775,
+      "jump_force": 211,
+      "gravity": 766,
       "max_fall_speed": 345,
-      "air_control": 0.45,
+      "air_control": 0.39,
       "max_jumps": 2,
-      "hp": 150
+      "hp": 162
     },
     "design": "Le spine attenuano i danni finché restano sul corpo. Spenderle per attaccare ti lascia più vulnerabile.",
     "ability": "Ricrescita",
     "rule": "Parti con una spina su tre. Ne cresce una ogni 180 tick, sospendi il conto al massimo. Ogni spina riduce il danno ricevuto del 3%, prima del lancio. Le speciali che le spendono fissano il bonus prima di svuotare la riserva.",
-    "rage": "Il contatore di ricrescita avanza due volte per tick.",
+    "rage": "Le spine ricrescono al doppio della velocità.",
     "test": "Con tre spine ricevi 9,1 da un colpo da 10. Consuma tutte le spine e verifica che il danno torni 10.",
     "moves": [
       {
@@ -3927,59 +3895,13 @@
     ],
     "num": "11",
     "play": "Le spine attenuano i danni finché restano sul corpo. Spenderle per attaccare ti lascia più vulnerabile.",
-    "passive": "Parti con 1 spina su 3. Ne ricresce una ogni 180 tick (3 s), con pausa al massimo. Ciascuna riduce del 3% il danno ricevuto prima del lancio. Le speciali fissano il bonus prima di consumare la riserva. A 3 spine un colpo da 10 infligge 9,1.",
-    "base_rage": "Il contatore delle spine avanza al doppio della velocità. Una ricrescita completa richiede 90 tick.",
+    "passive": "Una spina ricresce ogni 3 s. Ogni spina riduce i danni del 3%, fino a tre spine.",
+    "base_rage": "Le spine ricrescono al doppio della velocità.",
     "visual": "Spine nere più grandi.",
     "future": "Nessuna speciale alternativa definita.",
     "question": "Quali colpi con becco o guscio vanno sostituiti da corna e spalle? Vuoi spendere tutte le spine con B↓?",
     "alias": "Spike Tyrant",
     "poses": 128,
-    "parameters": [
-      [
-        "PV",
-        150
-      ],
-      [
-        "Peso",
-        143
-      ],
-      [
-        "Cammino",
-        84
-      ],
-      [
-        "Corsa",
-        143
-      ],
-      [
-        "Accel.",
-        510
-      ],
-      [
-        "Frenata",
-        640
-      ],
-      [
-        "Salto",
-        220
-      ],
-      [
-        "Gravità",
-        775
-      ],
-      [
-        "Caduta",
-        345
-      ],
-      [
-        "Aria",
-        "0,45"
-      ],
-      [
-        "Corpo",
-        "54×42"
-      ]
-    ],
     "tech": [
       {
         "id": "chain_2",
@@ -4043,7 +3965,8 @@
       }
     ],
     "route": "Becco → Spallata spinosa → Ariete nero · 19 PV base. Con ↑A o ↓A al terzo comando chiudi con Cresta o Pestone.",
-    "charged": "Scudo · da 11 a 16,5 PV a piena carica."
+    "charged": "Scudo · da 11 a 16,5 PV a piena carica.",
+    "real": "Nergigante"
   },
   {
     "id": "plague_eclipse",
@@ -4055,22 +3978,22 @@
       37
     ],
     "stats": {
-      "weight": 105,
+      "weight": 107,
       "move_speed": 93,
-      "run_speed": 155,
+      "run_speed": 163,
       "acceleration": 580,
       "deceleration": 690,
-      "jump_force": 240,
-      "gravity": 655,
+      "jump_force": 239,
+      "gravity": 690,
       "max_fall_speed": 320,
-      "air_control": 0.79,
+      "air_control": 0.66,
       "max_jumps": 2,
-      "hp": 150
+      "hp": 146
     },
     "design": "Metti a segno normali per segnare il bersaglio. Trasforma le ali solo quando puoi mantenere la pressione.",
     "ability": "Eclisse",
     "rule": "Ogni normale a segno aggiunge un sigillo sul bersaglio, massimo tre. Scadono insieme dopo 240 tick senza nuovi sigilli. A tre sigilli B giù li consuma, trasforma le ali per 210 tick e aggiunge 2 danni alle normali. Vietato accumulare sigilli durante la trasformazione.",
-    "rage": "Un colpo normale aggiunge due sigilli anziché uno.",
+    "rage": "Ogni normale a segno applica due sigilli.",
     "test": "Tre contatti distinti accendono la terza icona. Interrompi B giù prima del tick attivo e verifica che non vengano consumati.",
     "moves": [
       {
@@ -4288,59 +4211,13 @@
     ],
     "num": "12",
     "play": "Metti a segno normali per segnare il bersaglio. Trasforma le ali solo quando puoi mantenere la pressione.",
-    "passive": "Ogni normale a segno aggiunge 1 sigillo sul nemico, massimo 3. Scadono insieme dopo 240 tick senza rinnovo. A 3, B↓ li consuma al primo tick attivo. Per 210 tick (3,5 s) le ali si trasformano e i normali ottengono +2 danni senza creare sigilli.",
-    "base_rage": "Ogni normale a segno assegna 2 sigilli invece di 1, sempre fino a 3.",
+    "passive": "I normali lasciano sigilli. Con tre sigilli usa ↓B per trasformarti e potenziare i normali.",
+    "base_rage": "Ogni normale a segno applica due sigilli.",
     "visual": "Antenne erette e aura viola.",
     "future": "Nessuna speciale alternativa definita.",
     "question": "Vuoi la puntura d’antenna già in forma base? Metamorfosi e Rage devono restare due stati distinti?",
     "alias": "Plague Eclipse",
     "poses": 122,
-    "parameters": [
-      [
-        "PV",
-        150
-      ],
-      [
-        "Peso",
-        105
-      ],
-      [
-        "Cammino",
-        93
-      ],
-      [
-        "Corsa",
-        155
-      ],
-      [
-        "Accel.",
-        580
-      ],
-      [
-        "Frenata",
-        690
-      ],
-      [
-        "Salto",
-        240
-      ],
-      [
-        "Gravità",
-        655
-      ],
-      [
-        "Caduta",
-        320
-      ],
-      [
-        "Aria",
-        "0,79"
-      ],
-      [
-        "Corpo",
-        "44×37"
-      ]
-    ],
     "tech": [
       {
         "id": "chain_2",
@@ -4404,7 +4281,8 @@
       }
     ],
     "route": "Antenna → Graffio d’ombra → Ala del crepuscolo · 16 PV base. Con ↑A o ↓A al terzo comando chiudi con Falce alta o Velo.",
-    "charged": "Ala lunare · da 8 a 12,0 PV a piena carica."
+    "charged": "Ala lunare · da 8 a 12,0 PV a piena carica.",
+    "real": "Gore Magala"
   },
   {
     "id": "gale_crown",
@@ -4416,22 +4294,22 @@
       29
     ],
     "stats": {
-      "weight": 100,
+      "weight": 98,
       "move_speed": 91,
-      "run_speed": 148,
+      "run_speed": 159,
       "acceleration": 560,
       "deceleration": 630,
-      "jump_force": 250,
-      "gravity": 610,
+      "jump_force": 252,
+      "gravity": 640,
       "max_fall_speed": 310,
-      "air_control": 0.88,
+      "air_control": 0.79,
       "max_jumps": 2,
-      "hp": 150
+      "hp": 144
     },
     "design": "Devia il fuoco a distanza. Col vento puoi tenere il rivale davanti o riportarlo verso di te se passa alle spalle.",
     "ability": "Vela di ritorno",
     "rule": "B giù crea un anello personale di raggio 32 px per 100 tick, centrato 22 px sopra i piedi e solidale al corpo. Al primo proiettile nemico in ingresso inverti vx e trasferisci la proprietà, poi spegni il campo. Un proiettile già riflesso si dissolve al secondo riflesso. Prese, esplosioni e corpo a corpo passano.",
-    "rage": "Il prossimo anello creato durante la Rabbia dura 145 tick.",
+    "rage": "Il prossimo anello attivato dura circa 2,4 s.",
     "test": "Rifletti la sfera di Ember Wing. Può colpire il lanciatore una volta. Con due anelli il secondo contatto distrugge la sfera senza danni.",
     "moves": [
       {
@@ -4649,59 +4527,13 @@
     ],
     "num": "13",
     "play": "Devia il fuoco a distanza. Col vento puoi tenere il rivale davanti o riportarlo verso di te se passa alle spalle.",
-    "passive": "B↓ genera un anello mobile di raggio 32 px, 22 px sopra i piedi, per 100 tick. Il primo proiettile nemico inverte la velocità orizzontale e cambia proprietario, poi il campo si spegne. Al secondo riflesso si dissolve. Prese, esplosioni e corpo a corpo passano.",
-    "base_rage": "Il prossimo anello creato durante la Rage dura 145 tick invece di 100.",
+    "passive": "↓B genera un anello che rimanda il primo proiettile. Le trappole lo attraversano.",
+    "base_rage": "Il prossimo anello attivato dura circa 2,4 s.",
     "visual": "Vortice di vento persistente.",
     "future": "Nessuna speciale alternativa definita.",
     "question": "Becco, vela e nastro sono del primo modello. Preferisci morso, ala e coda? Il vento deve deviare un solo tiro?",
     "alias": "Gale Crown",
     "poses": 124,
-    "parameters": [
-      [
-        "PV",
-        150
-      ],
-      [
-        "Peso",
-        100
-      ],
-      [
-        "Cammino",
-        91
-      ],
-      [
-        "Corsa",
-        148
-      ],
-      [
-        "Accel.",
-        560
-      ],
-      [
-        "Frenata",
-        630
-      ],
-      [
-        "Salto",
-        250
-      ],
-      [
-        "Gravità",
-        610
-      ],
-      [
-        "Caduta",
-        310
-      ],
-      [
-        "Aria",
-        "0,88"
-      ],
-      [
-        "Corpo",
-        "49×29"
-      ]
-    ],
     "tech": [
       {
         "id": "chain_2",
@@ -4765,7 +4597,8 @@
       }
     ],
     "route": "Becco di prua → Artiglio di vento → Raffica d’ala · 16 PV base. Con ↑A o ↓A al terzo comando chiudi con Spirale alta o Nastro basso.",
-    "charged": "Vela tesa · da 9 a 13,5 PV a piena carica."
+    "charged": "Vela tesa · da 9 a 13,5 PV a piena carica.",
+    "real": "Kushala Daora"
   },
   {
     "id": "solar_ram",
@@ -4777,22 +4610,22 @@
       37
     ],
     "stats": {
-      "weight": 124,
+      "weight": 125,
       "move_speed": 84,
-      "run_speed": 150,
+      "run_speed": 151,
       "acceleration": 575,
       "deceleration": 705,
-      "jump_force": 235,
-      "gravity": 730,
+      "jump_force": 229,
+      "gravity": 715,
       "max_fall_speed": 345,
-      "air_control": 0.56,
+      "air_control": 0.53,
       "max_jumps": 2,
-      "hp": 150
+      "hp": 156
     },
     "design": "Accumula calore e costringi il rivale a scegliere se interromperti o uscire dal raggio dell’esplosione.",
     "ability": "Fornace solare",
     "rule": "Parti a zero. B neutro e ciascun normale a segno accendono una finestra, massimo tre. Dopo 240 tick senza guadagni spegni una finestra e riavvia il timer. A tre, B giù consuma tutto al primo tick attivo. Se interrotto durante l’avvio conserva il calore residuo. Congela il decadimento solo durante la preparazione di B giù.",
-    "rage": "Accendi una finestra all’attivazione, fino a tre.",
+    "rage": "Accendi una fiamma, fino a un massimo di tre.",
     "test": "Prova B giù a due cariche. A tre, interrompi al tick 29 e verifica che le tre finestre restino accese. Al tick 30 la detonazione consuma tutto.",
     "moves": [
       {
@@ -5010,59 +4843,13 @@
     ],
     "num": "14",
     "play": "Accumula calore e costringi il rivale a scegliere se interromperti o uscire dal raggio dell’esplosione.",
-    "passive": "Parti con 0 cariche su 3. B e ogni normale a segno ne danno 1. Dopo 240 tick senza guadagni ne perdi 1 e il conto riparte. Il decadimento si ferma durante l’avvio di B↓. Il primo tick attivo consuma tutto. Un’interruzione precedente conserva il calore.",
-    "base_rage": "Guadagni subito 1 carica di calore, fino a un massimo di 3.",
+    "passive": "Accendi tre fiamme con B o i normali a segno. ↓B le consuma tutte per esplodere.",
+    "base_rage": "Accendi una fiamma, fino a un massimo di tre.",
     "visual": "Criniera avvolta dalle fiamme.",
     "future": "Proposta Supernova. Da distinguere dalla detonazione B↓ già presente.",
     "question": "Lo Zoccolo può diventare una zampata? Supernova sostituisce Mezzogiorno o ne è la variante in Rage?",
     "alias": "Solar Ram",
     "poses": 130,
-    "parameters": [
-      [
-        "PV",
-        150
-      ],
-      [
-        "Peso",
-        124
-      ],
-      [
-        "Cammino",
-        84
-      ],
-      [
-        "Corsa",
-        150
-      ],
-      [
-        "Accel.",
-        575
-      ],
-      [
-        "Frenata",
-        705
-      ],
-      [
-        "Salto",
-        235
-      ],
-      [
-        "Gravità",
-        730
-      ],
-      [
-        "Caduta",
-        345
-      ],
-      [
-        "Aria",
-        "0,56"
-      ],
-      [
-        "Corpo",
-        "50×37"
-      ]
-    ],
     "tech": [
       {
         "id": "chain_2",
@@ -5126,6 +4913,7 @@
       }
     ],
     "route": "Incisivo → Zampata reale → Urto della criniera · 19 PV base. Con ↑A o ↓A al terzo comando chiudi con Meridiana o Zoccolo di cenere.",
-    "charged": "Corno solare · da 10 a 15,0 PV a piena carica."
+    "charged": "Corno solare · da 10 a 15,0 PV a piena carica.",
+    "real": "Teostra"
   }
 ]

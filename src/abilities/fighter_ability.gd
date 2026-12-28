@@ -64,6 +64,36 @@ func on_opponent_ko() -> void:
 	pass
 
 
+## Dopo che entrambi si sono mossi, prima dei contatti.
+func settle(_rival: Fighter) -> void:
+	pass
+
+
+## Un colpo ha appena raggiunto questa creatura.
+func on_hurt() -> void:
+	pass
+
+
+## Lo speciale tenuto premuto riparte da solo, senza una nuova pressione.
+func repeats_special() -> bool:
+	return false
+
+
+## La mossa parte anche in ricarica o dove non sarebbe permessa.
+func forces(_attack: AttackData) -> bool:
+	return false
+
+
+## Se il seguito puo' partire adesso.
+func follow_up_ready(next: AttackData) -> bool:
+	return fighter.is_on_floor() and fighter._can_use(next)
+
+
+## Pixel di avanzamento tra uno speciale e il suo seguito.
+func follow_up_step() -> float:
+	return 16.0
+
+
 ## Modalita' Rabbia appena attivata.
 func on_rage() -> void:
 	pass
@@ -85,6 +115,21 @@ func intercept(_projectile: Projectile) -> bool:
 ## Icone del pannello: x piene su y.
 func icons() -> Vector2i:
 	return Vector2i(fighter.charges, fighter.stats.max_charges)
+
+
+## Quota della prossima icona in preparazione, da 0 a 1.
+func icon_progress() -> float:
+	return 0.0
+
+
+## Stato breve accanto alla vita, vuoto se non c'e' nulla da dire.
+func status() -> String:
+	return ""
+
+
+## Riga di stato in basso; vuota = nome della mossa in corso.
+func summary() -> String:
+	return ""
 
 
 ## Durata residua da mostrare come barra, da 0 a 1.

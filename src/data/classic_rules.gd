@@ -3,11 +3,14 @@ extends Resource
 ## Parametri condivisi della modalita' Classic. Generati da concept/classic/data/rules.json
 ## con tools/import_roster.gd.
 
-@export var round_hp := 150.0
 @export var wins := 2
 @export var starting_gap := 108.0
 ## Fermo immagine di tutta la simulazione dopo un colpo dannoso.
 @export var hitstop := 3
+## Punti vita a cui scatta la Frenesia.
+@export var frenzy_hp := 70.0
+## Unica parte vulnerabile di chi e' sottoterra, rispetto ai piedi.
+@export var buried_box := Rect2(-19, -9, 38, 9)
 
 @export_group("Catena", "chain_")
 @export var chain_window := 8
@@ -39,6 +42,16 @@ extends Resource
 ## Durata del primo piano a simulazione ferma e tick del ruggito.
 @export var cut_ticks := 54
 @export var roar_tick := 13
+
+
+@export_group("Elettricita'", "electric_")
+@export var electric_charges := 3
+@export var electric_ticks := 720
+@export var electric_speed := 1.1
+## Ritardo della scarica lasciata dalle zampate.
+@export var electric_echo := 21
+## Durata della scia a cui si puo' tornare.
+@export var electric_mark := 90
 
 
 ## Quota di carica da 0 a 1 dopo "ticks" di pressione.

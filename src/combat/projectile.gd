@@ -43,6 +43,32 @@ func tick() -> void:
 	queue_redraw()
 
 
+## Vero se tocca questa parte del corpo. I lanci a colpo unico (pietre, fuoco) sono cerchi.
+func touches(box: Rect2) -> bool:
+	if attack.projectile.single_hit:
+		return position.distance_to(position.clamp(box.position, box.end)) <= attack.projectile.size.x * 0.5
+	return rect().intersects(box)
+
+
+## Verso della spinta su chi viene colpito.
+func side_for(_target: Fighter) -> int:
+	return facing
+
+
+func can_be_reflected() -> bool:
+	return true
+
+
+## Si spegne toccando suolo o muri prima di colpire.
+func stops_at_arena() -> bool:
+	return volley > 0
+
+
+## Ha finito il suo tempo, ma puo' ancora colpire in questo tick.
+func is_spent() -> bool:
+	return false
+
+
 func rect() -> Rect2:
 	return Rect2(position - attack.projectile.size * 0.5, attack.projectile.size)
 
