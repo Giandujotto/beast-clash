@@ -1,0 +1,18 @@
+[
+  {
+    "id": "moga",
+    "name": "Moga Village"
+  },
+  {
+    "id": "forest",
+    "name": "Flooded Forest"
+  },
+  {
+    "id": "crystal",
+    "name": "Valle dei cristalli"
+  },
+  {
+    "id": "plains",
+    "name": "Windward Plains"
+  }
+]

@@ -1,0 +1,65 @@
+[gd_resource type="Resource" script_class="CreatureData" format=3]
+
+[ext_resource type="Script" path="res://src/abilities/temper_ability.gd" id="1_u61oc"]
+[ext_resource type="SpriteFrames" path="res://bc_idle/standard/inferno_blade.tres" id="2_5hewv"]
+[ext_resource type="Resource" path="res://resources/attacks/inferno_blade/air_down.tres" id="2_14l2n"]
+[ext_resource type="Resource" path="res://resources/attacks/inferno_blade/normal_backward.tres" id="2_cgv0c"]
+[ext_resource type="Resource" path="res://resources/attacks/inferno_blade/chain_2.tres" id="3_3yrxe"]
+[ext_resource type="Resource" path="res://resources/attacks/inferno_blade/normal_down.tres" id="3_5hewv"]
+[ext_resource type="Resource" path="res://resources/attacks/inferno_blade/chain_3.tres" id="4_ospf8"]
+[ext_resource type="Resource" path="res://resources/attacks/inferno_blade/normal_forward.tres" id="4_sxv2c"]
+[ext_resource type="Resource" path="res://resources/attacks/inferno_blade/normal_neutral.tres" id="5_r8t6j"]
+[ext_resource type="Resource" path="res://resources/attacks/inferno_blade/normal_up.tres" id="6_14l2n"]
+[ext_resource type="Texture2D" path="res://assets/creatures/inferno_blade/portrait.png" id="7_3yrxe"]
+[ext_resource type="Script" path="res://src/data/creature_data.gd" id="8_ospf8"]
+[ext_resource type="Resource" path="res://resources/attacks/inferno_blade/special_backward.tres" id="9_06aef"]
+[ext_resource type="Resource" path="res://resources/attacks/inferno_blade/special_down.tres" id="10_lkan5"]
+[ext_resource type="Resource" path="res://resources/attacks/inferno_blade/special_forward.tres" id="11_d55yx"]
+[ext_resource type="Resource" path="res://resources/attacks/inferno_blade/special_neutral.tres" id="12_54u8q"]
+[ext_resource type="Resource" path="res://resources/attacks/inferno_blade/special_up.tres" id="13_sqke8"]
+[ext_resource type="SpriteFrames" path="res://assets/creatures/inferno_blade/sprite_frames.tres" id="14_cgv0c"]
+[ext_resource type="Script" path="res://src/data/creature_stats.gd" id="14_ku4mo"]
+
+[sub_resource type="Resource" id="Resource_q8iy0"]
+script = ExtResource("14_ku4mo")
+run_speed = 138.0
+acceleration = 495.0
+deceleration = 640.0
+jump_force = 222.0
+air_jump_force = 222.0
+gravity = 745.0
+air_control = 0.43
+air_speed = 115.0
+max_charges = 2
+restore_air_on_hit = false
+weight = 128.0
+hurtbox_size = Vector2(47, 38)
+
+[resource]
+script = ExtResource("8_ospf8")
+id = &"inferno_blade"
+display_name = "INFERNO BLADE"
+tagline = "Mantide di ossidiana"
+sort_order = 15
+theme_color = Color(1, 0.5176471, 0.30980393, 1)
+stats = SubResource("Resource_q8iy0")
+sprite_frames = ExtResource("14_cgv0c")
+sprite_origin = Vector2(96, 105)
+portrait = ExtResource("7_3yrxe")
+ability = ExtResource("1_u61oc")
+placeholder_art = true
+static_pose = true
+idle_set = ExtResource("2_5hewv")
+normal_neutral = ExtResource("5_r8t6j")
+normal_up = ExtResource("6_14l2n")
+normal_down = ExtResource("3_5hewv")
+normal_forward = ExtResource("4_sxv2c")
+normal_back = ExtResource("2_cgv0c")
+chain_2 = ExtResource("3_3yrxe")
+chain_3 = ExtResource("4_ospf8")
+air_down = ExtResource("2_14l2n")
+special_neutral = ExtResource("12_54u8q")
+special_up = ExtResource("13_sqke8")
+special_down = ExtResource("10_lkan5")
+special_forward = ExtResource("11_d55yx")
+special_back = ExtResource("9_06aef")

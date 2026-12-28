@@ -1,0 +1,217 @@
+[gd_resource type="Resource" script_class="CreatureData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_r1qml"]
+[ext_resource type="Script" path="res://src/data/creature_data.gd" id="2_su68e"]
+[ext_resource type="Script" path="res://src/data/projectile_data.gd" id="3_8aohr"]
+[ext_resource type="SpriteFrames" path="res://tests/avversari/pyrax/sprite_frames.tres" id="4_ttc0d"]
+[ext_resource type="Script" path="res://src/data/creature_stats.gd" id="5_2w5uk"]
+
+[sub_resource type="Resource" id="Resource_2w3uj"]
+script = ExtResource("1_r1qml")
+display_name = "Sferzata di coda"
+animation = &"normal_back"
+startup = 8
+recovery = 15
+damage = 10.0
+base_knockback = 125.0
+knockback_scaling = 1.1
+launch_angle = 140.0
+hitbox_size = Vector2(34, 20)
+hitbox_offset = Vector2(-34, -12)
+effect_color = Color(1, 0.5411765, 0.2901961, 1)
+
+[sub_resource type="Resource" id="Resource_6gq2v"]
+script = ExtResource("1_r1qml")
+display_name = "Artigli rasoterra"
+animation = &"normal_down"
+base_knockback = 95.0
+knockback_scaling = 0.7
+launch_angle = 65.0
+hitbox_size = Vector2(36, 14)
+hitbox_offset = Vector2(22, -8)
+effect_color = Color(1, 0.7019608, 0.2784314, 1)
+
+[sub_resource type="Resource" id="Resource_5gra5"]
+script = ExtResource("1_r1qml")
+display_name = "Zannata in affondo"
+animation = &"normal_forward"
+startup = 9
+recovery = 17
+damage = 11.0
+base_knockback = 130.0
+knockback_scaling = 1.1
+launch_angle = 38.0
+hitbox_size = Vector2(30, 26)
+hitbox_offset = Vector2(38, -28)
+impulse = Vector2(130, 0)
+impulse_frame = 6
+effect = 2
+effect_color = Color(1, 0.8156863, 0.5019608, 1)
+
+[sub_resource type="Resource" id="Resource_bkotb"]
+script = ExtResource("1_r1qml")
+display_name = "Morso"
+animation = &"normal_neutral"
+startup = 5
+active = 3
+recovery = 10
+damage = 5.0
+base_knockback = 90.0
+knockback_scaling = 0.7
+launch_angle = 40.0
+hitbox_offset = Vector2(34, -22)
+effect = 2
+effect_color = Color(1, 0.8784314, 0.6901961, 1)
+
+[sub_resource type="Resource" id="Resource_qdioq"]
+script = ExtResource("1_r1qml")
+display_name = "Colpo d'ala ascendente"
+animation = &"normal_up"
+active = 5
+recovery = 13
+damage = 7.0
+base_knockback = 120.0
+knockback_scaling = 0.95
+launch_angle = 85.0
+hitbox_size = Vector2(38, 24)
+hitbox_offset = Vector2(2, -54)
+effect_color = Color(1, 0.7019608, 0.2784314, 1)
+
+[sub_resource type="Resource" id="Resource_u8jlq"]
+script = ExtResource("1_r1qml")
+display_name = "Raffica d'ali"
+animation = &"special_back"
+cooldown = 25
+startup = 10
+active = 6
+recovery = 18
+base_knockback = 190.0
+knockback_scaling = 0.8
+launch_angle = 160.0
+hitbox_size = Vector2(46, 34)
+hitbox_offset = Vector2(-34, -26)
+impulse = Vector2(120, -60)
+impulse_frame = 10
+effect = 7
+effect_color = Color(1, 0.9019608, 0.7529412, 1)
+
+[sub_resource type="Resource" id="Resource_vxi1r"]
+script = ExtResource("1_r1qml")
+display_name = "Picchiata di brace"
+animation = &"special_down"
+cooldown = 20
+startup = 12
+active = 16
+recovery = 18
+landing_lag = 16
+damage = 11.0
+base_knockback = 130.0
+knockback_scaling = 0.95
+launch_angle = 55.0
+hitbox_size = Vector2(34, 28)
+hitbox_offset = Vector2(8, -12)
+impulse = Vector2(90, 380)
+impulse_frame = 12
+hold_impulse = true
+effect = 3
+effect_color = Color(1, 0.33333334, 0.13333334, 1)
+
+[sub_resource type="Resource" id="Resource_of70u"]
+script = ExtResource("1_r1qml")
+display_name = "Soffio infuocato"
+animation = &"special_forward"
+cooldown = 40
+startup = 13
+active = 24
+recovery = 20
+damage = 2.5
+base_knockback = 55.0
+knockback_scaling = 0.25
+launch_angle = 30.0
+multi_hit_interval = 6
+hitbox_size = Vector2(46, 24)
+hitbox_offset = Vector2(54, -26)
+gravity_scale = 0.5
+effect = 3
+effect_color = Color(1, 0.5411765, 0.13333334, 1)
+
+[sub_resource type="Resource" id="Resource_j13xm"]
+script = ExtResource("3_8aohr")
+speed = Vector2(190, 0)
+lifetime = 75
+size = Vector2(14, 12)
+spawn_offset = Vector2(38, -30)
+
+[sub_resource type="Resource" id="Resource_t2xpc"]
+script = ExtResource("1_r1qml")
+display_name = "Palla di fuoco"
+animation = &"special_neutral"
+cooldown = 30
+startup = 14
+active = 2
+recovery = 22
+damage = 8.0
+knockback_scaling = 0.7
+launch_angle = 35.0
+hitbox_size = Vector2(12, 10)
+hitbox_offset = Vector2(30, -32)
+effect = 3
+effect_color = Color(1, 0.47843137, 0.13333334, 1)
+projectile = SubResource("Resource_j13xm")
+
+[sub_resource type="Resource" id="Resource_xnqwb"]
+script = ExtResource("1_r1qml")
+display_name = "Ascesa ardente"
+animation = &"special_up"
+air_uses = 1
+startup = 7
+active = 14
+recovery = 18
+landing_lag = 14
+damage = 8.0
+base_knockback = 130.0
+knockback_scaling = 0.8
+launch_angle = 80.0
+hitbox_size = Vector2(36, 42)
+hitbox_offset = Vector2(4, -30)
+impulse = Vector2(70, -390)
+impulse_frame = 7
+effect = 3
+effect_color = Color(1, 0.47843137, 0.13333334, 1)
+
+[sub_resource type="Resource" id="Resource_nbv83"]
+script = ExtResource("5_2w5uk")
+walk_speed = 78.0
+run_speed = 140.0
+acceleration = 850.0
+deceleration = 950.0
+jump_force = 325.0
+air_jump_force = 290.0
+gravity = 850.0
+max_fall_speed = 310.0
+air_speed = 125.0
+flight_frames = 45
+flight_speed = 85.0
+weight = 105.0
+hurtbox_size = Vector2(32, 38)
+
+[resource]
+script = ExtResource("2_su68e")
+id = &"pyrax"
+display_name = "PYRAX"
+tagline = "Drago delle braci"
+theme_color = Color(1, 0.47843137, 0.23529412, 1)
+stats = SubResource("Resource_nbv83")
+sprite_frames = ExtResource("4_ttc0d")
+sprite_origin = Vector2(84, 100)
+portrait_region = Rect2(80, 58, 36, 36)
+normal_neutral = SubResource("Resource_bkotb")
+normal_up = SubResource("Resource_qdioq")
+normal_down = SubResource("Resource_6gq2v")
+normal_forward = SubResource("Resource_5gra5")
+normal_back = SubResource("Resource_2w3uj")
+special_neutral = SubResource("Resource_t2xpc")
+special_up = SubResource("Resource_xnqwb")
+special_down = SubResource("Resource_vxi1r")
+special_forward = SubResource("Resource_of70u")
+special_back = SubResource("Resource_u8jlq")

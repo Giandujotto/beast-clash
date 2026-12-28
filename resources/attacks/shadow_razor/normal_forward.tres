@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_hyioy"]
+
+[resource]
+script = ExtResource("1_hyioy")
+display_name = "Falce"
+animation = &"normal_forward"
+slot = &"normal_forward"
+cooldown_from_active = true
+landing_continues = true
+damage = 7.0
+launch_multiplier = 1.0
+launch_angle = 33.0
+hitbox_size = Vector2(32, 20)
+hitbox_offset = Vector2(29, -13.5)
+impulse = Vector2(270, 0)
+impulse_frame = 6
+hold_impulse = true
+hold_keeps_fall = true
+stop_after_hold = true
+effect = 5
+effect_color = Color(0.7411765, 0.5647059, 1, 1)

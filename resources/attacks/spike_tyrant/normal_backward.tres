@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_lmuqk"]
+
+[resource]
+script = ExtResource("1_lmuqk")
+display_name = "Coda ferrata"
+animation = &"normal_backward"
+slot = &"normal_backward"
+cooldown_from_active = true
+startup = 9
+active = 5
+recovery = 17
+landing_continues = true
+damage = 10.0
+launch_multiplier = 1.25
+launch_angle = 145.0
+hitbox_size = Vector2(30, 18)
+hitbox_offset = Vector2(-35, -21)
+effect_color = Color(0.62352943, 0.68235296, 0.7647059, 1)

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_36pdv"]
+
+[resource]
+script = ExtResource("1_36pdv")
+display_name = "Risacca"
+animation = &"normal_down"
+slot = &"normal_down"
+usable_in_air = false
+cooldown_from_active = true
+startup = 8
+recovery = 13
+landing_continues = true
+launch_multiplier = 0.95
+launch_angle = 18.0
+hitbox_size = Vector2(36, 12)
+hitbox_offset = Vector2(27.5, -6)
+impulse = Vector2(210, 0)
+impulse_frame = 8
+hold_impulse = true
+hold_keeps_fall = true
+stop_after_hold = true
+effect_color = Color(0.2, 0.60784316, 0.79607844, 1)

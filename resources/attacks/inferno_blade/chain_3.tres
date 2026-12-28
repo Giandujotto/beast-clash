@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_2nq4s"]
+
+[resource]
+script = ExtResource("1_2nq4s")
+display_name = "Fendente di punta"
+animation = &"normal_forward"
+slot = &"chain_3"
+usable_in_air = false
+cooldown_from_active = true
+recovery = 17
+landing_keeps_recovery = true
+damage = 8.0
+launch_multiplier = 1.35
+launch_angle = 22.0
+hitbox_size = Vector2(52, 42)
+hitbox_offset = Vector2(26, -21)
+effect = 5
+effect_color = Color(1, 0.5176471, 0.30980393, 1)

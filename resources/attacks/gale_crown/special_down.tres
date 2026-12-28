@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_fik4l"]
+
+[resource]
+script = ExtResource("1_fik4l")
+display_name = "Vela di ritorno"
+animation = &"special_down"
+slot = &"special_down"
+cooldown = 210
+cooldown_from_active = true
+startup = 10
+active = 1
+recovery = 16
+landing_continues = true
+damage = 0.0
+launch_angle = 0.0
+hitbox_size = Vector2(0, 0)
+hitbox_offset = Vector2(0, 0)
+effect = 0
+effect_color = Color(0.58431375, 0.85882354, 0.8627451, 1)

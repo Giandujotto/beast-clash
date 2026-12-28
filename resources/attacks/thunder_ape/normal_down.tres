@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_2virc"]
+
+[resource]
+script = ExtResource("1_2virc")
+display_name = "Tamburo"
+animation = &"normal_down"
+slot = &"normal_down"
+usable_in_air = false
+cooldown_from_active = true
+startup = 9
+recovery = 15
+landing_continues = true
+damage = 8.0
+launch_multiplier = 1.05
+launch_angle = 55.0
+hitbox_size = Vector2(36, 12)
+hitbox_offset = Vector2(21, -6)
+effect_color = Color(0.95686275, 0.81960785, 0.32156864, 1)

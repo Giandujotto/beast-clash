@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_uf60d"]
+
+[resource]
+script = ExtResource("1_uf60d")
+display_name = "Taglio incrociato"
+animation = &"normal_neutral"
+slot = &"chain_2"
+usable_in_air = false
+cooldown_from_active = true
+startup = 4
+active = 3
+recovery = 10
+landing_keeps_recovery = true
+damage = 4.0
+launch_multiplier = 0.2
+launch_angle = 0.0
+hitbox_size = Vector2(48, 31)
+hitbox_offset = Vector2(24, -15.5)
+effect_color = Color(0.7411765, 0.5647059, 1, 1)

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_ik6tc"]
+
+[resource]
+script = ExtResource("1_ik6tc")
+display_name = "Salto acrobatico"
+animation = &"special_up"
+slot = &"special_up"
+air_uses = 1
+cooldown_from_active = true
+active = 6
+recovery = 20
+landing_continues = true
+damage = 8.0
+launch_multiplier = 1.0
+launch_angle = 80.0
+hitbox_size = Vector2(30, 24)
+hitbox_offset = Vector2(6, -31)
+impulse = Vector2(0, -274)
+impulse_frame = 6
+effect_color = Color(0.7411765, 0.5647059, 1, 1)

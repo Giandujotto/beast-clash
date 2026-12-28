@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_c6uvn"]
+
+[resource]
+script = ExtResource("1_c6uvn")
+display_name = "Presa a molla"
+animation = &"special_forward"
+slot = &"special_forward"
+usable_in_air = false
+cooldown = 100
+cooldown_from_active = true
+startup = 11
+recovery = 24
+landing_continues = true
+damage = 14.0
+launch_multiplier = 1.48
+launch_angle = 40.0
+grab = true
+hitbox_size = Vector2(34, 34)
+hitbox_offset = Vector2(17, -19)
+impulse = Vector2(360, 0)
+impulse_frame = 11
+hold_impulse = true
+stop_after_hold = true
+effect = 4
+effect_color = Color(0.95686275, 0.81960785, 0.32156864, 1)

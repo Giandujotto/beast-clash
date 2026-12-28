@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_o3q2j"]
+[ext_resource type="AudioStream" path="res://bc_beta/impact.wav" id="1_o06mu"]
+
+[resource]
+script = ExtResource("1_o3q2j")
+display_name = "Caduta cornuta"
+animation = &"air_down"
+slot = &"air_down"
+usable_on_ground = false
+cooldown_from_active = true
+startup = 8
+active = 6
+recovery = 17
+landing_keeps_recovery = true
+damage = 10.0
+launch_multiplier = 1.1
+launch_angle = -60.0
+hitbox_size = Vector2(45, 49)
+hitbox_offset = Vector2(22.5, 9.5)
+phase_sprites = Vector2i(2, 2)
+effect = 0
+effect_color = Color(0.8039216, 0.64705884, 0.4117647, 1)
+hit_sound = ExtResource("1_o06mu")

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_3ccti"]
+
+[resource]
+script = ExtResource("1_3ccti")
+display_name = "Frana"
+animation = &"special_forward"
+slot = &"special_forward"
+usable_in_air = false
+cooldown = 110
+cooldown_from_active = true
+startup = 13
+active = 9
+recovery = 24
+landing_continues = true
+damage = 13.0
+launch_multiplier = 1.46
+launch_angle = 34.0
+hitbox_size = Vector2(32, 20)
+hitbox_offset = Vector2(37, -21)
+impulse = Vector2(386.66666, 0)
+impulse_frame = 13
+hold_impulse = true
+stop_after_hold = true
+effect = 6
+effect_color = Color(0.62352943, 0.68235296, 0.7647059, 1)

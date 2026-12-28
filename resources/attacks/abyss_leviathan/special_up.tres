@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_tnh7k"]
+
+[resource]
+script = ExtResource("1_tnh7k")
+display_name = "Geyser"
+animation = &"special_up"
+slot = &"special_up"
+air_uses = 1
+cooldown_from_active = true
+startup = 9
+active = 6
+recovery = 23
+landing_continues = true
+damage = 9.0
+launch_multiplier = 1.2
+launch_angle = 84.0
+hitbox_size = Vector2(30, 24)
+hitbox_offset = Vector2(6, -30)
+impulse = Vector2(0, -250)
+impulse_frame = 9
+effect = 4
+effect_color = Color(0.2, 0.60784316, 0.79607844, 1)

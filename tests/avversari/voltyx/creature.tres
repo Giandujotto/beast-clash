@@ -1,0 +1,222 @@
+[gd_resource type="Resource" script_class="CreatureData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_ykh1r"]
+[ext_resource type="Script" path="res://src/data/creature_data.gd" id="2_gxlae"]
+[ext_resource type="Script" path="res://src/data/projectile_data.gd" id="3_ff5uq"]
+[ext_resource type="SpriteFrames" path="res://tests/avversari/voltyx/sprite_frames.tres" id="4_yq380"]
+[ext_resource type="Script" path="res://src/data/creature_stats.gd" id="5_qb0ee"]
+
+[sub_resource type="Resource" id="Resource_oek0t"]
+script = ExtResource("1_ykh1r")
+display_name = "Calcio a molla"
+animation = &"normal_back"
+startup = 5
+recovery = 13
+damage = 8.0
+base_knockback = 115.0
+knockback_scaling = 1.1
+launch_angle = 142.0
+hitbox_size = Vector2(26, 18)
+hitbox_offset = Vector2(-26, -18)
+effect_color = Color(0.62352943, 0.84705883, 1, 1)
+
+[sub_resource type="Resource" id="Resource_aikkj"]
+script = ExtResource("1_ykh1r")
+display_name = "Scivolata"
+animation = &"normal_down"
+startup = 5
+active = 6
+recovery = 11
+damage = 5.0
+base_knockback = 85.0
+knockback_scaling = 0.65
+launch_angle = 70.0
+hitbox_size = Vector2(28, 12)
+hitbox_offset = Vector2(20, -7)
+impulse = Vector2(170, 0)
+impulse_frame = 3
+effect_color = Color(0.62352943, 0.84705883, 1, 1)
+
+[sub_resource type="Resource" id="Resource_e1kn3"]
+script = ExtResource("1_ykh1r")
+display_name = "Balzo elettrico"
+animation = &"normal_forward"
+active = 5
+recovery = 13
+damage = 8.5
+base_knockback = 125.0
+knockback_scaling = 1.35
+launch_angle = 40.0
+hitbox_size = Vector2(26, 20)
+hitbox_offset = Vector2(28, -22)
+impulse = Vector2(180, 0)
+impulse_frame = 4
+effect = 4
+effect_color = Color(1, 0.9137255, 0.36078432, 1)
+
+[sub_resource type="Resource" id="Resource_oe88n"]
+script = ExtResource("1_ykh1r")
+display_name = "Graffio statico"
+animation = &"normal_neutral"
+startup = 3
+active = 3
+recovery = 8
+damage = 3.5
+base_knockback = 75.0
+knockback_scaling = 0.55
+hitbox_size = Vector2(20, 16)
+hitbox_offset = Vector2(24, -24)
+effect_color = Color(0.62352943, 0.84705883, 1, 1)
+
+[sub_resource type="Resource" id="Resource_2u6gt"]
+script = ExtResource("1_ykh1r")
+display_name = "Scintilla auricolare"
+animation = &"normal_up"
+startup = 4
+active = 5
+recovery = 11
+damage = 5.5
+base_knockback = 110.0
+knockback_scaling = 0.85
+launch_angle = 88.0
+hitbox_size = Vector2(26, 24)
+hitbox_offset = Vector2(8, -46)
+effect = 4
+effect_color = Color(1, 0.9137255, 0.36078432, 1)
+
+[sub_resource type="Resource" id="Resource_xv1pv"]
+script = ExtResource("1_ykh1r")
+display_name = "Campo repulsivo"
+animation = &"special_back"
+cooldown = 30
+startup = 8
+active = 8
+recovery = 18
+base_knockback = 180.0
+knockback_scaling = 0.75
+launch_angle = 150.0
+hitbox_size = Vector2(34, 40)
+hitbox_offset = Vector2(-24, -22)
+gravity_scale = 0.4
+effect = 4
+effect_color = Color(0.56078434, 0.72156864, 1, 1)
+
+[sub_resource type="Resource" id="Resource_f71wo"]
+script = ExtResource("1_ykh1r")
+display_name = "Scarica a terra"
+animation = &"special_down"
+cooldown = 30
+startup = 11
+active = 8
+recovery = 18
+damage = 9.0
+base_knockback = 130.0
+knockback_scaling = 0.95
+launch_angle = 75.0
+hitbox_size = Vector2(66, 22)
+hitbox_offset = Vector2(0, -10)
+effect = 4
+effect_color = Color(1, 0.9137255, 0.36078432, 1)
+
+[sub_resource type="Resource" id="Resource_mqq7v"]
+script = ExtResource("1_ykh1r")
+display_name = "Scatto fulmineo"
+animation = &"special_forward"
+air_uses = 1
+cooldown = 25
+startup = 8
+active = 9
+recovery = 18
+landing_lag = 12
+damage = 7.0
+base_knockback = 110.0
+knockback_scaling = 0.8
+launch_angle = 50.0
+hitbox_size = Vector2(30, 22)
+hitbox_offset = Vector2(12, -20)
+impulse = Vector2(400, 0)
+impulse_frame = 8
+hold_impulse = true
+effect = 4
+effect_color = Color(0.62352943, 0.84705883, 1, 1)
+
+[sub_resource type="Resource" id="Resource_gn0fi"]
+script = ExtResource("3_ff5uq")
+speed = Vector2(310, 0)
+lifetime = 45
+size = Vector2(18, 8)
+spawn_offset = Vector2(28, -24)
+
+[sub_resource type="Resource" id="Resource_ue7ss"]
+script = ExtResource("1_ykh1r")
+display_name = "Dardo di plasma"
+animation = &"special_neutral"
+cooldown = 20
+startup = 9
+active = 2
+recovery = 16
+damage = 5.0
+base_knockback = 80.0
+knockback_scaling = 0.5
+launch_angle = 35.0
+hitbox_size = Vector2(12, 8)
+hitbox_offset = Vector2(26, -24)
+effect = 4
+effect_color = Color(1, 0.9137255, 0.36078432, 1)
+projectile = SubResource("Resource_gn0fi")
+
+[sub_resource type="Resource" id="Resource_i0gtc"]
+script = ExtResource("1_ykh1r")
+display_name = "Fulmine ascendente"
+animation = &"special_up"
+air_uses = 1
+active = 10
+recovery = 20
+landing_lag = 14
+damage = 7.0
+base_knockback = 120.0
+knockback_scaling = 0.85
+launch_angle = 85.0
+hitbox_size = Vector2(24, 50)
+hitbox_offset = Vector2(0, -34)
+impulse = Vector2(60, -460)
+impulse_frame = 6
+effect = 4
+effect_color = Color(1, 0.9490196, 0.47843137, 1)
+
+[sub_resource type="Resource" id="Resource_g0gnw"]
+script = ExtResource("5_qb0ee")
+walk_speed = 100.0
+run_speed = 190.0
+acceleration = 1300.0
+deceleration = 1300.0
+jump_force = 350.0
+air_jump_force = 325.0
+max_jumps = 3
+gravity = 950.0
+max_fall_speed = 350.0
+air_control = 0.85
+air_speed = 155.0
+weight = 80.0
+hurtbox_size = Vector2(30, 32)
+
+[resource]
+script = ExtResource("2_gxlae")
+id = &"voltyx"
+display_name = "VOLTYX"
+tagline = "Lince della tempesta"
+sort_order = 1
+theme_color = Color(1, 0.9137255, 0.36078432, 1)
+stats = SubResource("Resource_g0gnw")
+sprite_frames = ExtResource("4_yq380")
+portrait_region = Rect2(54, 28, 36, 36)
+normal_neutral = SubResource("Resource_oe88n")
+normal_up = SubResource("Resource_2u6gt")
+normal_down = SubResource("Resource_aikkj")
+normal_forward = SubResource("Resource_e1kn3")
+normal_back = SubResource("Resource_oek0t")
+special_neutral = SubResource("Resource_ue7ss")
+special_up = SubResource("Resource_i0gtc")
+special_down = SubResource("Resource_f71wo")
+special_forward = SubResource("Resource_mqq7v")
+special_back = SubResource("Resource_xv1pv")

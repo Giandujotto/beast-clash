@@ -1,0 +1,14 @@
+Mossa;ID;Prima (tick);Prova (tick);Secondi prima;Secondi prova
+Morso lampo;normal_neutral;5/3/11;6/4/14;0.317;0.400
+Spallata;normal_forward;8/5/16;10/6/20;0.483;0.600
+Morso ascendente;normal_up;8/4/15;10/5/19;0.450;0.567
+Artiglio radente;normal_down;7/5/14;9/6/18;0.433;0.550
+Codata di ritorno;normal_backward;7/4/15;9/5/19;0.433;0.550
+Urlo devastante;special_neutral;13/5/22;16/7/27;0.667;0.833
+Carica furiosa;special_forward;10/14/22;13/17/28;0.767;0.967
+Balzo predatorio;special_up;9/7/24;11/9/30;0.667;0.833
+Rotazione selvaggia;special_down;11/8/20;14/10/25;0.650;0.817
+Lancio di pietre;special_backward;16/1/25;20/1/32;0.700;0.883
+Secondo morso;chain_2;4/3/10;5/4/12;0.283;0.350
+Zampata in corsa;chain_3;6/4/17;8/5/21;0.450;0.567
+Picchiata delle fauci;air_down;6/5/14;8/6/17;0.417;0.517

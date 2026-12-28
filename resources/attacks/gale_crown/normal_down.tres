@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_7r2qf"]
+
+[resource]
+script = ExtResource("1_7r2qf")
+display_name = "Nastro basso"
+animation = &"normal_down"
+slot = &"normal_down"
+usable_in_air = false
+cooldown_from_active = true
+startup = 8
+active = 5
+recovery = 15
+landing_continues = true
+damage = 7.0
+launch_multiplier = 1.0
+launch_angle = 20.0
+hitbox_size = Vector2(50, 12)
+hitbox_offset = Vector2(25, -6)
+effect_color = Color(0.58431375, 0.85882354, 0.8627451, 1)

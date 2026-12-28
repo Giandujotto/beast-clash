@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_a8xh8"]
+
+[resource]
+script = ExtResource("1_a8xh8")
+display_name = "Ascesa lunare"
+animation = &"special_up"
+slot = &"special_up"
+air_uses = 1
+cooldown_from_active = true
+startup = 8
+active = 6
+recovery = 22
+landing_continues = true
+damage = 9.0
+launch_multiplier = 1.1
+launch_angle = 82.0
+hitbox_size = Vector2(30, 24)
+hitbox_offset = Vector2(6, -41)
+impulse = Vector2(0, -272)
+impulse_frame = 8
+effect = 10
+effect_color = Color(0.6862745, 0.5137255, 0.95686275, 1)

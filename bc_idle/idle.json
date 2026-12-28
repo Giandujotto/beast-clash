@@ -1,0 +1,131 @@
+{
+  "hz": 60,
+  "cell": [
+    192,
+    128
+  ],
+  "grid": [
+    8,
+    2
+  ],
+  "pivot": [
+    96,
+    105
+  ],
+  "direction": "right",
+  "loop": true,
+  "fighters": [
+    {
+      "id": "ember_wing",
+      "name": "Ember Wing",
+      "frames": 16,
+      "frame_ticks": 7,
+      "loop_seconds": 1.8666666666666667,
+      "action": "Petto in salita, apertura delle ali e contrappeso della coda."
+    },
+    {
+      "id": "dune_titan",
+      "name": "Dune Titan",
+      "frames": 16,
+      "frame_ticks": 9,
+      "loop_seconds": 2.4,
+      "action": "Respiro lento, corna in avanti, ala bassa che si distende."
+    },
+    {
+      "id": "storm_fang",
+      "name": "Storm Fang",
+      "frames": 16,
+      "frame_ticks": 7,
+      "loop_seconds": 1.8666666666666667,
+      "action": "Spalle, ciuffo caudale e luce sotto la criniera."
+    },
+    {
+      "id": "abyss_leviathan",
+      "name": "Abyss Leviathan",
+      "frames": 16,
+      "frame_ticks": 8,
+      "loop_seconds": 2.1333333333333333,
+      "action": "Collo ondulato, testa sollevata e coda che sfiora il piano."
+    },
+    {
+      "id": "savage_rex",
+      "name": "Savage Rex",
+      "frames": 16,
+      "frame_ticks": 6,
+      "loop_seconds": 1.6,
+      "action": "Peso sulle zampe anteriori, gola e coda in opposizione."
+    },
+    {
+      "id": "blast_fist",
+      "name": "Blast Fist",
+      "frames": 16,
+      "frame_ticks": 8,
+      "loop_seconds": 2.1333333333333333,
+      "action": "Avambracci asimmetrici, testa sotto il corno e pulsazione della melma."
+    },
+    {
+      "id": "shadow_razor",
+      "name": "Shadow Razor",
+      "frames": 16,
+      "frame_ticks": 6,
+      "loop_seconds": 1.6,
+      "action": "Coda a frusta, sguardo basso e scatto delle orecchie."
+    },
+    {
+      "id": "inferno_blade",
+      "name": "Inferno Blade",
+      "frames": 16,
+      "frame_ticks": 9,
+      "loop_seconds": 2.4,
+      "action": "Lama caudale pesante, collo e mascella."
+    },
+    {
+      "id": "thunder_ape",
+      "name": "Thunder Ape",
+      "frames": 16,
+      "frame_ticks": 6,
+      "loop_seconds": 1.6,
+      "action": "Respiro di spalle, oscillazione del capo e ciuffo della coda."
+    },
+    {
+      "id": "bubble_spirit",
+      "name": "Bubble Spirit",
+      "frames": 16,
+      "frame_ticks": 8,
+      "loop_seconds": 2.1333333333333333,
+      "action": "Onda dal collo alla coda, movimento delle pinne dorsali."
+    },
+    {
+      "id": "spike_tyrant",
+      "name": "Spike Tyrant",
+      "frames": 16,
+      "frame_ticks": 9,
+      "loop_seconds": 2.4,
+      "action": "Spalle corazzate, ali pesanti e testa in avanti."
+    },
+    {
+      "id": "plague_eclipse",
+      "name": "Plague Eclipse",
+      "frames": 16,
+      "frame_ticks": 8,
+      "loop_seconds": 2.1333333333333333,
+      "action": "Ali a mantello in tre fasce e testa protesa."
+    },
+    {
+      "id": "gale_crown",
+      "name": "Gale Crown",
+      "frames": 16,
+      "frame_ticks": 9,
+      "loop_seconds": 2.4,
+      "action": "Ali metalliche, collo alto e punta della coda."
+    },
+    {
+      "id": "solar_ram",
+      "name": "Solar Ram",
+      "frames": 16,
+      "frame_ticks": 8,
+      "loop_seconds": 2.1333333333333333,
+      "action": "Criniera, ali, ciuffo della coda e luce calda."
+    }
+  ]
+}

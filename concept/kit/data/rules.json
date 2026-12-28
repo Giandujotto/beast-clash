@@ -1,0 +1,61 @@
+{
+  "hz": 60,
+  "viewport": [
+    480,
+    270
+  ],
+  "ground": [
+    53,
+    203,
+    427
+  ],
+  "spawns": [
+    [
+      128,
+      203
+    ],
+    [
+      352,
+      203
+    ]
+  ],
+  "kill_rect_ltrb": [
+    -32,
+    -32,
+    512,
+    302
+  ],
+  "stocks": 3,
+  "respawn_ticks": 90,
+  "protection_ticks": 90,
+  "rage_enabled": false,
+  "rage_threshold": 100,
+  "rage_ticks": 360,
+  "slots": [
+    "normal_neutral",
+    "normal_forward",
+    "normal_up",
+    "normal_down",
+    "normal_backward",
+    "special_neutral",
+    "special_forward",
+    "special_up",
+    "special_down",
+    "special_backward"
+  ],
+  "base_poses": {
+    "idle": 8,
+    "walk": 8,
+    "run": 8,
+    "jump": 6,
+    "fall": 4,
+    "landing": 6,
+    "hurt": 4,
+    "stun": 4,
+    "block": 6,
+    "knockback": 6,
+    "recovery": 6,
+    "victory": 10,
+    "defeat": 10
+  }
+}

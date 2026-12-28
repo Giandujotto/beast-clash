@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_bkubr"]
+
+[resource]
+script = ExtResource("1_bkubr")
+display_name = "Bolla alta"
+animation = &"normal_up"
+slot = &"normal_up"
+cooldown_from_active = true
+active = 5
+recovery = 13
+landing_continues = true
+damage = 7.0
+launch_multiplier = 1.05
+launch_angle = 84.0
+hitbox_size = Vector2(30, 24)
+hitbox_offset = Vector2(6, -34)
+effect_color = Color(0.9647059, 0.6, 0.77254903, 1)

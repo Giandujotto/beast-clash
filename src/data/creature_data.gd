@@ -1,0 +1,119 @@
+class_name CreatureData
+extends Resource
+## Tutto cio' che definisce una creatura. Il sistema di combattimento conosce solo questa risorsa.
+
+@export var id: StringName
+@export var display_name := ""
+@export var tagline := ""
+@export var sort_order := 0
+@export var theme_color := Color.WHITE
+@export var stats: CreatureStats
+@export var sprite_frames: SpriteFrames
+## Posizione dei piedi dentro il fotogramma.
+@export var sprite_origin := Vector2(64, 80)
+## Area del primo frame "idle" usata come ritratto.
+@export var portrait_region := Rect2(48, 26, 40, 40)
+## Nomi delle animazioni del gioco (land, tumble, ko, glide...) che nel set grafico si chiamano diversamente.
+@export var animation_names: Dictionary[StringName, StringName] = {}
+## Le durate in SpriteFrames sono tick di gioco (velocita' 60): si rispettano invece dei valori fissi.
+@export var timed_frames := false
+## Salto e caduta seguono la velocita', l'atterraggio finisce anche da fermi e chi arretra usa "walk" al contrario.
+@export var detailed_motion := false
+## Pixel percorsi in un ciclo di walk e run: i piedi seguono lo spostamento reale.
+@export var stride: Dictionary[StringName, float] = {}
+## Posizione della bocca rispetto ai piedi, per animazione e fotogramma.
+@export var mouth_sockets: Dictionary[StringName, PackedVector2Array] = {}
+## Ritratto dedicato 36x36; se assente si usa portrait_region.
+@export var portrait: Texture2D
+## Sottoclasse di FighterAbility con la meccanica individuale.
+@export var ability: Script
+## La grafica e' una sagoma temporanea.
+@export var placeholder_art := false
+## Un solo disegno per tutti gli stati: il gioco lo sposta di pochi pixel per far leggere passi e attacchi.
+@export var static_pose := false
+## Animazione di attesa consegnata a parte (bc_idle): sostituisce solo "idle".
+@export var idle_set: SpriteFrames
+
+## Appoggio dei piedi nelle celle di bc_idle.
+const IDLE_ORIGIN := Vector2(96, 105)
+
+var _merged: SpriteFrames
+var _merged_from: SpriteFrames
+
+@export_group("Attacco normale", "normal_")
+@export var normal_neutral: AttackData
+@export var normal_up: AttackData
+@export var normal_down: AttackData
+@export var normal_forward: AttackData
+@export var normal_back: AttackData
+
+@export_group("Classic")
+## Secondo e terzo colpo della catena neutra e normale verso il basso in aria.
+@export var chain_2: AttackData
+@export var chain_3: AttackData
+@export var air_down: AttackData
+
+@export_group("Attacco speciale", "special_")
+@export var special_neutral: AttackData
+@export var special_up: AttackData
+@export var special_down: AttackData
+@export var special_forward: AttackData
+@export var special_back: AttackData
+
+
+func get_attack(button: AttackData.AttackButton, direction: AttackData.Direction) -> AttackData:
+	return get(slot_name(button, direction))
+
+
+## Animazioni da mostrare: quelle della creatura, con l'attesa di idle_set se presente.
+func shown_frames() -> SpriteFrames:
+	if idle_set == null:
+		return sprite_frames
+	if _merged == null or _merged_from != idle_set:
+		_merged_from = idle_set
+		_merged = sprite_frames.duplicate(false) as SpriteFrames
+		var idle := &"idle"
+		_merged.remove_animation(idle)
+		_merged.add_animation(idle)
+		_merged.set_animation_loop(idle, true)
+		_merged.set_animation_speed(idle, idle_set.get_animation_speed(idle))
+		for i in idle_set.get_frame_count(idle):
+			_merged.add_frame(idle, idle_set.get_frame_texture(idle, i), idle_set.get_frame_duration(idle, i))
+		if static_pose:
+			# L'unica posa e' il primo disegno dell'attesa: il modello non cambia quando ci si muove.
+			for anim in _merged.get_animation_names():
+				if anim != idle:
+					_merged.set_frame(anim, 0, idle_set.get_frame_texture(idle, 0))
+	return _merged
+
+
+## Tick di gioco per ciascun disegno dell'attesa di idle_set.
+func idle_ticks() -> int:
+	return roundi(60.0 / idle_set.get_animation_speed(&"idle"))
+
+
+func origin_for(anim: StringName) -> Vector2:
+	return IDLE_ORIGIN if idle_set and anim == &"idle" else sprite_origin
+
+
+func clip(anim: StringName) -> StringName:
+	return animation_names.get(anim, anim)
+
+
+func get_portrait() -> Texture2D:
+	if portrait:
+		return portrait
+	var source := sprite_frames.get_frame_texture(&"idle", 0)
+	var sheet := source as AtlasTexture
+	var cropped := AtlasTexture.new()
+	cropped.atlas = sheet.atlas if sheet else source
+	cropped.region = portrait_region
+	if sheet:
+		cropped.region.position += sheet.region.position
+	return cropped
+
+
+static func slot_name(button: AttackData.AttackButton, direction: AttackData.Direction) -> StringName:
+	var prefix := "normal_" if button == AttackData.AttackButton.NORMAL else "special_"
+	var suffix: String = AttackData.Direction.keys()[direction]
+	return StringName(prefix + suffix.to_lower())

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_jshl3"]
+
+[resource]
+script = ExtResource("1_jshl3")
+display_name = "Pista di schiuma"
+animation = &"special_down"
+slot = &"special_down"
+usable_in_air = false
+cooldown = 120
+cooldown_from_active = true
+startup = 13
+active = 1
+recovery = 16
+landing_continues = true
+damage = 0.0
+launch_angle = 0.0
+hitbox_size = Vector2(0, 0)
+hitbox_offset = Vector2(0, 0)
+effect = 0
+effect_color = Color(0.9647059, 0.6, 0.77254903, 1)

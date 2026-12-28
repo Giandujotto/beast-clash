@@ -1,0 +1,335 @@
+{
+  "frame": [
+    192,
+    128
+  ],
+  "pivot": [
+    96,
+    105
+  ],
+  "facing": "right",
+  "fighters": [
+    {
+      "id": "ember_wing",
+      "name": "Ember Wing",
+      "slot": 1,
+      "standard": {
+        "file": "standard/ember_wing.png",
+        "rect": [
+          43,
+          42,
+          94,
+          63
+        ]
+      },
+      "grande": {
+        "file": "grande/ember_wing.png",
+        "rect": [
+          27,
+          23,
+          124,
+          82
+        ]
+      }
+    },
+    {
+      "id": "dune_titan",
+      "name": "Dune Titan",
+      "slot": 2,
+      "standard": {
+        "file": "standard/dune_titan.png",
+        "rect": [
+          44,
+          58,
+          110,
+          47
+        ]
+      },
+      "grande": {
+        "file": "grande/dune_titan.png",
+        "rect": [
+          40,
+          17,
+          131,
+          88
+        ]
+      }
+    },
+    {
+      "id": "storm_fang",
+      "name": "Storm Fang",
+      "slot": 3,
+      "standard": {
+        "file": "standard/storm_fang.png",
+        "rect": [
+          43,
+          61,
+          94,
+          44
+        ]
+      },
+      "grande": {
+        "file": "grande/storm_fang.png",
+        "rect": [
+          27,
+          47,
+          124,
+          58
+        ]
+      }
+    },
+    {
+      "id": "abyss_leviathan",
+      "name": "Abyss Leviathan",
+      "slot": 4,
+      "standard": {
+        "file": "standard/abyss_leviathan.png",
+        "rect": [
+          27,
+          68,
+          119,
+          37
+        ]
+      },
+      "grande": {
+        "file": "grande/abyss_leviathan.png",
+        "rect": [
+          5,
+          57,
+          157,
+          48
+        ]
+      }
+    },
+    {
+      "id": "savage_rex",
+      "name": "Savage Rex",
+      "slot": 5,
+      "standard": {
+        "file": "standard/savage_rex.png",
+        "rect": [
+          42,
+          65,
+          100,
+          40
+        ]
+      },
+      "grande": {
+        "file": "grande/savage_rex.png",
+        "rect": [
+          25,
+          52,
+          132,
+          53
+        ]
+      }
+    },
+    {
+      "id": "blast_fist",
+      "name": "Blast Fist",
+      "slot": 6,
+      "standard": {
+        "file": "standard/blast_fist.png",
+        "rect": [
+          47,
+          58,
+          95,
+          47
+        ]
+      },
+      "grande": {
+        "file": "grande/blast_fist.png",
+        "rect": [
+          31,
+          43,
+          125,
+          62
+        ]
+      }
+    },
+    {
+      "id": "shadow_razor",
+      "name": "Shadow Razor",
+      "slot": 7,
+      "standard": {
+        "file": "standard/shadow_razor.png",
+        "rect": [
+          39,
+          54,
+          101,
+          51
+        ]
+      },
+      "grande": {
+        "file": "grande/shadow_razor.png",
+        "rect": [
+          22,
+          38,
+          133,
+          67
+        ]
+      }
+    },
+    {
+      "id": "inferno_blade",
+      "name": "Inferno Blade",
+      "slot": 8,
+      "standard": {
+        "file": "standard/inferno_blade.png",
+        "rect": [
+          29,
+          58,
+          114,
+          47
+        ]
+      },
+      "grande": {
+        "file": "grande/inferno_blade.png",
+        "rect": [
+          7,
+          43,
+          150,
+          62
+        ]
+      }
+    },
+    {
+      "id": "thunder_ape",
+      "name": "Thunder Ape",
+      "slot": 9,
+      "standard": {
+        "file": "standard/thunder_ape.png",
+        "rect": [
+          55,
+          63,
+          80,
+          42
+        ]
+      },
+      "grande": {
+        "file": "grande/thunder_ape.png",
+        "rect": [
+          42,
+          49,
+          106,
+          56
+        ]
+      }
+    },
+    {
+      "id": "bubble_spirit",
+      "name": "Bubble Spirit",
+      "slot": 10,
+      "standard": {
+        "file": "standard/bubble_spirit.png",
+        "rect": [
+          25,
+          73,
+          119,
+          32
+        ]
+      },
+      "grande": {
+        "file": "grande/bubble_spirit.png",
+        "rect": [
+          3,
+          62,
+          157,
+          43
+        ]
+      }
+    },
+    {
+      "id": "spike_tyrant",
+      "name": "Spike Tyrant",
+      "slot": 11,
+      "standard": {
+        "file": "standard/spike_tyrant.png",
+        "rect": [
+          35,
+          54,
+          106,
+          51
+        ]
+      },
+      "grande": {
+        "file": "grande/spike_tyrant.png",
+        "rect": [
+          15,
+          38,
+          140,
+          67
+        ]
+      }
+    },
+    {
+      "id": "plague_eclipse",
+      "name": "Plague Eclipse",
+      "slot": 12,
+      "standard": {
+        "file": "standard/plague_eclipse.png",
+        "rect": [
+          33,
+          69,
+          108,
+          36
+        ]
+      },
+      "grande": {
+        "file": "grande/plague_eclipse.png",
+        "rect": [
+          13,
+          58,
+          143,
+          47
+        ]
+      }
+    },
+    {
+      "id": "gale_crown",
+      "name": "Gale Crown",
+      "slot": 13,
+      "standard": {
+        "file": "standard/gale_crown.png",
+        "rect": [
+          36,
+          54,
+          102,
+          51
+        ]
+      },
+      "grande": {
+        "file": "grande/gale_crown.png",
+        "rect": [
+          16,
+          38,
+          135,
+          67
+        ]
+      }
+    },
+    {
+      "id": "solar_ram",
+      "name": "Solar Ram",
+      "slot": 14,
+      "standard": {
+        "file": "standard/solar_ram.png",
+        "rect": [
+          36,
+          55,
+          100,
+          50
+        ]
+      },
+      "grande": {
+        "file": "grande/solar_ram.png",
+        "rect": [
+          17,
+          38,
+          132,
+          67
+        ]
+      }
+    }
+  ]
+}

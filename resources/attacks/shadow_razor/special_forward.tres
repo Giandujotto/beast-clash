@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_4miy3"]
+
+[resource]
+script = ExtResource("1_4miy3")
+display_name = "Scatto tagliente"
+animation = &"special_forward"
+slot = &"special_forward"
+cooldown = 80
+cooldown_from_active = true
+startup = 7
+active = 6
+recovery = 19
+landing_continues = true
+damage = 10.0
+launch_multiplier = 1.18
+launch_angle = 35.0
+hitbox_size = Vector2(32, 20)
+hitbox_offset = Vector2(29, -13.5)
+impulse = Vector2(620, 0)
+impulse_frame = 7
+hold_impulse = true
+stop_after_hold = true
+effect_color = Color(0.7411765, 0.5647059, 1, 1)

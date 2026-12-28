@@ -1,0 +1,220 @@
+[gd_resource type="Resource" script_class="CreatureData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_bw4lo"]
+[ext_resource type="Script" path="res://src/data/creature_data.gd" id="2_gq6qo"]
+[ext_resource type="Script" path="res://src/data/projectile_data.gd" id="3_cfwwe"]
+[ext_resource type="SpriteFrames" path="res://tests/avversari/spinax/sprite_frames.tres" id="4_8gi8y"]
+[ext_resource type="Script" path="res://src/data/creature_stats.gd" id="5_cebov"]
+
+[sub_resource type="Resource" id="Resource_5lwcm"]
+script = ExtResource("1_bw4lo")
+display_name = "Mazza caudale"
+animation = &"normal_back"
+startup = 8
+active = 5
+recovery = 16
+damage = 12.0
+base_knockback = 130.0
+knockback_scaling = 1.15
+launch_angle = 138.0
+hitbox_size = Vector2(36, 22)
+hitbox_offset = Vector2(-35, -20)
+effect = 5
+effect_color = Color(0.84705883, 0.41568628, 0.8156863, 1)
+
+[sub_resource type="Resource" id="Resource_6cxis"]
+script = ExtResource("1_bw4lo")
+display_name = "Spazzata bassa"
+animation = &"normal_down"
+base_knockback = 90.0
+knockback_scaling = 0.7
+launch_angle = 72.0
+hitbox_size = Vector2(46, 12)
+hitbox_offset = Vector2(8, -7)
+effect_color = Color(0.9098039, 0.65882355, 0.89411765, 1)
+
+[sub_resource type="Resource" id="Resource_ti6jp"]
+script = ExtResource("1_bw4lo")
+display_name = "Assalto dentato"
+animation = &"normal_forward"
+startup = 8
+recovery = 16
+damage = 10.0
+base_knockback = 125.0
+knockback_scaling = 1.1
+launch_angle = 38.0
+hitbox_size = Vector2(28, 18)
+hitbox_offset = Vector2(33, -18)
+impulse = Vector2(150, 0)
+impulse_frame = 5
+effect = 2
+effect_color = Color(1, 0.8156863, 0.98039216, 1)
+
+[sub_resource type="Resource" id="Resource_nbxha"]
+script = ExtResource("1_bw4lo")
+display_name = "Artigliata"
+animation = &"normal_neutral"
+startup = 4
+active = 3
+recovery = 9
+damage = 4.5
+base_knockback = 85.0
+knockback_scaling = 0.65
+launch_angle = 42.0
+hitbox_size = Vector2(22, 18)
+hitbox_offset = Vector2(27, -20)
+effect_color = Color(0.9098039, 0.65882355, 0.89411765, 1)
+
+[sub_resource type="Resource" id="Resource_8c7h0"]
+script = ExtResource("1_bw4lo")
+display_name = "Cresta di spine"
+animation = &"normal_up"
+startup = 5
+active = 6
+recovery = 13
+damage = 7.0
+base_knockback = 115.0
+knockback_scaling = 0.95
+launch_angle = 90.0
+hitbox_size = Vector2(36, 20)
+hitbox_offset = Vector2(-2, -40)
+effect = 6
+effect_color = Color(0.84705883, 0.41568628, 0.8156863, 1)
+
+[sub_resource type="Resource" id="Resource_pepex"]
+script = ExtResource("1_bw4lo")
+display_name = "Pungiglione"
+animation = &"special_back"
+cooldown = 20
+startup = 11
+recovery = 20
+damage = 13.0
+base_knockback = 140.0
+knockback_scaling = 1.15
+launch_angle = 150.0
+hitbox_size = Vector2(42, 14)
+hitbox_offset = Vector2(-40, -28)
+effect = 6
+effect_color = Color(1, 0.5411765, 0.95686275, 1)
+
+[sub_resource type="Resource" id="Resource_5jp6y"]
+script = ExtResource("1_bw4lo")
+display_name = "Riccio difensivo"
+animation = &"special_down"
+cooldown = 35
+startup = 7
+active = 12
+recovery = 18
+damage = 8.0
+base_knockback = 130.0
+knockback_scaling = 0.85
+launch_angle = 60.0
+hitbox_size = Vector2(50, 40)
+hitbox_offset = Vector2(0, -20)
+armor = 6.0
+effect = 6
+effect_color = Color(0.84705883, 0.41568628, 0.8156863, 1)
+
+[sub_resource type="Resource" id="Resource_dvyj3"]
+script = ExtResource("1_bw4lo")
+display_name = "Rotolata d'aculei"
+animation = &"special_forward"
+air_uses = 1
+cooldown = 30
+startup = 10
+active = 18
+recovery = 18
+landing_lag = 14
+damage = 9.0
+base_knockback = 115.0
+knockback_scaling = 0.9
+launch_angle = 55.0
+hitbox_size = Vector2(36, 32)
+hitbox_offset = Vector2(4, -16)
+impulse = Vector2(260, 0)
+impulse_frame = 10
+hold_impulse = true
+effect = 6
+effect_color = Color(0.9098039, 0.65882355, 0.89411765, 1)
+
+[sub_resource type="Resource" id="Resource_ke5ap"]
+script = ExtResource("3_cfwwe")
+speed = Vector2(230, -30)
+gravity = 160.0
+lifetime = 50
+size = Vector2(12, 6)
+spawn_offset = Vector2(22, -26)
+count = 3
+spread_degrees = 16.0
+
+[sub_resource type="Resource" id="Resource_4qwfq"]
+script = ExtResource("1_bw4lo")
+display_name = "Ventaglio di aculei"
+animation = &"special_neutral"
+cooldown = 30
+startup = 12
+active = 2
+recovery = 20
+damage = 4.0
+base_knockback = 75.0
+knockback_scaling = 0.5
+launch_angle = 40.0
+hitbox_size = Vector2(12, 8)
+hitbox_offset = Vector2(24, -24)
+effect = 6
+effect_color = Color(0.84705883, 0.41568628, 0.8156863, 1)
+projectile = SubResource("Resource_ke5ap")
+
+[sub_resource type="Resource" id="Resource_cvkup"]
+script = ExtResource("1_bw4lo")
+display_name = "Vortice spinato"
+animation = &"special_up"
+air_uses = 1
+active = 16
+recovery = 18
+landing_lag = 14
+damage = 2.5
+base_knockback = 95.0
+knockback_scaling = 0.45
+launch_angle = 85.0
+multi_hit_interval = 5
+hitbox_size = Vector2(46, 44)
+hitbox_offset = Vector2(0, -24)
+impulse = Vector2(80, -410)
+impulse_frame = 6
+effect = 6
+effect_color = Color(0.84705883, 0.41568628, 0.8156863, 1)
+
+[sub_resource type="Resource" id="Resource_r6irj"]
+script = ExtResource("5_cebov")
+walk_speed = 88.0
+run_speed = 158.0
+acceleration = 1050.0
+deceleration = 1100.0
+jump_force = 335.0
+air_jump_force = 305.0
+air_control = 0.7
+air_speed = 138.0
+weight = 94.0
+hurtbox_size = Vector2(34, 28)
+
+[resource]
+script = ExtResource("2_gq6qo")
+id = &"spinax"
+display_name = "SPINAX"
+tagline = "Predatore di spine"
+sort_order = 3
+theme_color = Color(0.84705883, 0.41568628, 0.8156863, 1)
+stats = SubResource("Resource_r6irj")
+sprite_frames = ExtResource("4_8gi8y")
+portrait_region = Rect2(58, 38, 36, 36)
+normal_neutral = SubResource("Resource_nbxha")
+normal_up = SubResource("Resource_8c7h0")
+normal_down = SubResource("Resource_6cxis")
+normal_forward = SubResource("Resource_ti6jp")
+normal_back = SubResource("Resource_5lwcm")
+special_neutral = SubResource("Resource_4qwfq")
+special_up = SubResource("Resource_cvkup")
+special_down = SubResource("Resource_5jp6y")
+special_forward = SubResource("Resource_dvyj3")
+special_back = SubResource("Resource_pepex")

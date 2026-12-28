@@ -1,0 +1,141 @@
+﻿fighter;id;input;name;damage;startup;active;recovery;angle_deg;kb;cooldown;target_poses;use;behavior
+ember_wing;normal_neutral;A;Morso;6;5;3;10;30;0.9;0;8;TA;Chiudi le fauci davanti al muso. Portata corta.
+ember_wing;normal_forward;A avanti;Artigli in affondo;9;8;4;15;35;1.2;0;10;TA;Avanza di 16 px durante il colpo. Hitbox sugli artigli.
+ember_wing;normal_up;A su;Ala ascendente;8;7;5;14;82;1.1;0;10;TA;Descrivi un arco sopra la testa col bordo dell’ala.
+ember_wing;normal_down;A giù;Spazzata bassa;7;9;5;15;22;1.0;0;12;T;Porta la punta della coda da dietro fino a terra davanti alle zampe.
+ember_wing;normal_backward;A dietro;Spina caudale;9;8;4;16;150;1.2;0;10;TA;Estendi la coda dietro il bacino senza voltarti.
+ember_wing;special_neutral;B;Palla di fuoco;10;14;1;20;35;1.15;90;14;TA;Al primo tick attivo genera un proiettile dalla bocca. Velocità 200 px/s, durata 54 tick. Distruggilo al primo impatto o fuori arena. Nessuna seconda hitbox alla bocca.
+ember_wing;special_forward;B avanti;Carica volante;13;12;10;22;38;1.4;120;16;TA;Ripiega le ali e avanza di 70 px nei 10 tick attivi. Attiva gli artigli e arresta lo scatto contro ostacoli solidi.
+ember_wing;special_up;B su;Battito ascendente;10;9;7;22;84;1.25;0;14;TA;Applica un impulso verticale di 285 px/s verso l’alto e colpisci con le ali. Una volta per fase aerea, poi caduta.
+ember_wing;special_down;B giù;Fiammata in picchiata;12;11;8;21;-55;1.3;105;16;A;Rallenta la caduta per 8 tick. Cono di 52 px in diagonale avanti e in basso. Interrompi il cono all’atterraggio mantenendo il recupero.
+ember_wing;special_backward;B dietro;Rinculo ardente;8;8;5;17;40;1.0;75;12;TA;Arretra di 28 px mentre esplode una fiammata davanti al petto. Mantieni il verso iniziale.
+dune_titan;normal_neutral;A;Morso;6;6;4;12;30;1.0;0;10;TA;Chiudi le mandibole al muso.
+dune_titan;normal_forward;A avanti;Cornata;10;8;4;16;35;1.3;0;12;TA;Spingi le corna avanti di 18 px.
+dune_titan;normal_up;A su;Cornata ascendente;8;7;4;14;85;1.2;0;10;TA;Solleva il capo sopra il dorso.
+dune_titan;normal_down;A giù;Schianto a terra;9;10;3;18;52;1.1;0;12;T;Batti il suolo, polvere solo visiva.
+dune_titan;normal_backward;A dietro;Colpo di coda;8;7;5;14;150;1.0;0;12;TA;Mazza dietro al bacino.
+dune_titan;special_neutral;B;Ruggito stordente;0;15;8;30;;0.0;300;14;T;Raggio 58 px. Stordisci per 24 tick senza lancio e concedi immunità al solo ruggito per 120 tick dal contatto.
+dune_titan;special_forward;B avanti;Carica sotterranea;16;12;12;24;40;1.6;180;16;T;Scava negli ultimi 8 tick di avvio, spostati di 64 px avanti. Riemergi con le corna al primo tick attivo.
+dune_titan;special_up;B su;Eruzione verticale;12;10;6;28;85;1.4;0;14;TA;Impulso 260 px/s verso l’alto. Polvere solo se parte dal suolo.
+dune_titan;special_down;B giù;Imboscata;13;18;6;20;75;1.5;240;18;T;Nasconditi sul posto negli ultimi 12 tick di avvio. Riemergi in un raggio di 46 px.
+dune_titan;special_backward;B dietro;Raffica di sabbia;7;8;6;18;155;1.1;0;12;TA;Coda e nube posteriore condividono un solo impatto.
+storm_fang;normal_neutral;A;Morso lampo;5;4;3;9;25;0.8;0;8;TA;Scatta con il muso in avanti. Hitbox breve sulle fauci.
+storm_fang;normal_forward;A avanti;Zampata pesante;10;9;4;16;36;1.2;0;12;TA;Alza la zampa anteriore e schiaccia davanti al corpo.
+storm_fang;normal_up;A su;Artiglio ascendente;8;6;5;13;80;1.1;0;10;TA;Solleva il busto e porta gli artigli sopra il muso.
+storm_fang;normal_down;A giù;Falciata bassa;6;5;4;11;28;0.85;0;10;T;Allunga una zampa rasoterra davanti al corpo.
+storm_fang;normal_backward;A dietro;Frusta caudale;9;8;5;15;148;1.15;0;12;TA;Solleva la coda ad arco e copri il settore posteriore.
+storm_fang;special_neutral;B;Accumulo;0;20;1;12;;0.0;45;14;T;Abbassati e illumina la criniera. Assegna una carica solo al tick attivo. Nessuna hitbox, nessuno stordimento. Interrompibile.
+storm_fang;special_forward;B avanti;Assalto voltaico;11;8;8;18;32;1.25;75;14;TA;Balza in avanti di 56 px nei tick attivi. Colpisci con spalla e zampe come un solo impatto.
+storm_fang;special_up;B su;Balzo tonante;9;7;7;21;78;1.15;0;14;TA;Impulso verso l’alto di 265 px/s e in avanti di 65 px/s. Artigli attivi durante la salita. Una volta per fase aerea, poi caduta. Ripristina a terra o al respawn.
+storm_fang;special_down;B giù;Schianto elettrico;14;15;5;24;70;1.45;150;18;T;Solleva entrambe le zampe e colpisci il suolo. Scarica simmetrica larga 80 px e alta 24 px, centrata ai piedi.
+storm_fang;special_backward;B dietro;Coda voltaica;8;7;6;16;145;1.1;60;12;TA;Salta indietro di 24 px e colpisci dietro con la coda elettrificata. Mantieni il verso iniziale.
+abyss_leviathan;normal_neutral;A;Beccata;5;5;3;11;25;0.85;0;8;TA;Chiudi il becco a corta distanza.
+abyss_leviathan;normal_forward;A avanti;Collo elastico;9;9;5;15;32;1.15;0;12;TA;Allunga il collo di 24 px oltre il muso.
+abyss_leviathan;normal_up;A su;Pinna alta;8;7;5;13;80;1.1;0;10;TA;Apri la pinna sopra la testa.
+abyss_leviathan;normal_down;A giù;Risacca;6;8;4;13;18;0.95;0;10;T;Scivola 14 px in avanti.
+abyss_leviathan;normal_backward;A dietro;Timone;8;8;4;16;155;1.1;0;12;TA;Frusta dietro il corpo.
+abyss_leviathan;special_neutral;B;Sfera acquatica;6;12;1;17;32;0.8;65;12;T;Lancia a 180 px/s. All’impatto o dopo 30 tick deposita una pozza sul suolo sottostante se presente.
+abyss_leviathan;special_forward;B avanti;Carica serpentina;12;12;9;20;40;1.25;105;16;TA;Avanza di 62 px, colpisci di testa.
+abyss_leviathan;special_up;B su;Geyser;9;9;6;23;84;1.2;0;14;TA;Getto verticale da 250 px/s.
+abyss_leviathan;special_down;B giù;Scarica di marea;12;15;5;24;70;1.4;125;16;T;Annuncia con cerchi chiari, poi scarica entro 38 px e nelle pozze.
+abyss_leviathan;special_backward;B dietro;Frustata acquatica;8;8;6;16;150;1.1;80;12;TA;Arco posteriore lungo 48 px.
+savage_rex;normal_neutral;A;Zanna;6;5;3;11;28;0.95;0;8;TA;Colpo rapido frontale.
+savage_rex;normal_forward;A avanti;Spallata;10;8;5;16;30;1.25;0;12;TA;Avanza di 20 px.
+savage_rex;normal_up;A su;Testata;9;8;4;15;78;1.15;0;10;TA;Zanne verso l’alto.
+savage_rex;normal_down;A giù;Rasoterra;7;7;5;14;20;1.0;0;10;T;Striscia 20 px.
+savage_rex;normal_backward;A dietro;Scalcio;8;7;4;15;145;1.1;0;10;TA;Zoccolo dietro il corpo.
+savage_rex;special_neutral;B;Ruggito devastante;8;13;5;22;55;1.2;150;14;T;Onda circolare di raggio 48 px, senza stordimento extra.
+savage_rex;special_forward;B avanti;Carica furiosa;14;10;14;22;32;1.5;90;16;T;Corri per 96 px senza sterzare. Puoi cadere dal bordo.
+savage_rex;special_up;B su;Balzo predatorio;10;9;7;24;75;1.1;0;14;TA;Impulso verticale 248 px/s e orizzontale 94 px/s.
+savage_rex;special_down;B giù;Rotazione selvaggia;11;11;8;20;48;1.3;110;14;T;Gira sul posto, raggio 42 px.
+savage_rex;special_backward;B dietro;Inversione di carica;10;7;7;20;145;1.2;85;12;T;Spostati indietro di 48 px colpendo con la schiena.
+blast_fist;normal_neutral;A;Diretto;5;4;3;9;22;0.8;0;8;TA;Chela corta.
+blast_fist;normal_forward;A avanti;Gancio;10;8;4;17;42;1.2;0;12;TA;Avanza di 12 px.
+blast_fist;normal_up;A su;Montante;8;7;5;14;85;1.15;0;10;TA;Chela sopra il capo.
+blast_fist;normal_down;A giù;Martello;9;10;4;16;55;1.1;0;12;T;Batti entrambe le chele a terra.
+blast_fist;normal_backward;A dietro;Gomito;7;6;4;13;150;1.0;0;10;TA;Colpisci di guscio.
+blast_fist;special_neutral;B;Ricarica;0;17;1;13;;0.0;45;14;T;Aggiungi una capsula, blocca se pieno.
+blast_fist;special_forward;B avanti;Diretto a tempo;10;10;6;19;35;1.2;80;14;TA;Avanza di 32 px e applica il marchio se disponibile.
+blast_fist;special_up;B su;Montante detonante;11;9;6;25;82;1.25;0;14;TA;Impulso verticale 258 px/s.
+blast_fist;special_down;B giù;Mina esplosiva;0;12;1;17;;0.0;90;12;T;Posa una capsula 18 px avanti sul piano, entro i bordi.
+blast_fist;special_backward;B dietro;Esplosione evasiva;8;8;4;18;155;1.0;90;12;TA;Scatta avanti di 20 px, esplodi alle spalle.
+shadow_razor;normal_neutral;A;Graffio;4;3;3;8;26;0.75;0;8;TA;Taglio corto.
+shadow_razor;normal_forward;A avanti;Falce;7;6;4;12;33;1.0;0;10;TA;Avanza 18 px con un orecchio teso.
+shadow_razor;normal_up;A su;Taglio a V;7;5;4;13;80;1.0;0;10;TA;Incrocia le lame in alto.
+shadow_razor;normal_down;A giù;Scivolata;6;6;4;12;17;0.9;0;10;T;Scivola per 24 px.
+shadow_razor;normal_backward;A dietro;Calcio doppio;8;6;4;14;156;1.1;0;10;TA;Due zampe, un impatto.
+shadow_razor;special_neutral;B;Spine;5;9;1;15;30;0.8;60;12;TA;Ventaglio grafico con un solo proiettile a 260 px/s per 32 tick.
+shadow_razor;special_forward;B avanti;Scatto tagliente;10;7;6;19;35;1.18;80;14;TA;Avanza di 62 px senza invulnerabilità.
+shadow_razor;special_up;B su;Salto acrobatico;8;6;6;20;80;1.0;0;14;TA;Impulso verticale 274 px/s.
+shadow_razor;special_down;B giù;Passo ombra;11;3;5;24;45;1.25;140;14;TA;Danno solo sulla risposta. Orientati verso la fonte, affonda per 24 px e recupera per 12 tick se scatta.
+shadow_razor;special_backward;B dietro;Frustata evasiva;7;5;5;14;150;1.0;80;12;TA;Avanza di 20 px colpendo dietro.
+inferno_blade;normal_neutral;A;Punta;6;6;3;12;26;0.95;0;8;TA;Pungiglione corto.
+inferno_blade;normal_forward;A avanti;Fendente;11;11;5;19;35;1.32;0;12;TA;Estendi il filo di 32 px.
+inferno_blade;normal_up;A su;Gancio alto;9;9;5;16;85;1.15;0;12;TA;Arco sopra il capo.
+inferno_blade;normal_down;A giù;Falce bassa;8;10;5;16;22;1.15;0;12;T;Taglio basso lungo 62 px.
+inferno_blade;normal_backward;A dietro;Dorso della lama;10;9;5;17;150;1.23;0;12;TA;Copri la coda.
+inferno_blade;special_neutral;B;Affilatura;0;22;1;15;;0.0;50;14;T;Scalda la lama, blocca a livello 2.
+inferno_blade;special_forward;B avanti;Fendente incendiario;13;14;6;24;38;1.45;85;16;TA;Avanza di 20 px e taglia fino a 70 px dal centro.
+inferno_blade;special_up;B su;Taglio ascendente;10;10;7;25;82;1.25;0;14;TA;Impulso verticale 250 px/s.
+inferno_blade;special_down;B giù;Ghigliottina;15;19;4;27;60;1.6;135;18;T;Mostra la linea di caduta 38 px davanti, poi abbattila.
+inferno_blade;special_backward;B dietro;Cerchio di brace;11;11;8;22;148;1.3;90;16;TA;Ruota colpendo solo il semicerchio posteriore.
+thunder_ape;normal_neutral;A;Nocche;6;5;3;10;30;0.9;0;8;TA;Pugno corto.
+thunder_ape;normal_forward;A avanti;Ariete;10;9;4;17;38;1.2;0;12;TA;Spalla avanti di 18 px.
+thunder_ape;normal_up;A su;Palmo alto;8;7;5;14;82;1.1;0;10;TA;Manata antiaerea.
+thunder_ape;normal_down;A giù;Tamburo;8;9;4;15;55;1.05;0;12;T;Impatto al suolo davanti.
+thunder_ape;normal_backward;A dietro;Gomito di rame;9;7;4;15;145;1.15;0;10;TA;Colpo alle spalle.
+thunder_ape;special_neutral;B;Arco elettrico;9;13;6;20;40;1.1;100;14;TA;Arco frontale di 54 px.
+thunder_ape;special_forward;B avanti;Presa a molla;14;11;4;24;40;1.48;100;16;T;Avanza di 24 px e afferra entro 34 px. Lancia avanti.
+thunder_ape;special_up;B su;Pugno a razzo;10;8;7;23;80;1.2;0;14;TA;Impulso verticale 262 px/s.
+thunder_ape;special_down;B giù;Ribaltamento;12;8;3;25;135;1.38;110;14;T;Afferra entro 28 px e lancia alle spalle.
+thunder_ape;special_backward;B dietro;Salto inverso;9;8;6;19;150;1.15;85;12;TA;Arretra di 34 px con i pugni tesi.
+bubble_spirit;normal_neutral;A;Lingua;5;4;3;10;28;0.8;0;8;TA;Lingua retrattile.
+bubble_spirit;normal_forward;A avanti;Schiaffo;7;7;4;13;32;1.0;0;10;TA;Avanza di 16 px.
+bubble_spirit;normal_up;A su;Bolla alta;7;6;5;13;84;1.05;0;10;TA;Bolla a contatto sopra il capo.
+bubble_spirit;normal_down;A giù;Slittata;6;6;6;14;18;0.9;0;10;T;Avanza di 30 px.
+bubble_spirit;normal_backward;A dietro;Calcio palmato;8;7;4;14;148;1.05;0;10;TA;Zampe dietro.
+bubble_spirit;special_neutral;B;Bolla lenta;7;12;1;17;55;1.05;90;14;TA;Proiettile di diametro 24 px, 95 px/s per 85 tick.
+bubble_spirit;special_forward;B avanti;Surf;10;9;9;18;37;1.23;85;14;T;Avanza 52 px, oppure 74 se parti sulla tua pista.
+bubble_spirit;special_up;B su;Rimbalzo;8;7;6;21;78;1.0;0;14;TA;Impulso verticale 276 px/s.
+bubble_spirit;special_down;B giù;Pista di schiuma;0;13;1;16;;0.0;120;14;T;Posa la striscia centrata ai piedi, ritagliata al bordo.
+bubble_spirit;special_backward;B dietro;Spruzzo inverso;8;7;5;15;155;1.08;80;12;TA;Ventaglio posteriore di 40 px.
+spike_tyrant;normal_neutral;A;Becco;6;6;3;12;28;1.0;0;8;TA;Morso breve.
+spike_tyrant;normal_forward;A avanti;Scudo;11;10;5;19;35;1.3;0;12;TA;Guscio avanti di 18 px.
+spike_tyrant;normal_up;A su;Cresta;9;8;5;16;85;1.18;0;12;TA;Solleva il dorso.
+spike_tyrant;normal_down;A giù;Pestone;9;11;4;18;48;1.15;0;12;T;Urto al terreno.
+spike_tyrant;normal_backward;A dietro;Coda ferrata;10;9;5;17;145;1.25;0;12;TA;Coda pesante dietro.
+spike_tyrant;special_neutral;B;Scheggia;8;12;1;19;38;1.15;70;12;TA;Richiede e spende una spina. Proiettile a 210 px/s per 46 tick.
+spike_tyrant;special_forward;B avanti;Frana;13;13;9;24;34;1.46;110;16;T;Avanza di 58 px. Se presente spendi una spina per +2 danni.
+spike_tyrant;special_up;B su;Colonna;10;10;6;25;84;1.2;0;14;TA;Impulso verticale 246 px/s.
+spike_tyrant;special_down;B giù;Rottura;10;16;5;26;70;1.35;155;16;T;Raggio 46 px. Spendi tutte le spine per +2 danni ciascuna.
+spike_tyrant;special_backward;B dietro;Guscio rotante;10;9;7;20;142;1.25;85;14;TA;Arretra di 22 px.
+plague_eclipse;normal_neutral;A;Antenna;5;5;3;10;30;0.88;0;8;TA;Puntura breve.
+plague_eclipse;normal_forward;A avanti;Ala lunare;8;8;4;15;36;1.12;0;12;TA;Taglio a mezzaluna.
+plague_eclipse;normal_up;A su;Falce alta;8;7;5;14;84;1.1;0;10;TA;Antiaereo.
+plague_eclipse;normal_down;A giù;Velo;7;8;4;14;25;0.98;0;10;T;Lembo basso in avanti.
+plague_eclipse;normal_backward;A dietro;Polvere;8;7;5;15;150;1.1;0;10;TA;Soffio dietro il dorso.
+plague_eclipse;special_neutral;B;Orbita;8;13;1;18;40;1.0;90;14;TA;Proiettile a 155 px/s per 62 tick.
+plague_eclipse;special_forward;B avanti;Oscuramento;11;10;8;20;38;1.27;95;14;TA;Scatta avanti di 52 px.
+plague_eclipse;special_up;B su;Ascesa lunare;9;8;6;22;82;1.1;0;14;TA;Impulso verticale 272 px/s.
+plague_eclipse;special_down;B giù;Metamorfosi;0;18;1;16;;0.0;210;18;T;Richiede tre sigilli. Apri le ali solo al primo tick attivo.
+plague_eclipse;special_backward;B dietro;Ombra inversa;9;9;6;18;149;1.15;80;12;TA;Arretra di 32 px.
+gale_crown;normal_neutral;A;Becco di prua;5;5;3;10;30;0.85;0;8;TA;Chiudi il becco davanti al volto.
+gale_crown;normal_forward;A avanti;Vela tesa;9;8;5;15;35;1.1;0;12;TA;Piega la vela anteriore e avanza di 14 px.
+gale_crown;normal_up;A su;Spirale alta;8;7;5;14;86;1.12;0;10;TA;Investi l’area sopra il dorso.
+gale_crown;normal_down;A giù;Nastro basso;7;8;5;15;20;1.0;0;12;T;Traccia un arco basso di 50 px.
+gale_crown;normal_backward;A dietro;Bandiera;8;7;5;15;150;1.05;0;12;TA;Distendi la coda dietro la corona.
+gale_crown;special_neutral;B;Lama di pressione;6;12;1;17;25;1.25;75;14;TA;Proiettile a 180 px/s per 58 tick, diametro 18 px.
+gale_crown;special_forward;B avanti;Fronte di vento;10;12;8;21;28;1.45;100;16;TA;Spingi frontalmente entro 68 px. Resta sul posto e annuncia la direzione con foglie.
+gale_crown;special_up;B su;Ascensore d’aria;8;8;7;23;88;1.18;0;14;TA;Impulso verticale di 278 px/s, riduci a metà la gravità nei sette tick attivi.
+gale_crown;special_down;B giù;Vela di ritorno;0;10;1;16;;0.0;210;14;TA;Apri l’anello al primo tick attivo. Mostra una crepa negli ultimi 20 tick.
+gale_crown;special_backward;B dietro;Risucchio;7;9;6;17;20;0.85;95;12;TA;Colpisci dietro entro 54 px. Lancia verso il davanti, trascinando il bersaglio verso il corpo.
+solar_ram;normal_neutral;A;Incisivo;6;5;3;11;27;0.9;0;8;TA;Morso breve.
+solar_ram;normal_forward;A avanti;Corno solare;10;9;5;17;37;1.2;0;12;TA;Avanza 18 px spingendo le corna.
+solar_ram;normal_up;A su;Meridiana;9;8;5;16;83;1.2;0;12;TA;Solleva il capo di scatto.
+solar_ram;normal_down;A giù;Zoccolo di cenere;8;9;4;16;24;1.05;0;12;T;Colpisci il suolo con le zampe anteriori.
+solar_ram;normal_backward;A dietro;Calcio rovente;9;8;4;15;150;1.12;0;12;TA;Scalcia alle spalle.
+solar_ram;special_neutral;B;Mantice;0;18;1;14;;0.0;60;14;T;Carica una finestra. Blocca al massimo.
+solar_ram;special_forward;B avanti;Cometa;12;12;9;22;40;1.3;105;16;TA;Avanza di 60 px. Le scintille sono decorative.
+solar_ram;special_up;B su;Colonna solare;10;10;6;25;84;1.25;0;14;TA;Impulso verticale 256 px/s.
+solar_ram;special_down;B giù;Mezzogiorno;19;30;5;35;64;1.68;240;18;T;Richiede tre finestre. Mostra da subito un cerchio di raggio 74 px. Rimani fermo e vulnerabile, poi esplodi. Nessun danno oltre il cerchio.
+solar_ram;special_backward;B dietro;Scia di cenere;8;9;6;18;152;1.13;85;12;TA;Balza avanti di 24 px lasciando un colpo posteriore lungo 42 px.

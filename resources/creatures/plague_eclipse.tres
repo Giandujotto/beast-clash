@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="CreatureData" format=3]
+
+[ext_resource type="Script" path="res://src/abilities/eclipse_ability.gd" id="1_bms24"]
+[ext_resource type="SpriteFrames" path="res://bc_idle/standard/plague_eclipse.tres" id="2_72vhr"]
+[ext_resource type="Resource" path="res://resources/attacks/plague_eclipse/normal_backward.tres" id="2_ahe3k"]
+[ext_resource type="Resource" path="res://resources/attacks/plague_eclipse/air_down.tres" id="2_h8rit"]
+[ext_resource type="Resource" path="res://resources/attacks/plague_eclipse/normal_down.tres" id="3_72vhr"]
+[ext_resource type="Resource" path="res://resources/attacks/plague_eclipse/chain_2.tres" id="3_q3dr7"]
+[ext_resource type="Resource" path="res://resources/attacks/plague_eclipse/chain_3.tres" id="4_e81r3"]
+[ext_resource type="Resource" path="res://resources/attacks/plague_eclipse/normal_forward.tres" id="4_xm5hh"]
+[ext_resource type="Resource" path="res://resources/attacks/plague_eclipse/normal_neutral.tres" id="5_tjlh8"]
+[ext_resource type="Resource" path="res://resources/attacks/plague_eclipse/normal_up.tres" id="6_h8rit"]
+[ext_resource type="Texture2D" path="res://assets/creatures/plague_eclipse/portrait.png" id="7_q3dr7"]
+[ext_resource type="Script" path="res://src/data/creature_data.gd" id="8_e81r3"]
+[ext_resource type="Resource" path="res://resources/attacks/plague_eclipse/special_backward.tres" id="9_xc67m"]
+[ext_resource type="Resource" path="res://resources/attacks/plague_eclipse/special_down.tres" id="10_bjnkf"]
+[ext_resource type="Resource" path="res://resources/attacks/plague_eclipse/special_forward.tres" id="11_iywag"]
+[ext_resource type="Resource" path="res://resources/attacks/plague_eclipse/special_neutral.tres" id="12_w2i2l"]
+[ext_resource type="Resource" path="res://resources/attacks/plague_eclipse/special_up.tres" id="13_7e2hv"]
+[ext_resource type="SpriteFrames" path="res://assets/creatures/plague_eclipse/sprite_frames.tres" id="14_ahe3k"]
+[ext_resource type="Script" path="res://src/data/creature_stats.gd" id="14_cxa4k"]
+
+[sub_resource type="Resource" id="Resource_5mxs3"]
+script = ExtResource("14_cxa4k")
+walk_speed = 93.0
+run_speed = 155.0
+acceleration = 580.0
+deceleration = 690.0
+jump_force = 240.0
+air_jump_force = 240.0
+gravity = 655.0
+max_fall_speed = 320.0
+air_control = 0.79
+air_speed = 129.0
+restore_air_on_hit = false
+weight = 105.0
+hurtbox_size = Vector2(44, 37)
+
+[resource]
+script = ExtResource("8_e81r3")
+id = &"plague_eclipse"
+display_name = "PLAGUE ECLIPSE"
+tagline = "Falena lunare"
+sort_order = 17
+theme_color = Color(0.6862745, 0.5137255, 0.95686275, 1)
+stats = SubResource("Resource_5mxs3")
+sprite_frames = ExtResource("14_ahe3k")
+sprite_origin = Vector2(96, 105)
+portrait = ExtResource("7_q3dr7")
+ability = ExtResource("1_bms24")
+placeholder_art = true
+static_pose = true
+idle_set = ExtResource("2_72vhr")
+normal_neutral = ExtResource("5_tjlh8")
+normal_up = ExtResource("6_h8rit")
+normal_down = ExtResource("3_72vhr")
+normal_forward = ExtResource("4_xm5hh")
+normal_back = ExtResource("2_ahe3k")
+chain_2 = ExtResource("3_q3dr7")
+chain_3 = ExtResource("4_e81r3")
+air_down = ExtResource("2_h8rit")
+special_neutral = ExtResource("12_w2i2l")
+special_up = ExtResource("13_7e2hv")
+special_down = ExtResource("10_bjnkf")
+special_forward = ExtResource("11_iywag")
+special_back = ExtResource("9_xc67m")

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_f6e86"]
+
+[resource]
+script = ExtResource("1_f6e86")
+display_name = "Risucchio"
+animation = &"special_backward"
+slot = &"special_backward"
+cooldown = 95
+cooldown_from_active = true
+startup = 9
+active = 6
+recovery = 17
+landing_continues = true
+damage = 7.0
+launch_multiplier = 0.85
+launch_angle = 20.0
+hitbox_size = Vector2(54, 26)
+hitbox_offset = Vector2(-27, -15)
+effect = 7
+effect_color = Color(0.58431375, 0.85882354, 0.8627451, 1)

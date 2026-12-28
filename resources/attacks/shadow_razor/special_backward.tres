@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_3kqsy"]
+
+[resource]
+script = ExtResource("1_3kqsy")
+display_name = "Frustata evasiva"
+animation = &"special_backward"
+slot = &"special_backward"
+cooldown = 80
+cooldown_from_active = true
+startup = 5
+active = 5
+recovery = 14
+landing_continues = true
+damage = 7.0
+launch_multiplier = 1.0
+launch_angle = 150.0
+hitbox_size = Vector2(30, 18)
+hitbox_offset = Vector2(-27, -13.5)
+impulse = Vector2(240, 0)
+impulse_frame = 5
+hold_impulse = true
+stop_after_hold = true
+effect_color = Color(0.7411765, 0.5647059, 1, 1)

@@ -1,0 +1,219 @@
+[gd_resource type="Resource" script_class="CreatureData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_y5um5"]
+[ext_resource type="Script" path="res://src/data/creature_data.gd" id="2_vt7bh"]
+[ext_resource type="SpriteFrames" path="res://tests/avversari/gorhorn/sprite_frames.tres" id="3_7iisg"]
+[ext_resource type="Script" path="res://src/data/creature_stats.gd" id="4_i4eke"]
+
+[sub_resource type="Resource" id="Resource_6voby"]
+script = ExtResource("1_y5um5")
+display_name = "Calcio posteriore"
+animation = &"normal_back"
+startup = 9
+recovery = 17
+damage = 12.0
+base_knockback = 140.0
+knockback_scaling = 1.1
+launch_angle = 145.0
+hitbox_size = Vector2(30, 22)
+hitbox_offset = Vector2(-34, -18)
+effect = 5
+effect_color = Color(0.7882353, 0.65882355, 0.47058824, 1)
+
+[sub_resource type="Resource" id="Resource_ttn86"]
+script = ExtResource("1_y5um5")
+display_name = "Pestone"
+animation = &"normal_down"
+startup = 9
+recovery = 15
+damage = 9.0
+base_knockback = 115.0
+knockback_scaling = 0.8
+launch_angle = 70.0
+hitbox_size = Vector2(48, 14)
+hitbox_offset = Vector2(8, -7)
+effect = 5
+effect_color = Color(0.7882353, 0.65882355, 0.47058824, 1)
+
+[sub_resource type="Resource" id="Resource_11j0j"]
+script = ExtResource("1_y5um5")
+display_name = "Corno perforante"
+animation = &"normal_forward"
+startup = 13
+active = 5
+recovery = 20
+damage = 15.0
+base_knockback = 140.0
+launch_angle = 35.0
+hitbox_size = Vector2(32, 20)
+hitbox_offset = Vector2(38, -22)
+impulse = Vector2(110, 0)
+impulse_frame = 10
+armor = 5.0
+effect = 6
+effect_color = Color(0.9372549, 0.8901961, 0.7607843, 1)
+
+[sub_resource type="Resource" id="Resource_v6p0g"]
+script = ExtResource("1_y5um5")
+display_name = "Testata"
+animation = &"normal_neutral"
+startup = 7
+damage = 7.0
+base_knockback = 105.0
+knockback_scaling = 0.8
+launch_angle = 40.0
+hitbox_size = Vector2(24, 24)
+hitbox_offset = Vector2(32, -22)
+effect = 5
+effect_color = Color(0.9372549, 0.8901961, 0.7607843, 1)
+
+[sub_resource type="Resource" id="Resource_k08u0"]
+script = ExtResource("1_y5um5")
+display_name = "Incornata al cielo"
+animation = &"normal_up"
+startup = 8
+active = 5
+recovery = 16
+damage = 10.0
+base_knockback = 140.0
+knockback_scaling = 1.05
+launch_angle = 88.0
+hitbox_size = Vector2(32, 30)
+hitbox_offset = Vector2(18, -46)
+effect_color = Color(0.9372549, 0.8901961, 0.7607843, 1)
+
+[sub_resource type="Resource" id="Resource_o5n5r"]
+script = ExtResource("1_y5um5")
+display_name = "Rinculo corazzato"
+animation = &"special_back"
+cooldown = 30
+startup = 9
+active = 8
+recovery = 18
+damage = 10.0
+base_knockback = 150.0
+knockback_scaling = 0.95
+launch_angle = 140.0
+hitbox_size = Vector2(32, 32)
+hitbox_offset = Vector2(-28, -20)
+impulse = Vector2(-220, -60)
+impulse_frame = 9
+armor = 6.0
+effect = 5
+effect_color = Color(0.78431374, 0.80784315, 0.87058824, 1)
+
+[sub_resource type="Resource" id="Resource_7kshf"]
+script = ExtResource("1_y5um5")
+display_name = "Schianto sismico"
+animation = &"special_down"
+cooldown = 30
+startup = 15
+active = 18
+recovery = 24
+landing_lag = 22
+damage = 14.0
+base_knockback = 150.0
+launch_angle = 70.0
+hitbox_size = Vector2(58, 24)
+hitbox_offset = Vector2(0, -8)
+impulse = Vector2(0, 430)
+impulse_frame = 15
+hold_impulse = true
+effect = 5
+effect_color = Color(1, 0.6901961, 0.4392157, 1)
+
+[sub_resource type="Resource" id="Resource_4wcet"]
+script = ExtResource("1_y5um5")
+display_name = "Carica devastante"
+animation = &"special_forward"
+air_uses = 1
+cooldown = 45
+startup = 16
+active = 22
+recovery = 24
+landing_lag = 18
+damage = 13.0
+base_knockback = 150.0
+launch_angle = 42.0
+hitbox_size = Vector2(30, 30)
+hitbox_offset = Vector2(28, -20)
+impulse = Vector2(270, 0)
+impulse_frame = 16
+hold_impulse = true
+armor = 8.0
+effect = 5
+effect_color = Color(0.9372549, 0.8901961, 0.7607843, 1)
+
+[sub_resource type="Resource" id="Resource_us8og"]
+script = ExtResource("1_y5um5")
+display_name = "Muro d'acciaio"
+animation = &"special_neutral"
+cooldown = 40
+startup = 10
+active = 8
+recovery = 18
+damage = 9.0
+base_knockback = 150.0
+knockback_scaling = 0.85
+hitbox_size = Vector2(50, 40)
+hitbox_offset = Vector2(6, -20)
+armor = 14.0
+effect = 5
+effect_color = Color(0.78431374, 0.80784315, 0.87058824, 1)
+
+[sub_resource type="Resource" id="Resource_2k2ff"]
+script = ExtResource("1_y5um5")
+display_name = "Balzo tellurico"
+animation = &"special_up"
+air_uses = 1
+startup = 9
+active = 14
+recovery = 22
+landing_lag = 18
+damage = 10.0
+base_knockback = 130.0
+knockback_scaling = 0.85
+launch_angle = 78.0
+hitbox_size = Vector2(44, 34)
+hitbox_offset = Vector2(4, -30)
+impulse = Vector2(110, -520)
+impulse_frame = 9
+armor = 5.0
+effect = 5
+effect_color = Color(0.7882353, 0.65882355, 0.47058824, 1)
+
+[sub_resource type="Resource" id="Resource_aty3x"]
+script = ExtResource("4_i4eke")
+walk_speed = 62.0
+run_speed = 128.0
+acceleration = 650.0
+deceleration = 800.0
+jump_force = 345.0
+max_jumps = 1
+gravity = 1000.0
+max_fall_speed = 400.0
+air_control = 0.45
+air_speed = 110.0
+weight = 138.0
+hurtbox_size = Vector2(42, 36)
+
+[resource]
+script = ExtResource("2_vt7bh")
+id = &"gorhorn"
+display_name = "GORHORN"
+tagline = "Bestia corazzata"
+sort_order = 2
+theme_color = Color(0.78431374, 0.80784315, 0.87058824, 1)
+stats = SubResource("Resource_aty3x")
+sprite_frames = ExtResource("3_7iisg")
+portrait_region = Rect2(58, 32, 40, 40)
+normal_neutral = SubResource("Resource_v6p0g")
+normal_up = SubResource("Resource_k08u0")
+normal_down = SubResource("Resource_ttn86")
+normal_forward = SubResource("Resource_11j0j")
+normal_back = SubResource("Resource_6voby")
+special_neutral = SubResource("Resource_us8og")
+special_up = SubResource("Resource_2k2ff")
+special_down = SubResource("Resource_7kshf")
+special_forward = SubResource("Resource_4wcet")
+special_back = SubResource("Resource_o5n5r")

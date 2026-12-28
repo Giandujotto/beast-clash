@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_d8ay8"]
+
+[resource]
+script = ExtResource("1_d8ay8")
+display_name = "Guscio rotante"
+animation = &"special_backward"
+slot = &"special_backward"
+cooldown = 85
+cooldown_from_active = true
+startup = 9
+active = 7
+recovery = 20
+landing_continues = true
+damage = 10.0
+launch_multiplier = 1.25
+launch_angle = 142.0
+hitbox_size = Vector2(30, 18)
+hitbox_offset = Vector2(-35, -21)
+impulse = Vector2(-188.57143, 0)
+impulse_frame = 9
+hold_impulse = true
+stop_after_hold = true
+effect = 6
+effect_color = Color(0.62352943, 0.68235296, 0.7647059, 1)

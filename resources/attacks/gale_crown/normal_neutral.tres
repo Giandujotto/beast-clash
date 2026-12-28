@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_n8bj6"]
+
+[resource]
+script = ExtResource("1_n8bj6")
+display_name = "Becco di prua"
+animation = &"normal_neutral"
+slot = &"normal_neutral"
+cooldown_from_active = true
+startup = 5
+active = 3
+recovery = 10
+landing_continues = true
+damage = 5.0
+launch_multiplier = 0.85
+launch_angle = 30.0
+hitbox_size = Vector2(22, 16)
+hitbox_offset = Vector2(29.5, -14.5)
+effect = 2
+effect_color = Color(0.58431375, 0.85882354, 0.8627451, 1)

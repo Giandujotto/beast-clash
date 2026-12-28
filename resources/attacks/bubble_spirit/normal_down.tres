@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_uxjfp"]
+
+[resource]
+script = ExtResource("1_uxjfp")
+display_name = "Slittata"
+animation = &"normal_down"
+slot = &"normal_down"
+usable_in_air = false
+cooldown_from_active = true
+active = 6
+recovery = 14
+landing_continues = true
+launch_multiplier = 0.9
+launch_angle = 18.0
+hitbox_size = Vector2(36, 12)
+hitbox_offset = Vector2(19, -6)
+impulse = Vector2(300, 0)
+impulse_frame = 6
+hold_impulse = true
+hold_keeps_fall = true
+stop_after_hold = true
+effect_color = Color(0.9647059, 0.6, 0.77254903, 1)

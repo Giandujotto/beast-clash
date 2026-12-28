@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_0umqi"]
+
+[resource]
+script = ExtResource("1_0umqi")
+display_name = "Cresta"
+animation = &"normal_up"
+slot = &"normal_up"
+cooldown_from_active = true
+startup = 8
+active = 5
+recovery = 16
+landing_continues = true
+damage = 9.0
+launch_multiplier = 1.18
+launch_angle = 85.0
+hitbox_size = Vector2(30, 24)
+hitbox_offset = Vector2(6, -46)
+effect_color = Color(0.62352943, 0.68235296, 0.7647059, 1)

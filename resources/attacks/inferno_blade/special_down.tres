@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_pks2v"]
+
+[resource]
+script = ExtResource("1_pks2v")
+display_name = "Ghigliottina"
+animation = &"special_down"
+slot = &"special_down"
+usable_in_air = false
+cooldown = 135
+cooldown_from_active = true
+startup = 19
+recovery = 27
+landing_continues = true
+damage = 15.0
+launch_multiplier = 1.6
+launch_angle = 60.0
+hitbox_size = Vector2(26, 56)
+hitbox_offset = Vector2(38, -28)
+effect = 3
+effect_color = Color(1, 0.5176471, 0.30980393, 1)

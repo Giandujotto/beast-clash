@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="AudioStream" path="res://bc_beta/impact.wav" id="1_e1dph"]
+[ext_resource type="Texture2D" path="res://Pyrax/effects/impact.png" id="2_e1dph"]
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="2_iouql"]
+[ext_resource type="AudioStream" path="res://bc_beta/flame.wav" id="4_w7jtg"]
+
+[resource]
+script = ExtResource("2_iouql")
+display_name = "Rinculo ardente"
+animation = &"special_backward"
+slot = &"special_backward"
+cooldown = 75
+cooldown_from_active = true
+startup = 10
+active = 6
+recovery = 22
+landing_lag = 8
+landing_continues = true
+damage = 8.0
+knockback_scaling = 0.7
+launch_multiplier = 1.0
+launch_angle = 40.0
+hitbox_size = Vector2(55, 40)
+hitbox_offset = Vector2(27.5, -20)
+impulse = Vector2(-280, 0)
+impulse_frame = 10
+hold_impulse = true
+hold_keeps_fall = true
+stop_after_hold = true
+phase_sprites = Vector2i(3, 2)
+effect = 0
+effect_color = Color(1, 0.47843137, 0.13333334, 1)
+sound = ExtResource("4_w7jtg")
+hit_sound = ExtResource("1_e1dph")
+impact_strip = ExtResource("2_e1dph")
+impact_columns = 6

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="AudioStream" path="res://bc_beta/impact.wav" id="1_srhwe"]
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="2_54l4q"]
+
+[resource]
+script = ExtResource("2_54l4q")
+display_name = "Artiglio ascendente"
+animation = &"normal_up"
+slot = &"normal_up"
+cooldown_from_active = true
+startup = 8
+active = 6
+recovery = 16
+landing_lag = 8
+landing_continues = true
+damage = 8.0
+base_knockback = 110.0
+knockback_scaling = 0.77
+launch_multiplier = 1.1
+launch_angle = 80.0
+hitbox_size = Vector2(46, 53)
+hitbox_offset = Vector2(23, -41.5)
+phase_sprites = Vector2i(3, 2)
+effect = 0
+effect_color = Color(1, 0.9019608, 0.65882355, 1)
+hit_sound = ExtResource("1_srhwe")

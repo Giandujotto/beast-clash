@@ -1,0 +1,80 @@
+[gd_resource type="Resource" script_class="CreatureData" format=3]
+
+[ext_resource type="Script" path="res://src/abilities/charge_ability.gd" id="1_3ktxa"]
+[ext_resource type="Resource" path="res://resources/attacks/storm_fang/normal_backward.tres" id="1_ybbhy"]
+[ext_resource type="Resource" path="res://resources/attacks/storm_fang/air_down.tres" id="2_05pe6"]
+[ext_resource type="Resource" path="res://resources/attacks/storm_fang/normal_down.tres" id="2_hqgk5"]
+[ext_resource type="Resource" path="res://resources/attacks/storm_fang/normal_forward.tres" id="3_3ktxa"]
+[ext_resource type="Resource" path="res://resources/attacks/storm_fang/chain_2.tres" id="3_robmq"]
+[ext_resource type="Resource" path="res://resources/attacks/storm_fang/chain_3.tres" id="4_0oyqe"]
+[ext_resource type="Resource" path="res://resources/attacks/storm_fang/normal_neutral.tres" id="4_tuond"]
+[ext_resource type="Resource" path="res://resources/attacks/storm_fang/normal_up.tres" id="5_rcequ"]
+[ext_resource type="Script" path="res://src/data/creature_data.gd" id="6_w0223"]
+[ext_resource type="Resource" path="res://resources/attacks/storm_fang/special_backward.tres" id="7_05pe6"]
+[ext_resource type="Resource" path="res://resources/attacks/storm_fang/special_down.tres" id="8_robmq"]
+[ext_resource type="Resource" path="res://resources/attacks/storm_fang/special_forward.tres" id="9_0oyqe"]
+[ext_resource type="Resource" path="res://resources/attacks/storm_fang/special_neutral.tres" id="10_jgkyk"]
+[ext_resource type="Texture2D" path="res://bc_beta/storm_fang/atlas.png" id="10_w0223"]
+[ext_resource type="Resource" path="res://resources/attacks/storm_fang/special_up.tres" id="11_0ii1s"]
+[ext_resource type="Script" path="res://src/data/creature_stats.gd" id="13_b4rcs"]
+[ext_resource type="SpriteFrames" path="res://bc_beta/storm_fang/frames.tres" id="17_05pe6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w0223"]
+atlas = ExtResource("10_w0223")
+region = Rect2(124, 698, 36, 36)
+
+[sub_resource type="Resource" id="Resource_dekpa"]
+script = ExtResource("13_b4rcs")
+walk_speed = 108.0
+run_speed = 178.0
+acceleration = 720.0
+deceleration = 780.0
+jump_force = 232.0
+air_jump_force = 232.0
+gravity = 760.0
+max_fall_speed = 350.0
+air_control = 0.58
+air_speed = 125.0
+max_charges = 2
+restore_air_on_hit = false
+weight = 108.0
+hurtbox_size = Vector2(46, 31)
+
+[resource]
+script = ExtResource("6_w0223")
+id = &"storm_fang"
+display_name = "STORM FANG"
+tagline = "Predatore di tuono"
+sort_order = 6
+theme_color = Color(0.28235295, 0.8039216, 0.92156863, 1)
+stats = SubResource("Resource_dekpa")
+sprite_frames = ExtResource("17_05pe6")
+sprite_origin = Vector2(96, 105)
+portrait_region = Rect2(104, 68, 36, 36)
+animation_names = Dictionary[StringName, StringName]({
+&"hurt": &"hit",
+&"stun": &"hit",
+&"tumble": &"hit",
+&"victory": &"win"
+})
+timed_frames = true
+detailed_motion = true
+stride = Dictionary[StringName, float]({
+&"run": 44.5,
+&"walk": 45.0
+})
+portrait = SubResource("AtlasTexture_w0223")
+ability = ExtResource("1_3ktxa")
+normal_neutral = ExtResource("4_tuond")
+normal_up = ExtResource("5_rcequ")
+normal_down = ExtResource("2_hqgk5")
+normal_forward = ExtResource("3_3ktxa")
+normal_back = ExtResource("1_ybbhy")
+chain_2 = ExtResource("3_robmq")
+chain_3 = ExtResource("4_0oyqe")
+air_down = ExtResource("2_05pe6")
+special_neutral = ExtResource("10_jgkyk")
+special_up = ExtResource("11_0ii1s")
+special_down = ExtResource("8_robmq")
+special_forward = ExtResource("9_0oyqe")
+special_back = ExtResource("7_05pe6")

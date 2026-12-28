@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_d0jig"]
+
+[resource]
+script = ExtResource("1_d0jig")
+display_name = "Metamorfosi"
+animation = &"special_down"
+slot = &"special_down"
+usable_in_air = false
+cooldown = 210
+cooldown_from_active = true
+startup = 18
+active = 1
+recovery = 16
+landing_continues = true
+damage = 0.0
+launch_angle = 0.0
+hitbox_size = Vector2(0, 0)
+hitbox_offset = Vector2(0, 0)
+effect = 0
+effect_color = Color(0.6862745, 0.5137255, 0.95686275, 1)

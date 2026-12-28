@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_6oh54"]
+
+[resource]
+script = ExtResource("1_6oh54")
+display_name = "Pugno del tuono"
+animation = &"normal_forward"
+slot = &"chain_3"
+usable_in_air = false
+cooldown_from_active = true
+recovery = 17
+landing_keeps_recovery = true
+damage = 7.0
+launch_multiplier = 1.35
+launch_angle = 22.0
+hitbox_size = Vector2(52, 42)
+hitbox_offset = Vector2(26, -21)
+effect = 5
+effect_color = Color(0.95686275, 0.81960785, 0.32156864, 1)

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_rq8ln"]
+
+[resource]
+script = ExtResource("1_rq8ln")
+display_name = "Arco elettrico"
+animation = &"special_neutral"
+slot = &"special_neutral"
+cooldown = 100
+cooldown_from_active = true
+startup = 13
+active = 6
+recovery = 20
+landing_continues = true
+damage = 9.0
+launch_multiplier = 1.1
+launch_angle = 40.0
+hitbox_size = Vector2(54, 28)
+hitbox_offset = Vector2(27, -20)
+effect = 4
+effect_color = Color(0.95686275, 0.81960785, 0.32156864, 1)

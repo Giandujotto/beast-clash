@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_hfeyq"]
+
+[resource]
+script = ExtResource("1_hfeyq")
+display_name = "Collo elastico"
+animation = &"normal_forward"
+slot = &"normal_forward"
+cooldown_from_active = true
+startup = 9
+active = 5
+recovery = 15
+landing_continues = true
+damage = 9.0
+launch_multiplier = 1.15
+launch_angle = 32.0
+hitbox_size = Vector2(38, 16)
+hitbox_offset = Vector2(33, -14)
+effect = 5
+effect_color = Color(0.2, 0.60784316, 0.79607844, 1)

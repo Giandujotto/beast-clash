@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_xx4kc"]
+
+[resource]
+script = ExtResource("1_xx4kc")
+display_name = "Lingua"
+animation = &"normal_neutral"
+slot = &"normal_neutral"
+cooldown_from_active = true
+startup = 4
+active = 3
+recovery = 10
+landing_continues = true
+damage = 5.0
+launch_multiplier = 0.8
+launch_angle = 28.0
+hitbox_size = Vector2(22, 16)
+hitbox_offset = Vector2(24, -15)
+effect = 2
+effect_color = Color(0.9647059, 0.6, 0.77254903, 1)

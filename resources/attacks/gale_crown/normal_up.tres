@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_5lg4g"]
+
+[resource]
+script = ExtResource("1_5lg4g")
+display_name = "Spirale alta"
+animation = &"normal_up"
+slot = &"normal_up"
+cooldown_from_active = true
+startup = 7
+active = 5
+recovery = 14
+landing_continues = true
+damage = 8.0
+launch_multiplier = 1.12
+launch_angle = 86.0
+hitbox_size = Vector2(30, 24)
+hitbox_offset = Vector2(6, -33)
+effect_color = Color(0.58431375, 0.85882354, 0.8627451, 1)

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_pq1ny"]
+
+[resource]
+script = ExtResource("1_pq1ny")
+display_name = "Vela tesa"
+animation = &"normal_forward"
+slot = &"normal_forward"
+cooldown_from_active = true
+startup = 8
+active = 5
+recovery = 15
+landing_continues = true
+damage = 9.0
+launch_multiplier = 1.1
+launch_angle = 35.0
+hitbox_size = Vector2(32, 20)
+hitbox_offset = Vector2(34.5, -14.5)
+impulse = Vector2(168, 0)
+impulse_frame = 8
+hold_impulse = true
+hold_keeps_fall = true
+stop_after_hold = true
+effect = 5
+effect_color = Color(0.58431375, 0.85882354, 0.8627451, 1)

@@ -1,0 +1,18 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://modelli_base/Prova.gd" id="1_base"]
+
+[node name="Prova" type="Node2D"]
+script = ExtResource("1_base")
+
+[node name="Model" type="Sprite2D" parent="."]
+texture_filter = 1
+centered = true
+offset = Vector2(0, -41)
+
+[node name="Title" type="Label" parent="."]
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 470.0
+offset_bottom = 60.0
+theme_override_font_sizes/font_size = 13

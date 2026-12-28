@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_vwi4h"]
+
+[resource]
+script = ExtResource("1_vwi4h")
+display_name = "Meridiana"
+animation = &"normal_up"
+slot = &"normal_up"
+cooldown_from_active = true
+startup = 8
+active = 5
+recovery = 16
+landing_continues = true
+damage = 9.0
+launch_multiplier = 1.2
+launch_angle = 83.0
+hitbox_size = Vector2(30, 24)
+hitbox_offset = Vector2(6, -41)
+effect_color = Color(1, 0.67058825, 0.31764707, 1)

@@ -1,0 +1,53 @@
+Combattente;Mossa;Input;Avvio/Attivi/Recupero;PV;Con carica;Ricarica
+Storm Fang;Morso lampo;A;5/4/11;5;;0
+Storm Fang;Zampata pesante;A→;11/5/20;10;;0
+Storm Fang;Artiglio ascendente;A↑;8/6/16;8;;0
+Storm Fang;Falciata bassa;A↓;6/5/14;6;;0
+Storm Fang;Frusta caudale;A←;10/6/19;9;;0
+Storm Fang;Accumulo;B;25/1/15;0;;45
+Storm Fang;Assalto voltaico;B→;10/10/23;11;13;75
+Storm Fang;Balzo tonante;B↑;9/9/26;9;11;0
+Storm Fang;Schianto elettrico;B↓;19/6/30;14;16;150
+Storm Fang;Coda voltaica;B←;9/7/20;8;10;60
+Storm Fang;Artiglio rapido;A·A;5/4/12;4;;0
+Storm Fang;Zampa tonante;A·A·A;8/5/21;7;;0
+Storm Fang;Zanna discendente;↓A;8/6/17;8;;0
+Dune Titan;Morso;A;8/5/15;6;;0
+Dune Titan;Cornata;A→;10/5/20;10;;0
+Dune Titan;Cornata ascendente;A↑;9/5/17;8;;0
+Dune Titan;Schianto a terra;A↓;13/3/23;9;;0
+Dune Titan;Colpo di coda;A←;9/6/18;8;;0
+Dune Titan;Ruggito stordente;B;19/10/37;0;;300
+Dune Titan;Carica sotterranea;B→;40/15/30;16;;180
+Dune Titan;Eruzione verticale;B↑;13/7/35;12;;0
+Dune Titan;Imboscata;B↓;54/7/25;13;;240
+Dune Titan;Raffica di sabbia;B←;10/8/22;7;;0
+Dune Titan;Colpo di spalla;A·A;5/4/12;5;;0
+Dune Titan;Incornata doppia;A·A·A;8/5/21;8;;0
+Dune Titan;Caduta cornuta;↓A;8/6/17;10;;0
+Ember Wing;Morso;A;6/4/13;6;;0
+Ember Wing;Artigli in affondo;A→;10/5/19;9;;0
+Ember Wing;Ala ascendente;A↑;9/6/18;8;;0
+Ember Wing;Spazzata bassa;A↓;11/7/18;7;;0
+Ember Wing;Spina caudale;A←;10/5/20;9;;0
+Ember Wing;Palla di fuoco;B;18/1/25;10;;90
+Ember Wing;Carica volante;B→;15/13/27;13;;120
+Ember Wing;Battito ascendente;B↑;11/9/28;10;;0
+Ember Wing;Fiammata in picchiata;B↓;14/10/26;12;;105
+Ember Wing;Rinculo ardente;B←;10/6/22;8;;75
+Ember Wing;Unghiata;A·A;5/4/12;4;;0
+Ember Wing;Colpo d’ala;A·A·A;8/5/21;7;;0
+Ember Wing;Artigli in picchiata;↓A;8/6/17;8;;0
+Savage Rex;Morso lampo;A;6/4/14;6;;0
+Savage Rex;Spallata;A→;10/6/20;10;;0
+Savage Rex;Morso ascendente;A↑;10/5/19;9;;0
+Savage Rex;Artiglio radente;A↓;9/6/18;7;;0
+Savage Rex;Codata di ritorno;A←;9/5/19;8;;0
+Savage Rex;Urlo devastante;B;16/7/27;8;;150
+Savage Rex;Carica furiosa;B→;13/17/28;14;;90
+Savage Rex;Balzo predatorio;B↑;11/9/30;10;;0
+Savage Rex;Rotazione selvaggia;B↓;14/10/25;11;;110
+Savage Rex;Lancio di pietre;B←;20/1/32;9;;100
+Savage Rex;Secondo morso;A·A;5/4/12;4;;0
+Savage Rex;Zampata in corsa;A·A·A;8/5/21;7;;0
+Savage Rex;Picchiata delle fauci;↓A;8/6/17;8;;0

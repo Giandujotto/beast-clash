@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_oxop1"]
+
+[resource]
+script = ExtResource("1_oxop1")
+display_name = "Ariete"
+animation = &"normal_forward"
+slot = &"normal_forward"
+cooldown_from_active = true
+startup = 9
+recovery = 17
+landing_continues = true
+damage = 10.0
+launch_multiplier = 1.2
+launch_angle = 38.0
+hitbox_size = Vector2(32, 20)
+hitbox_offset = Vector2(31, -19)
+impulse = Vector2(270, 0)
+impulse_frame = 9
+hold_impulse = true
+hold_keeps_fall = true
+stop_after_hold = true
+effect = 5
+effect_color = Color(0.95686275, 0.81960785, 0.32156864, 1)

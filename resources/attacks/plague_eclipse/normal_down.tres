@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_0a10o"]
+
+[resource]
+script = ExtResource("1_0a10o")
+display_name = "Velo"
+animation = &"normal_down"
+slot = &"normal_down"
+usable_in_air = false
+cooldown_from_active = true
+startup = 8
+recovery = 14
+landing_continues = true
+damage = 7.0
+launch_multiplier = 0.98
+launch_angle = 25.0
+hitbox_size = Vector2(36, 12)
+hitbox_offset = Vector2(22, -6)
+effect_color = Color(0.6862745, 0.5137255, 0.95686275, 1)

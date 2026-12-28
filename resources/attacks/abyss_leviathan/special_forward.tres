@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_x45s4"]
+
+[resource]
+script = ExtResource("1_x45s4")
+display_name = "Carica serpentina"
+animation = &"special_forward"
+slot = &"special_forward"
+cooldown = 105
+cooldown_from_active = true
+startup = 12
+active = 9
+recovery = 20
+landing_continues = true
+damage = 12.0
+launch_multiplier = 1.25
+launch_angle = 40.0
+hitbox_size = Vector2(32, 20)
+hitbox_offset = Vector2(37.5, -13)
+impulse = Vector2(413.33334, 0)
+impulse_frame = 12
+hold_impulse = true
+stop_after_hold = true
+effect = 4
+effect_color = Color(0.2, 0.60784316, 0.79607844, 1)

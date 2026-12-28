@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_yih04"]
+
+[resource]
+script = ExtResource("1_yih04")
+display_name = "Corno solare"
+animation = &"normal_forward"
+slot = &"normal_forward"
+cooldown_from_active = true
+startup = 9
+active = 5
+recovery = 17
+landing_continues = true
+damage = 10.0
+launch_multiplier = 1.2
+launch_angle = 37.0
+hitbox_size = Vector2(32, 20)
+hitbox_offset = Vector2(35, -18.5)
+impulse = Vector2(216, 0)
+impulse_frame = 9
+hold_impulse = true
+hold_keeps_fall = true
+stop_after_hold = true
+effect = 5
+effect_color = Color(1, 0.67058825, 0.31764707, 1)

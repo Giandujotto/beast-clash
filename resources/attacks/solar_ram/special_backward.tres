@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_jrvnw"]
+
+[resource]
+script = ExtResource("1_jrvnw")
+display_name = "Scia di cenere"
+animation = &"special_backward"
+slot = &"special_backward"
+cooldown = 85
+cooldown_from_active = true
+startup = 9
+active = 6
+recovery = 18
+landing_continues = true
+damage = 8.0
+launch_multiplier = 1.13
+launch_angle = 152.0
+hitbox_size = Vector2(42, 22)
+hitbox_offset = Vector2(-21, -18)
+impulse = Vector2(240, 0)
+impulse_frame = 9
+hold_impulse = true
+stop_after_hold = true
+effect = 3
+effect_color = Color(1, 0.67058825, 0.31764707, 1)

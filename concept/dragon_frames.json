@@ -1,0 +1,282 @@
+{
+	"source": "res://concept/dragon_concept.webp",
+	"output": "res://tests/avversari/pyrax/frames",
+	"background": "1b1f2e",
+	"tolerance": 40,
+	"colors": 24,
+	"canvas": [160, 112],
+	"feet": [84, 100],
+	"body_center": 22,
+	"poses": {
+		"idle_1": {
+			"rect": [538, 80, 166, 113],
+			"pivot": [650, 189],
+			"scale": 0.55
+		},
+		"idle_2": {
+			"rect": [680, 82, 188, 111],
+			"pivot": [810, 189],
+			"scale": 0.55
+		},
+		"idle_3": {
+			"rect": [878, 96, 160, 97],
+			"pivot": [982.5, 189],
+			"scale": 0.55
+		},
+		"idle_4": {
+			"rect": [1046, 93, 175, 100],
+			"pivot": [1158.5, 189],
+			"scale": 0.55
+		},
+		"walk_2": {
+			"rect": [699, 229, 154, 88],
+			"pivot": [782.5, 313],
+			"scale": 0.62
+		},
+		"walk_3": {
+			"rect": [861, 224, 154, 92],
+			"pivot": [946, 313],
+			"scale": 0.62
+		},
+		"walk_4": {
+			"rect": [1025, 229, 152, 87],
+			"pivot": [1113.5, 314],
+			"scale": 0.62
+		},
+		"walk_5": {
+			"rect": [1188, 227, 145, 89],
+			"pivot": [1268.5, 314],
+			"scale": 0.62
+		},
+		"run_2": {
+			"rect": [727, 347, 152, 86],
+			"pivot": [823.5, 429.5],
+			"scale": 0.62
+		},
+		"run_3": {
+			"rect": [890, 350, 151, 82],
+			"pivot": [981, 429.5],
+			"scale": 0.62
+		},
+		"run_4": {
+			"rect": [1050, 338, 151, 91],
+			"pivot": [1146, 428.5],
+			"scale": 0.62
+		},
+		"run_5": {
+			"rect": [1208, 342, 133, 88],
+			"pivot": [1293.5, 429.5],
+			"scale": 0.62
+		},
+		"attack_1": {
+			"rect": [21, 520, 228, 143],
+			"pivot": [156, 658],
+			"scale": 0.43
+		},
+		"attack_2": {
+			"rect": [241, 492, 244, 165],
+			"pivot": [411, 652],
+			"scale": 0.43
+		},
+		"attack_3": {
+			"rect": [485, 491, 243, 168],
+			"pivot": [642, 650],
+			"scale": 0.43
+		},
+		"attack_4": {
+			"rect": [716, 498, 274, 166],
+			"pivot": [861, 652.5],
+			"scale": 0.43
+		},
+		"attack_5": {
+			"rect": [983, 497, 220, 142],
+			"pivot": [1081, 640],
+			"scale": 0.43,
+			"erase": [
+				[1086, 497.5],
+				[1203.5, 495],
+				[1206, 610],
+				[1173, 622],
+				[1157, 612.5],
+				[1159.5, 597.5],
+				[1151, 585],
+				[1150, 560],
+				[1143.5, 540],
+				[1106, 510]
+			]
+		},
+		"attack_6": {
+			"rect": [1219, 517, 271, 145],
+			"pivot": [1381, 658],
+			"scale": 0.43
+		},
+		"block": {
+			"rect": [196, 743, 144, 207],
+			"pivot": [263.5, 927.5],
+			"scale": 0.43
+		},
+		"fire": {
+			"rect": [370, 732, 250, 220],
+			"pivot": [483.5, 924],
+			"scale": 0.43,
+			"erase": [
+				[546, 832.5],
+				[566, 827.5],
+				[631, 815],
+				[631, 947.5],
+				[517, 947.5],
+				[517, 897.5],
+				[523, 887.5],
+				[515, 861],
+				[526, 858],
+				[534, 868.5],
+				[543, 868.5],
+				[544, 856],
+				[553.5, 852.5]
+			]
+		},
+		"victory": {
+			"rect": [634, 724, 164, 230],
+			"pivot": [743.5, 951],
+			"scale": 0.4
+		},
+		"defeat": {
+			"rect": [834, 825, 160, 123],
+			"pivot": [911, 943],
+			"scale": 0.45
+		}
+	},
+	"animations": {
+		"idle": [
+			{ "pose": "idle_1" },
+			{ "pose": "idle_1" },
+			{ "pose": "idle_4" },
+			{ "pose": "idle_4" }
+		],
+		"walk": [
+			{ "pose": "walk_2" },
+			{ "pose": "walk_3" },
+			{ "pose": "walk_4" },
+			{ "pose": "walk_5" }
+		],
+		"run": [
+			{ "pose": "run_2" },
+			{ "pose": "run_3" },
+			{ "pose": "run_4" },
+			{ "pose": "run_5" }
+		],
+		"jump": [
+			{ "pose": "attack_2" },
+			{ "pose": "attack_3" }
+		],
+		"fall": [
+			{ "pose": "idle_2" },
+			{ "pose": "idle_3" }
+		],
+		"land": [
+			{ "pose": "attack_1" },
+			{ "pose": "idle_1" }
+		],
+		"hurt": [
+			{ "pose": "block" }
+		],
+		"tumble": [
+			{ "pose": "block", "rotate": 0, "offset": [0, -12] },
+			{ "pose": "block", "rotate": 90, "offset": [0, -12] },
+			{ "pose": "block", "rotate": 180, "offset": [0, -12] },
+			{ "pose": "block", "rotate": 270, "offset": [0, -12] }
+		],
+		"ko": [
+			{ "pose": "block", "rotate": 0, "offset": [0, -12] },
+			{ "pose": "block", "rotate": 90, "offset": [0, -12] },
+			{ "pose": "block", "rotate": 180, "offset": [0, -12] },
+			{ "pose": "block", "rotate": 270, "offset": [0, -12] },
+			{ "pose": "defeat" },
+			{ "pose": "defeat" }
+		],
+		"victory": [
+			{ "pose": "attack_2" },
+			{ "pose": "victory" }
+		],
+		"normal_neutral": [
+			{ "pose": "idle_4" },
+			{ "pose": "attack_1" },
+			{ "pose": "attack_6" },
+			{ "pose": "attack_6" },
+			{ "pose": "attack_1" },
+			{ "pose": "idle_1" }
+		],
+		"normal_up": [
+			{ "pose": "attack_1" },
+			{ "pose": "idle_3" },
+			{ "pose": "victory" },
+			{ "pose": "victory" },
+			{ "pose": "idle_2" },
+			{ "pose": "idle_4" }
+		],
+		"normal_down": [
+			{ "pose": "idle_1" },
+			{ "pose": "attack_1" },
+			{ "pose": "attack_5" },
+			{ "pose": "attack_5" },
+			{ "pose": "attack_1" },
+			{ "pose": "idle_1" }
+		],
+		"normal_forward": [
+			{ "pose": "attack_1" },
+			{ "pose": "attack_3" },
+			{ "pose": "attack_4" },
+			{ "pose": "attack_5" },
+			{ "pose": "attack_6" },
+			{ "pose": "idle_1" }
+		],
+		"normal_back": [
+			{ "pose": "idle_1" },
+			{ "pose": "attack_6" },
+			{ "pose": "attack_3" },
+			{ "pose": "attack_3" },
+			{ "pose": "attack_2" },
+			{ "pose": "idle_1" }
+		],
+		"special_neutral": [
+			{ "pose": "idle_4" },
+			{ "pose": "attack_2" },
+			{ "pose": "fire" },
+			{ "pose": "fire" },
+			{ "pose": "fire" },
+			{ "pose": "idle_1" }
+		],
+		"special_up": [
+			{ "pose": "attack_1" },
+			{ "pose": "attack_1" },
+			{ "pose": "attack_4", "rotate": 35, "offset": [0, 0] },
+			{ "pose": "attack_4", "rotate": 35, "offset": [0, 0] },
+			{ "pose": "attack_3" },
+			{ "pose": "idle_2" }
+		],
+		"special_down": [
+			{ "pose": "attack_2" },
+			{ "pose": "attack_3" },
+			{ "pose": "attack_4", "rotate": -50, "offset": [0, 0] },
+			{ "pose": "attack_4", "rotate": -50, "offset": [0, 0] },
+			{ "pose": "attack_1" },
+			{ "pose": "idle_1" }
+		],
+		"special_forward": [
+			{ "pose": "idle_4" },
+			{ "pose": "attack_2" },
+			{ "pose": "fire" },
+			{ "pose": "fire" },
+			{ "pose": "attack_1" },
+			{ "pose": "idle_1" }
+		],
+		"special_back": [
+			{ "pose": "idle_2" },
+			{ "pose": "attack_2" },
+			{ "pose": "block" },
+			{ "pose": "block" },
+			{ "pose": "attack_2" },
+			{ "pose": "idle_1" }
+		]
+	}
+}

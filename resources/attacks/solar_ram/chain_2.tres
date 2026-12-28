@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_ghoe8"]
+
+[resource]
+script = ExtResource("1_ghoe8")
+display_name = "Zampata reale"
+animation = &"normal_neutral"
+slot = &"chain_2"
+usable_in_air = false
+cooldown_from_active = true
+startup = 4
+active = 3
+recovery = 10
+landing_keeps_recovery = true
+damage = 5.0
+launch_multiplier = 0.2
+launch_angle = 0.0
+hitbox_size = Vector2(48, 41)
+hitbox_offset = Vector2(24, -20.5)
+effect_color = Color(1, 0.67058825, 0.31764707, 1)

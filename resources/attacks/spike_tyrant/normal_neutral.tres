@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_lgdag"]
+
+[resource]
+script = ExtResource("1_lgdag")
+display_name = "Becco"
+animation = &"normal_neutral"
+slot = &"normal_neutral"
+cooldown_from_active = true
+active = 3
+landing_continues = true
+launch_multiplier = 1.0
+launch_angle = 28.0
+hitbox_size = Vector2(22, 16)
+hitbox_offset = Vector2(32, -21)
+effect = 2
+effect_color = Color(0.62352943, 0.68235296, 0.7647059, 1)

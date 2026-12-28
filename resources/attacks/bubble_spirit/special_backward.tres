@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_w0634"]
+
+[resource]
+script = ExtResource("1_w0634")
+display_name = "Spruzzo inverso"
+animation = &"special_backward"
+slot = &"special_backward"
+cooldown = 80
+cooldown_from_active = true
+startup = 7
+active = 5
+recovery = 15
+landing_continues = true
+damage = 8.0
+launch_multiplier = 1.08
+launch_angle = 155.0
+hitbox_size = Vector2(40, 28)
+hitbox_offset = Vector2(-20, -15)
+effect = 10
+effect_color = Color(0.9647059, 0.6, 0.77254903, 1)

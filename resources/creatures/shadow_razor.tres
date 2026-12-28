@@ -1,0 +1,65 @@
+[gd_resource type="Resource" script_class="CreatureData" format=3]
+
+[ext_resource type="Script" path="res://src/abilities/counter_ability.gd" id="1_txdn7"]
+[ext_resource type="SpriteFrames" path="res://bc_idle/standard/shadow_razor.tres" id="2_iempy"]
+[ext_resource type="Resource" path="res://resources/attacks/shadow_razor/normal_backward.tres" id="2_pvpu8"]
+[ext_resource type="Resource" path="res://resources/attacks/shadow_razor/air_down.tres" id="2_qwol8"]
+[ext_resource type="Resource" path="res://resources/attacks/shadow_razor/normal_down.tres" id="3_iempy"]
+[ext_resource type="Resource" path="res://resources/attacks/shadow_razor/chain_2.tres" id="3_mvbkj"]
+[ext_resource type="Resource" path="res://resources/attacks/shadow_razor/chain_3.tres" id="4_0xwep"]
+[ext_resource type="Resource" path="res://resources/attacks/shadow_razor/normal_forward.tres" id="4_rukb4"]
+[ext_resource type="Resource" path="res://resources/attacks/shadow_razor/normal_neutral.tres" id="5_3qlvk"]
+[ext_resource type="Resource" path="res://resources/attacks/shadow_razor/normal_up.tres" id="6_qwol8"]
+[ext_resource type="Texture2D" path="res://assets/creatures/shadow_razor/portrait.png" id="7_mvbkj"]
+[ext_resource type="Script" path="res://src/data/creature_data.gd" id="8_0xwep"]
+[ext_resource type="Resource" path="res://resources/attacks/shadow_razor/special_backward.tres" id="9_7rrmw"]
+[ext_resource type="Resource" path="res://resources/attacks/shadow_razor/special_down.tres" id="10_735tt"]
+[ext_resource type="Resource" path="res://resources/attacks/shadow_razor/special_forward.tres" id="11_jvjuy"]
+[ext_resource type="Resource" path="res://resources/attacks/shadow_razor/special_neutral.tres" id="12_f60u2"]
+[ext_resource type="Resource" path="res://resources/attacks/shadow_razor/special_up.tres" id="13_jwv6i"]
+[ext_resource type="SpriteFrames" path="res://assets/creatures/shadow_razor/sprite_frames.tres" id="14_pvpu8"]
+[ext_resource type="Script" path="res://src/data/creature_stats.gd" id="14_qbm8g"]
+
+[sub_resource type="Resource" id="Resource_pp0pw"]
+script = ExtResource("14_qbm8g")
+walk_speed = 122.0
+run_speed = 202.0
+acceleration = 860.0
+deceleration = 920.0
+jump_force = 254.0
+air_jump_force = 254.0
+gravity = 690.0
+air_control = 0.82
+air_speed = 168.0
+restore_air_on_hit = false
+weight = 82.0
+hurtbox_size = Vector2(38, 27)
+
+[resource]
+script = ExtResource("8_0xwep")
+id = &"shadow_razor"
+display_name = "SHADOW RAZOR"
+tagline = "Lama notturna"
+sort_order = 10
+theme_color = Color(0.7411765, 0.5647059, 1, 1)
+stats = SubResource("Resource_pp0pw")
+sprite_frames = ExtResource("14_pvpu8")
+sprite_origin = Vector2(96, 105)
+portrait = ExtResource("7_mvbkj")
+ability = ExtResource("1_txdn7")
+placeholder_art = true
+static_pose = true
+idle_set = ExtResource("2_iempy")
+normal_neutral = ExtResource("5_3qlvk")
+normal_up = ExtResource("6_qwol8")
+normal_down = ExtResource("3_iempy")
+normal_forward = ExtResource("4_rukb4")
+normal_back = ExtResource("2_pvpu8")
+chain_2 = ExtResource("3_mvbkj")
+chain_3 = ExtResource("4_0xwep")
+air_down = ExtResource("2_qwol8")
+special_neutral = ExtResource("12_f60u2")
+special_up = ExtResource("13_jwv6i")
+special_down = ExtResource("10_735tt")
+special_forward = ExtResource("11_jvjuy")
+special_back = ExtResource("9_7rrmw")

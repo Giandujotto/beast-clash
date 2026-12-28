@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_h6p60"]
+
+[resource]
+script = ExtResource("1_h6p60")
+display_name = "Fronte di vento"
+animation = &"special_forward"
+slot = &"special_forward"
+cooldown = 100
+cooldown_from_active = true
+startup = 12
+active = 8
+recovery = 21
+landing_continues = true
+damage = 10.0
+launch_multiplier = 1.45
+launch_angle = 28.0
+hitbox_size = Vector2(68, 32)
+hitbox_offset = Vector2(34, -16)
+effect = 7
+effect_color = Color(0.58431375, 0.85882354, 0.8627451, 1)

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_8ou0f"]
+
+[resource]
+script = ExtResource("1_8ou0f")
+display_name = "Rottura"
+animation = &"special_down"
+slot = &"special_down"
+usable_in_air = false
+cooldown = 155
+cooldown_from_active = true
+startup = 16
+active = 5
+recovery = 26
+landing_continues = true
+damage = 10.0
+launch_multiplier = 1.35
+outward = true
+launch_angle = 70.0
+circular = true
+hitbox_size = Vector2(92, 92)
+hitbox_offset = Vector2(0, -21)
+effect = 9
+effect_color = Color(0.62352943, 0.68235296, 0.7647059, 1)

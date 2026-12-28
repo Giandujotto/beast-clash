@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_4vbf1"]
+
+[resource]
+script = ExtResource("1_4vbf1")
+display_name = "Pugno a razzo"
+animation = &"special_up"
+slot = &"special_up"
+air_uses = 1
+cooldown_from_active = true
+startup = 8
+active = 7
+recovery = 23
+landing_continues = true
+damage = 10.0
+launch_multiplier = 1.2
+launch_angle = 80.0
+hitbox_size = Vector2(30, 24)
+hitbox_offset = Vector2(6, -42)
+impulse = Vector2(0, -262)
+impulse_frame = 8
+effect = 4
+effect_color = Color(0.95686275, 0.81960785, 0.32156864, 1)

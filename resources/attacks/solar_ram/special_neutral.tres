@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_7godg"]
+
+[resource]
+script = ExtResource("1_7godg")
+display_name = "Mantice"
+animation = &"special_neutral"
+slot = &"special_neutral"
+usable_in_air = false
+cooldown = 60
+cooldown_from_active = true
+grants_charge = true
+startup = 18
+active = 1
+recovery = 14
+landing_continues = true
+damage = 0.0
+launch_angle = 0.0
+hitbox_size = Vector2(0, 0)
+hitbox_offset = Vector2(0, 0)
+effect = 0
+effect_color = Color(1, 0.67058825, 0.31764707, 1)

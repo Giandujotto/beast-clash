@@ -1,0 +1,34 @@
+{
+  "fireball": {
+    "size": 128,
+    "frames": 6,
+    "pivot": [
+      64,
+      64
+    ]
+  },
+  "breath": {
+    "size": 128,
+    "frames": 8,
+    "pivot": [
+      64,
+      64
+    ]
+  },
+  "burst": {
+    "size": 128,
+    "frames": 6,
+    "pivot": [
+      64,
+      64
+    ]
+  },
+  "impact": {
+    "size": 128,
+    "frames": 6,
+    "pivot": [
+      64,
+      64
+    ]
+  }
+}

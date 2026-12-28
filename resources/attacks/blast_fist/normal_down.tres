@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_px5cb"]
+
+[resource]
+script = ExtResource("1_px5cb")
+display_name = "Martello"
+animation = &"normal_down"
+slot = &"normal_down"
+usable_in_air = false
+cooldown_from_active = true
+startup = 10
+recovery = 16
+landing_continues = true
+damage = 9.0
+launch_multiplier = 1.1
+launch_angle = 55.0
+hitbox_size = Vector2(36, 12)
+hitbox_offset = Vector2(21.5, -6)
+effect_color = Color(0.61960787, 0.8509804, 0.29803923, 1)

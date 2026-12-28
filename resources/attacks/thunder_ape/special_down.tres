@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_oxuu1"]
+
+[resource]
+script = ExtResource("1_oxuu1")
+display_name = "Ribaltamento"
+animation = &"special_down"
+slot = &"special_down"
+usable_in_air = false
+cooldown = 110
+cooldown_from_active = true
+startup = 8
+active = 3
+recovery = 25
+landing_continues = true
+damage = 12.0
+launch_multiplier = 1.38
+launch_angle = 135.0
+grab = true
+hitbox_size = Vector2(28, 34)
+hitbox_offset = Vector2(14, -19)
+effect = 4
+effect_color = Color(0.95686275, 0.81960785, 0.32156864, 1)

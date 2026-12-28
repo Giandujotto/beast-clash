@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_kknbr"]
+
+[resource]
+script = ExtResource("1_kknbr")
+display_name = "Beccata"
+animation = &"normal_neutral"
+slot = &"normal_neutral"
+cooldown_from_active = true
+startup = 5
+active = 3
+recovery = 11
+landing_continues = true
+damage = 5.0
+launch_multiplier = 0.85
+launch_angle = 25.0
+hitbox_size = Vector2(22, 16)
+hitbox_offset = Vector2(32.5, -13)
+effect = 2
+effect_color = Color(0.2, 0.60784316, 0.79607844, 1)

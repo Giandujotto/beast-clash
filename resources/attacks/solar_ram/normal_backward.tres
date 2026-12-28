@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_0nug4"]
+
+[resource]
+script = ExtResource("1_0nug4")
+display_name = "Calcio rovente"
+animation = &"normal_backward"
+slot = &"normal_backward"
+cooldown_from_active = true
+startup = 8
+recovery = 15
+landing_continues = true
+damage = 9.0
+launch_multiplier = 1.12
+launch_angle = 150.0
+hitbox_size = Vector2(30, 18)
+hitbox_offset = Vector2(-33, -18.5)
+effect_color = Color(1, 0.67058825, 0.31764707, 1)

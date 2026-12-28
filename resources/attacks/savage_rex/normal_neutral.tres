@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="AudioStream" path="res://bc_beta/impact.wav" id="1_if5xi"]
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_nmss4"]
+
+[resource]
+script = ExtResource("1_nmss4")
+display_name = "Morso lampo"
+animation = &"normal_neutral"
+slot = &"normal_neutral"
+cooldown_from_active = true
+recovery = 14
+landing_continues = true
+launch_multiplier = 0.95
+launch_angle = 28.0
+hitbox_size = Vector2(45, 24)
+hitbox_offset = Vector2(22.5, -26)
+phase_sprites = Vector2i(2, 2)
+effect = 0
+effect_color = Color(0.9647059, 0.5921569, 0.3019608, 1)
+hit_sound = ExtResource("1_if5xi")

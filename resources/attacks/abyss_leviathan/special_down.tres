@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_ar7jh"]
+
+[resource]
+script = ExtResource("1_ar7jh")
+display_name = "Scarica di marea"
+animation = &"special_down"
+slot = &"special_down"
+usable_in_air = false
+cooldown = 125
+cooldown_from_active = true
+startup = 15
+active = 5
+recovery = 24
+landing_continues = true
+damage = 12.0
+launch_multiplier = 1.4
+outward = true
+launch_angle = 70.0
+circular = true
+hitbox_size = Vector2(76, 76)
+hitbox_offset = Vector2(0, -13)
+effect = 9
+effect_color = Color(0.2, 0.60784316, 0.79607844, 1)

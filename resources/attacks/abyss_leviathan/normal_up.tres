@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_t8dof"]
+
+[resource]
+script = ExtResource("1_t8dof")
+display_name = "Pinna alta"
+animation = &"normal_up"
+slot = &"normal_up"
+cooldown_from_active = true
+startup = 7
+active = 5
+recovery = 13
+landing_continues = true
+damage = 8.0
+launch_multiplier = 1.1
+launch_angle = 80.0
+hitbox_size = Vector2(30, 24)
+hitbox_offset = Vector2(6, -30)
+effect_color = Color(0.2, 0.60784316, 0.79607844, 1)

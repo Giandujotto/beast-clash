@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_1shde"]
+
+[resource]
+script = ExtResource("1_1shde")
+display_name = "Oscuramento"
+animation = &"special_forward"
+slot = &"special_forward"
+cooldown = 95
+cooldown_from_active = true
+startup = 10
+active = 8
+recovery = 20
+landing_continues = true
+damage = 11.0
+launch_multiplier = 1.27
+launch_angle = 38.0
+hitbox_size = Vector2(32, 20)
+hitbox_offset = Vector2(32, -18.5)
+impulse = Vector2(390, 0)
+impulse_frame = 10
+hold_impulse = true
+stop_after_hold = true
+effect = 10
+effect_color = Color(0.6862745, 0.5137255, 0.95686275, 1)

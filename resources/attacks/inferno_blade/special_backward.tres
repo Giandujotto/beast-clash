@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_yhjai"]
+
+[resource]
+script = ExtResource("1_yhjai")
+display_name = "Cerchio di brace"
+animation = &"special_backward"
+slot = &"special_backward"
+cooldown = 90
+cooldown_from_active = true
+startup = 11
+active = 8
+recovery = 22
+landing_continues = true
+damage = 11.0
+launch_multiplier = 1.3
+launch_angle = 148.0
+hitbox_size = Vector2(48, 56)
+hitbox_offset = Vector2(-24, -26)
+effect = 3
+effect_color = Color(1, 0.5176471, 0.30980393, 1)

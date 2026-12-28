@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_iv763"]
+
+[resource]
+script = ExtResource("1_iv763")
+display_name = "Mezzogiorno"
+animation = &"special_down"
+slot = &"special_down"
+usable_in_air = false
+cooldown = 240
+cooldown_from_active = true
+startup = 30
+active = 5
+recovery = 35
+landing_continues = true
+damage = 19.0
+launch_multiplier = 1.68
+outward = true
+launch_angle = 64.0
+area_blast = true
+circular = true
+hitbox_size = Vector2(148, 148)
+hitbox_offset = Vector2(0, -18.5)
+effect = 9
+effect_color = Color(1, 0.67058825, 0.31764707, 1)

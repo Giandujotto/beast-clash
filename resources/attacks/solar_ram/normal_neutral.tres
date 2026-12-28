@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_p3s74"]
+
+[resource]
+script = ExtResource("1_p3s74")
+display_name = "Incisivo"
+animation = &"normal_neutral"
+slot = &"normal_neutral"
+cooldown_from_active = true
+startup = 5
+active = 3
+recovery = 11
+landing_continues = true
+launch_multiplier = 0.9
+launch_angle = 27.0
+hitbox_size = Vector2(22, 16)
+hitbox_offset = Vector2(30, -18.5)
+effect = 2
+effect_color = Color(1, 0.67058825, 0.31764707, 1)

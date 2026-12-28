@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="AudioStream" path="res://bc_beta/impact.wav" id="1_4dvat"]
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_ote1h"]
+[ext_resource type="Texture2D" path="res://Pyrax/effects/impact.png" id="1_p3ses"]
+
+[resource]
+script = ExtResource("1_ote1h")
+display_name = "Spina caudale"
+animation = &"normal_backward"
+slot = &"normal_backward"
+cooldown_from_active = true
+startup = 10
+active = 5
+recovery = 20
+landing_lag = 8
+landing_continues = true
+damage = 9.0
+base_knockback = 120.0
+knockback_scaling = 0.84
+launch_multiplier = 1.2
+outward = true
+launch_angle = 30.0
+hitbox_size = Vector2(108, 24)
+hitbox_offset = Vector2(0, -12)
+phase_sprites = Vector2i(2, 2)
+effect = 0
+effect_color = Color(0.84705883, 0.34509805, 0.2901961, 1)
+hit_sound = ExtResource("1_4dvat")
+impact_strip = ExtResource("1_p3ses")
+impact_columns = 6

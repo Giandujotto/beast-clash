@@ -1,0 +1,122 @@
+{
+  "mode": "classic",
+  "hz": 60,
+  "viewport": [
+    480,
+    270
+  ],
+  "widths": [
+    374,
+    640,
+    800
+  ],
+  "arena_width": 800,
+  "floor_y": 203,
+  "starting_gap": 108,
+  "round_hp": 150,
+  "wins": 2,
+  "timer": false,
+  "ring_out": false,
+  "hitstop": 3,
+  "chain": {
+    "window": 8,
+    "hitstun": 18,
+    "min_reach": 48,
+    "advance": 5,
+    "tap_buffer": 1,
+    "break_gap": 4
+  },
+  "charge": {
+    "input": "normal_forward",
+    "threshold": 8,
+    "max_ticks": 36,
+    "multiplier": 1.5,
+    "extra_recovery": 6
+  },
+  "dodge": {
+    "enabled": true,
+    "length": 42,
+    "duration": 22,
+    "iframes": [
+      3,
+      8
+    ],
+    "cooldown": 60
+  },
+  "rage_enabled": true,
+  "rage_ticks": 360,
+  "frenzy_damage_taken": 80,
+  "universal_block": false,
+  "universal_parry": false,
+  "universal_grab": false,
+  "rage_hp_ratio": 0.5,
+  "cut_ticks": 54,
+  "roar_tick": 13,
+  "cut_poses": {
+    "savage_rex": [
+      0,
+      1,
+      12,
+      2,
+      2,
+      3,
+      12,
+      1,
+      0
+    ],
+    "dune_titan": [
+      0,
+      1,
+      12,
+      2,
+      2,
+      3,
+      12,
+      1,
+      0
+    ],
+    "ember_wing": [
+      0,
+      3,
+      1,
+      16,
+      16,
+      2,
+      3,
+      1,
+      0
+    ],
+    "storm_fang": [
+      0,
+      8,
+      1,
+      2,
+      11,
+      2,
+      1,
+      0,
+      40
+    ]
+  },
+  "roar_origins": {
+    "savage_rex": [
+      16,
+      -55
+    ],
+    "dune_titan": [
+      24,
+      -49
+    ],
+    "ember_wing": [
+      39,
+      -37
+    ],
+    "storm_fang": [
+      42,
+      -52
+    ]
+  },
+  "glide_ticks": 84,
+  "glide_speed": 22,
+  "tempo": 0.8
+}

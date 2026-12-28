@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_1e6uf"]
+
+[resource]
+script = ExtResource("1_1e6uf")
+display_name = "Scivolata"
+animation = &"normal_down"
+slot = &"normal_down"
+usable_in_air = false
+cooldown_from_active = true
+landing_continues = true
+launch_multiplier = 0.9
+launch_angle = 17.0
+hitbox_size = Vector2(36, 12)
+hitbox_offset = Vector2(19, -6)
+impulse = Vector2(360, 0)
+impulse_frame = 6
+hold_impulse = true
+hold_keeps_fall = true
+stop_after_hold = true
+effect_color = Color(0.7411765, 0.5647059, 1, 1)

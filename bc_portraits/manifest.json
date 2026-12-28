@@ -1,0 +1,181 @@
+{
+  "columns": 5,
+  "rows": 3,
+  "sizes": [
+    28,
+    84
+  ],
+  "order": [
+    "ember_wing",
+    "dune_titan",
+    "savage_rex",
+    "shadow_razor",
+    "storm_fang",
+    "blast_fist",
+    "inferno_blade",
+    "bubble_spirit",
+    "abyss_leviathan",
+    "gale_crown",
+    "solar_ram",
+    "spike_tyrant",
+    "plague_eclipse"
+  ],
+  "entries": [
+    {
+      "id": "ember_wing",
+      "name": "Ember Wing",
+      "monster": "Rathalos",
+      "color": "#F26B50",
+      "cell": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "dune_titan",
+      "name": "Dune Titan",
+      "monster": "Diablos",
+      "color": "#CDA569",
+      "cell": [
+        1,
+        0
+      ]
+    },
+    {
+      "id": "savage_rex",
+      "name": "Savage Rex",
+      "monster": "Tigrex",
+      "color": "#F6974D",
+      "cell": [
+        2,
+        0
+      ]
+    },
+    {
+      "id": "shadow_razor",
+      "name": "Shadow Razor",
+      "monster": "Nargacuga",
+      "color": "#BD90FF",
+      "cell": [
+        3,
+        0
+      ]
+    },
+    {
+      "id": "storm_fang",
+      "name": "Storm Fang",
+      "monster": "Zinogre",
+      "color": "#48CDEB",
+      "cell": [
+        4,
+        0
+      ]
+    },
+    {
+      "id": "blast_fist",
+      "name": "Blast Fist",
+      "monster": "Brachydios",
+      "color": "#9ED94C",
+      "cell": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "inferno_blade",
+      "name": "Inferno Blade",
+      "monster": "Glavenus",
+      "color": "#FF844F",
+      "cell": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "bubble_spirit",
+      "name": "Bubble Spirit",
+      "monster": "Mizutsune",
+      "color": "#F699C5",
+      "cell": [
+        2,
+        1
+      ]
+    },
+    {
+      "id": "abyss_leviathan",
+      "name": "Abyss Leviathan",
+      "monster": "Lagiacrus",
+      "color": "#339BCB",
+      "cell": [
+        3,
+        1
+      ]
+    },
+    {
+      "id": "gale_crown",
+      "name": "Gale Crown",
+      "monster": "Kushala Daora",
+      "color": "#95DBDC",
+      "cell": [
+        4,
+        1
+      ]
+    },
+    {
+      "id": "solar_ram",
+      "name": "Solar Ram",
+      "monster": "Teostra",
+      "color": "#FFAB51",
+      "cell": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "spike_tyrant",
+      "name": "Spike Tyrant",
+      "monster": "Nergigante",
+      "color": "#9FAEC3",
+      "cell": [
+        2,
+        2
+      ]
+    },
+    {
+      "id": "plague_eclipse",
+      "name": "Plague Eclipse",
+      "monster": "Gore Magala",
+      "color": "#AF83F4",
+      "cell": [
+        3,
+        2
+      ]
+    }
+  ],
+  "aliases": {
+    "pyrax": "ember_wing",
+    "ratha": "ember_wing",
+    "narga": "shadow_razor",
+    "brachy": "blast_fist",
+    "glav": "inferno_blade",
+    "mitsu": "bubble_spirit",
+    "mizu": "bubble_spirit",
+    "lagia": "abyss_leviathan",
+    "kushala": "gale_crown",
+    "nergi": "spike_tyrant",
+    "gore": "plague_eclipse",
+    "rathalos": "ember_wing",
+    "diablos": "dune_titan",
+    "tigrex": "savage_rex",
+    "nargacuga": "shadow_razor",
+    "zinogre": "storm_fang",
+    "brachydios": "blast_fist",
+    "glavenus": "inferno_blade",
+    "mizutsune": "bubble_spirit",
+    "lagiacrus": "abyss_leviathan",
+    "kushala_daora": "gale_crown",
+    "teostra": "solar_ram",
+    "nergigante": "spike_tyrant",
+    "gore_magala": "plague_eclipse"
+  }
+}

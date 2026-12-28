@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_uu0md"]
+
+[resource]
+script = ExtResource("1_uu0md")
+display_name = "Punta"
+animation = &"normal_neutral"
+slot = &"normal_neutral"
+cooldown_from_active = true
+active = 3
+landing_continues = true
+launch_multiplier = 0.95
+launch_angle = 26.0
+hitbox_size = Vector2(22, 16)
+hitbox_offset = Vector2(28.5, -19)
+effect = 2
+effect_color = Color(1, 0.5176471, 0.30980393, 1)

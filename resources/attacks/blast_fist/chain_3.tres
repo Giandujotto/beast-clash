@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_1khss"]
+
+[resource]
+script = ExtResource("1_1khss")
+display_name = "Gancio roccioso"
+animation = &"normal_forward"
+slot = &"chain_3"
+usable_in_air = false
+cooldown_from_active = true
+recovery = 17
+landing_keeps_recovery = true
+damage = 7.0
+launch_multiplier = 1.35
+launch_angle = 22.0
+hitbox_size = Vector2(52, 43)
+hitbox_offset = Vector2(26, -21.5)
+effect = 5
+effect_color = Color(0.61960787, 0.8509804, 0.29803923, 1)

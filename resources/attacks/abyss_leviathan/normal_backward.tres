@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_a1vmw"]
+
+[resource]
+script = ExtResource("1_a1vmw")
+display_name = "Timone"
+animation = &"normal_backward"
+slot = &"normal_backward"
+cooldown_from_active = true
+startup = 8
+recovery = 16
+landing_continues = true
+damage = 8.0
+launch_multiplier = 1.1
+launch_angle = 155.0
+hitbox_size = Vector2(30, 18)
+hitbox_offset = Vector2(-35.5, -13)
+effect_color = Color(0.2, 0.60784316, 0.79607844, 1)

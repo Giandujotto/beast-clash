@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="CreatureData" format=3]
+
+[ext_resource type="Script" path="res://src/abilities/foam_ability.gd" id="1_bs5xh"]
+[ext_resource type="Resource" path="res://resources/attacks/bubble_spirit/air_down.tres" id="2_38sbc"]
+[ext_resource type="Resource" path="res://resources/attacks/bubble_spirit/normal_backward.tres" id="2_dhp51"]
+[ext_resource type="SpriteFrames" path="res://bc_idle/standard/bubble_spirit.tres" id="2_tiwj5"]
+[ext_resource type="Resource" path="res://resources/attacks/bubble_spirit/chain_2.tres" id="3_2o8e8"]
+[ext_resource type="Resource" path="res://resources/attacks/bubble_spirit/normal_down.tres" id="3_tiwj5"]
+[ext_resource type="Resource" path="res://resources/attacks/bubble_spirit/normal_forward.tres" id="4_0imw6"]
+[ext_resource type="Resource" path="res://resources/attacks/bubble_spirit/chain_3.tres" id="4_c4mu1"]
+[ext_resource type="Resource" path="res://resources/attacks/bubble_spirit/normal_neutral.tres" id="5_ic828"]
+[ext_resource type="Resource" path="res://resources/attacks/bubble_spirit/normal_up.tres" id="6_38sbc"]
+[ext_resource type="Texture2D" path="res://assets/creatures/bubble_spirit/portrait.png" id="7_2o8e8"]
+[ext_resource type="Script" path="res://src/data/creature_data.gd" id="8_c4mu1"]
+[ext_resource type="Resource" path="res://resources/attacks/bubble_spirit/special_backward.tres" id="9_qmlpf"]
+[ext_resource type="Resource" path="res://resources/attacks/bubble_spirit/special_down.tres" id="10_3mkom"]
+[ext_resource type="Resource" path="res://resources/attacks/bubble_spirit/special_forward.tres" id="11_ippko"]
+[ext_resource type="Resource" path="res://resources/attacks/bubble_spirit/special_neutral.tres" id="12_ynr51"]
+[ext_resource type="Resource" path="res://resources/attacks/bubble_spirit/special_up.tres" id="13_nvwt1"]
+[ext_resource type="SpriteFrames" path="res://assets/creatures/bubble_spirit/sprite_frames.tres" id="14_dhp51"]
+[ext_resource type="Script" path="res://src/data/creature_stats.gd" id="14_rdd5x"]
+
+[sub_resource type="Resource" id="Resource_o85j2"]
+script = ExtResource("14_rdd5x")
+walk_speed = 104.0
+run_speed = 174.0
+acceleration = 660.0
+deceleration = 760.0
+jump_force = 250.0
+air_jump_force = 250.0
+gravity = 650.0
+max_fall_speed = 310.0
+air_control = 0.8
+air_speed = 144.0
+restore_air_on_hit = false
+weight = 87.0
+hurtbox_size = Vector2(38, 30)
+
+[resource]
+script = ExtResource("8_c4mu1")
+id = &"bubble_spirit"
+display_name = "BUBBLE SPIRIT"
+tagline = "Rana delle bolle"
+sort_order = 13
+theme_color = Color(0.9647059, 0.6, 0.77254903, 1)
+stats = SubResource("Resource_o85j2")
+sprite_frames = ExtResource("14_dhp51")
+sprite_origin = Vector2(96, 105)
+portrait = ExtResource("7_2o8e8")
+ability = ExtResource("1_bs5xh")
+placeholder_art = true
+static_pose = true
+idle_set = ExtResource("2_tiwj5")
+normal_neutral = ExtResource("5_ic828")
+normal_up = ExtResource("6_38sbc")
+normal_down = ExtResource("3_tiwj5")
+normal_forward = ExtResource("4_0imw6")
+normal_back = ExtResource("2_dhp51")
+chain_2 = ExtResource("3_2o8e8")
+chain_3 = ExtResource("4_c4mu1")
+air_down = ExtResource("2_38sbc")
+special_neutral = ExtResource("12_ynr51")
+special_up = ExtResource("13_nvwt1")
+special_down = ExtResource("10_3mkom")
+special_forward = ExtResource("11_ippko")
+special_back = ExtResource("9_qmlpf")

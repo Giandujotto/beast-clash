@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_8btmf"]
+
+[resource]
+script = ExtResource("1_8btmf")
+display_name = "Gancio alto"
+animation = &"normal_up"
+slot = &"normal_up"
+cooldown_from_active = true
+startup = 9
+active = 5
+recovery = 16
+landing_continues = true
+damage = 9.0
+launch_multiplier = 1.15
+launch_angle = 85.0
+hitbox_size = Vector2(30, 24)
+hitbox_offset = Vector2(6, -42)
+effect_color = Color(1, 0.5176471, 0.30980393, 1)

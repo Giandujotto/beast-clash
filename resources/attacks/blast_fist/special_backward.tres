@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_r4y6n"]
+
+[resource]
+script = ExtResource("1_r4y6n")
+display_name = "Esplosione evasiva"
+animation = &"special_backward"
+slot = &"special_backward"
+cooldown = 90
+cooldown_from_active = true
+startup = 8
+recovery = 18
+landing_continues = true
+damage = 8.0
+launch_multiplier = 1.0
+launch_angle = 155.0
+hitbox_size = Vector2(30, 18)
+hitbox_offset = Vector2(-29.5, -19.5)
+impulse = Vector2(300, 0)
+impulse_frame = 8
+hold_impulse = true
+stop_after_hold = true
+effect = 3
+effect_color = Color(0.61960787, 0.8509804, 0.29803923, 1)

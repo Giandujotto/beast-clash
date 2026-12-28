@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_0q2bj"]
+
+[resource]
+script = ExtResource("1_0q2bj")
+display_name = "Graffio"
+animation = &"normal_neutral"
+slot = &"normal_neutral"
+cooldown_from_active = true
+startup = 3
+active = 3
+recovery = 8
+landing_continues = true
+damage = 4.0
+launch_multiplier = 0.75
+launch_angle = 26.0
+hitbox_size = Vector2(22, 16)
+hitbox_offset = Vector2(24, -13.5)
+effect = 2
+effect_color = Color(0.7411765, 0.5647059, 1, 1)

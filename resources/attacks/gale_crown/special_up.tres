@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_la3eg"]
+
+[resource]
+script = ExtResource("1_la3eg")
+display_name = "Ascensore d’aria"
+animation = &"special_up"
+slot = &"special_up"
+air_uses = 1
+cooldown_from_active = true
+startup = 8
+active = 7
+recovery = 23
+landing_continues = true
+damage = 8.0
+launch_multiplier = 1.18
+launch_angle = 88.0
+hitbox_size = Vector2(30, 24)
+hitbox_offset = Vector2(6, -33)
+impulse = Vector2(0, -278)
+impulse_frame = 8
+active_gravity_scale = 0.5
+effect = 7
+effect_color = Color(0.58431375, 0.85882354, 0.8627451, 1)

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_2llao"]
+
+[resource]
+script = ExtResource("1_2llao")
+display_name = "Calcio palmato"
+animation = &"normal_backward"
+slot = &"normal_backward"
+cooldown_from_active = true
+startup = 7
+recovery = 14
+landing_continues = true
+damage = 8.0
+launch_multiplier = 1.05
+launch_angle = 148.0
+hitbox_size = Vector2(30, 18)
+hitbox_offset = Vector2(-27, -15)
+effect_color = Color(0.9647059, 0.6, 0.77254903, 1)
