@@ -15,6 +15,7 @@ const ROUND_INTRO := 90
 const ROUND_RESULT := 130
 const RESPAWN_FRAMES := 90
 const PUSH_SPEED := 0.6
+const REFILL_DELAY := 120
 const RAGE_ROAR := preload("res://savage_rex/roar.wav")
 
 ## Disattivato dai test, che chiamano step() direttamente.
@@ -45,6 +46,9 @@ var input_overrides: Array[FighterInput] = []
 var _resolver := CombatResolver.new()
 var _shake := 0.0
 var _volleys := 0
+## Vita infinita: tick senza danni e danni all'ultimo controllo.
+var _unhurt: Array[int] = [0, 0]
+var _last_percent: Array[float] = [0.0, 0.0]
 ## Chi era sottoterra alla fine dell'ultimo movimento.
 var _buried: Array[bool] = [false, false]
 ## Segno di (posizione del secondo - posizione del primo): i corpi non si attraversano.
@@ -179,8 +183,15 @@ func _add_fighter(player: int) -> void:
 	var fighter := FIGHTER_SCENE.instantiate() as Fighter
 	_fighter_layer.add_child(fighter)
 	fighter.battle = self
-	var fighter_input := input_overrides[player] if player < input_overrides.size() \
-		else FighterInput.new(player)
+	var fighter_input: FighterInput
+	if player < input_overrides.size():
+		fighter_input = input_overrides[player]
+	elif GameSession.training and player == 1:
+		fighter_input = BotInput.new(player)
+	else:
+		fighter_input = FighterInput.new(player)
+	if fighter_input is BotInput:
+		fighter_input.fighter = fighter
 	fighter.setup(GameSession.creature_for(player), player, fighter_input)
 	fighter.lives = GameSession.starting_lives
 	fighter.controls_enabled = false
@@ -479,9 +490,22 @@ func _simulate_classic() -> void:
 	_stop_projectiles_at_walls()
 	_remove_expired_projectiles()
 	if phase == Phase.FIGHTING:
+		if GameSession.training and GameSession.endless_life:
+			_refill()
 		_check_round()
 	if phase == Phase.FIGHTING:
 		_update_rage()
+
+
+## Vita infinita dell'allenamento: l'ultimo PV non si perde, e dopo REFILL_DELAY senza danni torna piena.
+func _refill() -> void:
+	for fighter in fighters:
+		var i := fighter.player
+		fighter.percent = minf(fighter.percent, fighter.stats.max_hp - 1.0)
+		_unhurt[i] = _unhurt[i] + 1 if fighter.percent <= _last_percent[i] else 0
+		if _unhurt[i] >= REFILL_DELAY and fighter.poison_left <= 0:
+			fighter.percent = 0.0
+		_last_percent[i] = fighter.percent
 
 
 func in_cut() -> bool:

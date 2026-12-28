@@ -31,8 +31,19 @@ var creatures: Array[CreatureData] = [null, null]
 var starting_lives := 3
 ## Rage automatica sotto meta' vita, una volta per round.
 var rage_enabled := true
+## Allenamento: il secondo lottatore e' un BotInput. Comportamento e livello si cambiano anche in pausa.
+var training := false
+var bot_mode := BotInput.Mode.FIGHT
+var bot_level := BotInput.Level.MEDIUM
+## Solo in allenamento: nessuno va KO e la vita torna piena dopo una pausa nei colpi.
+var endless_life := false
 ## Prova delle pose base (F2 in battaglia, solo debug): non viene salvata.
 var test_models := false
+
+
+## Nome breve del giocatore nei pannelli.
+func player_tag(player: int) -> String:
+	return "BOT" if training and player == 1 else "P%d" % (player + 1)
 
 
 ## Regole Classic, oppure null nella modalita' precedente.

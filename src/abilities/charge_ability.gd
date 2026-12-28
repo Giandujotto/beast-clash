@@ -120,6 +120,11 @@ func follow_up() -> AttackData:
 	return attack if _paw_queued and now >= attack.startup + attack.active else null
 
 
+func follow_up_keys() -> Array:
+	var ready := fighter.runner.attack.slot == &"special_forward" and paw > 0 and paw < PAWS and not _paw_queued
+	return [&"special"] if ready else []
+
+
 func follow_up_ready(_next: AttackData) -> bool:
 	return true
 

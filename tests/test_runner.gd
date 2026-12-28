@@ -43,6 +43,8 @@ func _physics_process(_delta: float) -> void:
 			GameSession.classic = _classic
 			# I test che non parlano di Rage usano danni alti: la scena li fermerebbe.
 			GameSession.rage_enabled = false
+			GameSession.training = false
+			GameSession.endless_life = false
 			await call(test)
 			print("%s %s" % ["ok  " if _failures == before else "FAIL", test])
 			if _battle:
@@ -3497,3 +3499,200 @@ func test_classic_burrow_lengths() -> void:
 	# Il nuovo riposo di Diablos: chiuso, nell'atlante e nella posa ferma.
 	var frames := _creature(&"dune_titan").shown_frames()
 	check(frames.get_frame_count(&"idle") == 16, "16 pose")
+
+
+# --- Allenamento contro il bot ----------------------------------------------
+
+## Partita con il bot vero al posto del secondo giocatore; "both" ne mette uno anche al primo.
+func _bot_duel(p1: StringName, p2: StringName, mode: BotInput.Mode, level: BotInput.Level, seed_value: int, both := false) -> void:
+	if _stage == GameSession.ORIGINAL_STAGE:
+		_stage = "plains"
+	GameSession.bot_mode = mode
+	GameSession.bot_level = level
+	await start(p1, p2)
+	for i in ([0, 1] if both else [1]):
+		var bot := BotInput.new(i)
+		bot.random.seed = seed_value * 10 + i
+		bot.fighter = f(i)
+		bot.cancel_opposites = true
+		f(i).input = bot
+
+
+func _bot_variety(ids: Array) -> void:
+	for id: StringName in ids:
+		var used := {}
+		var hits := 0
+		for seed_value in 4:
+			await _bot_duel(id, FOURTEEN[(FOURTEEN.find(id) + seed_value * 3 + 1) % 14], BotInput.Mode.FIGHT, BotInput.Level.HARD, seed_value, true)
+			GameSession.rage_enabled = true
+			var last: AttackData = null
+			for i in 2400:
+				step()
+				var now := f().runner.attack
+				if now != last and now:
+					used[now.slot] = true
+				last = now
+				hits += int(f().runner.has_hit() and f().runner.frame == now.startup) if now else 0
+				if not is_finite(f().position.x) or f().position.x < f().ground_limits.x or f().position.x > f().ground_limits.y:
+					check(false, "%s: fuori dall'arena" % id)
+					return
+				if _battle.phase == Battle.Phase.FINISHED:
+					break
+		check(used.size() >= 7, "%s: solo %d mosse diverse %s" % [id, used.size(), used.keys()])
+		check(hits > 5, "%s: %d colpi a segno" % [id, hits])
+
+
+func test_classic_bot_variety_a() -> void:
+	await _bot_variety(FOURTEEN.slice(0, 5))
+
+
+func test_classic_bot_variety_b() -> void:
+	await _bot_variety(FOURTEEN.slice(5, 10))
+
+
+func test_classic_bot_variety_c() -> void:
+	await _bot_variety(FOURTEEN.slice(10))
+
+
+## Un livello piu' alto vince di piu' contro uno piu' basso, con la stessa creatura.
+func _bot_levels(better: BotInput.Level, worse: BotInput.Level) -> void:
+	var won := [0, 0]
+	for id: StringName in [&"ember_wing", &"dune_titan", &"savage_rex", &"storm_fang", &"shadow_razor", &"solar_ram"]:
+		for seed_value in 2:
+			await _bot_duel(id, id, BotInput.Mode.FIGHT, better, seed_value, true)
+			for i in 9000:
+				# I due bot leggono il livello quando pensano: si alterna attorno al tick di ognuno.
+				(f(0).input as BotInput).level_override = better if seed_value == 0 else worse
+				(f(1).input as BotInput).level_override = worse if seed_value == 0 else better
+				step()
+				if _battle.phase == Battle.Phase.FINISHED:
+					break
+			if _battle.phase == Battle.Phase.FINISHED:
+				won[_battle.winner if seed_value == 0 else 1 - _battle.winner] += 1
+	print("   livelli %d-%d: %s" % [better, worse, won])
+	check(won[0] >= 8 and won[0] + won[1] == 12, "vittorie %s" % [won])
+
+
+func test_classic_bot_levels_hard() -> void:
+	await _bot_levels(BotInput.Level.HARD, BotInput.Level.MEDIUM)
+
+
+func test_classic_bot_levels_easy() -> void:
+	await _bot_levels(BotInput.Level.MEDIUM, BotInput.Level.EASY)
+
+
+func test_classic_bot_modes() -> void:
+	# Fermo: non si muove e non attacca.
+	await _bot_duel(&"ember_wing", &"dune_titan", BotInput.Mode.STAND, BotInput.Level.HARD, 1)
+	var at := f(1).position
+	step(600)
+	check(f(1).position == at and f().percent == 0.0, "fermo")
+	# Attacca chi non si difende, e lo raggiunge da lontano.
+	await _bot_duel(&"ember_wing", &"dune_titan", BotInput.Mode.ATTACK, BotInput.Level.MEDIUM, 1)
+	f().position.x = f().ground_limits.x + 40
+	step(900)
+	check(f().percent > 20.0 or _battle.rounds_won[1] > 0, "attacca: %s" % f().percent)
+	# Schiva: non attacca mai e prende meno colpi di chi sta fermo.
+	var taken := {}
+	var detail := {}
+	for mode: BotInput.Mode in [BotInput.Mode.STAND, BotInput.Mode.DODGE]:
+		taken[mode] = 0
+		await _bot_duel(&"dune_titan", &"ember_wing", mode, BotInput.Level.EASY, 3)
+		var slots := ["normal_neutral", "normal_forward", "normal_down", "special_neutral", "special_back"]
+		for i in 40:
+			f(1).percent = 0.0
+			_place_duel(66.0)
+			f().runner.reset(); f()._set_state(Fighter.State.IDLE); f(1)._set_state(Fighter.State.IDLE); f(1).dodge_cooldown = 0
+			step(34)
+			f()._begin_attack(f().data.get(slots[i % 5]), Vector2.ZERO)
+			for k in 60:
+				step()
+				if f(1).state == Fighter.State.ATTACK:
+					check(false, "chi schiva non attacca")
+			var hurt := int(f(1).percent > 0.0 or f(1).stun_immunity > 0)
+			taken[mode] += hurt
+			detail[[mode, slots[i % 5]]] = detail.get([mode, slots[i % 5]], 0) + hurt
+			f(1).stun_immunity = 0
+	print("   colpi presi %s %s" % [taken, detail])
+	check(taken[BotInput.Mode.DODGE] < taken[BotInput.Mode.STAND] * 0.6, "schiva: %s" % [taken])
+
+
+## Il bot non reagisce a cio' che non puo' ancora aver visto, e nei pannelli i suoi tasti sono normali.
+func test_classic_bot_is_fair() -> void:
+	for level: BotInput.Level in [BotInput.Level.EASY, BotInput.Level.MEDIUM, BotInput.Level.HARD]:
+		var delay: int = BotInput.SKILL[level].delay
+		check(delay >= 10, "ritardo umano: %d" % delay)
+		for seed_value in 6:
+			await _bot_duel(&"dune_titan", &"ember_wing", BotInput.Mode.FIGHT, level, seed_value)
+			_place_duel(60.0)
+			var bot := f(1).input as BotInput
+			bot._forget(); bot._memory.clear(); bot._wait = 9999
+			step(5)
+			f()._begin_attack(f().data.special_neutral, Vector2.ZERO)
+			for i in delay - 1:
+				step()
+				if f(1).state == Fighter.State.DODGE or f(1).state == Fighter.State.JUMP_SQUAT:
+					check(false, "reazione al tick %d con ritardo %d" % [i, delay])
+	# Colpito o stordito non preme nulla.
+	await _bot_duel(&"dune_titan", &"ember_wing", BotInput.Mode.FIGHT, BotInput.Level.HARD, 1)
+	f(1)._set_state(Fighter.State.STUNNED)
+	f(1)._stun = 40
+	step(20)
+	check(f(1).state == Fighter.State.STUNNED and (f(1).input as BotInput)._keys.is_empty(), "stordito")
+
+
+func test_classic_bot_endless_life() -> void:
+	await _bot_duel(&"ember_wing", &"dune_titan", BotInput.Mode.STAND, BotInput.Level.EASY, 1)
+	GameSession.training = true
+	GameSession.endless_life = true
+	f(1).percent = f(1).stats.max_hp + 30.0
+	step()
+	check(_battle.phase == Battle.Phase.FIGHTING and f(1).hit_points() == 1.0, "nessun KO")
+	step(Battle.REFILL_DELAY - 5)
+	check(f(1).hit_points() == 1.0, "si aspetta la fine dei colpi")
+	step(10)
+	check(f(1).percent == 0.0, "vita piena")
+	# Fuori dall'allenamento l'opzione non conta.
+	GameSession.training = false
+	f(1).percent = f(1).stats.max_hp
+	step()
+	check(_battle.phase == Battle.Phase.ROUND_OVER, "KO normale in due")
+
+
+func test_classic_bot_only_in_training() -> void:
+	for training in [true, false]:
+		GameSession.training = training
+		await _classic_duel(&"ember_wing", &"dune_titan")
+		_battle.free()
+		GameSession.creatures = [_creature(&"ember_wing"), _creature(&"dune_titan")] as Array[CreatureData]
+		_battle = BATTLE.instantiate()
+		_battle.auto_step = false
+		add_child(_battle)
+		check(f(1).input is BotInput == training and not f(0).input is BotInput, "bot solo in allenamento")
+		check(GameSession.player_tag(1) == ("BOT" if training else "P2"), "nome")
+		var hud: BattleHud = _battle.get_node("Hud")
+		hud._open_menu("PAUSA", true)
+		var texts: Array = hud._menu.find_children("*", "Button", true, false).map(func(b: Button) -> String: return b.text)
+		check(texts.any(func(t: String) -> bool: return t.begins_with("BOT: ")) == training, "opzioni in pausa: %s" % [texts])
+		check(hud._menu.position.y >= 0 and hud._menu.position.y + hud._menu.size.y <= 270, "menu dentro lo schermo: %s" % hud._menu.size)
+	GameSession.bot_mode = BotInput.Mode.FIGHT
+	GameSession.bot_level = BotInput.Level.MEDIUM
+
+
+func test_select_training() -> void:
+	GameSession.training = true
+	for pad in [false, true]:
+		var screen := _select_screen(&"ember_wing", &"dune_titan")
+		_select_press(screen, 1, &"right", pad)
+		check(screen._cursor == [0, 1], "il secondo giocatore non sceglie")
+		_select_press(screen, 0, &"right", pad)
+		_select_press(screen, 0, &"normal", pad)
+		check(screen._locked == [true, false] and screen._cursor == [1, 1], "propria creatura")
+		_select_press(screen, 0, &"right", pad)
+		check(screen._cursor == [1, 2], "poi quella del bot")
+		_select_press(screen, 0, &"special", pad)
+		check(screen._locked == [false, false], "si torna alla propria")
+		_select_press(screen, 0, &"normal", pad)
+		_select_press(screen, 0, &"normal", pad)
+		check(screen._starting and GameSession.creatures[0].id == &"dune_titan" and GameSession.creatures[1].id == &"savage_rex", "avvio")
+		screen.free()

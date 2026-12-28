@@ -179,5 +179,5 @@ func _draw_front() -> void:
 	_front.draw_string(font, Vector2(0, 28), "DOPPIA RAGE" if _together() else "R A G E",
 		HORIZONTAL_ALIGNMENT_CENTER, SCREEN.x, 20, Color(GOLD, k))
 	for i in battle.cut_sides:
-		_front.draw_string(font, Vector2(_column(i) - 114, 254), "P%d  %s" % [i + 1, battle.fighters[i].data.title()],
+		_front.draw_string(font, Vector2(_column(i) - 114, 254), "%s  %s" % [GameSession.player_tag(i), battle.fighters[i].data.title()],
 			HORIZONTAL_ALIGNMENT_CENTER, 228, 10 if _together() else 20, Color(GameSession.PLAYER_COLORS[i], k))

@@ -57,6 +57,18 @@ Apri `project.godot` con Godot 4.8 e premi F5. Una copia portable dell'editor è
 
 Le regole di espulsione precedenti restano nel codice (`GameSession.classic = false`), solo per i loro test.
 
+### Allenamento contro il bot
+
+**ALLENAMENTO** nel menu principale: il giocatore 1 sceglie la propria creatura e poi, con gli stessi comandi, quella del bot. In pausa si cambiano, anche a partita in corso:
+
+| Opzione | Valori |
+|---|---|
+| Bot | Combatte, Fermo, Attacca (non si difende), Schiva (non attacca mai) |
+| Livello | Facile, Medio, Difficile |
+| Vita infinita | Nessun KO; la vita torna piena dopo 2 secondi senza danni |
+
+Le scelte valgono fino alla chiusura del gioco. Il bot è `src/fighter/bot_input.gd`: preme gli stessi tasti di un giocatore, vede il rivale in ritardo (26, 17 o 11 tick secondo il livello; 3 quando schiva soltanto) e sceglie le mosse dalle misure in `AttackData`, quindi funziona anche con creature nuove. Riflessi, attese e precisione sono in `SKILL`.
+
 ### Catene
 
 | ID | Secondo colpo | Terzo colpo | Aereo basso |
@@ -161,7 +173,7 @@ I set precedenti di Ember Wing, Dune Titan e Storm Fang sono stati tolti: si rec
 ### Meccaniche configurabili
 
 - **Stordimento** (`stun_frames`): il bersaglio è immune per 2 secondi dal contatto.
-- **Zone del corpo** (`body_boxes`): tre aree vulnerabili (coda, corpo, testa) per i quattro set completi; le altre creature hanno un rettangolo solo. Il corpo solido (`hurtbox_size`) serve a muri e distanza.
+- **Zone del corpo** (`body_boxes`): tre aree vulnerabili (zampe, corpo, testa; la coda resta fuori) per i quattro set completi; le altre creature hanno un rettangolo solo. Il corpo solido (`hurtbox_size`) serve a muri e distanza.
 - **Scavo** (`burrow_*`): sottoterra è colpibile solo la scia a terra. Con `burrow_range` passa sotto il rivale e sbuca dall'altra parte, girato verso di lui; se manca lo spazio esce prima.
 - **Veleno** (`Fighter.poison`): 1 PV al secondo; un nuovo colpo conserva la durata maggiore, senza sommare.
 - **Presa** (`grab`), **contrattacco** (`counter`), **esplosione ad area** (`area_blast`), **lancio verso l'esterno** (`outward`).

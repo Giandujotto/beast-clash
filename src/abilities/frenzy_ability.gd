@@ -47,6 +47,11 @@ func follow_up() -> AttackData:
 	return fighter.data.special_down if _spin_queued else null
 
 
+func follow_up_keys() -> Array:
+	var ready := fighter.runner.attack.slot == &"special_forward" and fighter.in_contact_window() and not _spin_queued
+	return [&"down", &"special"] if ready else []
+
+
 func status() -> String:
 	return "FURIA" if is_frenzied() else ""
 

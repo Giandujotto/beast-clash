@@ -96,6 +96,8 @@ func _draw_panel() -> void:
 		_draw_side(player, fighter)
 		_draw_bottom(player, fighter)
 	_draw_score()
+	if GameSession.training:
+		_panel.draw_string(_panel.get_theme_default_font(), Vector2(180, BOTTOM + 13), "ESC: OPZIONI BOT", HORIZONTAL_ALIGNMENT_CENTER, 120, 10, Color("a898b8"))
 
 
 ## Rettangolo misurato dal bordo del giocatore: a destra e' lo stesso disegno, specchiato.
@@ -141,7 +143,7 @@ func _write(player: int, x: float, y: float, text: String, color: Color, back :=
 func _draw_side(player: int, fighter: Fighter) -> void:
 	var color := GameSession.PLAYER_COLORS[player]
 	_draw_portrait(player, color)
-	_write(player, 39, 12, "P%d %s" % [player + 1, fighter.data.title()], color)
+	_write(player, 39, 12, "%s %s" % [GameSession.player_tag(player), fighter.data.title()], color)
 	if _battle.rules:
 		var ratio := fighter.hit_points() / fighter.stats.max_hp
 		var low := ratio <= LOW_LIFE
@@ -258,12 +260,13 @@ func _draw_tag(fighter: Fighter) -> void:
 	if not fighter.is_alive() or not fighter.visible:
 		return
 	var head := get_viewport().canvas_transform * (fighter.position - Vector2(0, fighter.stats.hurtbox_size.y + 34.0))
-	var box := Rect2((head - Vector2(9, 6)).round(), Vector2(18, 12))
+	var tag := GameSession.player_tag(fighter.player)
+	var box := Rect2((head - Vector2(3 + 3 * tag.length(), 6)).round(), Vector2(6 + 6 * tag.length(), 12))
 	if box.position.y < TOP + 8:
 		return
 	_panel.draw_rect(box, Color("120f1cd8"))
-	_panel.draw_string(_panel.get_theme_default_font(), box.position + Vector2(0, 9), "P%d" % (fighter.player + 1),
-		HORIZONTAL_ALIGNMENT_CENTER, 18, 10, GameSession.PLAYER_COLORS[fighter.player])
+	_panel.draw_string(_panel.get_theme_default_font(), box.position + Vector2(0, 9), tag,
+		HORIZONTAL_ALIGNMENT_CENTER, box.size.x, 10, GameSession.PLAYER_COLORS[fighter.player])
 
 
 func _round_message() -> String:
@@ -298,7 +301,7 @@ func _on_finished(winner: int) -> void:
 	if winner < 0:
 		_open_menu("PAREGGIO!", false)
 	else:
-		_open_menu("VINCE P%d - %s" % [winner + 1, _battle.fighters[winner].data.title()], false,
+		_open_menu("VINCE %s - %s" % [GameSession.player_tag(winner), _battle.fighters[winner].data.title()], false,
 			GameSession.PLAYER_COLORS[winner])
 
 
@@ -314,6 +317,8 @@ func _open_menu(title: String, paused: bool, color := Color.WHITE) -> void:
 	var buttons: Array[Button] = []
 	if paused:
 		buttons.append(UiKit.button("RIPRENDI", _resume))
+	if GameSession.training:
+		buttons.append_array(_training_buttons())
 	buttons.append(UiKit.button("RIVINCITA", GameSession.go_to.bind(GameSession.BATTLE)))
 	buttons.append(UiKit.button("CAMBIA CREATURE", GameSession.go_to.bind(GameSession.CHARACTER_SELECT)))
 	buttons.append(UiKit.button("CAMBIA ARENA", GameSession.go_to.bind(GameSession.STAGE_SELECT)))
@@ -322,8 +327,27 @@ func _open_menu(title: String, paused: bool, color := Color.WHITE) -> void:
 		box.add_child(button)
 	add_child(_menu)
 	_menu.reset_size()
-	_menu.position = ((SCREEN - _menu.size) * Vector2(0.5, 0.35 if paused else 0.06)).round()
+	_menu.position = ((SCREEN - _menu.size) * Vector2(0.5, 0.35 if paused and not GameSession.training else 0.06)).round()
 	buttons[0].grab_focus()
+
+
+## Valgono subito, anche a partita in corso, e restano fino alla chiusura del gioco.
+func _training_buttons() -> Array[Button]:
+	return [
+		_cycle(func() -> String: return "BOT: " + BotInput.MODE_NAMES[GameSession.bot_mode],
+			func() -> void: GameSession.bot_mode = (GameSession.bot_mode + 1) % BotInput.MODE_NAMES.size() as BotInput.Mode),
+		_cycle(func() -> String: return "LIVELLO: " + BotInput.LEVEL_NAMES[GameSession.bot_level],
+			func() -> void: GameSession.bot_level = (GameSession.bot_level + 1) % BotInput.LEVEL_NAMES.size() as BotInput.Level),
+		_cycle(func() -> String: return "VITA INFINITA: " + ("SÌ" if GameSession.endless_life else "NO"),
+			func() -> void: GameSession.endless_life = not GameSession.endless_life),
+	]
+
+
+## Pulsante che cambia valore a ogni pressione.
+func _cycle(caption: Callable, change: Callable) -> Button:
+	var button := UiKit.button(caption.call(), change)
+	button.pressed.connect(func() -> void: button.text = caption.call())
+	return button
 
 
 func _resume() -> void:

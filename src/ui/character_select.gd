@@ -1,6 +1,7 @@
 extends Control
 ## Bestiario e selezione simultanea. Ogni giocatore sfoglia con sinistra e destra e cambia pagina con
 ## su e giu'; attacco conferma, speciale annulla. Quando entrambi hanno confermato si passa all'arena.
+## In allenamento il primo giocatore sceglie per se' e poi, con gli stessi comandi, per il bot.
 
 enum Page { PROFILE, STATS, MOVES }
 
@@ -73,24 +74,31 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"ui_cancel") and event is InputEventKey:
 		GameSession.go_to(GameSession.MAIN_MENU)
 		return
-	for player in InputConfig.PLAYERS:
-		if event.is_action_pressed(InputConfig.action_name(player, &"special")):
-			if _locked[player]:
+	for pad in InputConfig.PLAYERS:
+		if GameSession.training and pad == 1:
+			break
+		# Riquadro comandato: in allenamento, dopo la propria conferma, quello del bot.
+		var player: int = 1 if GameSession.training and _locked[0] else pad
+		if event.is_action_pressed(InputConfig.action_name(pad, &"special")):
+			if GameSession.training and player == 1:
+				_locked[0] = false
+				Sfx.play(&"move")
+			elif _locked[player]:
 				_locked[player] = false
 				Sfx.play(&"move")
 			elif not _locked.has(true):
 				GameSession.go_to(GameSession.MAIN_MENU)
 				return
-		elif event.is_action_pressed(InputConfig.action_name(player, &"up")):
+		elif event.is_action_pressed(InputConfig.action_name(pad, &"up")):
 			_turn_page(player, -1)
-		elif event.is_action_pressed(InputConfig.action_name(player, &"down")):
+		elif event.is_action_pressed(InputConfig.action_name(pad, &"down")):
 			_turn_page(player, 1)
 		elif not _locked[player]:
-			if event.is_action_pressed(InputConfig.action_name(player, &"left")):
+			if event.is_action_pressed(InputConfig.action_name(pad, &"left")):
 				_move_cursor(player, -1)
-			elif event.is_action_pressed(InputConfig.action_name(player, &"right")):
+			elif event.is_action_pressed(InputConfig.action_name(pad, &"right")):
 				_move_cursor(player, 1)
-			elif event.is_action_pressed(InputConfig.action_name(player, &"normal")):
+			elif event.is_action_pressed(InputConfig.action_name(pad, &"normal")):
 				_locked[player] = true
 				Sfx.play(&"select")
 	queue_redraw()
@@ -148,7 +156,7 @@ func _draw() -> void:
 	for i in 60:
 		draw_rect(Rect2(i * 283 % 480, i * i % 62, 1, 1), Color("43415b"))
 	_text(Vector2(8, 17), "BESTIARIO", GOLD, 20)
-	_text(Vector2(472, 14), "SCEGLI LA TUA BESTIA", DIM, 10, true)
+	_text(Vector2(472, 14), "SCEGLI IL BOT" if GameSession.training and _locked[0] else "SCEGLI LA TUA BESTIA", DIM, 10, true)
 	for i in _icons.size():
 		var tile := _tile(i)
 		draw_rect(tile, LINE)
@@ -160,9 +168,10 @@ func _draw() -> void:
 		var color := GameSession.PLAYER_COLORS[player]
 		var tile := _tile(_cursor[player])
 		draw_rect(tile.grow(1.0 if player == 0 and shared else -1.0 if shared else 0.0), color, false, 2.0)
-		var badge := Rect2(tile.position + Vector2(0 if player == 0 else 18, TILE - 2), Vector2(14, 9))
+		var width := 2.0 + 6.0 * GameSession.player_tag(player).length()
+		var badge := Rect2(tile.position + Vector2(0.0 if player == 0 else TILE - width, TILE - 2), Vector2(width, 9))
 		draw_rect(badge, color)
-		_text(badge.position + Vector2(1, 8), "P%d" % (player + 1), DARK, 10, false, false)
+		_text(badge.position + Vector2(1, 8), GameSession.player_tag(player), DARK, 10, false, false)
 		_draw_panel(player)
 	_text(Vector2(240, 264), "← → SFOGLIA    ↑ ↓ PAGINA    ATTACCO CONFERMA    SPECIALE ANNULLA    ESC MENU", DIM, 10, false, true, 0.5)
 
@@ -179,7 +188,7 @@ func _draw_panel(player: int) -> void:
 	for i in 12:
 		draw_rect(Rect2(scene.position + Vector2(scene.size.x * i / 12.0, 0), Vector2(scene.size.x / 12.0, SCENE_HEIGHT)), Color(0.08, 0.08, 0.16, minf(0.25 + i * 0.12, 0.94)))
 	var at := scene.position + Vector2(118, 13)
-	_text(at, "PRONTO!" if _locked[player] else "GIOCATORE %d" % (player + 1), color)
+	_text(at, "PRONTO!" if _locked[player] else "BOT" if GameSession.training and player == 1 else "GIOCATORE %d" % (player + 1), color)
 	var large := _width(creature.title(), 20) <= 106.0
 	_text(at + Vector2(0, 21 if large else 17), creature.title(), WHITE, 20 if large else 10)
 	var y := 34

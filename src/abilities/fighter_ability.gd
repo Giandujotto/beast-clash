@@ -89,6 +89,11 @@ func follow_up_ready(next: AttackData) -> bool:
 	return fighter.is_on_floor() and fighter._can_use(next)
 
 
+## Tasti da premere adesso per proseguire la mossa in corso, vuoto se non ha un seguito.
+func follow_up_keys() -> Array:
+	return []
+
+
 ## Pixel di avanzamento tra uno speciale e il suo seguito.
 func follow_up_step() -> float:
 	return 16.0
