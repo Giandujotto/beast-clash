@@ -33,6 +33,8 @@ const CELLS := [
     Vector2i(2, 2),
     Vector2i(3, 2),
 ]
+## Icone usate solo in battaglia: fuori da ORDER, quindi dalla selezione.
+const EXTRA := {"thunder_ape": Vector2i(4, 2)}
 const ALIASES := {
     "pyrax": "ember_wing",
     "ratha": "ember_wing",
@@ -64,16 +66,21 @@ static func canonical_id(fighter_id: String) -> String:
     var key := fighter_id.strip_edges().to_lower().replace(" ", "_").replace("-", "_")
     return str(ALIASES.get(key, key))
 
+## Cella dell'icona nei fogli, oppure (-1, -1).
+static func cell(fighter_id: String) -> Vector2i:
+    var id := canonical_id(fighter_id)
+    var i := ORDER.find(id)
+    return CELLS[i] if i >= 0 else EXTRA.get(id, Vector2i(-1, -1))
+
 static func portrait(fighter_id: String, use_large: bool = false) -> AtlasTexture:
-    var i := ORDER.find(canonical_id(fighter_id))
-    if i < 0:
+    var at := cell(fighter_id)
+    if at.x < 0:
         push_warning("Ritratto assente per " + fighter_id)
         return null
     var side := 84 if use_large else 28
-    var cell: Vector2i = CELLS[i]
     var tile := AtlasTexture.new()
     tile.atlas = LARGE if use_large else SMALL
-    tile.region = Rect2(cell.x * side, cell.y * side, side, side)
+    tile.region = Rect2(at.x * side, at.y * side, side, side)
     tile.filter_clip = true
     return tile
 

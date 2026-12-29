@@ -32,6 +32,7 @@ func _physics_process(_delta: float) -> void:
 		return
 	_started = true
 	InputConfig.config_path = "user://test_controls.cfg"
+	ScreenMode.config_path = "user://test_options.cfg"
 	InputConfig.reset_to_defaults(false)
 	for method in get_method_list():
 		var test: String = method.name
@@ -2044,6 +2045,24 @@ func test_classic_specials_and_random_play() -> void:
 				break
 		fights_with_damage += int(f().percent > 0.0 or f(1).percent > 0.0 or _battle.rounds_won != [0, 0])
 	check(fights_with_damage >= 6, "si colpiscono: %d su 9" % fights_with_damage)
+
+
+func test_screen_mode() -> void:
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(ScreenMode.config_path))
+	ScreenMode.load_choice()
+	check(ScreenMode.fullscreen, "la prima volta si parte a schermo intero")
+	ScreenMode.toggle()
+	ScreenMode.fullscreen = true
+	ScreenMode.load_choice()
+	check(not ScreenMode.fullscreen, "la scelta resta salvata")
+	for size: Vector2i in [Vector2i(1920, 1080), Vector2i(3840, 2160), Vector2i(2560, 1440), Vector2i(1600, 900), Vector2i(1440, 810)]:
+		check(ScreenMode.fits_whole(size), "%s: scala intera" % size)
+	for size: Vector2i in [Vector2i(1366, 768), Vector2i(1280, 720), Vector2i(400, 200)]:
+		check(not ScreenMode.fits_whole(size), "%s: scala esatta" % size)
+	check(ScreenMode.window_size(Vector2i(1920, 1040)) == Vector2i(1440, 810), "finestra 3x")
+	check(ScreenMode.window_size(Vector2i(1366, 728)) == Vector2i(960, 540), "finestra 2x")
+	check(ScreenMode.window_size(Vector2i(300, 200)) == Vector2i(480, 270), "finestra minima")
+	ScreenMode.toggle()
 
 
 func test_classic_input_defaults_and_old_files() -> void:

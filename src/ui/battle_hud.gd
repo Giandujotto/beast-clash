@@ -180,7 +180,7 @@ func _draw_portrait(player: int, color: Color) -> void:
 func _icon(player: int) -> Texture2D:
 	if _icons.is_empty():
 		for fighter in _battle.fighters:
-			var known := Portraits.ORDER.has(String(fighter.data.id))
+			var known := Portraits.cell(String(fighter.data.id)).x >= 0
 			_icons.append(Portraits.portrait(String(fighter.data.id)) if known else fighter.data.get_portrait())
 	return _icons[player]
 

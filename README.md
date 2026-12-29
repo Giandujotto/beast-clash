@@ -6,6 +6,10 @@ Picchiaduro 2D in pixel art per due giocatori sullo stesso computer. Godot 4.8, 
 
 Apri `project.godot` con Godot 4.8 e premi F5. Una copia portable dell'editor è in `.tools/godot/` (esclusa da Git).
 
+### Schermo intero
+
+Il gioco parte a schermo intero. **F11**, **Alt+Invio** o la voce **SCHERMO INTERO** del menu principale passano alla finestra e viceversa; la scelta resta salvata in `user://options.cfg`. La grafica 480x270 si ingrandisce di un numero intero di volte (4x a 1920x1080); se così resterebbe troppo bordo, per esempio a 1366x768, riempie comunque lo schermo. Con `-- --finestra` in fondo al comando di avvio il gioco parte nella finestra. Codice in `src/autoload/screen_mode.gd`.
+
 ## Comandi predefiniti
 
 | | Giocatore 1 | Giocatore 2 | Controller |
@@ -204,7 +208,15 @@ La selezione è anche il bestiario: sinistra e destra sfogliano le 13 creature, 
 
 ### Icone di selezione
 
-`bc_portraits/` contiene le 13 icone, in formato 28 e 84 pixel (il gioco usa 28, nella selezione e nei pannelli di battaglia), con il loro ordine in `Portraits.gd`. Richiesta originale e prova nel browser sono in `concept/icone/`. Thunder Ape resta nel gioco e nei dati, ma non è nella selezione: in battaglia usa il proprio ritratto.
+`bc_portraits/` contiene le icone delle 13 creature selezionabili e quella di Thunder Ape, in formato 28 e 84 pixel (il gioco usa 28, nella selezione e nei pannelli di battaglia), con il loro ordine in `Portraits.gd`. Thunder Ape resta nel gioco e nei dati, ma non è nella selezione: la sua icona sta in `EXTRA`.
+
+Le icone sono ricavate dai disegni grandi in `concept/modelli/`. Il ritaglio di ogni testa è in `HEADS`; per rifarle:
+
+```
+godot --headless --script res://tools/build_icons.gd
+```
+
+Le icone del pacchetto originale si recuperano dal commit `702fd7b`; la richiesta e la prova nel browser sono in `concept/icone/`.
 
 ### Animazioni di attesa
 

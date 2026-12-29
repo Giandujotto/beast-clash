@@ -14,6 +14,7 @@ boot_splash/show_image=false
 InputConfig="*res://src/autoload/input_config.gd"
 Sfx="*res://src/autoload/sfx.gd"
 GameSession="*res://src/autoload/game_session.gd"
+ScreenMode="*res://src/autoload/screen_mode.gd"
 
 [display]
 

@@ -30,10 +30,15 @@ func _ready() -> void:
 		GameSession.stage_effects = not GameSession.stage_effects
 		update_moving.call())
 	update_moving.call()
+	var screen := UiKit.button("", ScreenMode.toggle)
+	var update_screen := func() -> void: screen.text = "SCHERMO INTERO: %s" % ("SÌ" if ScreenMode.fullscreen else "NO")
+	ScreenMode.changed.connect(update_screen)
+	screen.tree_exiting.connect(func() -> void: ScreenMode.changed.disconnect(update_screen))
+	update_screen.call()
 	# Le vite esistono solo nella modalita' precedente.
 	lives.visible = not GameSession.classic
 	for button: Button in [play, UiKit.button("ALLENAMENTO", _play.bind(true)), lives,
-			UiKit.button("COMANDI", GameSession.go_to.bind(GameSession.CONTROLS)), moving,
+			UiKit.button("COMANDI", GameSession.go_to.bind(GameSession.CONTROLS)), moving, screen,
 			UiKit.button("ESCI", func() -> void: get_tree().quit())]:
 		box.add_child(button)
 	play.grab_focus()
