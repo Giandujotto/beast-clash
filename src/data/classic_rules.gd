@@ -5,8 +5,11 @@ extends Resource
 
 @export var wins := 2
 @export var starting_gap := 108.0
-## Fermo immagine di tutta la simulazione dopo un colpo dannoso.
+## Fermo immagine di tutta la simulazione dopo un colpo: minimo, poi cresce con i danni oltre "from".
 @export var hitstop := 3
+@export var hitstop_from := 5.0
+@export var hitstop_per_damage := 0.7
+@export var hitstop_max := 12
 ## Punti vita a cui scatta la Frenesia.
 @export var frenzy_hp := 70.0
 ## Unica parte vulnerabile di chi e' sottoterra, rispetto ai piedi.
@@ -52,6 +55,11 @@ extends Resource
 @export var electric_echo := 21
 ## Durata della scia a cui si puo' tornare.
 @export var electric_mark := 90
+
+
+## Tick di fermo immagine di un colpo da "damage" danni.
+func hitstop_for(damage: float) -> int:
+	return clampi(hitstop + roundi((damage - hitstop_from) * hitstop_per_damage), hitstop, maxi(hitstop, hitstop_max))
 
 
 ## Quota di carica da 0 a 1 dopo "ticks" di pressione.

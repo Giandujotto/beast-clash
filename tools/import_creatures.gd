@@ -52,6 +52,9 @@ func _import_rules(source: Dictionary) -> Error:
 	rules.wins = int(source.wins)
 	rules.starting_gap = source.starting_gap
 	rules.hitstop = int(source.hitstop)
+	rules.hitstop_from = source.hitstop_from
+	rules.hitstop_per_damage = source.hitstop_per_damage
+	rules.hitstop_max = int(source.hitstop_max)
 	rules.chain_window = int(source.chain.window)
 	rules.chain_hitstun = int(source.chain.hitstun)
 	rules.chain_min_reach = source.chain.min_reach

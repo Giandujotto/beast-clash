@@ -738,10 +738,17 @@ func _begin_attack(attack: AttackData, aim: Vector2) -> void:
 
 ## Tick di fermo immagine: i timer non avanzano, si conserva solo la pressione utile alla catena.
 func tick_frozen(left: int) -> void:
-	input.poll()
+	input.poll_frozen()
 	if state == State.ATTACK:
 		_queue_follow_up()
 		ability.follow_up()
+	hitstop = left
+	visual.refresh()
+	hitstop = 0
+
+
+## Fermo immagine del KO: trema il disegno, tutto il resto aspetta.
+func tick_ko_hold(left: int) -> void:
 	hitstop = left
 	visual.refresh()
 	hitstop = 0

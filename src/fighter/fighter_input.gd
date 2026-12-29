@@ -54,6 +54,15 @@ func poll() -> void:
 		running = false
 
 
+## Nel fermo immagine le pressioni ancora valide non scadono: si useranno alla ripresa.
+func poll_frozen() -> void:
+	# Resta un tick di margine per la lettura che avviene alla ripresa.
+	var waiting := _press_age.keys().filter(func(action: StringName) -> bool: return _press_age[action] < BUFFER_FRAMES)
+	poll()
+	for action: StringName in waiting:
+		_press_age[action] = mini(_press_age[action], BUFFER_FRAMES - 1)
+
+
 ## Aggiorna solo i tasti tenuti, senza far avanzare i buffer ne' registrare nuove pressioni:
 ## serve mentre la partita e' ferma per il primo piano della Rage.
 func resync() -> void:

@@ -4,7 +4,7 @@ extends RefCounted
 ## poi applicati, cosi' due attacchi nello stesso frame si scambiano senza favorire il giocatore 1.
 ## Ordine: deviazioni, contromosse, colpi diretti, prese, proiettili, detonazioni.
 
-signal hit_landed(at: Vector2, attack: AttackData, target: Fighter)
+signal hit_landed(at: Vector2, attack: AttackData, target: Fighter, bonus: float)
 signal projectiles_clashed(at: Vector2)
 signal intercepted(at: Vector2, by: Fighter)
 
@@ -88,7 +88,7 @@ func resolve(fighters: Array[Fighter], projectiles: Array[Projectile], zones: Ar
 	for hit in hits:
 		hit.target.receive_hit(hit.attack, hit.facing, hit.bonus, hit.link)
 		hit.source.ability.on_hit(hit.attack, hit.target)
-		hit_landed.emit(hit.at, hit.attack, hit.target)
+		hit_landed.emit(hit.at, hit.attack, hit.target, hit.bonus)
 
 
 func _strength(hit: Hit) -> float:

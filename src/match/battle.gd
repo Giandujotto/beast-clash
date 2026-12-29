@@ -13,6 +13,10 @@ const COUNTDOWN_FRAMES := 180
 ## Annuncio del round e pausa sul risultato, in Classic.
 const ROUND_INTRO := 90
 const ROUND_RESULT := 130
+## Dopo il KO, dentro ROUND_RESULT: fermo immagine, poi un tick mostrato ogni KO_SLOW_RATE.
+const KO_HOLD := 12
+const KO_SLOW := 48
+const KO_SLOW_RATE := 3
 const RESPAWN_FRAMES := 90
 const PUSH_SPEED := 0.6
 const REFILL_DELAY := 120
@@ -45,6 +49,8 @@ var input_overrides: Array[FighterInput] = []
 
 var _resolver := CombatResolver.new()
 var _shake := 0.0
+## Vero nei tick del risultato in cui l'immagine resta ferma.
+var _slowed := false
 var _volleys := 0
 ## Vita infinita: tick senza danni e danni all'ultimo controllo.
 var _unhurt: Array[int] = [0, 0]
@@ -189,7 +195,7 @@ func _add_fighter(player: int) -> void:
 	fighter.spawn(_spawn_point(player), 1 if player == 0 else -1)
 	fighter.grab_thrown.connect(func(attack: AttackData, target: Fighter) -> void:
 		_on_hit_landed(target.center(), attack, target))
-	fighter.attack_started.connect(_on_attack_started)
+	fighter.attack_started.connect(_on_attack_started.bind(fighter))
 	fighter.projectile_requested.connect(_on_projectile_requested.bind(fighter))
 	fighter.charges_changed.connect(func() -> void:
 		if fighter.charges > 0 and fighter.runner.is_running() and fighter.runner.attack.grants_charge:
@@ -285,16 +291,9 @@ func _separate_fighters() -> void:
 	b.position.x += direction * PUSH_SPEED
 
 
-func _on_attack_started(attack: AttackData) -> void:
-	if attack.sound:
-		return
-	match attack.effect:
-		AttackData.Effect.SHOCKWAVE:
-			Sfx.play(&"roar")
-		AttackData.Effect.FIRE, AttackData.Effect.LIGHTNING, AttackData.Effect.SAND:
-			Sfx.play(&"special")
-		_:
-			Sfx.play(&"swing")
+func _on_attack_started(attack: AttackData, fighter: Fighter) -> void:
+	if not attack.sound:
+		Sfx.play_attack(attack, fighter.data.roar_pitch)
 
 
 ## Scia di chi scava e polvere sollevata dai colpi a terra.
@@ -354,24 +353,24 @@ func _remove_expired_projectiles() -> void:
 			projectile.queue_free()
 
 
-func _on_hit_landed(at: Vector2, attack: AttackData, target: Fighter) -> void:
+func _on_hit_landed(at: Vector2, attack: AttackData, target: Fighter, bonus := 0.0) -> void:
 	if attack.stun_frames > 0 and target.state != Fighter.State.STUNNED:
 		return # Immune: il ruggito non ha avuto effetto.
-	if rules and (attack.damage > 0.0 or attack.stun_frames > 0):
-		freeze = rules.hitstop
-	var heavy := attack.damage >= 9.0
+	var damage := attack.damage + bonus
+	if rules and (damage > 0.0 or attack.stun_frames > 0):
+		freeze = maxi(freeze, rules.hitstop_for(damage))
 	if attack.impact_strip:
 		var impact := ImpactFx.new()
 		impact.strip = attack.impact_strip
 		impact.columns = attack.impact_columns
 		impact.position = at.round()
 		_effects_layer.add_child(impact)
-	particles.burst(at, 8 + int(attack.damage * 1.5), 110.0 + attack.damage * 9.0, attack.effect_color)
-	_shake = maxf(_shake, attack.damage * 0.28)
+	particles.burst(at, 8 + int(damage * 1.5), 110.0 + damage * 9.0, attack.effect_color)
+	_shake = maxf(_shake, damage * 0.28)
 	if attack.hit_sound:
 		Sfx.play_stream(attack.hit_sound, -10.0)
-	else:
-		Sfx.play(&"heavy" if heavy else &"hit")
+	# I colpi di una catena salgono di tono.
+	Sfx.play_hit(damage, attack.effect, 1.0 + 0.06 * maxi(fighters[1 - target.player].chain_stage - 1, 0))
 
 
 func _check_limits() -> void:
@@ -444,16 +443,35 @@ func _step_classic() -> void:
 	elif phase == Phase.ROUND_OVER and phase_frame >= ROUND_RESULT:
 		_start_round()
 	if phase == Phase.ROUND_OVER or phase == Phase.FINISHED:
-		for fighter in fighters:
-			fighter.tick_result(phase_frame)
+		_step_result()
 	elif freeze > 0:
 		freeze -= 1
 		for fighter in fighters:
 			fighter.tick_frozen(freeze)
 	else:
 		_simulate_classic()
-	particles.tick()
+	if not (_slowed and phase in [Phase.ROUND_OVER, Phase.FINISHED]):
+		particles.tick()
 	_update_camera()
+
+
+## Il rallentatore riguarda solo cio' che si vede: la durata del risultato non cambia.
+func _step_result() -> void:
+	var age := result_age(phase_frame)
+	_slowed = age == result_age(phase_frame - 1)
+	for fighter in fighters:
+		if phase_frame <= KO_HOLD:
+			fighter.tick_ko_hold(KO_HOLD - phase_frame)
+		elif not _slowed:
+			fighter.tick_result(age)
+
+
+## Tick di animazione mostrati dopo "tick" tick dal KO.
+static func result_age(tick: int) -> int:
+	if tick <= KO_HOLD:
+		return 0
+	@warning_ignore("integer_division")
+	return mini(tick - KO_HOLD, KO_SLOW) / KO_SLOW_RATE + maxi(tick - KO_HOLD - KO_SLOW, 0)
 
 
 func _simulate_classic() -> void:
@@ -633,11 +651,12 @@ func _check_round() -> void:
 		fighter.ability.on_round_over()
 		if fighter in fallen:
 			fighter.knock_out()
+			fighter.visual.flash()
 			particles.burst(fighter.center(), 40, 240.0, GameSession.PLAYER_COLORS[fighter.player])
 		else:
 			fighter.celebrating = true
-	_shake = 5.0
-	Sfx.play(&"ko")
+	_shake = 7.0
+	Sfx.play_ko()
 	freeze = 0
 	if round_winner >= 0 and rounds_won[round_winner] >= rules.wins:
 		winner = round_winner

@@ -5,6 +5,9 @@ extends AnimatedSprite2D
 const FLASH_FRAMES := 4
 ## Dopo questi frame la creatura eliminata scompare.
 const KO_VISIBLE_FRAMES := 36
+const COLLAPSE_TICKS := 20.0
+const COLLAPSE_SLIDE := 14.0
+const COLLAPSE_DEPTH := 13.0
 ## Velocita' (frame di gioco per fotogramma) delle animazioni cicliche.
 const LOOP_SPEED := {&"idle": 12, &"walk": 7, &"run": 5, &"jump": 6, &"fall": 8,
 	&"hurt": 6, &"tumble": 4, &"land": 3, &"ko": 5, &"victory": 10, &"stun": 8}
@@ -76,28 +79,43 @@ func refresh() -> void:
 	offset = Vector2(origin.x - width if flip_h else -origin.x, -origin.y)
 	if sinking:
 		offset.y += minf(SINK_DEPTH, SINK_SPEED * (_fighter.runner.frame - _fighter.runner.attack.burrow_start + 1))
-	(material as ShaderMaterial).set_shader_parameter(&"clip_below_feet", sinking)
+	# Chi ha una sola posa crolla: scivola indietro e si accascia, con le zampe sotto il corpo.
+	var collapse := _collapse()
+	offset.y += roundf(COLLAPSE_DEPTH * collapse * collapse)
+	(material as ShaderMaterial).set_shader_parameter(&"clip_below_feet", sinking or collapse > 0.0)
 	if _trail:
 		_trail.texture = _trails[level].get_frame_texture(animation, frame)
 		_trail.offset = offset
 		_trail.flip_h = flip_h
 	# Tremolio durante l'hitstop di chi e' stato colpito.
-	var shaking := _fighter.hitstop > 0 and _fighter.state == Fighter.State.HITSTUN
+	var shaking := _fighter.hitstop > 0 and _fighter.state in [Fighter.State.HITSTUN, Fighter.State.KO]
 	position = _static_motion() if _fighter.data.static_pose else Vector2.ZERO
 	if shaking:
-		position.x += 2.0 if _fighter.hitstop % 2 == 0 else -2.0
+		# Piu' lungo e' il fermo, piu' ampio parte il tremolio; poi si smorza.
+		var swing := clampf(ceilf(_fighter.hitstop * 0.5), 2.0, 4.0)
+		position.x += swing if _fighter.hitstop % 2 == 0 else -swing
 	_flash = maxi(_flash - 1, 0)
 	(material as ShaderMaterial).set_shader_parameter(&"flash", 1.0 if _flash > 0 else 0.0)
 	@warning_ignore("integer_division")
-	modulate = _fighter.ability.tint().lerp(CHARGE_COLOR, _fighter.charge_ratio())
+	modulate = _fighter.ability.tint().lerp(CHARGE_COLOR, _fighter.charge_ratio()).darkened(0.35 * collapse)
 	@warning_ignore("integer_division")
 	modulate.a = 0.45 if _fighter.is_evading() else 0.35 if _fighter.invulnerable > 0 and (_fighter.invulnerable / 4) % 2 == 0 else 1.0
 	_update_model()
 
 
+## Avanzamento del crollo dopo il KO, da 0 a 1; sempre 0 per chi ha l'animazione.
+func _collapse() -> float:
+	if not _fighter.data.static_pose or _fighter.rules == null or _fighter.state != Fighter.State.KO:
+		return 0.0
+	return minf(_fighter.state_frame / COLLAPSE_TICKS, 1.0)
+
+
 ## Spostamenti a pixel interi per le creature con una sola posa. Solo visivi.
 func _static_motion() -> Vector2:
 	match _fighter.state:
+		Fighter.State.KO:
+			var fall := _collapse()
+			return Vector2(-roundf(COLLAPSE_SLIDE * fall * (2.0 - fall)) * _fighter.facing, 0)
 		Fighter.State.CHARGE:
 			# Si raccoglie sempre di piu', poi trema a piena carica.
 			var ratio := _fighter.charge_ratio()

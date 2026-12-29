@@ -19,6 +19,8 @@ var _battle: Battle
 var _p1: ScriptedInput
 var _p2: ScriptedInput
 var _started := false
+var _shared_rules: ClassicRules = GameSession.CLASSIC_RULES
+var _hitstop_growth := _shared_rules.hitstop_per_damage
 ## Le prove di combattimento usano l'arena predefinita, corta nella modalita' precedente; quelle delle arene la cambiano.
 var _stage := GameSession.DEFAULT_STAGE
 var _stage_width := 640
@@ -46,6 +48,8 @@ func _physics_process(_delta: float) -> void:
 			GameSession.rage_enabled = false
 			GameSession.training = false
 			GameSession.endless_life = false
+			# Le simulazioni di confronto fermano ogni colpo per gli stessi 3 tick: qui si fa altrettanto.
+			_shared_rules.hitstop_per_damage = 0.0 if "reference" in test else _hitstop_growth
 			await call(test)
 			print("%s %s" % ["ok  " if _failures == before else "FAIL", test])
 			if _battle:
@@ -1885,6 +1889,7 @@ func test_classic_walls() -> void:
 					f().position.x = ground.position.x + 60 if side < 0 else ground.end.x - 60
 					f(1).position.x = ground.position.x + 24 if side < 0 else ground.end.x - 24
 					_battle._order = side
+					_battle.freeze = 0 # Il fermo dell'ultimo colpo rimanderebbe la separazione.
 					step(2)
 					for i in 2:
 						var attack: AttackData = f(i).data.get(slot)
@@ -2092,6 +2097,8 @@ func test_classic_input_defaults_and_old_files() -> void:
 func test_classic_data_matches_package() -> void:
 	var source: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://rules/classic.json"))
 	var rules := GameSession.rules()
+	check(rules.hitstop_from == source.hitstop_from and is_equal_approx(rules.hitstop_per_damage, source.hitstop_per_damage)
+		and rules.hitstop_max == int(source.hitstop_max), "fermo immagine")
 	check(rules.wins == int(source.wins) and rules.hitstop == int(source.hitstop)
 		and rules.starting_gap == source.starting_gap, "regole generali")
 	check(rules.chain_window == int(source.chain.window) and rules.chain_hitstun == int(source.chain.hitstun)
@@ -3205,6 +3212,100 @@ func test_content_creatures() -> void:
 			check(idle.get_frame_count(&"idle") == 16 and idle.get_animation_loop(&"idle")
 				and idle.get_frame_texture(&"idle", 15).get_size() == Vector2(192, 128), "%s: attesa grande" % creature.id)
 	screen.free()
+
+
+## Il fermo immagine cresce con i danni veri, carica compresa.
+func test_classic_hitstop_grows() -> void:
+	var rules := GameSession.rules()
+	var before := 0
+	for damage in 30:
+		var ticks := rules.hitstop_for(damage)
+		check(ticks >= before and ticks >= rules.hitstop and ticks <= rules.hitstop_max, "danno %d: %d tick" % [damage, ticks])
+		before = ticks
+	check(rules.hitstop_for(4.0) == 3 and rules.hitstop_for(16.0) > 2 * rules.hitstop_for(4.0), "un colpo forte si sente")
+	for row: Array in [[&"ember_wing", "normal_neutral", 0.0], [&"dune_titan", "normal_forward", 0.0], [&"dune_titan", "normal_forward", 5.0]]:
+		await _classic_duel(row[0], &"savage_rex", 50.0)
+		var attack: AttackData = f().data.get(row[1])
+		f()._begin_attack(attack, Vector2.ZERO)
+		f().runner.bonus_damage = row[2]
+		for i in 40:
+			step()
+			if _battle.freeze > 0:
+				break
+		check(_battle.freeze == rules.hitstop_for(attack.damage + row[2]) and f(1).percent == attack.damage + row[2],
+			"%s %s +%s: %d tick" % [row[0], row[1], row[2], _battle.freeze])
+		var still := f(1).position
+		var ticks := _battle.freeze
+		step(ticks)
+		check(f(1).position == still and _battle.freeze == 0, "fermi per tutto il tempo")
+		step(2)
+		check(f(1).position != still, "poi parte la spinta")
+
+
+## Un tasto premuto all'inizio di un fermo lungo vale ancora alla ripresa.
+func test_classic_hitstop_keeps_input() -> void:
+	await _classic_duel(&"ember_wing", &"savage_rex", 200.0)
+	_battle.freeze = GameSession.rules().hitstop_max
+	_tap([DODGE])
+	step(GameSession.rules().hitstop_max - 1)
+	check(_battle.freeze == 0 and f().state == Fighter.State.IDLE, "ancora fermo")
+	step(2)
+	check(f().state == Fighter.State.DODGE, "la schivata parte alla ripresa")
+	# Una pressione gia' scaduta non torna.
+	await _classic_duel(&"ember_wing", &"savage_rex", 200.0)
+	f().controls_enabled = false
+	_tap([DODGE])
+	step(FighterInput.BUFFER_FRAMES + 1)
+	_battle.freeze = 5
+	step(5)
+	f().controls_enabled = true
+	step(2)
+	check(f().state == Fighter.State.IDLE, "pressione vecchia")
+
+
+## Il rallentatore del KO non allunga il risultato e lascia finire le animazioni.
+func test_classic_ko_slow_motion() -> void:
+	check(Battle.result_age(Battle.KO_HOLD) == 0 and Battle.result_age(Battle.KO_HOLD + Battle.KO_SLOW) == Battle.KO_SLOW / Battle.KO_SLOW_RATE, "fermo, poi lento")
+	for tick in Battle.ROUND_RESULT:
+		check(Battle.result_age(tick + 1) - Battle.result_age(tick) in [0, 1], "mai salti")
+	for id in FOURTEEN:
+		await _classic_duel(id, id, 60.0)
+		f(1).percent = f(1).stats.max_hp - 1.0
+		f()._begin_attack(f().data.normal_neutral, Vector2.ZERO)
+		for i in 40:
+			if _battle.phase == Battle.Phase.ROUND_OVER:
+				break
+			step()
+		check(_battle.phase == Battle.Phase.ROUND_OVER and f(1).state == Fighter.State.KO, "%s: KO" % id)
+		var age := f(1).state_frame
+		step(Battle.KO_HOLD)
+		check(f(1).state_frame == age and f(1).hitstop == 0, "%s: fermo immagine" % id)
+		step(Battle.KO_SLOW)
+		check(f(1).state_frame == age + Battle.KO_SLOW / Battle.KO_SLOW_RATE, "%s: rallentatore %d" % [id, f(1).state_frame])
+		var clip := f(1).data.clip(&"ko")
+		if f(1).data.timed_frames and f(1).visual.sprite_frames.has_animation(clip):
+			var length := f(1).visual._ticks(clip, 0, f(1).visual.sprite_frames.get_frame_count(clip))
+			check(Battle.result_age(Battle.ROUND_RESULT) >= length, "%s: KO di %d tick" % [id, length])
+		step(Battle.ROUND_RESULT - Battle.KO_HOLD - Battle.KO_SLOW)
+		check(_battle.phase == Battle.Phase.COUNTDOWN, "%s: durata invariata" % id)
+
+
+## Ogni peso ed elemento ha il suo suono, e le varianti non si ripetono di fila.
+func test_classic_battle_sounds() -> void:
+	for pair: Array in [[4.0, &"light"], [7.0, &"medium"], [9.0, &"heavy"], [16.0, &"crush"]]:
+		check(Sfx.weight_of(pair[0]) == pair[1], "peso di %s" % pair[0])
+	for key: StringName in Sfx._files:
+		check(Sfx._files[key] is AudioStreamWAV and Sfx._files[key].get_length() > 0.02, "%s: suono" % key)
+	for creature in CreatureRegistry.all():
+		for slot: String in ["normal_neutral", "normal_forward", "special_neutral", "special_forward", "special_down"]:
+			var attack: AttackData = creature.get(slot)
+			check(attack.effect == AttackData.Effect.NONE or Sfx.ELEMENTS.has(attack.effect), "%s %s: elemento" % [creature.id, slot])
+	var last: AudioStream
+	for i in 30:
+		Sfx._play_variant("hit_heavy", 0.0, 1.0)
+		var now: AudioStream = Sfx._voices[posmod(Sfx._next - 1, Sfx.VOICES)].stream
+		check(now != last, "varianti alternate")
+		last = now
 
 
 ## Ogni mossa con danno, di ogni creatura, deve toccare un rivale fermo davanti: i lottatori si guardano sempre.

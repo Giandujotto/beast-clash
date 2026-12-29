@@ -17,6 +17,9 @@
   "timer": false,
   "ring_out": false,
   "hitstop": 3,
+  "hitstop_from": 5,
+  "hitstop_per_damage": 0.7,
+  "hitstop_max": 12,
   "chain": {
     "window": 8,
     "hitstun": 18,

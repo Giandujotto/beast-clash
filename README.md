@@ -34,6 +34,7 @@ Il comando copia un contenuto già giocabile, che compare subito nella selezione
 | Ordine o presenza nella selezione | `sort_order`, `selectable` (mostro: `data.json`; arena: `stage.tres`) | mostro: `import_creatures.gd` |
 | Fondale o piano di un'arena | `stages/<id>/backdrop.png`, `floor.png` | apri l'editor (o `--import`) |
 | Regole della partita | `rules/classic.json` | `import_creatures.gd` |
+| Suoni di colpi, mosse e KO | file con lo stesso nome in `assets/sounds/` (`hit_*`, `swing_*`, `element_*`, `growl_*`, `ko`) | apri l'editor (o `--import`) |
 
 ```
 godot --headless --script res://tools/import_creatures.gd -- <id>
@@ -81,6 +82,8 @@ Il gioco parte a schermo intero. **F11**, **Alt+Invio** o la voce **SCHERMO INTE
 - **Aereo basso:** in salto, giù + attacco.
 - **Schivata:** solo a terra, 42 px in 22 tick, con ricarica di 60. È invulnerabile dal tick 3 all'8, ma non alle prese. Si spegne nella scelta dell'arena.
 - **Spinta:** non dipende dai danni già subiti e ha un tetto di 250 px/s.
+- **Fermo immagine:** ogni colpo ferma il gioco per 3 tick, che crescono con i danni fino a 12 (`hitstop`, `hitstop_from`, `hitstop_per_damage`, `hitstop_max`). I tasti premuti intanto valgono alla ripresa.
+- **KO:** 12 tick fermi e 48 al rallentatore, dentro la durata normale del risultato (`KO_HOLD` e `KO_SLOW` in `src/match/battle.gd`).
 
 | ID | Nome mostrato | PV |
 |---|---|---|
