@@ -576,10 +576,10 @@ animations = [{
 "duration": 4.0,
 "texture": SubResource("Pose_41")
 }, {
-"duration": 6.0,
+"duration": 14.0,
 "texture": SubResource("Pose_41")
 }, {
-"duration": 18.0,
+"duration": 14.0,
 "texture": SubResource("Pose_41")
 }, {
 "duration": 12.0,

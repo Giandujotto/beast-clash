@@ -375,7 +375,7 @@ Ombra: schivando un colpo all'ultimo istante, o mettendo a segno il contrattacco
 | Indietro | Codata di spalle (8, sui due lati) | Passo ombra (11, contrattacco) |
 
 - **Schianto di coda:** a vuoto la coda resta incastrata e il recupero passa da 34 a 50 tick, tranne che in Rage.
-- **Passo ombra:** per 6 tick annulla il primo colpo diretto e risponde; non ferma prese, proiettili ed esplosioni.
+- **Passo ombra:** per 14 tick annulla il primo colpo diretto e risponde; non ferma prese, proiettili ed esplosioni.
 - **Grafica e dati:** `res://bc_beta/shadow_razor/` (26 clip, una è la risposta del contrattacco). Meccanica in `src/abilities/counter_ability.gd`, proposta originale in `concept/nargacuga/Moveset.md`.
 
 ### THUNDER APE

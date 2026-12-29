@@ -26,7 +26,7 @@ Il più veloce e il più fragile: 134 PV, contro i 142-164 degli altri. Colpisce
 | →B | Balzo a zigzag | 10 | 12 / 7 / 24 | 85 | Scarta indietro di 14 px, poi si lancia avanti di 70. |
 | ↑B | Salto acrobatico | 8 | 8 / 8 / 25 | - | Capriola verso l'alto con le lame aperte. Una volta per volo. |
 | ↓B | Schianto di coda | 14 | 20 / 5 / 34 | 135 | Salta e abbatte la coda 48 px davanti. **Se manca resta incastrata: +16 di recupero.** Solo a terra. |
-| ←B | Passo ombra | 11 | 4 / 6 / 30 | 140 | Per 6 tick annulla un colpo diretto e risponde. Non ferma prese e proiettili. |
+| ←B | Passo ombra | 11 | 4 / 14 / 26 | 140 | Per 14 tick annulla un colpo diretto e risponde. Non ferma prese e proiettili. |
 
 ## Cosa cambia rispetto a oggi
 
