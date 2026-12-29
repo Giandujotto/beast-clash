@@ -5,16 +5,19 @@ extends SceneTree
 
 const Portraits := preload("res://bc_portraits/Portraits.gd")
 const OUTLINE := Color("120c14")
+## Disegni piu' recenti di quelli in concept/modelli.
+const DRAWINGS := {"inferno_blade": "res://concept/glavenus/sorgenti/master.png",
+	"shadow_razor": "res://concept/nargacuga/icona.png"}
 ## x, y e lato del ritaglio in frazioni della larghezza del disegno; poi centro e raggi dell'ellisse che
 ## separa la testa dal corpo, in frazioni del ritaglio.
 const HEADS := {
 	"ember_wing": [0.755, 0.285, 0.255, 0.52, 0.44, 0.6, 0.55],
 	"dune_titan": [0.655, -0.02, 0.355, 0.52, 0.42, 0.56, 0.47],
 	"savage_rex": [0.735, 0.11, 0.28, 0.54, 0.45, 0.56, 0.44],
-	"shadow_razor": [0.7, 0.155, 0.31, 0.55, 0.5, 0.56, 0.58],
+	"shadow_razor": [0.745, 0.2, 0.265, 0.56, 0.5, 0.54, 0.46],
 	"storm_fang": [0.68, 0.05, 0.33, 0.56, 0.46, 0.53, 0.46],
 	"blast_fist": [0.68, -0.02, 0.33, 0.55, 0.42, 0.55, 0.45],
-	"inferno_blade": [0.72, 0.02, 0.29, 0.56, 0.48, 0.54, 0.48],
+	"inferno_blade": [0.735, 0.055, 0.275, 0.56, 0.5, 0.56, 0.46],
 	"bubble_spirit": [0.755, -0.01, 0.25, 0.55, 0.47, 0.56, 0.47],
 	"abyss_leviathan": [0.74, -0.03, 0.265, 0.56, 0.42, 0.56, 0.47],
 	"gale_crown": [0.75, 0.05, 0.26, 0.56, 0.45, 0.54, 0.45],
@@ -38,12 +41,16 @@ func _initialize() -> void:
 			printerr("atlas_%d: %s" % [side, error_string(error)])
 			quit(1)
 			return
+	# Questi ritratti non vengono dall'atlante come quelli degli altri set completi.
+	if args.is_empty():
+		for id: String in DRAWINGS:
+			_icon(id, 36).save_png("res://assets/creatures/%s/portrait.png" % id)
 	print("Icone create: ", HEADS.size())
 	quit()
 
 
 func _icon(id: String, side: int) -> Image:
-	var drawing := Image.load_from_file(ProjectSettings.globalize_path("res://concept/modelli/%s.png" % id))
+	var drawing := Image.load_from_file(ProjectSettings.globalize_path(DRAWINGS.get(id, "res://concept/modelli/%s.png" % id)))
 	drawing.convert(Image.FORMAT_RGBA8)
 	var inner := side - 2
 	var icon := Image.create_empty(side, side, false, Image.FORMAT_RGBA8)

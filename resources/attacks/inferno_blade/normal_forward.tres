@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="AttackData" format=3]
 
+[ext_resource type="AudioStream" path="res://bc_beta/impact.wav" id="1_2sflx"]
 [ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_w2dbl"]
 
 [resource]
@@ -8,14 +9,17 @@ display_name = "Fendente"
 animation = &"normal_forward"
 slot = &"normal_forward"
 cooldown_from_active = true
-startup = 11
-active = 5
-recovery = 19
+startup = 14
+active = 6
+recovery = 24
 landing_continues = true
 damage = 11.0
 launch_multiplier = 1.32
+outward = true
 launch_angle = 35.0
-hitbox_size = Vector2(44, 16)
-hitbox_offset = Vector2(34, -20)
-effect = 5
+hitbox_size = Vector2(62, 39)
+hitbox_offset = Vector2(35, -27.5)
+phase_sprites = Vector2i(8, 6)
+effect = 0
 effect_color = Color(1, 0.5176471, 0.30980393, 1)
+hit_sound = ExtResource("1_2sflx")

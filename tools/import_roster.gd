@@ -14,7 +14,8 @@ const TITAN := "res://creatures/dune_titan/creature.tres"
 
 ## Chiavi: adv = pixel percorsi nei tick attivi, up = impulso (avanti, su), box = [da, a, altezza, y]
 ## in pixel dal centro del corpo, ring = raggio, shot = [velocita', durata, diametro],
-## none = nessuna hitbox. Dove manca box vale la tabella di docs/combat.md.
+## none = nessuna hitbox, recoil = pixel all'indietro in avvio, quills = [velocita', durata, gradi del ventaglio],
+## answer = area della risposta di un contrattacco. Dove manca box vale la tabella di docs/combat.md.
 const FIGHTERS := {
 	# Le aree di queste quattro stanno in "hit_shape"; grafica, effetti e suoni li assegna detailed_art.gd.
 	"ember_wing": {"ability": "glide", "moves": {
@@ -27,7 +28,7 @@ const FIGHTERS := {
 		"normal_forward": {"adv": 14}, "normal_down": {"adv": 11}, "special_neutral": {"gain": false},
 		"special_forward": {"adv": 56, "falls": true},
 		"special_up": {"up": [0, 265], "leap": 65.0 * 7 / 60, "steady": true},
-		"special_backward": {"adv": -24, "falls": true}}},
+		"normal_backward": {"turned": [5, 20]}, "special_backward": {"adv": -24, "falls": true}}},
 	"abyss_leviathan": {"ability": "pools", "tag": "Signore delle maree", "element": F.LIGHTNING, "moves": {
 		"normal_forward": {"box": [14, 52, 16, -14]}, "normal_down": {"adv": 14},
 		"special_neutral": {"shot": [180, 30, 14]}, "special_forward": {"adv": 62},
@@ -40,11 +41,12 @@ const FIGHTERS := {
 		"normal_forward": {"adv": 12}, "special_neutral": {"none": true, "gain": true},
 		"special_forward": {"adv": 32}, "special_up": {"up": [0, 258]}, "special_down": {"none": true},
 		"special_backward": {"adv": 20}}},
-	"shadow_razor": {"ability": "counter", "tag": "Lama notturna", "element": F.SLASH, "moves": {
-		"normal_forward": {"adv": 18}, "normal_down": {"adv": 24},
-		"special_neutral": {"shot": [260, 32, 14]}, "special_forward": {"adv": 62},
-		"special_up": {"up": [0, 274]}, "special_down": {"none": true, "counter": [4, 12, 24]},
-		"special_backward": {"adv": 20}}},
+	# "clean": le mosse si riscrivono da zero, senza resti della versione precedente.
+	"shadow_razor": {"ability": "counter", "tag": "Lama notturna", "element": F.SLASH, "clean": true, "moves": {
+		"normal_forward": {"adv": 18}, "normal_down": {"adv": 24}, "normal_backward": {"adv": -16},
+		"special_neutral": {"quills": [260, 32, 10]}, "special_forward": {"adv": 70, "falls": true, "recoil": 14},
+		"special_up": {"up": [0, 274]},
+		"special_backward": {"none": true, "counter": [5, 15, 24], "answer": [2, 66, 4, 46]}}},
 	"inferno_blade": {"ability": "temper", "charges": 2, "tag": "Mantide di ossidiana", "element": F.FIRE, "moves": {
 		"normal_forward": {"box": [12, 56, 16, -20]}, "normal_down": {"box": [0, 62, 12, -6]},
 		"special_neutral": {"none": true, "gain": true}, "special_forward": {"adv": 20, "box": [0, 70, 24, -20]},
@@ -136,7 +138,7 @@ func _import(entry: Dictionary, look: Dictionary) -> Error:
 		var slot: String = String(move.id).replace("backward", "back")
 		var attack_path := "res://resources/attacks/%s/%s.tres" % [id, move.id]
 		var attack: AttackData = creature.get(slot)
-		var fresh := attack == null
+		var fresh: bool = attack == null or look.get("clean", false)
 		if fresh:
 			attack = AttackData.new()
 		_fill_attack(attack, move, (look.get("moves", {}) as Dictionary).get(move.id, {}), entry, look, fresh)
@@ -148,7 +150,7 @@ func _import(entry: Dictionary, look: Dictionary) -> Error:
 			attack.take_over_path(attack_path)
 		creature.set(slot, attack)
 	for move: Dictionary in entry.tech:
-		var error := _import_tech(creature, move, entry)
+		var error := _import_tech(creature, move, entry, look.get("clean", false))
 		if error != OK:
 			return error
 	return ResourceSaver.save(creature, path)
@@ -264,7 +266,10 @@ func _apply_shape(attack: AttackData, shape: Dictionary, entry: Dictionary) -> v
 		attack.effect = F.NONE
 	attack.grants_charge = shape.get("gain", attack.grants_charge)
 	attack.outward = shape.get("outward", false)
+	var turned: Array = shape.get("turned", [0, 0])
+	attack.turned = Vector2i(turned[0], turned[1])
 	attack.area_blast = shape.get("area", false)
+	attack.recoil = shape.get("recoil", 0.0)
 	attack.grab = shape.get("grab", false)
 	attack.active_gravity_scale = shape.get("active_gravity", 1.0)
 	if shape.has("adv"):
@@ -288,6 +293,10 @@ func _apply_shape(attack: AttackData, shape: Dictionary, entry: Dictionary) -> v
 			attack.stop_after_hold = true
 	if shape.has("fire"):
 		attack.projectile = _fireball()
+		attack.hitbox_size = Vector2.ZERO
+		attack.hitbox_offset = Vector2.ZERO
+	if shape.has("quills"):
+		attack.projectile = _quills(shape.quills, w)
 		attack.hitbox_size = Vector2.ZERO
 		attack.hitbox_offset = Vector2.ZERO
 	if shape.has("rocks"):
@@ -322,6 +331,8 @@ func _apply_shape(attack: AttackData, shape: Dictionary, entry: Dictionary) -> v
 		answer.hitbox_size = Vector2(36, 22)
 		answer.hitbox_offset = Vector2(w / 2 + 8, -h / 2)
 		answer.effect = F.SLASH
+		if shape.has("answer"):
+			_set_hit_shape(answer, shape.answer)
 		answer.impulse = Vector2(shape.counter[2] * 60.0 / shape.counter[0], 0)
 		answer.impulse_frame = 1
 		answer.hold_impulse = true
@@ -363,6 +374,19 @@ func _fireball() -> ProjectileData:
 	ball.spawn_offset = Vector2(42, -26)
 	ball.single_hit = true
 	return ball
+
+
+## Tre aculei a ventaglio che contano come un colpo solo.
+func _quills(source: Array, width: float) -> ProjectileData:
+	var quills := ProjectileData.new()
+	for side: int in [-1, 0, 1]:
+		quills.speeds.append(Vector2(source[0], 0).rotated(deg_to_rad(source[2] * side)))
+	quills.speed = Vector2(source[0], 0)
+	quills.lifetime = int(source[1])
+	quills.size = Vector2(8, 8)
+	quills.spawn_offset = Vector2(width / 2 + 6, -26)
+	quills.single_hit = true
+	return quills
 
 
 ## Nei dati le velocita' verticali sono positive verso l'alto.
@@ -413,10 +437,10 @@ func _import_rules() -> Error:
 	return ResourceSaver.save(rules, path)
 
 
-func _import_tech(creature: CreatureData, move: Dictionary, entry: Dictionary) -> Error:
+func _import_tech(creature: CreatureData, move: Dictionary, entry: Dictionary, clean: bool) -> Error:
 	var path := "res://resources/attacks/%s/%s.tres" % [entry.id, move.id]
 	var attack: AttackData = creature.get(move.id)
-	var fresh := attack == null
+	var fresh := attack == null or clean
 	if fresh:
 		attack = AttackData.new()
 	attack.slot = move.id

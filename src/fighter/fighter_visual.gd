@@ -23,6 +23,10 @@ var _model: Sprite2D
 var _last_x := 0.0
 ## Tick dall'ultimo contatto con il suolo, per finire la clip di atterraggio.
 var _since_landing := 999
+## Disegni e scie per livello, con la scia sopra il corpo.
+var _levels: Array[SpriteFrames] = []
+var _trails: Array[SpriteFrames] = []
+var _trail: Sprite2D
 
 
 func setup(fighter: Fighter) -> void:
@@ -31,11 +35,23 @@ func setup(fighter: Fighter) -> void:
 	centered = false
 	stop()
 	material = material.duplicate()
+	for path in fighter.data.level_frames:
+		_levels.append(load(path))
+	for path in fighter.data.level_effects:
+		_trails.append(load(path))
+	if _trails:
+		_trail = Sprite2D.new()
+		_trail.centered = false
+		_trail.material = material.duplicate()
+		add_child(_trail)
 
 
 ## Colora la seconda creatura quando i giocatori scelgono la stessa.
 func set_alternate_palette(enabled: bool) -> void:
-	(material as ShaderMaterial).set_shader_parameter(&"hue_shift", 0.45 if enabled else 0.0)
+	var shift := 0.45 if enabled else 0.0
+	(material as ShaderMaterial).set_shader_parameter(&"hue_shift", shift)
+	if _trail:
+		(_trail.material as ShaderMaterial).set_shader_parameter(&"hue_shift", shift)
 
 
 func flash() -> void:
@@ -51,13 +67,20 @@ func refresh() -> void:
 	var sinking := _fighter.is_burrowed() and _fighter.data.detailed_motion
 	visible = (sinking or not _fighter.is_burrowed()) \
 		and (_fighter.rules != null or _fighter.state != Fighter.State.KO or _fighter.state_frame < _ko_frames())
-	flip_h = _fighter.facing < 0
+	flip_h = _fighter.shown_side() < 0
+	var level := _fighter.ability.art_level()
+	if _levels and sprite_frames != _levels[level]:
+		sprite_frames = _levels[level]
 	var width := _show_frame()
 	var origin := _fighter.data.origin_for(animation)
 	offset = Vector2(origin.x - width if flip_h else -origin.x, -origin.y)
 	if sinking:
 		offset.y += minf(SINK_DEPTH, SINK_SPEED * (_fighter.runner.frame - _fighter.runner.attack.burrow_start + 1))
 	(material as ShaderMaterial).set_shader_parameter(&"clip_below_feet", sinking)
+	if _trail:
+		_trail.texture = _trails[level].get_frame_texture(animation, frame)
+		_trail.offset = offset
+		_trail.flip_h = flip_h
 	# Tremolio durante l'hitstop di chi e' stato colpito.
 	var shaking := _fighter.hitstop > 0 and _fighter.state == Fighter.State.HITSTUN
 	position = _static_motion() if _fighter.data.static_pose else Vector2.ZERO
@@ -134,7 +157,7 @@ func mouth() -> Vector2:
 	if sockets.is_empty():
 		return _fighter.center()
 	var local := sockets[mini(frame, sockets.size() - 1)]
-	return _fighter.position + Vector2(local.x * _fighter.facing, local.y)
+	return _fighter.position + Vector2(local.x * _fighter.shown_side(), local.y)
 
 
 func _ko_frames() -> int:

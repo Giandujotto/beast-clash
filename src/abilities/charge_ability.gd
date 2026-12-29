@@ -250,7 +250,7 @@ func draw(canvas: CanvasItem) -> void:
 	var attack := fighter.runner.attack if fighter.state == Fighter.State.ATTACK else null
 	var at := fighter.runner.frame - attack.startup if attack else 0
 	var electric := power > 0 or attack != null and _powered
-	canvas.draw_set_transform(fighter.position.round(), 0.0, Vector2(fighter.facing, 1))
+	canvas.draw_set_transform(fighter.position.round(), 0.0, Vector2(fighter.shown_side(), 1))
 	if attack and attack.slot == &"special_neutral" and not _powered:
 		_draw_gathering(canvas, at)
 	if fighter.charges > 0 or electric:

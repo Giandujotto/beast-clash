@@ -1,40 +1,29 @@
 [gd_resource type="Resource" script_class="AttackData" format=3]
 
+[ext_resource type="AudioStream" path="res://bc_beta/impact.wav" id="1_8hwvp"]
 [ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_t2pqy"]
-
-[sub_resource type="Resource" id="Resource_t2pqy"]
-script = ExtResource("1_t2pqy")
-display_name = "Passo ombra: risposta"
-animation = &"special_down"
-slot = &"counter"
-cooldown_from_active = true
-startup = 1
-landing_continues = true
-damage = 11.0
-launch_multiplier = 1.25
-hitbox_size = Vector2(36, 22)
-hitbox_offset = Vector2(27, -13.5)
-impulse = Vector2(360, 0)
-impulse_frame = 1
-hold_impulse = true
-stop_after_hold = true
-effect_color = Color(0.7411765, 0.5647059, 1, 1)
+[ext_resource type="AudioStream" path="res://bc_beta/rumble.wav" id="3_3onk0"]
 
 [resource]
 script = ExtResource("1_t2pqy")
-display_name = "Passo ombra"
+display_name = "Schianto di coda"
 animation = &"special_down"
 slot = &"special_down"
-cooldown = 140
+usable_in_air = false
+cooldown = 135
 cooldown_from_active = true
-startup = 3
+startup = 20
 active = 5
-recovery = 24
+recovery = 34
 landing_continues = true
-damage = 11.0
-launch_multiplier = 1.25
-counter = SubResource("Resource_t2pqy")
-hitbox_size = Vector2(0, 0)
-hitbox_offset = Vector2(0, 0)
+damage = 14.0
+launch_multiplier = 1.5
+outward = true
+launch_angle = 60.0
+hitbox_size = Vector2(42, 46)
+hitbox_offset = Vector2(45, -23)
+phase_sprites = Vector2i(5, 1)
 effect = 0
 effect_color = Color(0.7411765, 0.5647059, 1, 1)
+sound = ExtResource("3_3onk0")
+hit_sound = ExtResource("1_8hwvp")

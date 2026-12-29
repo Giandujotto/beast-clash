@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="AttackData" format=3]
 
+[ext_resource type="AudioStream" path="res://bc_beta/impact.wav" id="1_4iity"]
 [ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_uu0md"]
 
 [resource]
@@ -8,11 +9,16 @@ display_name = "Punta"
 animation = &"normal_neutral"
 slot = &"normal_neutral"
 cooldown_from_active = true
+startup = 8
 active = 3
+recovery = 15
 landing_continues = true
 launch_multiplier = 0.95
+outward = true
 launch_angle = 26.0
-hitbox_size = Vector2(22, 16)
-hitbox_offset = Vector2(28.5, -19)
-effect = 2
+hitbox_size = Vector2(42, 26)
+hitbox_offset = Vector2(27, -26)
+phase_sprites = Vector2i(5, 3)
+effect = 0
 effect_color = Color(1, 0.5176471, 0.30980393, 1)
+hit_sound = ExtResource("1_4iity")

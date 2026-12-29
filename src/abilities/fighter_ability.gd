@@ -152,6 +152,11 @@ func tint() -> Color:
 	return Color.WHITE
 
 
+## Versione del disegno da mostrare, per le creature con level_frames.
+func art_level() -> int:
+	return 0
+
+
 ## Segnali visivi nello spazio dell'arena.
 func draw(_canvas: CanvasItem) -> void:
 	pass

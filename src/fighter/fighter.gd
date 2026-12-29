@@ -168,11 +168,28 @@ func hurtboxes() -> Array[Rect2]:
 		result.append(Rect2(position + trail.position, trail.size))
 	elif data.body_boxes.is_empty():
 		result.append(hurtbox())
+	elif data.pose_boxes.has(visual.animation):
+		# Seguono la posa mostrata, che dipende solo dallo stato del lottatore.
+		var boxes := data.pose_boxes[visual.animation]
+		for i in 3:
+			var box := boxes[visual.frame * 3 + i]
+			result.append(_body_part(Rect2(box.x, box.y, box.z, box.w)))
 	else:
 		for box in data.body_boxes:
-			var left := box.position.x if facing > 0 else -box.end.x
-			result.append(Rect2(position + Vector2(left, box.position.y), box.size))
+			result.append(_body_part(box))
 	return result
+
+
+func _body_part(box: Rect2) -> Rect2:
+	var left := box.position.x if shown_side() > 0 else -box.end.x
+	return Rect2(position + Vector2(left, box.position.y), box.size)
+
+
+## Lato verso cui guarda il disegno: opposto a "facing" mentre la mossa mostra le spalle.
+func shown_side() -> int:
+	if state == State.ATTACK and runner.frame >= runner.attack.turned.x and runner.frame < runner.attack.turned.y:
+		return -facing
+	return facing
 
 
 func center() -> Vector2:
@@ -589,6 +606,9 @@ func _tick_attack() -> void:
 			Sfx.play_stream(attack.sound)
 	elif runner.frame == attack.startup + attack.active:
 		ability.on_active_end(attack)
+	if attack.recoil > 0.0 and runner.frame <= attack.startup:
+		# L'ultimo tick prima del colpo e' gia' dello slancio.
+		velocity.x = -facing * attack.recoil / (attack.startup - 1) / _delta() if runner.frame < attack.startup else 0.0
 	if attack.impulse != Vector2.ZERO:
 		var surfaced := attack.burrow_end > attack.burrow_start and runner.frame >= attack.burrow_end
 		var holding := attack.hold_impulse and runner.is_active() and not surfaced
@@ -610,7 +630,7 @@ func _tick_attack() -> void:
 	if runner.frame == attack.startup and attack.projectile:
 		projectile_requested.emit(attack)
 	if is_on_floor():
-		if runner.frame > attack.impulse_frame and not (attack.hold_impulse and runner.is_active()):
+		if runner.frame > attack.impulse_frame and not (attack.recoil > 0.0 and runner.frame < attack.startup) and not (attack.hold_impulse and runner.is_active()):
 			_brake(0.7)
 	elif not (attack.hold_impulse and runner.is_active()):
 		_steer_in_air(0.7)

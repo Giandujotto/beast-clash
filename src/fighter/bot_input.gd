@@ -178,7 +178,7 @@ func _threatens(attack: AttackData, at: Vector2, facing: int) -> bool:
 func _evade(rival: Fighter, jump_first: bool, left := 0) -> bool:
 	var away := &"left" if rival.position.x > fighter.position.x else &"right"
 	var toward := &"right" if away == &"left" else &"left"
-	for slot: StringName in [&"special_neutral", &"special_down"]:
+	for slot: StringName in [&"special_neutral", &"special_down", &"special_back"]:
 		var counter: AttackData = fighter.data.get(slot)
 		if counter and counter.counter and fighter._can_use(counter) and random.randf() < 0.5:
 			_press_move(slot)

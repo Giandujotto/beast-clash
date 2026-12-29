@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="AttackData" format=3]
 
 [ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_2cplb"]
+[ext_resource type="AudioStream" path="res://bc_beta/impact.wav" id="1_u7uk1"]
 
 [resource]
 script = ExtResource("1_2cplb")
@@ -9,18 +10,21 @@ animation = &"special_forward"
 slot = &"special_forward"
 cooldown = 85
 cooldown_from_active = true
-startup = 14
-active = 6
-recovery = 24
+startup = 18
+active = 7
+recovery = 30
 landing_continues = true
 damage = 13.0
 launch_multiplier = 1.45
+outward = true
 launch_angle = 38.0
-hitbox_size = Vector2(70, 24)
-hitbox_offset = Vector2(35, -20)
-impulse = Vector2(200, 0)
-impulse_frame = 14
+hitbox_size = Vector2(66, 44)
+hitbox_offset = Vector2(37, -28)
+impulse = Vector2(171.42857, 0)
+impulse_frame = 18
 hold_impulse = true
 stop_after_hold = true
-effect = 3
+phase_sprites = Vector2i(10, 6)
+effect = 0
 effect_color = Color(1, 0.5176471, 0.30980393, 1)
+hit_sound = ExtResource("1_u7uk1")

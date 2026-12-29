@@ -98,14 +98,14 @@ Una clip aggiunta alla creatura con questi nomi sostituisce da sola la posa prov
 
 | ID | Mancano |
 |---|---|
-| `ember_wing`, `dune_titan`, `savage_rex`, `storm_fang` | nessuna |
-| gli altri dieci | le cinque clip Classic e tutte le altre tranne `idle` |
+| `ember_wing`, `dune_titan`, `savage_rex`, `storm_fang`, `inferno_blade`, `shadow_razor` | nessuna |
+| gli altri otto | le cinque clip Classic e tutte le altre tranne `idle` |
 
 Dopo aver cambiato i dati: `godot --headless --script res://tools/import_roster.gd`.
 
 ### Ritmo dei combattenti
 
-Ember Wing, Dune Titan, Savage Rex e Storm Fang usano il profilo rallentato 0,8×, già compreso nei loro dati: non va applicato un secondo moltiplicatore. Gli altri dieci hanno ancora i tempi originali; quando arrivano i loro set, dividi i tempi di attacco, attesa, camminata, corsa, vittoria e KO per 0,8 e arrotonda i confini cumulativi. Spostamenti totali, comandi, schivata, gravità e fisica non cambiano.
+Ember Wing, Dune Titan, Savage Rex, Storm Fang, Inferno Blade e Shadow Razor usano il profilo rallentato 0,8×, già compreso nei loro dati: non va applicato un secondo moltiplicatore. Gli altri otto hanno ancora i tempi originali; quando arrivano i loro set, dividi i tempi di attacco, attesa, camminata, corsa, vittoria e KO per 0,8 e arrotonda i confini cumulativi. Spostamenti totali, comandi, schivata, gravità e fisica non cambiano.
 
 ## Struttura
 
@@ -163,6 +163,7 @@ Ember Wing e Dune Titan usano i set della Beta 03 in `res://bc_beta/`, Savage Re
 - `timed_frames`: le durate in SpriteFrames sono tick di gioco. Negli attacchi comanda sempre il timer della mossa.
 - `detailed_motion`: salto e caduta seguono la velocità, chi arretra cammina al contrario, chi scava affonda nel terreno.
 - `stride`: pixel per ciclo di camminata e corsa, così i piedi seguono il terreno.
+- `level_frames`, `level_effects`: versioni del disegno e delle scie per livello (`art_level()` dell'abilità). Sono percorsi, caricati solo quando la creatura entra in campo.
 - `animation_names`: nomi diversi da quelli del gioco (per esempio `hurt` → `hit`).
 
 Archi, onde, sabbia e fuoco sono disegnati da `src/abilities/detailed_ability.gd` e dalle sue tre sottoclassi. Dopo aver cambiato dati o grafica:
@@ -174,12 +175,31 @@ godot --headless --script res://tools/detailed_art.gd
 
 I set precedenti di Ember Wing, Dune Titan e Storm Fang sono stati tolti: si recuperano dal primo commit (`98dcd05`). In `res://Pyrax/` restano solo il ritratto di Ember Wing e la scintilla d'impatto, ancora in uso.
 
+### Taglia e stile dei set completi
+
+I sei set completi hanno taglia, luce, contorno scuro e linea dei piedi coerenti. `tools/unify_models.gd` corregge quelli fuori misura partendo sempre dagli originali, quindi si può rilanciare:
+
+- **Inferno Blade:** ridisegnato dalle pose grandi all'84%, con contorno scuro.
+- **Storm Fang:** attesa al 90%, come le sue mosse. **Savage Rex:** attesa schiarita del 10%. Le celle originali sono in `concept/uniformi/`.
+- **Shadow Razor:** montato da `tools/build_shadow_razor.gd`, che ritaglia le 36 pose delle tavole in `concept/nargacuga/sorgenti/`. Taglia, perno, zone del corpo e durate sono nelle tabelle `POSES` e `CLIPS` in testa al file.
+
+```
+godot --headless --script res://tools/unify_models.gd
+godot --headless --script res://tools/build_shadow_razor.gd
+godot --headless --script res://tools/build_icons.gd
+godot --headless --import
+godot --headless --script res://tools/import_roster.gd
+godot --headless --script res://tools/detailed_art.gd
+```
+
 ### Meccaniche configurabili
 
+- **Di spalle** (`turned`): tick in cui il disegno e le zone del corpo si girano per colpire con la coda chi sta davanti (Frusta caudale di Storm Fang). Verso logico e hitbox non cambiano.
 - **Stordimento** (`stun_frames`): il bersaglio è immune per 2 secondi dal contatto.
-- **Zone del corpo** (`body_boxes`): tre aree vulnerabili (zampe, corpo, testa; la coda resta fuori) per i quattro set completi; le altre creature hanno un rettangolo solo. Il corpo solido (`hurtbox_size`) serve a muri e distanza.
+- **Zone del corpo** (`body_boxes`): tre aree vulnerabili (zampe, corpo, testa; la coda resta fuori) per i sei set completi; le altre creature hanno un rettangolo solo. Con `pose_boxes` (Inferno Blade e Shadow Razor) le tre aree cambiano a ogni posa e seguono il disegno mostrato. Il corpo solido (`hurtbox_size`) serve a muri e distanza.
 - **Scavo** (`burrow_*`): sottoterra è colpibile solo la scia a terra. Con `burrow_range` passa sotto il rivale e sbuca dall'altra parte, girato verso di lui; se manca lo spazio esce prima.
 - **Veleno** (`Fighter.poison`): 1 PV al secondo; un nuovo colpo conserva la durata maggiore, senza sommare.
+- **Scarto** (`recoil`): pixel percorsi all'indietro durante l'avvio, prima dello slancio (Balzo a zigzag).
 - **Presa** (`grab`), **contrattacco** (`counter`), **esplosione ad area** (`area_blast`), **lancio verso l'esterno** (`outward`).
 - **Abilità individuale** (`ability` nella scheda): uno script piccolo in `src/abilities/`, uno per lottatore, con risorse mai condivise.
 - **Planata** (`glide_frames`): tieni premuto salto o su mentre scendi, da libero.
@@ -196,7 +216,7 @@ I numeri di 14 lottatori vengono da `concept/kit/data/roster.json`. Dopo averlo 
 godot --headless --script res://tools/import_roster.gd
 ```
 
-Undici lottatori usano ancora una **posa statica** (`static_pose`, da `modelli_base/standard/`): un solo disegno per tutti gli stati, spostato di pochi pixel in passi e attacchi. Pose e ritratti si rigenerano con `tools/use_base_models.gd`. Per le animazioni vere metti una striscia per animazione in `assets/creatures/<id>/`, aggiungi un file vuoto `definitivo.txt` nella stessa cartella perché gli strumenti non la tocchino più, esegui `build_sprite_frames.gd -- <id> <larghezza cella>`, togli `static_pose` e correggi `sprite_origin`.
+Otto lottatori usano ancora una **posa statica** (`static_pose`, da `modelli_base/standard/`): un solo disegno per tutti gli stati, spostato di pochi pixel in passi e attacchi. Pose e ritratti si rigenerano con `tools/use_base_models.gd`. Per le animazioni vere metti una striscia per animazione in `assets/creatures/<id>/`, aggiungi un file vuoto `definitivo.txt` nella stessa cartella perché gli strumenti non la tocchino più, esegui `build_sprite_frames.gd -- <id> <larghezza cella>`, togli `static_pose` e correggi `sprite_origin`.
 
 ### Nuova creatura
 
@@ -210,17 +230,20 @@ La selezione è anche il bestiario: sinistra e destra sfogliano le 13 creature, 
 
 `bc_portraits/` contiene le icone delle 13 creature selezionabili e quella di Thunder Ape, in formato 28 e 84 pixel (il gioco usa 28, nella selezione e nei pannelli di battaglia), con il loro ordine in `Portraits.gd`. Thunder Ape resta nel gioco e nei dati, ma non è nella selezione: la sua icona sta in `EXTRA`.
 
-Le icone sono ricavate dai disegni grandi in `concept/modelli/`. Il ritaglio di ogni testa è in `HEADS`; per rifarle:
+Le icone sono ricavate dai disegni grandi in `concept/modelli/`. Il ritaglio di ogni testa è in `HEADS`; `DRAWINGS` indica i disegni più recenti, come quelli di Inferno Blade e Shadow Razor. Per rifarle:
 
 ```
 godot --headless --script res://tools/build_icons.gd
+godot --headless --import
 ```
+
+Senza il secondo comando il gioco continua a mostrare le icone importate prima.
 
 Le icone del pacchetto originale si recuperano dal commit `702fd7b`; la richiesta e la prova nel browser sono in `concept/icone/`.
 
 ### Animazioni di attesa
 
-`bc_idle/` contiene le attese consegnate (16 disegni ciascuna): tutte e 14 in taglia grande, dieci in taglia standard. Ember Wing, Dune Titan, Storm Fang e Savage Rex hanno l'attesa nel loro set animato. La proprietà `idle_set` della creatura sostituisce solo l'animazione da ferma; statistiche, mosse e altre animazioni restano le sue. Per scollegarla da una creatura, o ricollegarla con `si`:
+`bc_idle/` contiene le attese consegnate (16 disegni ciascuna): tutte e 14 in taglia grande, dieci in taglia standard. Ember Wing, Dune Titan, Storm Fang, Savage Rex, Inferno Blade e Shadow Razor hanno l'attesa nel loro set animato. La proprietà `idle_set` della creatura sostituisce solo l'animazione da ferma; statistiche, mosse e altre animazioni restano le sue. Per scollegarla da una creatura, o ricollegarla con `si`:
 
 ```
 godot --headless --script res://tools/use_idle.gd -- no solar_ram
@@ -341,15 +364,19 @@ Usa i tempi di prova all'80% (mosse più lunghe di circa il 25%, stesse distanze
 
 ### SHADOW RAZOR
 
-Passo ombra: annulla il primo colpo diretto e risponde; non ferma prese, proiettili ed esplosioni.
+Ombra: schivando un colpo all'ultimo istante, o mettendo a segno il contrattacco, per 90 tick il primo colpo che arriva fa +3 danni. In Rage l'Ombra non scade finché non la usa.
 
 | Direzione | Attacco normale | Attacco speciale |
 |---|---|---|
-| Neutrale | Graffio (4%) | Spine (5%) |
-| Su | Taglio a V (7%) | Salto acrobatico (8%) |
-| Giù | Scivolata (6%, solo a terra) | Passo ombra (11%) |
-| Avanti | Falce (7%) | Scatto tagliente (10%) |
-| Indietro | Calcio doppio (8%) | Frustata evasiva (7%) |
+| Neutrale | Graffio (4) | Aculei (6, tre a ventaglio, ne conta uno) |
+| Su | Taglio a V (7) | Salto acrobatico (8, una volta per volo) |
+| Giù | Scivolata (6, solo a terra) | Schianto di coda (14, solo a terra) |
+| Avanti | Lama d'ala (8, fino a 12 caricata) | Balzo a zigzag (10, indietro di 14 px e poi avanti di 70) |
+| Indietro | Codata di spalle (8, sui due lati) | Passo ombra (11, contrattacco) |
+
+- **Schianto di coda:** a vuoto la coda resta incastrata e il recupero passa da 34 a 50 tick, tranne che in Rage.
+- **Passo ombra:** per 6 tick annulla il primo colpo diretto e risponde; non ferma prese, proiettili ed esplosioni.
+- **Grafica e dati:** `res://bc_beta/shadow_razor/` (26 clip, una è la risposta del contrattacco). Meccanica in `src/abilities/counter_ability.gd`, proposta originale in `concept/nargacuga/Moveset.md`.
 
 ### THUNDER APE
 
@@ -401,7 +428,9 @@ Capsule: massimo 2; mina a terra o marchio sul bersaglio, esplode dopo 1,5 secon
 
 ### INFERNO BLADE
 
-Tempra: calore 0-2, speciali offensive +1 o +3 danni.
+Tempra: B affila la lama fino a 2. Le speciali offensive fanno +1 danno a livello 1 e +3 a livello 2, che ne spende uno anche a vuoto. Dopo 300 tick senza variazioni si perde un livello; in Rage il raffreddamento si ferma.
+
+Set completo (Glavenus V3) in `bc_beta/inferno_blade/`: 25 clip, 417 celle, tre colori della lama (acciaio, rosso, incandescente) con le rispettive scie. Dorso della lama e Cerchio di brace sono girate complete: colpiscono prima il rivale davanti, poi alle spalle (il pacchetto originale colpiva solo dietro). Atlanti, zone del corpo e pose base li disegna `tools/unify_models.gd` dai sorgenti in `concept/glavenus/sorgenti/`; `anchors.json` è generato, quindi non va modificato a mano. La meccanica è in `src/abilities/temper_ability.gd`.
 
 | Direzione | Attacco normale | Attacco speciale |
 |---|---|---|
@@ -409,7 +438,7 @@ Tempra: calore 0-2, speciali offensive +1 o +3 danni.
 | Su | Gancio alto (9%) | Taglio ascendente (10%) |
 | Giù | Falce bassa (8%, solo a terra) | Ghigliottina (15%, solo a terra) |
 | Avanti | Fendente (11%) | Fendente incendiario (13%) |
-| Indietro | Dorso della lama (10%) | Cerchio di brace (11%) |
+| Indietro | Dorso della lama (10, sui due lati) | Cerchio di brace (11, sui due lati) |
 
 ### SPIKE TYRANT
 

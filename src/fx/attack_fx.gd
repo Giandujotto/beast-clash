@@ -198,6 +198,11 @@ static func paint(canvas: CanvasItem, area: Rect2, effect: AttackData.Effect, co
 			canvas.draw_circle((center + Vector2(-side, -1) * radius * 0.3).round(), radius * 0.4, bright)
 		AttackData.Effect.FLAME:
 			paint_flame(canvas, center, minf(half.x, half.y) + 1.0, side, time)
+		AttackData.Effect.QUILL:
+			# Aculeo: punta chiara davanti e coda sottile.
+			for part: Array in [[-9, -1, 14, 3, dark], [-7, 0, 13, 1, color], [2, -1, 5, 2, bright], [7, 0, 3, 1, bright]]:
+				var x: float = part[0] if side > 0 else -part[0] - part[2]
+				canvas.draw_rect(Rect2(center.round() + Vector2(x, part[1]), Vector2(part[2], part[3])), part[4])
 		AttackData.Effect.ROCK:
 			for part: Array in [[-5, -4, 10, 9, "261e29"], [-3, -6, 6, 12, "261e29"], [-4, -3, 8, 6, "ad7557"],
 					[-3, -4, 5, 3, "ffe3ad"], [-1, 0, 4, 3, "70423a"]]:

@@ -21,7 +21,7 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_w0223"]
 atlas = ExtResource("10_w0223")
-region = Rect2(124, 698, 36, 36)
+region = Rect2(120, 701, 36, 36)
 
 [sub_resource type="Resource" id="Resource_dekpa"]
 script = ExtResource("13_b4rcs")
@@ -55,6 +55,8 @@ theme_color = Color(0.28235295, 0.8039216, 0.92156863, 1)
 stats = SubResource("Resource_dekpa")
 body_boxes = Array[Rect2]([Rect2(-20, -17, 51, 17), Rect2(-24, -40, 48, 30), Rect2(17, -37, 22, 22)])
 sprite_frames = ExtResource("17_05pe6")
+level_frames = PackedStringArray()
+level_effects = PackedStringArray()
 sprite_origin = Vector2(96, 105)
 portrait_region = Rect2(104, 68, 36, 36)
 animation_names = Dictionary[StringName, StringName]({

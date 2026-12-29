@@ -18,7 +18,13 @@ extends Resource
 @export var stats: CreatureStats
 ## Parti vulnerabili rispetto ai piedi, rivolte a destra. Vuoto = tutto il corpo solido.
 @export var body_boxes: Array[Rect2] = []
+## Le stesse parti posa per posa (tre per fotogramma) quando il set le fornisce: x, y, larghezza, altezza.
+@export var pose_boxes: Dictionary[StringName, PackedVector4Array] = {}
 @export var sprite_frames: SpriteFrames
+## Versioni del disegno e delle scie per ogni livello di ability.art_level(), vuoto = una sola. Sono percorsi:
+## gli atlanti si caricano solo quando la creatura entra in campo.
+@export var level_frames: PackedStringArray = []
+@export var level_effects: PackedStringArray = []
 ## Posizione dei piedi dentro il fotogramma.
 @export var sprite_origin := Vector2(64, 80)
 ## Area del primo frame "idle" usata come ritratto.

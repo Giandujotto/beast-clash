@@ -3,8 +3,9 @@ extends Control
 ## Primo piano dell'ingresso in Rage: la partita dietro e' ferma. Solo grafica, legge Battle.
 ## Si estende con una voce in LOOKS; senza pose proprie si usa l'attesa della creatura.
 
-## "cells" sono celle dell'atlante di quella creatura, "clips" coppie (animazione, fotogramma).
+## "cells" sono celle dell'atlante di quella creatura, "clip" un'animazione intera.
 ## "mouth" e' il punto del ruggito rispetto ai piedi, "pitch" l'intonazione dell'urlo.
+## "size" riduce l'ingrandimento di chi si impenna oltre la fascia visibile.
 const LOOKS := {
 	&"savage_rex": {"cells": [0, 1, 12, 2, 2, 3, 12, 1, 0], "mouth": Vector2(16, -55), "pitch": 1.0},
 	&"dune_titan": {"cells": [0, 1, 12, 2, 2, 3, 12, 1, 0], "mouth": Vector2(24, -49), "pitch": 0.82},
@@ -12,12 +13,12 @@ const LOOKS := {
 	&"storm_fang": {"cells": [0, 8, 1, 2, 11, 2, 1, 0, 40], "mouth": Vector2(42, -52), "pitch": 1.08},
 	&"gale_crown": {"mouth": Vector2(42, -33), "pitch": 1.1},
 	&"solar_ram": {"mouth": Vector2(39, -31), "pitch": 0.92},
-	&"shadow_razor": {"mouth": Vector2(37, -14), "pitch": 1.26},
+	&"shadow_razor": {"clip": &"rage", "mouth": Vector2(43, -50), "pitch": 1.26},
 	&"thunder_ape": {"mouth": Vector2(33, -28), "pitch": 0.96},
 	&"abyss_leviathan": {"mouth": Vector2(49, -28), "pitch": 0.98},
 	&"bubble_spirit": {"mouth": Vector2(47, -14), "pitch": 1.32},
 	&"blast_fist": {"mouth": Vector2(46, -28), "pitch": 0.94},
-	&"inferno_blade": {"mouth": Vector2(44, -30), "pitch": 0.88},
+	&"inferno_blade": {"clip": &"rage", "mouth": Vector2(38, -44), "pitch": 0.88, "size": 0.92},
 	&"spike_tyrant": {"mouth": Vector2(36, -18), "pitch": 0.78},
 	&"plague_eclipse": {"mouth": Vector2(43, -18), "pitch": 1.04},
 }
@@ -33,6 +34,8 @@ var battle: Battle
 
 var _sprites: Array[Sprite2D] = []
 var _poses: Array[Array] = [[], []]
+## Versione del disegno da cui vengono le pose: la lama di Glavenus cambia colore col calore.
+var _drawn: Array[SpriteFrames] = [null, null]
 var _front := Control.new()
 
 
@@ -40,11 +43,17 @@ static func pitch_for(creature: CreatureData) -> float:
 	return LOOKS.get(creature.id, {}).get("pitch", 1.0)
 
 
-## Le nove pose della scena: ogni voce contiene disegno e appoggio dei piedi.
-static func poses_for(creature: CreatureData) -> Array:
+## Le pose della scena, nove o tutte quelle di "clip": ogni voce contiene disegno e appoggio dei piedi.
+## "frames" e' la versione del disegno in uso, per chi ne ha piu' di una.
+static func poses_for(creature: CreatureData, frames: SpriteFrames = null) -> Array:
 	var look: Dictionary = LOOKS.get(creature.id, {})
-	var frames := creature.shown_frames()
+	if frames == null:
+		frames = creature.shown_frames()
 	var result := []
+	if look.has("clip") and frames.has_animation(look.clip):
+		for i in frames.get_frame_count(look.clip):
+			result.append([frames.get_frame_texture(look.clip, i), creature.origin_for(look.clip)])
+		return result
 	for i in POSES:
 		var texture: Texture2D
 		var anim := &"idle"
@@ -55,9 +64,6 @@ static func poses_for(creature: CreatureData) -> Array:
 			@warning_ignore("integer_division")
 			pose.region = Rect2(Vector2(cell % 8, cell / 8) * ATLAS_CELL, ATLAS_CELL)
 			texture = pose
-		elif look.has("clips") and frames.has_animation(look.clips[i][0]):
-			anim = look.clips[i][0]
-			texture = frames.get_frame_texture(anim, look.clips[i][1])
 		if texture == null:
 			anim = &"idle"
 			@warning_ignore("integer_division")
@@ -77,7 +83,6 @@ func _ready() -> void:
 		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		add_child(sprite)
 		_sprites.append(sprite)
-		_poses[fighter.player] = poses_for(fighter.data)
 	add_child(_front)
 	_front.draw.connect(_draw_front)
 	refresh()
@@ -97,8 +102,11 @@ func refresh() -> void:
 		if not sprite.visible:
 			continue
 		var fighter := battle.fighters[i]
+		if _drawn[i] != fighter.visual.sprite_frames:
+			_drawn[i] = fighter.visual.sprite_frames
+			_poses[i] = poses_for(fighter.data, _drawn[i])
 		@warning_ignore("integer_division")
-		var pose: Array = _poses[i][mini(battle.cut_tick * POSES / battle.rules.cut_ticks, POSES - 1)]
+		var pose: Array = _poses[i][mini(battle.cut_tick * _poses[i].size() / battle.rules.cut_ticks, _poses[i].size() - 1)]
 		if sprite.material == null:
 			# Stessa tinta della creatura in campo, senza lampi ne' ritaglio dello scavo.
 			sprite.material = fighter.visual.material.duplicate()
@@ -107,7 +115,7 @@ func refresh() -> void:
 		sprite.texture = pose[0]
 		sprite.offset = -pose[1]
 		sprite.position = _feet(i)
-		sprite.scale = Vector2(_zoom() * fighter.facing, _zoom())
+		sprite.scale = Vector2(_zoom(i) * fighter.facing, _zoom(i))
 		var phase := _phase()
 		sprite.modulate = Color(1.45, 1.25, 1.1) if phase >= 0 and phase <= 4 else Color.WHITE
 	queue_redraw()
@@ -134,8 +142,9 @@ func _column(player: int) -> float:
 	return 126.0 if player == 0 else 354.0
 
 
-func _zoom() -> float:
-	return lerpf(get_viewport().canvas_transform.get_scale().x, 1.9 if _together() else 2.45, _blend())
+func _zoom(player: int) -> float:
+	var size_factor: float = LOOKS.get(battle.fighters[player].data.id, {}).get("size", 1.0)
+	return lerpf(get_viewport().canvas_transform.get_scale().x, (1.9 if _together() else 2.45) * size_factor, _blend())
 
 
 ## Dalla posizione vera sullo schermo al centro della scena.
@@ -159,7 +168,7 @@ func _draw() -> void:
 	for i in battle.cut_sides:
 		var fighter := battle.fighters[i]
 		var mouth: Vector2 = LOOKS.get(fighter.data.id, {}).get("mouth", fighter.center() - fighter.position)
-		draw_set_transform(_feet(i), 0.0, Vector2(_zoom() * fighter.facing, _zoom()))
+		draw_set_transform(_feet(i), 0.0, Vector2(_zoom(i) * fighter.facing, _zoom(i)))
 		for j in 3:
 			var radius := (_phase() - j * 5) * 2.5
 			if radius > 0.0 and radius < 83.0:

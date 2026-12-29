@@ -429,8 +429,10 @@ func test_ground_attacks_keep_full_recovery() -> void:
 					step()
 					# L'hitstop di un colpo a segno non fa parte della mossa.
 					frames += int(f().hitstop == 0)
-				check(frames == attack.total_frames(), "%s %s: %d frame invece di %d"
-					% [creature.id, attack.display_name, frames, attack.total_frames()])
+				# Lo Schianto di coda a vuoto resta incastrato 16 tick.
+				var expected := attack.total_frames() + (16 if creature.id == &"shadow_razor" and attack == creature.special_down else 0)
+				check(frames == expected, "%s %s: %d frame invece di %d"
+					% [creature.id, attack.display_name, frames, expected])
 
 
 # --- Dune Titan -----------------------------------------------------------
@@ -1002,7 +1004,7 @@ func test_blast_beats_counter() -> void:
 	f(1).set_charges(3)
 	_p2.hold([DOWN, B]); step(); _p2.hold([])
 	step(26)
-	_press([DOWN, B], 6)
+	_press([LEFT, B], 6)
 	check(is_equal_approx(f().percent, 19.0), "la detonazione ad area supera la schivata: %s" % f().percent)
 
 
@@ -1028,7 +1030,7 @@ func test_rex_frenzy() -> void:
 
 
 func test_razor_counter_window() -> void:
-	var dodge := _creature(&"shadow_razor").special_down
+	var dodge := _creature(&"shadow_razor").special_back
 	for tick: int in [dodge.startup, dodge.startup + dodge.active - 1, dodge.startup + dodge.active]:
 		await _duel(&"shadow_razor", &"pyrax", 34)
 		var blow := f(1).data.normal_neutral
@@ -1036,7 +1038,7 @@ func test_razor_counter_window() -> void:
 		for i in 40:
 			if i == 20 - blow.startup: _p2.hold([A])
 			elif i == 21 - blow.startup: _p2.hold([])
-			if i == 20 - tick: _p1.hold([DOWN, B])
+			if i == 20 - tick: _p1.hold([LEFT, B])
 			elif i == 21 - tick: _p1.hold([])
 			step()
 		if tick < dodge.startup + dodge.active:
@@ -1051,7 +1053,7 @@ func test_razor_counter_window() -> void:
 	ball.projectile = ProjectileData.new()
 	f(1).position = Vector2(232, 204)
 	f(1).facing = -1
-	_press([DOWN, B], 2)
+	_press([LEFT, B], 2)
 	_battle._on_projectile_requested(ball, f(1))
 	step(3)
 	check(is_equal_approx(f().percent, 5.0), "il proiettile non si intercetta: %s" % f().percent)
@@ -1422,7 +1424,7 @@ func test_static_poses_replace_silhouettes() -> void:
 			check(creature.sprite_frames.get_frame_texture(&"idle", 0).resource_path == "res://modelli_base/standard/%s.png" % creature.id
 				and creature.sprite_origin == Vector2(96, 105), "%s: posa e appoggio" % creature.id)
 		check(creature.get_portrait().get_size() == Vector2(36, 36) or creature.portrait == null, "%s: ritratto 36x36" % creature.id)
-	check(still.size() == 10 and &"savage_rex" not in still and &"ember_wing" not in still and &"pyrax" not in still, "dieci pose: %s" % [still])
+	check(still.size() == 8 and &"shadow_razor" not in still and &"inferno_blade" not in still and &"savage_rex" not in still and &"ember_wing" not in still and &"pyrax" not in still, "otto pose: %s" % [still])
 	for facing: int in [1, -1]:
 		await start(&"thunder_ape", &"pyrax")
 		f(1).position.x = 60 if facing > 0 else 420
@@ -1982,7 +1984,7 @@ func test_classic_grabs_counter_reflect() -> void:
 	# Contrattacco anche su un colpo della catena: la serie si spezza.
 	await _classic_duel(&"ember_wing", &"shadow_razor", 46.0)
 	_tap([A]); step(1)
-	_tap([DOWN, B], _p2)
+	_tap([RIGHT, B], _p2)
 	_tap([A])
 	step(40)
 	check(f(1).percent == 0.0 and f().percent == 11.0, "contrattacco: %s %s" % [f().percent, f(1).percent])
@@ -2377,6 +2379,8 @@ func test_classic_rex_frenzy_rage_leap() -> void:
 # --- Beta 03: Ember Wing, Dune Titan e Savage Rex ---------------------------
 
 const BETA: Array[StringName] = [&"ember_wing", &"dune_titan", &"savage_rex", &"storm_fang"]
+## Set animati completi: ai quattro della Beta, che hanno anche le tracce di confronto, si aggiungono i nuovi.
+const COMPLETE: Array[StringName] = [&"ember_wing", &"dune_titan", &"savage_rex", &"storm_fang", &"inferno_blade", &"shadow_razor"]
 
 
 ## Riporta i due in piedi, senza residui, alla distanza data.
@@ -2546,15 +2550,16 @@ func _set_folder(id: StringName) -> String:
 
 
 func test_classic_beta_clips() -> void:
-	for id in BETA:
+	for id in COMPLETE:
 		var data := _creature(id)
 		var clips: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(_set_folder(id) + "clips.json"))
-		check(data.sprite_frames.get_animation_names().size() == clips.size() and clips.size() == (25 if id == &"ember_wing" else 24), "%s: clip" % id)
+		check(data.sprite_frames.get_animation_names().size() == clips.size() and clips.size() == {&"ember_wing": 25, &"inferno_blade": 25, &"shadow_razor": 26}.get(id, 24), "%s: clip" % id)
 		for anim: String in clips:
 			for i in clips[anim].frames.size():
 				var texture := data.sprite_frames.get_frame_texture(anim, i) as AtlasTexture
 				var cell := int(clips[anim].frames[i][0])
-				check(texture.region == Rect2(cell % 8 * 192, cell / 8 * 128, 192, 128)
+				var columns := texture.atlas.get_width() / 192
+				check(texture.region == Rect2(cell % columns * 192, cell / columns * 128, 192, 128)
 					and data.sprite_frames.get_frame_duration(anim, i) == clips[anim].frames[i][1], "%s %s posa %d" % [id, anim, i])
 		await _classic_duel(id, &"storm_fang")
 		# Ogni mossa mostra a ogni tick il disegno indicato, poi tiene l'ultimo.
@@ -2567,7 +2572,7 @@ func test_classic_beta_clips() -> void:
 				var clip: Dictionary = clips[f().runner.attack.slot]
 				while f().state == Fighter.State.ATTACK:
 					f().visual.refresh()
-					var left := f().runner.frame
+					var left := f().ability.shown_tick(f().runner.frame)
 					var pose := 0
 					while pose < clip.frames.size() - 1 and left >= int(clip.frames[pose][1]):
 						left -= int(clip.frames[pose][1])
@@ -2579,11 +2584,13 @@ func test_classic_beta_clips() -> void:
 
 
 func test_classic_beta_walk_run_land() -> void:
-	for id in BETA:
+	for id in COMPLETE:
+		var steps := _creature(id).sprite_frames.get_frame_count(&"walk")
+		var land: int = JSON.parse_string(FileAccess.get_file_as_string(_set_folder(id) + "clips.json")).land.ticks
 		for side: int in [1, -1]:
 			await _classic_duel(id, &"storm_fang", 400.0, side)
 			var ahead := RIGHT if side > 0 else LEFT
-			for row: Array in [[ahead, 1], [LEFT if side > 0 else RIGHT, 3]]:
+			for row: Array in [[ahead, 1], [LEFT if side > 0 else RIGHT, steps - 1]]:
 				step(40)
 				_p1.hold([row[0]]); step(12)
 				var seen: Array[int] = []
@@ -2591,7 +2598,7 @@ func test_classic_beta_walk_run_land() -> void:
 					step()
 					if seen.is_empty() or seen[-1] != f().visual.frame:
 						seen.append(f().visual.frame)
-				check(f().visual.animation == &"walk" and posmod(seen[1] - seen[0], 4) == row[1], "%s camminata: %s" % [id, seen])
+				check(f().visual.animation == &"walk" and posmod(seen[1] - seen[0], steps) == row[1], "%s camminata: %s" % [id, seen])
 				_p1.hold([])
 			step(40)
 			_p1.hold([ahead]); step(2); _p1.hold([]); step(2); _p1.hold([ahead]); step(14)
@@ -2602,7 +2609,7 @@ func test_classic_beta_walk_run_land() -> void:
 			for i in 100:
 				step()
 				clips[f().visual.animation] = clips.get(f().visual.animation, 0) + 1
-			check(clips.has(&"jump") and clips.has(&"fall") and clips.get(&"land", 0) in [7, 8, 9] and f().visual.animation == &"idle", "%s salto: %s" % [id, clips])
+			check(clips.has(&"jump") and clips.has(&"fall") and absi(clips.get(&"land", 0) - land) <= 1 and f().visual.animation == &"idle", "%s salto: %s" % [id, clips])
 		_tap([DODGE])
 		check(f().visual.animation == &"dodge", "schivata")
 		step(80)
@@ -2792,8 +2799,8 @@ func test_classic_beta_projectiles() -> void:
 func test_classic_beta_sounds_and_rounds() -> void:
 	var expected := {&"ember_wing": {"special_neutral": "flame", "special_down": "flame", "special_back": "flame"},
 		&"dune_titan": {"special_neutral": "rumble", "special_forward": "sand", "special_down": "sand", "normal_down": "sand", "special_back": "sand"},
-		&"savage_rex": {"special_neutral": "roar"}, &"storm_fang": {"special_neutral": "spark"}}
-	for id in BETA:
+		&"savage_rex": {"special_neutral": "roar"}, &"storm_fang": {"special_neutral": "spark"}, &"inferno_blade": {}, &"shadow_razor": {"special_down": "rumble"}}
+	for id in COMPLETE:
 		var data := _creature(id)
 		for slot: String in ["normal_neutral", "normal_up", "normal_down", "normal_forward", "normal_back", "chain_2", "chain_3",
 				"air_down", "special_neutral", "special_up", "special_down", "special_forward", "special_back"]:
@@ -2802,8 +2809,8 @@ func test_classic_beta_sounds_and_rounds() -> void:
 			check(file == expected[id].get(slot, ""), "%s %s: suono %s" % [id, slot, file])
 			check((attack.hit_sound != null) == (attack.damage > 0.0), "%s %s: impatto" % [id, slot])
 	# Doppio KO senza punto, poi due round e rivincita pulita per ogni coppia.
-	for a in BETA:
-		for b in BETA:
+	for a in COMPLETE:
+		for b in COMPLETE:
 			await _classic_duel(a, b, 58.0)
 			f().percent = f().stats.max_hp - 1.0
 			f(1).percent = f(1).stats.max_hp - 1.0
@@ -2855,8 +2862,8 @@ func test_select_grid_and_icons() -> void:
 	for i in 13:
 		var id: String = portraits.ORDER[i]
 		var creature: CreatureData = screen._creatures[i]
-		# I quattro set completi hanno i testi nella propria scheda.
-		var entry: Dictionary = catalog[i] if catalog[i].has("real") else roster[id]
+		# I set completi hanno i testi nella propria scheda.
+		var entry: Dictionary = catalog[i] if catalog[i].has("real") and StringName(id) not in COMPLETE else roster[id]
 		check(id == catalog[i].id and creature != null and creature.id == StringName(id), "%s: ordine del catalogo" % id)
 		check(creature.title() == String(entry.real).to_upper(), "%s: nome %s" % [id, creature.title()])
 		var icon: AtlasTexture = screen._icons[i]
@@ -3025,7 +3032,8 @@ func test_classic_rage_poses() -> void:
 	for id in FOURTEEN:
 		check(RageCut.LOOKS.has(id), "%s: pose e urlo assegnati" % id)
 		var poses := RageCut.poses_for(_creature(id))
-		check(poses.size() == 9, "%s: nove pose" % id)
+		var whole: StringName = RageCut.LOOKS[id].get("clip", &"")
+		check(poses.size() == (_creature(id).sprite_frames.get_frame_count(whole) if whole else 9), "%s: pose" % id)
 		for pose: Array in poses:
 			var image: Image = (pose[0] as Texture2D).get_image()
 			check(not image.is_invisible() and image.get_size() == Vector2i(192, 128) if id != &"storm_fang" else not image.is_invisible(), "%s: posa" % id)
@@ -3385,11 +3393,310 @@ func test_classic_volt_mirror_and_rounds() -> void:
 	check(f().charges == 0 and f(1).charges == 0 and f().can_be_hit(), "nuovo round pulito")
 
 
+# --- Glavenus --------------------------------------------------------------
+
+const GLAVENUS := "res://bc_beta/inferno_blade/"
+
+
+## Le zone vulnerabili sono quelle consegnate per la cella mostrata, a ogni tick e nei due versi.
+func test_classic_glavenus_boxes() -> void:
+	var clips: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(GLAVENUS + "clips.json"))
+	var anchors: Array = JSON.parse_string(FileAccess.get_file_as_string(GLAVENUS + "anchors.json"))
+	for side: int in [1, -1]:
+		await _classic_duel(&"inferno_blade", &"storm_fang")
+		for slot: String in ["", "normal_neutral", "normal_forward", "normal_back", "special_neutral", "special_back", "air_down"]:
+			_reset_duel(300.0, side)
+			if slot:
+				f()._begin_attack(f().data.get(slot), Vector2.ZERO)
+			var heads := {}
+			for i in 40:
+				step()
+				var cell := int(clips[String(f().visual.animation)].frames[f().visual.frame][0])
+				var boxes := f().hurtboxes()
+				for k in 3:
+					var box: Array = anchors[cell].body_boxes[k]
+					var left: float = box[0] if side > 0 else -box[1]
+					check(boxes[k] == Rect2(f().position + Vector2(left, -box[3]), Vector2(box[1] - box[0], box[3] - box[2])), "%s cella %d zona %d" % [slot, cell, k])
+				heads[boxes[2].get_center().x > f().position.x] = true
+			check(heads.size() == (2 if slot in ["normal_forward", "normal_back", "special_back", "air_down"] else 1), "%s: il muso segue il giro: %s" % [slot, heads])
+
+
+## Colore della lama e della scia: sempre quelli del livello, anche mentre il colpo lo spende.
+func test_classic_glavenus_heat() -> void:
+	await _classic_duel(&"inferno_blade", &"dune_titan", 200.0)
+	var levels: Array[SpriteFrames] = []
+	for path in f().data.level_frames:
+		levels.append(load(path))
+	check(levels.size() == 3 and f().visual.sprite_frames == levels[0], "parte fredda")
+	var trail := func(level: int) -> bool:
+		var frames: SpriteFrames = load(f().data.level_effects[level])
+		return f().visual.sprite_frames == levels[level] and f().visual._trail.texture == frames.get_frame_texture(f().visual.animation, f().visual.frame)
+	for level in 2:
+		_tap([B])
+		while f().runner.frame < 28:
+			check(f().charges == level and trail.call(level), "affilatura %d: prima" % level)
+			step()
+		check(f().charges == level + 1 and trail.call(level + 1), "affilatura %d: al primo tick attivo" % level)
+		step(100)
+	# Due fendenti: 16 e poi 14, uno per volta anche a contatto prolungato.
+	for row: Array in [[2, 16.0], [1, 14.0]]:
+		_place_duel(58.0)
+		f(1).percent = 0.0
+		_tap([RIGHT, B])
+		while f().runner.is_running():
+			var at := f().runner.frame
+			var shown: int = row[0] if at < 25 else 1
+			check(trail.call(shown), "livello %d tick %d" % [row[0], at])
+			step()
+		check(f(1).percent == row[1] and f().charges == 1, "danno %s, resta %d" % [f(1).percent, f().charges])
+		step(120)
+	# Interrotta prima del tick attivo non da' nulla.
+	f().set_charges(0)
+	_place_duel(200.0)
+	_tap([B]); step(15)
+	f().receive_hit(_dummy(3.0), -1); step(60)
+	check(f().charges == 0 and trail.call(0), "interruzione")
+
+
+## Bonus di ogni speciale, consumo a vuoto, normali senza consumo, raffreddamento e Rage.
+func test_classic_glavenus_temper() -> void:
+	for row: Array in [["special_forward", 13.0], ["special_up", 10.0], ["special_down", 15.0], ["special_back", 11.0]]:
+		for level in 3:
+			await _classic_duel(&"inferno_blade", &"dune_titan", 58.0)
+			f().set_charges(level)
+			f()._begin_attack(f().data.get(row[0]), Vector2.ZERO); step(60)
+			check(f(1).percent == row[1] + [0.0, 1.0, 3.0][level], "%s livello %d: %s" % [row[0], level, f(1).percent])
+			check(f().charges == mini(level, 1), "%s livello %d: resta %d" % [row[0], level, f().charges])
+			_battle.free()
+			_battle = null
+	await _classic_duel(&"inferno_blade", &"dune_titan", 300.0)
+	f().set_charges(2)
+	f()._begin_attack(f().data.special_up, Vector2.ZERO); step(90)
+	check(f(1).percent == 0.0 and f().charges == 1, "si spende anche a vuoto")
+	f().set_charges(2)
+	f().ability.reset()
+	f()._begin_attack(f().data.normal_forward, Vector2.ZERO); step(60)
+	check(f().charges == 2, "i normali non spendono")
+	step(239)
+	check(f().charges == 2, "299 tick")
+	step()
+	check(f().charges == 1, "300 tick")
+	step(299)
+	check(f().charges == 1, "il conto riparte")
+	f().rage_left = 100
+	step(90)
+	check(f().charges == 1, "in Rage non si raffredda")
+	f().rage_left = 0
+	step()
+	check(f().charges == 0 and f(1).charges == 0, "poi riprende")
+
+
+## Catena da 19, mosse indietro su entrambi i lati, lama in aria e schianto a terra.
+func test_classic_glavenus_moves() -> void:
+	for side: int in [1, -1]:
+		for rival in COMPLETE:
+			await _classic_duel(&"inferno_blade", rival, 52.0, side)
+			_tap([A])
+			for i in 80:
+				_p1.hold([A] if i % 4 < 2 and f().chain_stage in [1, 2] and f()._contact_frame >= 0 else [])
+				step()
+			_p1.hold([])
+			check(f(1).percent == 19.0, "catena su %s: %s" % [rival, f(1).percent])
+			for slot: String in ["normal_back", "special_back"]:
+				for behind in [false, true]:
+					_reset_duel(68.0, side)
+					f(1).percent = 0.0
+					if behind:
+						f().facing = -f().facing
+					f()._begin_attack(f().data.get(slot), Vector2.ZERO); step(50)
+					check(f(1).percent == f().data.get(slot).damage, "%s %s dietro=%s: %s" % [slot, rival, behind, f(1).percent])
+			_battle.free()
+			_battle = null
+	await _classic_duel(&"inferno_blade", &"dune_titan", 58.0)
+	_tap([DOWN, A]); step(40)
+	check(f(1).percent == 8.0, "falce bassa: %s" % f(1).percent)
+	step(60)
+	_reset_duel(40.0, 1)
+	f(1).percent = 0.0
+	f().position.y -= 40
+	f()._set_state(Fighter.State.AIR)
+	f()._begin_attack(f().data.air_down, Vector2.ZERO); step(40)
+	check(f(1).percent == 10.0, "lama a piombo: %s" % f(1).percent)
+
+
+# --- Nargacuga --------------------------------------------------------------
+
+## Danni della scheda, portata sul rivale e catena da 15, nei due versi.
+func test_classic_narga_moves() -> void:
+	for side: int in [1, -1]:
+		await _classic_duel(&"shadow_razor", &"dune_titan", 52.0, side)
+		_tap([A])
+		for i in 80:
+			_p1.hold([A] if i % 4 < 2 and f().chain_stage in [1, 2] and f()._contact_frame >= 0 else [])
+			step()
+		_p1.hold([])
+		check(f(1).percent == 15.0, "catena: %s" % f(1).percent)
+		for row: Array in [["normal_forward", 8.0, 60.0], ["normal_down", 6.0, 60.0], ["normal_back", 8.0, 60.0],
+				["special_neutral", 6.0, 110.0], ["special_forward", 10.0, 120.0], ["special_down", 14.0, 60.0]]:
+			_reset_duel(row[2], side)
+			f(1).percent = 0.0
+			f()._begin_attack(f().data.get(row[0]), Vector2.ZERO); step(80)
+			check(f(1).percent == row[1], "%s lato %d: %s" % [row[0], side, f(1).percent])
+
+
+## Scarta di 14 px, avanza di 70 dal punto raggiunto; la codata arretra di 16.
+func test_classic_narga_steps() -> void:
+	for side: int in [1, -1]:
+		await _classic_duel(&"shadow_razor", &"dune_titan", 300.0, side)
+		var from := f().position.x
+		f()._begin_attack(f().data.special_forward, Vector2.ZERO)
+		var lowest := 0.0
+		while f().state == Fighter.State.ATTACK:
+			step()
+			lowest = minf(lowest, (f().position.x - from) * side)
+		check(absf(lowest + 14.0) < 1.0 and absf((f().position.x - from) * side - 56.0) < 1.5, "zigzag: %s %s" % [lowest, (f().position.x - from) * side])
+		from = f().position.x
+		f()._begin_attack(f().data.normal_back, Vector2.ZERO); step(40)
+		check(absf((f().position.x - from) * side + 16.0) < 1.0, "codata: %s" % ((f().position.x - from) * side))
+
+
+## A vuoto la coda resta incastrata 16 tick in piu'; a segno o in Rage no.
+func test_classic_narga_stuck_tail() -> void:
+	for row: Array in [[300.0, 0, 50], [60.0, 0, 34], [300.0, 200, 34]]:
+		await _classic_duel(&"shadow_razor", &"dune_titan", row[0])
+		f().rage_left = row[1]
+		var slam := f().data.special_down
+		f()._begin_attack(slam, Vector2.ZERO)
+		var recovery := 0
+		for i in 120:
+			var frozen := _battle.freeze > 0
+			step()
+			if f().state != Fighter.State.ATTACK:
+				break
+			recovery += int(not frozen and f().runner.frame >= slam.startup + slam.active)
+		check(recovery == row[2], "distanza %s rage %s: recupero %d" % [row[0], row[1], recovery])
+
+
+## L'Ombra: da schivata precisa o contrattacco riuscito, 90 tick, +3 al primo colpo soltanto.
+func test_classic_narga_shadow() -> void:
+	# Schivata sul colpo, e schivata senza nessun colpo.
+	for close in [true, false]:
+		await _classic_duel(&"shadow_razor", &"dune_titan", 52.0 if close else 300.0)
+		var blow := f(1).data.normal_neutral
+		f(1)._begin_attack(blow, Vector2.ZERO)
+		step(blow.startup - 4)
+		_tap([DODGE])
+		step(8)
+		check((f().ability.shadow > 0) == close and f().percent == 0.0, "vicino %s: Ombra %s" % [close, f().ability.shadow])
+	# Contrattacco riuscito: 11, poi +3 una volta sola.
+	await _classic_duel(&"shadow_razor", &"dune_titan", 52.0)
+	var bite := f(1).data.normal_neutral
+	f(1)._begin_attack(bite, Vector2.ZERO)
+	step(bite.startup - 6)
+	f()._begin_attack(f().data.special_back, Vector2.ZERO)
+	step(12)
+	check(f().percent == 0.0 and f(1).percent == 11.0 and f().ability.shadow > 0, "risposta: %s, Ombra %s" % [f(1).percent, f().ability.shadow])
+	for expected: float in [11.0, 8.0]:
+		_place_duel(56.0)
+		f(1).percent = 0.0
+		f()._begin_attack(f().data.normal_forward, Vector2.ZERO); step(50)
+		check(f(1).percent == expected and f().ability.shadow == 0, "lama d'ala: %s invece di %s" % [f(1).percent, expected])
+	# Scade dopo 90 tick, ma non durante la Rage; il ventaglio di aculei vale un colpo solo.
+	_reset_duel(300.0)
+	f().ability.shadow = 90
+	step(89)
+	check(f().ability.shadow == 1, "89 tick: %s" % f().ability.shadow)
+	step()
+	check(f().ability.shadow == 0, "90 tick")
+	f().ability.shadow = 1
+	f().rage_left = 100
+	step(60)
+	check(f().ability.shadow == 1, "in Rage non scade")
+	_place_duel(100.0)
+	f(1).percent = 0.0
+	f()._begin_attack(f().data.special_neutral, Vector2.ZERO); step(60)
+	check(f(1).percent == 9.0 and f().ability.shadow == 0, "aculei in Ombra: %s" % f(1).percent)
+
+
+# --- Mosse indietro e taglia dei set completi ---------------------------------
+
+## Una mossa indietro raggiunge sempre il rivale che si ha davanti e lo allontana, nei due versi.
+func test_classic_back_moves_reach() -> void:
+	for side: int in [1, -1]:
+		for id in COMPLETE:
+			await _classic_duel(id, &"dune_titan", 58.0, side)
+			for slot: String in ["normal_back", "special_back"]:
+				if f().data.get(slot).counter:
+					continue # Un contrattacco non colpisce da solo.
+				_reset_duel(58.0, side)
+				f().set_charges(0)
+				f(1).percent = 0.0
+				var from := f(1).position.x
+				f()._begin_attack(f().data.get(slot), Vector2.ZERO); step(60)
+				check(f(1).percent > 0.0 and (f(1).position.x - from) * side > 0.0, "%s %s: %s danni, spostato di %s" % [id, slot, f(1).percent, f(1).position.x - from])
+			_battle.free()
+			_battle = null
+
+
+## Zinogre si gira di spalle solo per la frustata: disegno e zone del corpo insieme, verso logico fermo.
+func test_classic_turned_back() -> void:
+	for side: int in [1, -1]:
+		await _classic_duel(&"storm_fang", &"dune_titan", 200.0, side)
+		var attack := f().data.normal_back
+		check(attack.turned == Vector2i(5, 20), "tick della girata")
+		f()._begin_attack(attack, Vector2.ZERO)
+		while f().runner.is_running():
+			var turned := f().runner.frame >= 5 and f().runner.frame < 20
+			f().visual.refresh()
+			check(f().facing == side and f().visual.flip_h == ((side < 0) != turned), "disegno al tick %d" % f().runner.frame)
+			var head: Rect2 = f().hurtboxes()[2]
+			check((head.get_center().x > f().position.x) == ((side > 0) != turned), "testa al tick %d" % f().runner.frame)
+			step()
+		check(f().shown_side() == side, "torna di fronte")
+
+
+## Attesa e mosse hanno la stessa taglia, i piedi sulla stessa riga e il bordo scuro.
+func test_classic_models_match() -> void:
+	var rims: Array[float] = []
+	for id in COMPLETE:
+		var frames := _creature(id).sprite_frames
+		var sheet := (frames.get_frame_texture(&"idle", 0) as AtlasTexture).atlas.get_image()
+		sheet.convert(Image.FORMAT_RGBA8)
+		var areas := {}
+		for anim: StringName in [&"idle", &"normal_neutral", &"normal_forward", &"walk"]:
+			var sizes: Array[int] = []
+			for i in frames.get_frame_count(anim):
+				var tile := sheet.get_region(Rect2i((frames.get_frame_texture(anim, i) as AtlasTexture).region))
+				var solid := 0
+				var rim := 0.0
+				var edge := 0
+				var bytes := tile.get_data()
+				for at in range(3, bytes.size(), 4):
+					solid += int(bytes[at] > 127)
+				sizes.append(solid)
+				if anim == &"idle":
+					check(tile.get_used_rect().end.y == 105, "%s attesa %d: piedi a %d" % [id, i, tile.get_used_rect().end.y])
+					if i == 0:
+						for y in range(1, 127):
+							for x in range(1, 191):
+								if tile.get_pixel(x, y).a > 0.5 and (tile.get_pixel(x - 1, y).a < 0.5 or tile.get_pixel(x + 1, y).a < 0.5 or tile.get_pixel(x, y - 1).a < 0.5 or tile.get_pixel(x, y + 1).a < 0.5):
+									rim += tile.get_pixel(x, y).get_luminance()
+									edge += 1
+						rims.append(rim / edge)
+			sizes.sort()
+			@warning_ignore("integer_division")
+			areas[anim] = sizes[sizes.size() / 2]
+		for anim: StringName in areas:
+			var ratio := sqrt(float(areas[&"idle"]) / areas[anim])
+			check(ratio > 0.88 and ratio < 1.12, "%s: attesa contro %s %.2f" % [id, anim, ratio])
+	check(rims.all(func(value: float) -> bool: return value < 0.3), "bordi scuri: %s" % [rims])
+
+
 # --- Tuono: corpi, scavo, vita e comandi --------------------------------------
 
 func test_classic_tuono_bodies() -> void:
 	var roster := _roster()
-	for id in BETA:
+	for id in COMPLETE:
 		var data := _creature(id)
 		check(data.body_boxes.size() == 3 and data.stats.max_hp == roster[id].stats.hp, "%s: zone e PV" % id)
 		for i in 3:

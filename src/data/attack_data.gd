@@ -4,7 +4,7 @@ extends Resource
 
 enum AttackButton { NORMAL, SPECIAL }
 enum Direction { NEUTRAL, UP, DOWN, FORWARD, BACK }
-enum Effect { NONE, SLASH, BITE, FIRE, LIGHTNING, IMPACT, SPIKES, WIND, SAND, SHOCKWAVE, ORB, ROCK, FLAME }
+enum Effect { NONE, SLASH, BITE, FIRE, LIGHTNING, IMPACT, SPIKES, WIND, SAND, SHOCKWAVE, ORB, ROCK, FLAME, QUILL }
 
 @export var display_name := ""
 @export var animation: StringName
@@ -57,6 +57,10 @@ enum Effect { NONE, SLASH, BITE, FIRE, LIGHTNING, IMPACT, SPIKES, WIND, SAND, SH
 ## Durante i frame attivi il primo colpo diretto viene annullato e parte questa mossa.
 @export var counter: AttackData
 
+## Tick (dal primo compreso all'ultimo escluso) in cui il disegno si gira di spalle, per colpire con la coda
+## il rivale che ha davanti. Verso logico e hitbox non cambiano.
+@export var turned := Vector2i.ZERO
+
 @export_group("Hitbox")
 ## Area ellittica inscritta in hitbox_size (onde d'urto).
 @export var circular := false
@@ -78,6 +82,8 @@ enum Effect { NONE, SLASH, BITE, FIRE, LIGHTNING, IMPACT, SPIKES, WIND, SAND, SH
 @export var hold_keeps_fall := false
 ## Con hold_impulse: si ferma a fine colpo, percorrendo impulse.x * active / 60 pixel esatti.
 @export var stop_after_hold := false
+## Pixel percorsi all'indietro durante l'avvio, prima di partire.
+@export var recoil := 0.0
 ## Se > 0 limita la velocita' di caduta durante i frame attivi.
 @export var active_fall_limit := 0.0
 @export var gravity_scale := 1.0

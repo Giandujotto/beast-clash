@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="AttackData" format=3]
 
+[ext_resource type="AudioStream" path="res://bc_beta/impact.wav" id="1_n6h8m"]
 [ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_pks2v"]
 
 [resource]
@@ -10,13 +11,17 @@ slot = &"special_down"
 usable_in_air = false
 cooldown = 135
 cooldown_from_active = true
-startup = 19
-recovery = 27
+startup = 24
+active = 5
+recovery = 34
 landing_continues = true
 damage = 15.0
 launch_multiplier = 1.6
+outward = true
 launch_angle = 60.0
-hitbox_size = Vector2(26, 56)
-hitbox_offset = Vector2(38, -28)
-effect = 3
+hitbox_size = Vector2(35, 66)
+hitbox_offset = Vector2(38.5, -33)
+phase_sprites = Vector2i(13, 5)
+effect = 0
 effect_color = Color(1, 0.5176471, 0.30980393, 1)
+hit_sound = ExtResource("1_n6h8m")
