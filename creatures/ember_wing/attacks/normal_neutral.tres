@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="AudioStream" path="res://assets/sounds/impact.wav" id="1_afrmv"]
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_hf8ir"]
+[ext_resource type="Texture2D" path="res://creatures/ember_wing/art/impact.png" id="1_v8tdp"]
+
+[resource]
+script = ExtResource("1_hf8ir")
+display_name = "Morso"
+animation = &"normal_neutral"
+slot = &"normal_neutral"
+cooldown_from_active = true
+recovery = 13
+landing_lag = 8
+landing_continues = true
+base_knockback = 90.0
+knockback_scaling = 0.63
+launch_multiplier = 0.9
+outward = true
+launch_angle = 30.0
+hitbox_size = Vector2(31, 20)
+hitbox_offset = Vector2(25.5, -27)
+phase_sprites = Vector2i(2, 2)
+effect = 0
+effect_color = Color(1, 0.8784314, 0.6901961, 1)
+hit_sound = ExtResource("1_afrmv")
+impact_strip = ExtResource("1_v8tdp")
+impact_columns = 6

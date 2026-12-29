@@ -6,7 +6,6 @@ extends Control
 enum Page { PROFILE, STATS, MOVES }
 
 const START_DELAY := 0.6
-const Portraits := preload("res://bc_portraits/Portraits.gd")
 const PAGES := ["SCHEDA", "STATISTICHE", "MOSSE"]
 ## Nome, unita' e valore a barra piena.
 const STATS := [["Vita", "PV", 170.0, "83de97"], ["Corsa", "px/s", 200.0, "79edff"], ["Peso", "", 150.0, "ffcf79"],
@@ -14,12 +13,12 @@ const STATS := [["Vita", "PV", 170.0, "83de97"], ["Corsa", "px/s", 200.0, "79edf
 const MOVES := ["normal_neutral", "normal_forward", "normal_up", "normal_down", "normal_back",
 	"special_neutral", "special_forward", "special_up", "special_down", "special_back"]
 const ARROWS := ["", "→", "↑", "↓", "←"]
-## Paesaggio dietro a ogni creatura, nell'ordine della fila.
-const SCENES := [3, 3, 3, 1, 1, 2, 2, 0, 0, 3, 2, 2, 1]
 
 const ROW := Vector2(8, 24)
 const TILE := 32.0
 const PITCH := 36.0
+## Larghezza della fila: oltre 13 creature le tessere si avvicinano e poi si stringono ai lati.
+const ROW_WIDTH := 468.0
 const PANEL := Rect2(8, 66, 228, 184)
 const PANEL_GAP := 236.0
 const SCENE_HEIGHT := 62.0
@@ -33,9 +32,7 @@ const LINE := Color("393754")
 const DARK := Color("131327")
 const FILL := Color("1c1c32")
 
-## Lottatori nell'ordine di Portraits.ORDER, separato da quello del registro.
-var _creatures: Array[CreatureData] = []
-var _icons: Array[AtlasTexture] = []
+var _creatures := CreatureRegistry.selectable()
 var _cursor: Array[int] = [0, 1]
 var _page: Array[Page] = [Page.PROFILE, Page.PROFILE]
 var _locked: Array[bool] = [false, false]
@@ -45,12 +42,6 @@ var _starting := false
 
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	for id: String in Portraits.ORDER:
-		var creature := CreatureRegistry.find(StringName(Portraits.canonical_id(id)))
-		if creature == null:
-			push_error("Selezione: manca il lottatore " + id)
-		_creatures.append(creature)
-		_icons.append(Portraits.portrait(id))
 	for player in InputConfig.PLAYERS:
 		var chosen := _creatures.find(GameSession.creatures[player])
 		_cursor[player] = chosen if chosen >= 0 else player
@@ -157,11 +148,11 @@ func _draw() -> void:
 		draw_rect(Rect2(i * 283 % 480, i * i % 62, 1, 1), Color("43415b"))
 	_text(Vector2(8, 17), "BESTIARIO", GOLD, 20)
 	_text(Vector2(472, 14), "SCEGLI IL BOT" if GameSession.training and _locked[0] else "SCEGLI LA TUA BESTIA", DIM, 10, true)
-	for i in _icons.size():
+	for i in _creatures.size():
 		var tile := _tile(i)
 		draw_rect(tile, LINE)
 		draw_rect(tile.grow(-1), Color("2b2b47"))
-		draw_texture_rect(_icons[i], tile.grow(-2), false)
+		_draw_icon(_creatures[i].get_icon(), tile.grow(-2))
 	# Le cornici per ultime; sulla stessa tessera si vedono entrambi i colori.
 	var shared := _cursor[0] == _cursor[1]
 	for player in InputConfig.PLAYERS:
@@ -169,11 +160,17 @@ func _draw() -> void:
 		var tile := _tile(_cursor[player])
 		draw_rect(tile.grow(1.0 if player == 0 and shared else -1.0 if shared else 0.0), color, false, 2.0)
 		var width := 2.0 + 6.0 * GameSession.player_tag(player).length()
-		var badge := Rect2(tile.position + Vector2(0.0 if player == 0 else TILE - width, TILE - 2), Vector2(width, 9))
+		var badge := Rect2(tile.position + Vector2(0.0 if player == 0 else tile.size.x - width, TILE - 2), Vector2(width, 9))
 		draw_rect(badge, color)
 		_text(badge.position + Vector2(1, 8), GameSession.player_tag(player), DARK, 10, false, false)
 		_draw_panel(player)
 	_text(Vector2(240, 264), "← → SFOGLIA    ↑ ↓ PAGINA    ATTACCO CONFERMA    SPECIALE ANNULLA    ESC MENU", DIM, 10, false, true, 0.5)
+
+
+## Se la tessera e' stretta mostra il centro dell'icona, senza rimpicciolirla.
+func _draw_icon(icon: Texture2D, box: Rect2) -> void:
+	var shown := Vector2(icon.get_width() * box.size.x / (TILE - 4.0), icon.get_height())
+	draw_texture_rect_region(icon, box, Rect2(Vector2((icon.get_width() - shown.x) * 0.5, 0), shown))
 
 
 func _draw_panel(player: int) -> void:
@@ -183,7 +180,7 @@ func _draw_panel(player: int) -> void:
 	draw_rect(box, color if _locked[player] else LINE)
 	draw_rect(box.grow(-1), FILL)
 	var scene := Rect2(box.position + Vector2.ONE, Vector2(box.size.x - 2, SCENE_HEIGHT))
-	var picture: Texture2D = Backdrop.Module.BG[SCENES[_cursor[player]]]
+	var picture := _scenery(creature)
 	draw_texture_rect_region(picture, scene, Rect2(Vector2(120, picture.get_height() - 24 - SCENE_HEIGHT * 1.5), scene.size * 1.5))
 	for i in 12:
 		draw_rect(Rect2(scene.position + Vector2(scene.size.x * i / 12.0, 0), Vector2(scene.size.x / 12.0, SCENE_HEIGHT)), Color(0.08, 0.08, 0.16, minf(0.25 + i * 0.12, 0.94)))
@@ -211,6 +208,12 @@ func _draw_panel(player: int) -> void:
 			_draw_stats(body, creature)
 		Page.MOVES:
 			_draw_moves(body, creature)
+
+
+## Paesaggio dietro alla creatura: la sua arena, oppure la prima della scelta.
+func _scenery(creature: CreatureData) -> Texture2D:
+	var home := StageRegistry.find(creature.home_stage)
+	return (home if home else StageRegistry.selectable()[0]).backdrop
 
 
 func _draw_profile(body: Rect2, creature: CreatureData) -> void:
@@ -280,4 +283,5 @@ func _panel(player: int) -> Rect2:
 
 
 func _tile(index: int) -> Rect2:
-	return Rect2(ROW + Vector2(PITCH * index, 0), Vector2.ONE * TILE)
+	var pitch := minf(PITCH, floorf(ROW_WIDTH / _creatures.size()))
+	return Rect2(ROW + Vector2(pitch * index, 0), Vector2(minf(TILE, pitch - 1.0), TILE))

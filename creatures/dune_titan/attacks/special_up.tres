@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="AudioStream" path="res://assets/sounds/impact.wav" id="1_ej13l"]
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="2_q1vgj"]
+
+[resource]
+script = ExtResource("2_q1vgj")
+display_name = "Eruzione verticale"
+animation = &"special_up"
+slot = &"special_up"
+air_uses = 1
+cooldown_from_active = true
+startup = 13
+active = 7
+recovery = 35
+landing_lag = 16
+landing_continues = true
+damage = 12.0
+base_knockback = 140.0
+knockback_scaling = 0.98
+launch_multiplier = 1.4
+outward = true
+launch_angle = 85.0
+hitbox_size = Vector2(44, 47)
+hitbox_offset = Vector2(24, -36.5)
+impulse = Vector2(0, -260)
+impulse_frame = 13
+phase_sprites = Vector2i(3, 2)
+dust = 24
+effect = 0
+effect_color = Color(0.8784314, 0.6901961, 0.41568628, 1)
+hit_sound = ExtResource("1_ej13l")

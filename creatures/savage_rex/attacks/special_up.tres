@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="AudioStream" path="res://assets/sounds/impact.wav" id="1_5hpgo"]
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_c8omq"]
+
+[resource]
+script = ExtResource("1_c8omq")
+display_name = "Balzo predatorio"
+animation = &"special_up"
+slot = &"special_up"
+air_uses = 1
+cooldown_from_active = true
+startup = 11
+active = 9
+recovery = 30
+landing_continues = true
+damage = 10.0
+launch_multiplier = 1.1
+outward = true
+launch_angle = 75.0
+hitbox_size = Vector2(42, 42)
+hitbox_offset = Vector2(21, -33)
+impulse = Vector2(73.111115, -248)
+impulse_frame = 11
+hold_impulse = true
+hold_keeps_fall = true
+stop_after_hold = true
+phase_sprites = Vector2i(3, 2)
+effect = 0
+effect_color = Color(0.9647059, 0.5921569, 0.3019608, 1)
+hit_sound = ExtResource("1_5hpgo")

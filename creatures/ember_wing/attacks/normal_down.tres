@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="AudioStream" path="res://assets/sounds/impact.wav" id="1_2aemk"]
+[ext_resource type="Texture2D" path="res://creatures/ember_wing/art/impact.png" id="1_am2if"]
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_eb5od"]
+
+[resource]
+script = ExtResource("1_eb5od")
+display_name = "Spazzata bassa"
+animation = &"normal_down"
+slot = &"normal_down"
+usable_in_air = false
+cooldown_from_active = true
+startup = 11
+active = 7
+recovery = 18
+landing_lag = 8
+landing_continues = true
+damage = 7.0
+knockback_scaling = 0.7
+launch_multiplier = 1.0
+outward = true
+launch_angle = 22.0
+hitbox_size = Vector2(46, 13)
+hitbox_offset = Vector2(27, -6.5)
+phase_sprites = Vector2i(3, 2)
+dust = 6
+effect = 0
+effect_color = Color(1, 0.8784314, 0.7529412, 1)
+hit_sound = ExtResource("1_2aemk")
+impact_strip = ExtResource("1_am2if")
+impact_columns = 6

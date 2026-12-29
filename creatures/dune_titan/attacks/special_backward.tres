@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="AudioStream" path="res://assets/sounds/impact.wav" id="1_pq6px"]
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="2_81xmr"]
+[ext_resource type="AudioStream" path="res://assets/sounds/sand.wav" id="3_ubvyn"]
+
+[resource]
+script = ExtResource("2_81xmr")
+display_name = "Raffica di sabbia"
+animation = &"special_backward"
+slot = &"special_backward"
+cooldown_from_active = true
+startup = 10
+active = 8
+recovery = 22
+landing_continues = true
+damage = 7.0
+base_knockback = 110.0
+knockback_scaling = 0.77
+launch_multiplier = 1.1
+outward = true
+launch_angle = 25.0
+hitbox_size = Vector2(110, 26)
+hitbox_offset = Vector2(0, -13)
+phase_sprites = Vector2i(2, 3)
+dust = 16
+effect = 0
+effect_color = Color(0.8784314, 0.6901961, 0.41568628, 1)
+sound = ExtResource("3_ubvyn")
+hit_sound = ExtResource("1_pq6px")

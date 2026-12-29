@@ -12,7 +12,7 @@ const CHARGE_COLOR := Color(1.0, 0.8, 0.35)
 const SINK_SPEED := 12.0
 const SINK_DEPTH := 73.0
 const TUMBLE_SPEED := 260.0
-const MODELS := "res://modelli_base/standard/%s.png"
+const MODELS := "res://creatures/%s/art/base.png"
 const MODEL_OFFSET := Vector2(0, -41)
 
 var _fighter: Fighter

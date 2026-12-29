@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="AudioStream" path="res://assets/sounds/impact.wav" id="1_dmmmq"]
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_qle3b"]
+
+[resource]
+script = ExtResource("1_qle3b")
+display_name = "Carica furiosa"
+animation = &"special_forward"
+slot = &"special_forward"
+usable_in_air = false
+cooldown = 90
+cooldown_from_active = true
+startup = 13
+active = 17
+recovery = 28
+landing_continues = true
+damage = 14.0
+launch_multiplier = 1.5
+outward = true
+launch_angle = 32.0
+hitbox_size = Vector2(43, 23)
+hitbox_offset = Vector2(22.5, -19.5)
+impulse = Vector2(338.82352, 0)
+impulse_frame = 13
+hold_impulse = true
+hold_keeps_fall = true
+stop_after_hold = true
+phase_sprites = Vector2i(3, 7)
+effect = 0
+effect_color = Color(0.9647059, 0.5921569, 0.3019608, 1)
+hit_sound = ExtResource("1_dmmmq")

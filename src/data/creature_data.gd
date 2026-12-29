@@ -14,6 +14,10 @@ extends Resource
 @export_multiline var rage_text := ""
 @export_group("")
 @export var sort_order := 0
+## Falso = resta nel gioco e nei test ma non compare nella selezione.
+@export var selectable := true
+## Arena mostrata dietro alla creatura nella selezione.
+@export var home_stage := ""
 @export var theme_color := Color.WHITE
 @export var stats: CreatureStats
 ## Parti vulnerabili rispetto ai piedi, rivolte a destra. Vuoto = tutto il corpo solido.
@@ -39,6 +43,8 @@ extends Resource
 @export var stride: Dictionary[StringName, float] = {}
 ## Posizione della bocca rispetto ai piedi, per animazione e fotogramma.
 @export var mouth_sockets: Dictionary[StringName, PackedVector2Array] = {}
+## Icona 28x28 della selezione e dei pannelli; se assente si usa il ritratto.
+@export var icon: Texture2D
 ## Ritratto dedicato 36x36; se assente si usa portrait_region.
 @export var portrait: Texture2D
 ## Sottoclasse di FighterAbility con la meccanica individuale.
@@ -47,14 +53,24 @@ extends Resource
 @export var placeholder_art := false
 ## Un solo disegno per tutti gli stati: il gioco lo sposta di pochi pixel per far leggere passi e attacchi.
 @export var static_pose := false
-## Animazione di attesa consegnata a parte (bc_idle): sostituisce solo "idle".
+## Animazione di attesa consegnata a parte (art/idle.tres): sostituisce solo "idle".
 @export var idle_set: SpriteFrames
 
-## Appoggio dei piedi nelle celle di bc_idle.
+## Appoggio dei piedi nelle celle di idle_set.
 const IDLE_ORIGIN := Vector2(96, 105)
 
 var _merged: SpriteFrames
 var _merged_from: SpriteFrames
+
+@export_group("Primo piano della Rage")
+## Nove celle dell'atlante, oppure un'animazione intera in rage_clip. Senza nessuna delle due si usa l'attesa.
+@export var rage_cells: PackedInt32Array = []
+@export var rage_clip: StringName
+## Punto del ruggito rispetto ai piedi; zero = centro del corpo.
+@export var rage_mouth := Vector2.ZERO
+## Riduce l'ingrandimento di chi si impenna oltre la fascia visibile.
+@export var rage_zoom := 1.0
+@export var roar_pitch := 1.0
 
 @export_group("Attacco normale", "normal_")
 @export var normal_neutral: AttackData
@@ -119,6 +135,10 @@ func origin_for(anim: StringName) -> Vector2:
 
 func clip(anim: StringName) -> StringName:
 	return animation_names.get(anim, anim)
+
+
+func get_icon() -> Texture2D:
+	return icon if icon else get_portrait()
 
 
 func get_portrait() -> Texture2D:

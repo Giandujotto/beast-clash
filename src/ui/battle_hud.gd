@@ -17,7 +17,6 @@ const PALE := Color("fff7dd")
 const LOW_LIFE := 0.25
 const ARROWS := ["B", "→B", "↑B", "↓B", "←B"]
 const SPECIALS := ["special_neutral", "special_forward", "special_up", "special_down", "special_back"]
-const Portraits := preload("res://bc_portraits/Portraits.gd")
 const RESULT_DELAY := 1.3
 
 var _battle: Battle
@@ -180,8 +179,7 @@ func _draw_portrait(player: int, color: Color) -> void:
 func _icon(player: int) -> Texture2D:
 	if _icons.is_empty():
 		for fighter in _battle.fighters:
-			var known := Portraits.cell(String(fighter.data.id)).x >= 0
-			_icons.append(Portraits.portrait(String(fighter.data.id)) if known else fighter.data.get_portrait())
+			_icons.append(fighter.data.get_icon())
 	return _icons[player]
 
 

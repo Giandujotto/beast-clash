@@ -1,0 +1,608 @@
+[gd_resource type="SpriteFrames" load_steps=45 format=3]
+
+[ext_resource type="Texture2D" path="res://creatures/shadow_razor/art/atlas.png" id="1_narga"]
+
+[sub_resource type="AtlasTexture" id="Pose_0"]
+atlas = ExtResource("1_narga")
+region = Rect2(0, 0, 192, 128)
+
+[sub_resource type="AtlasTexture" id="Pose_1"]
+atlas = ExtResource("1_narga")
+region = Rect2(192, 0, 192, 128)
+
+[sub_resource type="AtlasTexture" id="Pose_2"]
+atlas = ExtResource("1_narga")
+region = Rect2(384, 0, 192, 128)
+
+[sub_resource type="AtlasTexture" id="Pose_3"]
+atlas = ExtResource("1_narga")
+region = Rect2(576, 0, 192, 128)
+
+[sub_resource type="AtlasTexture" id="Pose_4"]
+atlas = ExtResource("1_narga")
+region = Rect2(768, 0, 192, 128)
+
+[sub_resource type="AtlasTexture" id="Pose_5"]
+atlas = ExtResource("1_narga")
+region = Rect2(960, 0, 192, 128)
+
+[sub_resource type="AtlasTexture" id="Pose_6"]
+atlas = ExtResource("1_narga")
+region = Rect2(1152, 0, 192, 128)
+
+[sub_resource type="AtlasTexture" id="Pose_7"]
+atlas = ExtResource("1_narga")
+region = Rect2(1344, 0, 192, 128)
+
+[sub_resource type="AtlasTexture" id="Pose_8"]
+atlas = ExtResource("1_narga")
+region = Rect2(0, 128, 192, 128)
+
+[sub_resource type="AtlasTexture" id="Pose_9"]
+atlas = ExtResource("1_narga")
+region = Rect2(192, 128, 192, 128)
+
+[sub_resource type="AtlasTexture" id="Pose_10"]
+atlas = ExtResource("1_narga")
+region = Rect2(384, 128, 192, 128)
+
+[sub_resource type="AtlasTexture" id="Pose_11"]
+atlas = ExtResource("1_narga")
+region = Rect2(576, 128, 192, 128)
+
+[sub_resource type="AtlasTexture" id="Pose_12"]
+atlas = ExtResource("1_narga")
+region = Rect2(768, 128, 192, 128)
+
+[sub_resource type="AtlasTexture" id="Pose_13"]
+atlas = ExtResource("1_narga")
+region = Rect2(960, 128, 192, 128)
+
+[sub_resource type="AtlasTexture" id="Pose_14"]
+atlas = ExtResource("1_narga")
+region = Rect2(1152, 128, 192, 128)
+
+[sub_resource type="AtlasTexture" id="Pose_15"]
+atlas = ExtResource("1_narga")
+region = Rect2(1344, 128, 192, 128)
+
+[sub_resource type="AtlasTexture" id="Pose_16"]
+atlas = ExtResource("1_narga")
+region = Rect2(0, 256, 192, 128)
+
+[sub_resource type="AtlasTexture" id="Pose_17"]
+atlas = ExtResource("1_narga")
+region = Rect2(192, 256, 192, 128)
+
+[sub_resource type="AtlasTexture" id="Pose_18"]
+atlas = ExtResource("1_narga")
+region = Rect2(384, 256, 192, 128)
+
+[sub_resource type="AtlasTexture" id="Pose_19"]
+atlas = ExtResource("1_narga")
+region = Rect2(576, 256, 192, 128)
+
+[sub_resource type="AtlasTexture" id="Pose_20"]
+atlas = ExtResource("1_narga")
+region = Rect2(768, 256, 192, 128)
+
+[sub_resource type="AtlasTexture" id="Pose_21"]
+atlas = ExtResource("1_narga")
+region = Rect2(960, 256, 192, 128)
+
+[sub_resource type="AtlasTexture" id="Pose_22"]
+atlas = ExtResource("1_narga")
+region = Rect2(1152, 256, 192, 128)
+
+[sub_resource type="AtlasTexture" id="Pose_23"]
+atlas = ExtResource("1_narga")
+region = Rect2(1344, 256, 192, 128)
+
+[sub_resource type="AtlasTexture" id="Pose_24"]
+atlas = ExtResource("1_narga")
+region = Rect2(0, 384, 192, 128)
+
+[sub_resource type="AtlasTexture" id="Pose_25"]
+atlas = ExtResource("1_narga")
+region = Rect2(192, 384, 192, 128)
+
+[sub_resource type="AtlasTexture" id="Pose_26"]
+atlas = ExtResource("1_narga")
+region = Rect2(384, 384, 192, 128)
+
+[sub_resource type="AtlasTexture" id="Pose_27"]
+atlas = ExtResource("1_narga")
+region = Rect2(576, 384, 192, 128)
+
+[sub_resource type="AtlasTexture" id="Pose_28"]
+atlas = ExtResource("1_narga")
+region = Rect2(768, 384, 192, 128)
+
+[sub_resource type="AtlasTexture" id="Pose_29"]
+atlas = ExtResource("1_narga")
+region = Rect2(960, 384, 192, 128)
+
+[sub_resource type="AtlasTexture" id="Pose_30"]
+atlas = ExtResource("1_narga")
+region = Rect2(1152, 384, 192, 128)
+
+[sub_resource type="AtlasTexture" id="Pose_31"]
+atlas = ExtResource("1_narga")
+region = Rect2(1344, 384, 192, 128)
+
+[sub_resource type="AtlasTexture" id="Pose_32"]
+atlas = ExtResource("1_narga")
+region = Rect2(0, 512, 192, 128)
+
+[sub_resource type="AtlasTexture" id="Pose_33"]
+atlas = ExtResource("1_narga")
+region = Rect2(192, 512, 192, 128)
+
+[sub_resource type="AtlasTexture" id="Pose_34"]
+atlas = ExtResource("1_narga")
+region = Rect2(384, 512, 192, 128)
+
+[sub_resource type="AtlasTexture" id="Pose_35"]
+atlas = ExtResource("1_narga")
+region = Rect2(576, 512, 192, 128)
+
+[sub_resource type="AtlasTexture" id="Pose_36"]
+atlas = ExtResource("1_narga")
+region = Rect2(768, 512, 192, 128)
+
+[sub_resource type="AtlasTexture" id="Pose_37"]
+atlas = ExtResource("1_narga")
+region = Rect2(960, 512, 192, 128)
+
+[sub_resource type="AtlasTexture" id="Pose_38"]
+atlas = ExtResource("1_narga")
+region = Rect2(1152, 512, 192, 128)
+
+[sub_resource type="AtlasTexture" id="Pose_39"]
+atlas = ExtResource("1_narga")
+region = Rect2(1344, 512, 192, 128)
+
+[sub_resource type="AtlasTexture" id="Pose_40"]
+atlas = ExtResource("1_narga")
+region = Rect2(0, 640, 192, 128)
+
+[sub_resource type="AtlasTexture" id="Pose_41"]
+atlas = ExtResource("1_narga")
+region = Rect2(192, 640, 192, 128)
+
+[sub_resource type="AtlasTexture" id="Pose_42"]
+atlas = ExtResource("1_narga")
+region = Rect2(384, 640, 192, 128)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 36.0,
+"texture": SubResource("Pose_0")
+}, {
+"duration": 34.0,
+"texture": SubResource("Pose_1")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 6.0,
+"texture": SubResource("Pose_2")
+}, {
+"duration": 6.0,
+"texture": SubResource("Pose_0")
+}, {
+"duration": 6.0,
+"texture": SubResource("Pose_3")
+}, {
+"duration": 6.0,
+"texture": SubResource("Pose_0")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 11.0,
+"texture": SubResource("Pose_4")
+}, {
+"duration": 11.0,
+"texture": SubResource("Pose_5")
+}],
+"loop": true,
+"name": &"run",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 3.0,
+"texture": SubResource("Pose_6")
+}, {
+"duration": 12.0,
+"texture": SubResource("Pose_7")
+}],
+"loop": false,
+"name": &"jump",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 13.0,
+"texture": SubResource("Pose_8")
+}],
+"loop": false,
+"name": &"fall",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 6.0,
+"texture": SubResource("Pose_6")
+}, {
+"duration": 4.0,
+"texture": SubResource("Pose_0")
+}],
+"loop": false,
+"name": &"land",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 3.0,
+"texture": SubResource("Pose_6")
+}, {
+"duration": 14.0,
+"texture": SubResource("Pose_9")
+}, {
+"duration": 5.0,
+"texture": SubResource("Pose_0")
+}],
+"loop": false,
+"name": &"dodge",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 8.0,
+"texture": SubResource("Pose_10")
+}, {
+"duration": 8.0,
+"texture": SubResource("Pose_11")
+}, {
+"duration": 8.0,
+"texture": SubResource("Pose_12")
+}, {
+"duration": 6.0,
+"texture": SubResource("Pose_13")
+}, {
+"duration": 6.0,
+"texture": SubResource("Pose_12")
+}],
+"loop": false,
+"name": &"charge",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 11.0,
+"texture": SubResource("Pose_14")
+}, {
+"duration": 4.0,
+"texture": SubResource("Pose_0")
+}],
+"loop": false,
+"name": &"hit",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 10.0,
+"texture": SubResource("Pose_14")
+}, {
+"duration": 28.0,
+"texture": SubResource("Pose_15")
+}],
+"loop": false,
+"name": &"ko",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 45.0,
+"texture": SubResource("Pose_16")
+}, {
+"duration": 45.0,
+"texture": SubResource("Pose_17")
+}],
+"loop": false,
+"name": &"win",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 12.0,
+"texture": SubResource("Pose_6")
+}, {
+"duration": 36.0,
+"texture": SubResource("Pose_16")
+}, {
+"duration": 6.0,
+"texture": SubResource("Pose_0")
+}],
+"loop": false,
+"name": &"rage",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 4.0,
+"texture": SubResource("Pose_18")
+}, {
+"duration": 4.0,
+"texture": SubResource("Pose_19")
+}, {
+"duration": 4.0,
+"texture": SubResource("Pose_19")
+}, {
+"duration": 6.0,
+"texture": SubResource("Pose_0")
+}],
+"loop": false,
+"name": &"normal_neutral",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 5.0,
+"texture": SubResource("Pose_19")
+}, {
+"duration": 4.0,
+"texture": SubResource("Pose_20")
+}, {
+"duration": 5.0,
+"texture": SubResource("Pose_20")
+}, {
+"duration": 7.0,
+"texture": SubResource("Pose_0")
+}],
+"loop": false,
+"name": &"chain_2",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 4.0,
+"texture": SubResource("Pose_21")
+}, {
+"duration": 4.0,
+"texture": SubResource("Pose_22")
+}, {
+"duration": 5.0,
+"texture": SubResource("Pose_23")
+}, {
+"duration": 6.0,
+"texture": SubResource("Pose_23")
+}, {
+"duration": 6.0,
+"texture": SubResource("Pose_21")
+}, {
+"duration": 9.0,
+"texture": SubResource("Pose_0")
+}],
+"loop": false,
+"name": &"chain_3",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 5.0,
+"texture": SubResource("Pose_10")
+}, {
+"duration": 3.0,
+"texture": SubResource("Pose_12")
+}, {
+"duration": 5.0,
+"texture": SubResource("Pose_24")
+}, {
+"duration": 5.0,
+"texture": SubResource("Pose_24")
+}, {
+"duration": 10.0,
+"texture": SubResource("Pose_0")
+}],
+"loop": false,
+"name": &"normal_forward",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 7.0,
+"texture": SubResource("Pose_6")
+}, {
+"duration": 5.0,
+"texture": SubResource("Pose_25")
+}, {
+"duration": 6.0,
+"texture": SubResource("Pose_25")
+}, {
+"duration": 10.0,
+"texture": SubResource("Pose_0")
+}],
+"loop": false,
+"name": &"normal_up",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 8.0,
+"texture": SubResource("Pose_6")
+}, {
+"duration": 5.0,
+"texture": SubResource("Pose_26")
+}, {
+"duration": 5.0,
+"texture": SubResource("Pose_26")
+}, {
+"duration": 10.0,
+"texture": SubResource("Pose_6")
+}],
+"loop": false,
+"name": &"normal_down",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 4.0,
+"texture": SubResource("Pose_21")
+}, {
+"duration": 4.0,
+"texture": SubResource("Pose_22")
+}, {
+"duration": 5.0,
+"texture": SubResource("Pose_23")
+}, {
+"duration": 5.0,
+"texture": SubResource("Pose_23")
+}, {
+"duration": 6.0,
+"texture": SubResource("Pose_21")
+}, {
+"duration": 7.0,
+"texture": SubResource("Pose_0")
+}],
+"loop": false,
+"name": &"normal_backward",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 8.0,
+"texture": SubResource("Pose_27")
+}, {
+"duration": 6.0,
+"texture": SubResource("Pose_28")
+}, {
+"duration": 5.0,
+"texture": SubResource("Pose_28")
+}, {
+"duration": 12.0,
+"texture": SubResource("Pose_8")
+}],
+"loop": false,
+"name": &"air_down",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 6.0,
+"texture": SubResource("Pose_29")
+}, {
+"duration": 5.0,
+"texture": SubResource("Pose_30")
+}, {
+"duration": 1.0,
+"texture": SubResource("Pose_31")
+}, {
+"duration": 10.0,
+"texture": SubResource("Pose_31")
+}, {
+"duration": 9.0,
+"texture": SubResource("Pose_0")
+}],
+"loop": false,
+"name": &"special_neutral",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 8.0,
+"texture": SubResource("Pose_9")
+}, {
+"duration": 4.0,
+"texture": SubResource("Pose_6")
+}, {
+"duration": 7.0,
+"texture": SubResource("Pose_32")
+}, {
+"duration": 4.0,
+"texture": SubResource("Pose_32")
+}, {
+"duration": 8.0,
+"texture": SubResource("Pose_8")
+}, {
+"duration": 12.0,
+"texture": SubResource("Pose_0")
+}],
+"loop": false,
+"name": &"special_forward",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 8.0,
+"texture": SubResource("Pose_6")
+}, {
+"duration": 4.0,
+"texture": SubResource("Pose_27")
+}, {
+"duration": 4.0,
+"texture": SubResource("Pose_33")
+}, {
+"duration": 9.0,
+"texture": SubResource("Pose_33")
+}, {
+"duration": 16.0,
+"texture": SubResource("Pose_8")
+}],
+"loop": false,
+"name": &"special_up",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 6.0,
+"texture": SubResource("Pose_6")
+}, {
+"duration": 3.0,
+"texture": SubResource("Pose_34")
+}, {
+"duration": 4.0,
+"texture": SubResource("Pose_35")
+}, {
+"duration": 4.0,
+"texture": SubResource("Pose_36")
+}, {
+"duration": 3.0,
+"texture": SubResource("Pose_37")
+}, {
+"duration": 5.0,
+"texture": SubResource("Pose_38")
+}, {
+"duration": 12.0,
+"texture": SubResource("Pose_39")
+}, {
+"duration": 10.0,
+"texture": SubResource("Pose_40")
+}, {
+"duration": 12.0,
+"texture": SubResource("Pose_0")
+}],
+"loop": false,
+"name": &"special_down",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 4.0,
+"texture": SubResource("Pose_41")
+}, {
+"duration": 14.0,
+"texture": SubResource("Pose_41")
+}, {
+"duration": 14.0,
+"texture": SubResource("Pose_41")
+}, {
+"duration": 12.0,
+"texture": SubResource("Pose_0")
+}],
+"loop": false,
+"name": &"special_backward",
+"speed": 60.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Pose_42")
+}, {
+"duration": 5.0,
+"texture": SubResource("Pose_42")
+}, {
+"duration": 6.0,
+"texture": SubResource("Pose_42")
+}, {
+"duration": 9.0,
+"texture": SubResource("Pose_0")
+}],
+"loop": false,
+"name": &"counter",
+"speed": 60.0
+}]

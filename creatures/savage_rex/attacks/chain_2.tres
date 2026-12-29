@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="AudioStream" path="res://assets/sounds/impact.wav" id="1_0p324"]
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_5076s"]
+
+[resource]
+script = ExtResource("1_5076s")
+display_name = "Secondo morso"
+animation = &"chain_2"
+slot = &"chain_2"
+usable_in_air = false
+cooldown_from_active = true
+startup = 5
+landing_keeps_recovery = true
+damage = 4.0
+launch_multiplier = 0.2
+outward = true
+launch_angle = 0.0
+hitbox_size = Vector2(46, 27)
+hitbox_offset = Vector2(26, -25.5)
+phase_sprites = Vector2i(2, 1)
+effect = 0
+effect_color = Color(0.9647059, 0.5921569, 0.3019608, 1)
+hit_sound = ExtResource("1_0p324")

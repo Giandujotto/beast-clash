@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="AudioStream" path="res://assets/sounds/impact.wav" id="1_sqllm"]
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_ws58l"]
+
+[resource]
+script = ExtResource("1_ws58l")
+display_name = "Luna crescente"
+animation = &"special_up"
+slot = &"special_up"
+air_uses = 1
+cooldown_from_active = true
+startup = 9
+active = 9
+recovery = 26
+landing_lag = 14
+landing_continues = true
+damage = 9.0
+base_knockback = 115.0
+knockback_scaling = 0.8049999999999999
+launch_multiplier = 1.15
+outward = true
+launch_angle = 78.0
+hitbox_size = Vector2(48, 48)
+hitbox_offset = Vector2(25, -37)
+impulse = Vector2(50.555557, -265)
+impulse_frame = 9
+hold_impulse = true
+hold_keeps_fall = true
+stop_after_hold = true
+phase_sprites = Vector2i(3, 3)
+effect = 0
+effect_color = Color(0.30980393, 0.65882355, 1, 1)
+hit_sound = ExtResource("1_sqllm")

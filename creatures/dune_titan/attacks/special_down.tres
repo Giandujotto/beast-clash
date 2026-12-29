@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="AudioStream" path="res://assets/sounds/impact.wav" id="1_kfgwv"]
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="2_p7yhn"]
+[ext_resource type="AudioStream" path="res://assets/sounds/sand.wav" id="3_vpvyp"]
+
+[resource]
+script = ExtResource("2_p7yhn")
+display_name = "Imboscata"
+animation = &"special_down"
+slot = &"special_down"
+usable_in_air = false
+cooldown = 240
+cooldown_from_active = true
+startup = 54
+active = 7
+recovery = 25
+landing_continues = true
+damage = 13.0
+base_knockback = 150.0
+knockback_scaling = 1.0499999999999998
+launch_multiplier = 1.5
+outward = true
+launch_angle = 75.0
+circular = true
+hitbox_size = Vector2(92, 92)
+hitbox_offset = Vector2(0, -17)
+burrow_start = 6
+burrow_end = 54
+phase_sprites = Vector2i(4, 2)
+dust = 26
+effect = 0
+effect_color = Color(0.8784314, 0.6901961, 0.41568628, 1)
+sound = ExtResource("3_vpvyp")
+hit_sound = ExtResource("1_kfgwv")

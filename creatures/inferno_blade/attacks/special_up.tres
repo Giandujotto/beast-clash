@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="AudioStream" path="res://assets/sounds/impact.wav" id="1_om5cb"]
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_xxju1"]
+
+[resource]
+script = ExtResource("1_xxju1")
+display_name = "Taglio ascendente"
+animation = &"special_up"
+slot = &"special_up"
+air_uses = 1
+cooldown_from_active = true
+startup = 13
+active = 8
+recovery = 32
+landing_continues = true
+damage = 10.0
+launch_multiplier = 1.25
+outward = true
+launch_angle = 82.0
+hitbox_size = Vector2(54, 60)
+hitbox_offset = Vector2(24, -42)
+impulse = Vector2(0, -250)
+impulse_frame = 13
+phase_sprites = Vector2i(8, 6)
+effect = 0
+effect_color = Color(1, 0.5176471, 0.30980393, 1)
+hit_sound = ExtResource("1_om5cb")

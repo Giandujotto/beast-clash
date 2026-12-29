@@ -4,17 +4,19 @@ extends Control
 
 const VIEW := Rect2(120, 36, 240, 108)
 const THUMB := Vector2(100, 50)
-## Angolo del fondale mostrato in miniatura, a meta' grandezza.
-const DETAILS := {"moga": Vector2(370, 0), "forest": Vector2(140, 0), "crystal": Vector2(392, 0), "plains": Vector2(284, 0)}
+## Spazio tra le miniature e larghezza totale della fila: con tante arene si stringono.
+const THUMB_GAP := 8.0
+const ROW_WIDTH := 464.0
 const LENGTH_NAMES := {374: "CLASSICA", 640: "LUNGA", 800: "ESTESA"}
 
+var _stages := StageRegistry.selectable()
 var _choice := 0
 var _width := 640
 var _starting := false
 
 
 func _ready() -> void:
-	_choice = maxi(Backdrop.index_of(GameSession.stage_id), 0)
+	_choice = maxi(_stages.find(StageRegistry.find(GameSession.stage_id)), 0)
 	_width = GameSession.stage_width
 
 
@@ -49,7 +51,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _move(step: int) -> void:
-	_choice = posmod(_choice + step, Backdrop.list().size())
+	_choice = posmod(_choice + step, _stages.size())
 	Sfx.play(&"move")
 	queue_redraw()
 
@@ -63,7 +65,7 @@ func _resize(step: int) -> void:
 
 func _confirm() -> void:
 	_starting = true
-	GameSession.set_stage(Backdrop.list()[_choice].id, _width)
+	GameSession.set_stage(_stages[_choice].id, _width)
 	Sfx.play(&"select")
 	GameSession.go_to(GameSession.BATTLE)
 
@@ -76,14 +78,12 @@ func _draw() -> void:
 	text.call(26, "SCEGLI L'ARENA", 20, Color("ffd98a"))
 	draw_rect(VIEW.grow(2), Color("ffd98a"))
 	_draw_view()
-	text.call(166, String(Backdrop.list()[_choice].name).to_upper(), 20, Color.WHITE)
+	text.call(166, _stages[_choice].display_name.to_upper(), 20, Color.WHITE)
 	text.call(179, "< %s - %d PX >" % [LENGTH_NAMES[_width], _width], 10, Color("d8cce6"))
-	var count := Backdrop.list().size()
-	var left := (480.0 - count * (THUMB.x + 8) + 8) * 0.5
-	for i in count:
-		var cell := Rect2(Vector2(roundf(left + i * (THUMB.x + 8)), 189), THUMB)
+	for i in _stages.size():
+		var cell := _thumb(i)
 		draw_rect(cell.grow(2 if i == _choice else 1), Color("ffd98a") if i == _choice else Color("26163a"))
-		draw_texture_rect_region(Backdrop.module().BG[i], cell, Rect2(DETAILS.get(Backdrop.list()[i].id, Vector2(204, 30)), THUMB * 2.0))
+		draw_texture_rect_region(_stages[i].backdrop, cell, Rect2(_stages[i].thumbnail, cell.size * 2.0))
 		if i != _choice:
 			draw_rect(cell, Color(0.05, 0.03, 0.1, 0.35))
 	text.call(254, "SINISTRA/DESTRA: ARENA    SU/GIÙ: LUNGHEZZA", 10, Color("d8cce6"))
@@ -93,7 +93,16 @@ func _draw() -> void:
 	text.call(266, help, 10, Color("a898b8"))
 
 
+## Riquadro della miniatura, a meta' grandezza.
+func _thumb(index: int) -> Rect2:
+	var count := _stages.size()
+	var width := minf(THUMB.x, floorf((ROW_WIDTH + THUMB_GAP) / count) - THUMB_GAP)
+	var left := (480.0 - count * (width + THUMB_GAP) + THUMB_GAP) * 0.5
+	return Rect2(roundf(left + index * (width + THUMB_GAP)), 189, width, THUMB.y)
+
+
 ## Anteprima a meta' grandezza: centro del fondale e piano.
 func _draw_view() -> void:
-	draw_texture_rect_region(Backdrop.module().BG[_choice], Rect2(VIEW.position, Vector2(240, 80)), Rect2(64, 0, 480, 160))
-	draw_texture_rect_region(Backdrop.module().FLOORS[_choice], Rect2(VIEW.position + Vector2(0, 80), Vector2(240, 28)), Rect2(272, 0, 480, 56))
+	var stage := _stages[_choice]
+	draw_texture_rect_region(stage.backdrop, Rect2(VIEW.position, Vector2(240, 80)), stage.preview_backdrop())
+	draw_texture_rect_region(stage.floor_texture, Rect2(VIEW.position + Vector2(0, 80), Vector2(240, 28)), stage.preview_floor())

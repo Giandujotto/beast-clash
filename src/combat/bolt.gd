@@ -11,7 +11,7 @@ const WARNING := Color("87efff")
 const HALO := Color("1ad1ff")
 const SPARK := Color("e8ffff")
 const HEART := Color("a4fdff")
-const IMPACT := preload("res://bc_beta/impact.wav")
+const IMPACT := preload("res://assets/sounds/impact.wav")
 
 ## Una sola mossa condivisa per ogni danno: contano solo danno, angolo e spinta.
 static var _moves: Dictionary[float, AttackData] = {}

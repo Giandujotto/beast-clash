@@ -1,0 +1,88 @@
+[gd_resource type="Resource" script_class="CreatureData" format=3]
+
+[ext_resource type="Script" path="res://creatures/savage_rex/ability.gd" id="1_6ha7b"]
+[ext_resource type="Resource" path="res://creatures/savage_rex/attacks/air_down.tres" id="2_lnsow"]
+[ext_resource type="Resource" path="res://creatures/savage_rex/attacks/chain_2.tres" id="3_v3amk"]
+[ext_resource type="Resource" path="res://creatures/savage_rex/attacks/chain_3.tres" id="4_x1ogp"]
+[ext_resource type="Texture2D" path="res://creatures/savage_rex/icon.png" id="5_a1m7q"]
+[ext_resource type="Resource" path="res://creatures/savage_rex/attacks/normal_backward.tres" id="6_w2ld8"]
+[ext_resource type="Resource" path="res://creatures/savage_rex/attacks/normal_down.tres" id="7_v2tu7"]
+[ext_resource type="Texture2D" path="res://creatures/savage_rex/portrait.png" id="7_v3amk"]
+[ext_resource type="Resource" path="res://creatures/savage_rex/attacks/normal_forward.tres" id="8_bwhlp"]
+[ext_resource type="Script" path="res://src/data/creature_data.gd" id="8_x1ogp"]
+[ext_resource type="Resource" path="res://creatures/savage_rex/attacks/normal_neutral.tres" id="9_nngpn"]
+[ext_resource type="Resource" path="res://creatures/savage_rex/attacks/normal_up.tres" id="10_hdwis"]
+[ext_resource type="Resource" path="res://creatures/savage_rex/attacks/special_backward.tres" id="13_tdxmy"]
+[ext_resource type="Resource" path="res://creatures/savage_rex/attacks/special_down.tres" id="14_hoo3d"]
+[ext_resource type="Script" path="res://src/data/creature_stats.gd" id="14_tdxmy"]
+[ext_resource type="Resource" path="res://creatures/savage_rex/attacks/special_forward.tres" id="15_dukka"]
+[ext_resource type="Resource" path="res://creatures/savage_rex/attacks/special_neutral.tres" id="16_bd741"]
+[ext_resource type="SpriteFrames" path="res://creatures/savage_rex/art/frames.tres" id="17_qbgfp"]
+[ext_resource type="Resource" path="res://creatures/savage_rex/attacks/special_up.tres" id="17_uqt47"]
+
+[sub_resource type="Resource" id="Resource_hoo3d"]
+script = ExtResource("14_tdxmy")
+walk_speed = 104.0
+run_speed = 184.0
+acceleration = 640.0
+deceleration = 510.0
+jump_force = 220.0
+air_jump_force = 220.0
+gravity = 780.0
+max_fall_speed = 360.0
+air_control = 0.42
+air_speed = 153.0
+restore_air_on_hit = false
+max_hp = 154.0
+weight = 121.0
+hurtbox_size = Vector2(50, 34)
+
+[resource]
+script = ExtResource("8_x1ogp")
+id = &"savage_rex"
+display_name = "SAVAGE REX"
+tagline = "Pressione a terra"
+real_name = "Tigrex"
+role = "Pressione a terra"
+passive_name = "Frenesia"
+passive_text = "A 70 PV o meno corri il 12% più veloce. La carica sale a 16 danni, ma mancarla ti espone."
+rage_text = "Rotazione selvaggia guadagna 6 px di raggio."
+sort_order = 3
+home_stage = "plains"
+theme_color = Color(0.9647059, 0.5921569, 0.3019608, 1)
+stats = SubResource("Resource_hoo3d")
+body_boxes = Array[Rect2]([Rect2(-20, -15, 48, 15), Rect2(-23, -33, 46, 24), Rect2(17, -29, 20, 18)])
+sprite_frames = ExtResource("17_qbgfp")
+level_frames = PackedStringArray()
+level_effects = PackedStringArray()
+sprite_origin = Vector2(96, 105)
+animation_names = Dictionary[StringName, StringName]({
+&"hurt": &"hit",
+&"stun": &"hit",
+&"tumble": &"hit",
+&"victory": &"win"
+})
+timed_frames = true
+detailed_motion = true
+stride = Dictionary[StringName, float]({
+&"run": 46.0,
+&"walk": 43.333333333333336
+})
+icon = ExtResource("5_a1m7q")
+portrait = ExtResource("7_v3amk")
+ability = ExtResource("1_6ha7b")
+rage_cells = PackedInt32Array(0, 1, 12, 2, 2, 3, 12, 1, 0)
+rage_mouth = Vector2(16, -55)
+normal_neutral = ExtResource("9_nngpn")
+normal_up = ExtResource("10_hdwis")
+normal_down = ExtResource("7_v2tu7")
+normal_forward = ExtResource("8_bwhlp")
+normal_back = ExtResource("6_w2ld8")
+chain_2 = ExtResource("3_v3amk")
+chain_3 = ExtResource("4_x1ogp")
+air_down = ExtResource("2_lnsow")
+special_neutral = ExtResource("16_bd741")
+special_up = ExtResource("17_uqt47")
+special_down = ExtResource("14_hoo3d")
+special_forward = ExtResource("15_dukka")
+special_back = ExtResource("13_tdxmy")

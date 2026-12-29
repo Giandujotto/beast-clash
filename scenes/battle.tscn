@@ -1,30 +1,18 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://src/match/battle.gd" id="1"]
 [ext_resource type="Script" path="res://src/match/arena.gd" id="2"]
 [ext_resource type="Script" path="res://src/fx/particle_layer.gd" id="3"]
 [ext_resource type="Script" path="res://src/ui/battle_hud.gd" id="4"]
-[ext_resource type="Texture2D" path="res://assets/background.png" id="5"]
-[ext_resource type="Texture2D" path="res://assets/ground.png" id="6"]
 
 [node name="Battle" type="Node2D"]
 script = ExtResource("1")
-
-[node name="Background" type="Sprite2D" parent="."]
-z_index = -10
-texture = ExtResource("5")
-centered = false
 
 [node name="World" type="Node2D" parent="."]
 
 [node name="Arena" type="Node2D" parent="World"]
 z_index = -5
 script = ExtResource("2")
-
-[node name="Ground" type="Sprite2D" parent="World/Arena"]
-position = Vector2(52, 203)
-texture = ExtResource("6")
-centered = false
 
 [node name="Fighters" type="Node2D" parent="World"]
 

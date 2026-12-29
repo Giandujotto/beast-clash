@@ -1,27 +1,8 @@
 class_name RageCut
 extends Control
 ## Primo piano dell'ingresso in Rage: la partita dietro e' ferma. Solo grafica, legge Battle.
-## Si estende con una voce in LOOKS; senza pose proprie si usa l'attesa della creatura.
+## Pose, bocca e intonazione stanno nella scheda (gruppo "Primo piano della Rage"); senza pose si usa l'attesa.
 
-## "cells" sono celle dell'atlante di quella creatura, "clip" un'animazione intera.
-## "mouth" e' il punto del ruggito rispetto ai piedi, "pitch" l'intonazione dell'urlo.
-## "size" riduce l'ingrandimento di chi si impenna oltre la fascia visibile.
-const LOOKS := {
-	&"savage_rex": {"cells": [0, 1, 12, 2, 2, 3, 12, 1, 0], "mouth": Vector2(16, -55), "pitch": 1.0},
-	&"dune_titan": {"cells": [0, 1, 12, 2, 2, 3, 12, 1, 0], "mouth": Vector2(24, -49), "pitch": 0.82},
-	&"ember_wing": {"cells": [0, 3, 1, 16, 16, 2, 3, 1, 0], "mouth": Vector2(39, -37), "pitch": 1.16},
-	&"storm_fang": {"cells": [0, 8, 1, 2, 11, 2, 1, 0, 40], "mouth": Vector2(42, -52), "pitch": 1.08},
-	&"gale_crown": {"mouth": Vector2(42, -33), "pitch": 1.1},
-	&"solar_ram": {"mouth": Vector2(39, -31), "pitch": 0.92},
-	&"shadow_razor": {"clip": &"rage", "mouth": Vector2(43, -50), "pitch": 1.26},
-	&"thunder_ape": {"mouth": Vector2(33, -28), "pitch": 0.96},
-	&"abyss_leviathan": {"mouth": Vector2(49, -28), "pitch": 0.98},
-	&"bubble_spirit": {"mouth": Vector2(47, -14), "pitch": 1.32},
-	&"blast_fist": {"mouth": Vector2(46, -28), "pitch": 0.94},
-	&"inferno_blade": {"clip": &"rage", "mouth": Vector2(38, -44), "pitch": 0.88, "size": 0.92},
-	&"spike_tyrant": {"mouth": Vector2(36, -18), "pitch": 0.78},
-	&"plague_eclipse": {"mouth": Vector2(43, -18), "pitch": 1.04},
-}
 const POSES := 9
 const ATLAS_CELL := Vector2(192, 128)
 const SCREEN := Vector2(480, 270)
@@ -39,36 +20,29 @@ var _drawn: Array[SpriteFrames] = [null, null]
 var _front := Control.new()
 
 
-static func pitch_for(creature: CreatureData) -> float:
-	return LOOKS.get(creature.id, {}).get("pitch", 1.0)
-
-
-## Le pose della scena, nove o tutte quelle di "clip": ogni voce contiene disegno e appoggio dei piedi.
+## Le pose della scena, nove o tutte quelle di rage_clip: ogni voce contiene disegno e appoggio dei piedi.
 ## "frames" e' la versione del disegno in uso, per chi ne ha piu' di una.
 static func poses_for(creature: CreatureData, frames: SpriteFrames = null) -> Array:
-	var look: Dictionary = LOOKS.get(creature.id, {})
 	if frames == null:
 		frames = creature.shown_frames()
 	var result := []
-	if look.has("clip") and frames.has_animation(look.clip):
-		for i in frames.get_frame_count(look.clip):
-			result.append([frames.get_frame_texture(look.clip, i), creature.origin_for(look.clip)])
+	if creature.rage_clip and frames.has_animation(creature.rage_clip):
+		for i in frames.get_frame_count(creature.rage_clip):
+			result.append([frames.get_frame_texture(creature.rage_clip, i), creature.origin_for(creature.rage_clip)])
 		return result
 	for i in POSES:
 		var texture: Texture2D
-		var anim := &"idle"
-		if look.has("cells"):
-			var cell := int(look.cells[i])
+		if creature.rage_cells:
+			var cell := creature.rage_cells[i]
 			var pose := AtlasTexture.new()
 			pose.atlas = (frames.get_frame_texture(&"idle", 0) as AtlasTexture).atlas
 			@warning_ignore("integer_division")
 			pose.region = Rect2(Vector2(cell % 8, cell / 8) * ATLAS_CELL, ATLAS_CELL)
 			texture = pose
-		if texture == null:
-			anim = &"idle"
+		else:
 			@warning_ignore("integer_division")
-			texture = frames.get_frame_texture(anim, i * frames.get_frame_count(anim) / POSES)
-		result.append([texture, creature.origin_for(anim)])
+			texture = frames.get_frame_texture(&"idle", i * frames.get_frame_count(&"idle") / POSES)
+		result.append([texture, creature.origin_for(&"idle")])
 	return result
 
 
@@ -143,7 +117,7 @@ func _column(player: int) -> float:
 
 
 func _zoom(player: int) -> float:
-	var size_factor: float = LOOKS.get(battle.fighters[player].data.id, {}).get("size", 1.0)
+	var size_factor := battle.fighters[player].data.rage_zoom
 	return lerpf(get_viewport().canvas_transform.get_scale().x, (1.9 if _together() else 2.45) * size_factor, _blend())
 
 
@@ -167,7 +141,7 @@ func _draw() -> void:
 			Color(1.0, 0.65, 0.24, k))
 	for i in battle.cut_sides:
 		var fighter := battle.fighters[i]
-		var mouth: Vector2 = LOOKS.get(fighter.data.id, {}).get("mouth", fighter.center() - fighter.position)
+		var mouth := fighter.data.rage_mouth if fighter.data.rage_mouth else fighter.center() - fighter.position
 		draw_set_transform(_feet(i), 0.0, Vector2(_zoom(i) * fighter.facing, _zoom(i)))
 		for j in 3:
 			var radius := (_phase() - j * 5) * 2.5

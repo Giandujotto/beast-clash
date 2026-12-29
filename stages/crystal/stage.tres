@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="StageData" format=3]
+
+[ext_resource type="Script" path="res://src/data/stage_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://stages/crystal/backdrop.png" id="2"]
+[ext_resource type="Texture2D" path="res://stages/crystal/floor.png" id="3"]
+
+[resource]
+script = ExtResource("1")
+id = "crystal"
+display_name = "Valle dei cristalli"
+sort_order = 3
+backdrop = ExtResource("2")
+floor_texture = ExtResource("3")
+thumbnail = Vector2(392, 0)
+effects = "res://stages/crystal/effects.json"
+shade = 0.12

@@ -1,281 +1,28 @@
 [gd_resource type="Resource" script_class="CreatureData" format=3]
 
-[ext_resource type="Script" path="res://src/abilities/burrow_ability.gd" id="1_4yaaa"]
-[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_7axua"]
-[ext_resource type="Resource" path="res://resources/attacks/dune_titan/air_down.tres" id="2_qhmxt"]
+[ext_resource type="Script" path="res://creatures/dune_titan/ability.gd" id="1_4yaaa"]
+[ext_resource type="Resource" path="res://creatures/dune_titan/attacks/air_down.tres" id="2_qhmxt"]
 [ext_resource type="Script" path="res://src/data/creature_data.gd" id="2_xs2y4"]
-[ext_resource type="Resource" path="res://resources/attacks/dune_titan/chain_2.tres" id="3_e7ka8"]
+[ext_resource type="Resource" path="res://creatures/dune_titan/attacks/chain_2.tres" id="3_e7ka8"]
 [ext_resource type="Script" path="res://src/data/creature_stats.gd" id="4_4wn6t"]
-[ext_resource type="Resource" path="res://resources/attacks/dune_titan/chain_3.tres" id="4_28x5q"]
-[ext_resource type="AudioStream" path="res://bc_beta/impact.wav" id="5_28x5q"]
-[ext_resource type="AudioStream" path="res://bc_beta/sand.wav" id="7_4t6i4"]
-[ext_resource type="Texture2D" path="res://bc_beta/dune_titan/atlas.png" id="8_m3ycr"]
-[ext_resource type="AudioStream" path="res://bc_beta/rumble.wav" id="10_7w713"]
-[ext_resource type="SpriteFrames" path="res://bc_beta/dune_titan/frames.tres" id="11_a0vsa"]
+[ext_resource type="Resource" path="res://creatures/dune_titan/attacks/chain_3.tres" id="4_28x5q"]
+[ext_resource type="Texture2D" path="res://creatures/dune_titan/icon.png" id="5_yndfx"]
+[ext_resource type="Resource" path="res://creatures/dune_titan/attacks/normal_backward.tres" id="6_rfcel"]
+[ext_resource type="Resource" path="res://creatures/dune_titan/attacks/normal_down.tres" id="7_wedh3"]
+[ext_resource type="Texture2D" path="res://creatures/dune_titan/art/atlas.png" id="8_m3ycr"]
+[ext_resource type="Resource" path="res://creatures/dune_titan/attacks/normal_forward.tres" id="8_o370t"]
+[ext_resource type="Resource" path="res://creatures/dune_titan/attacks/normal_neutral.tres" id="9_37e03"]
+[ext_resource type="Resource" path="res://creatures/dune_titan/attacks/normal_up.tres" id="10_c1emu"]
+[ext_resource type="SpriteFrames" path="res://creatures/dune_titan/art/frames.tres" id="11_a0vsa"]
+[ext_resource type="Resource" path="res://creatures/dune_titan/attacks/special_backward.tres" id="13_xhisg"]
+[ext_resource type="Resource" path="res://creatures/dune_titan/attacks/special_down.tres" id="14_i1ls0"]
+[ext_resource type="Resource" path="res://creatures/dune_titan/attacks/special_forward.tres" id="15_d64wg"]
+[ext_resource type="Resource" path="res://creatures/dune_titan/attacks/special_neutral.tres" id="16_fcjfw"]
+[ext_resource type="Resource" path="res://creatures/dune_titan/attacks/special_up.tres" id="17_e55u2"]
 
-[sub_resource type="Resource" id="Resource_in1fj"]
-script = ExtResource("1_7axua")
-display_name = "Colpo di coda"
-animation = &"normal_backward"
-slot = &"normal_backward"
-cooldown_from_active = true
-startup = 9
-active = 6
-recovery = 18
-landing_continues = true
-damage = 8.0
-knockback_scaling = 0.7
-launch_multiplier = 1.0
-outward = true
-launch_angle = 30.0
-hitbox_size = Vector2(107, 24)
-hitbox_offset = Vector2(-0.5, -17)
-phase_sprites = Vector2i(2, 2)
-effect = 0
-effect_color = Color(0.8784314, 0.6901961, 0.41568628, 1)
-hit_sound = ExtResource("5_28x5q")
-
-[sub_resource type="Resource" id="Resource_w66r4"]
-script = ExtResource("1_7axua")
-display_name = "Schianto a terra"
-animation = &"normal_down"
-slot = &"normal_down"
-usable_in_air = false
-cooldown_from_active = true
-startup = 13
-active = 3
-recovery = 23
-landing_continues = true
-damage = 9.0
-base_knockback = 110.0
-knockback_scaling = 0.77
-launch_multiplier = 1.1
-outward = true
-launch_angle = 52.0
-hitbox_size = Vector2(47, 15)
-hitbox_offset = Vector2(27.5, -7.5)
-phase_sprites = Vector2i(3, 1)
-dust = 18
-effect = 0
-effect_color = Color(0.8784314, 0.6901961, 0.41568628, 1)
-sound = ExtResource("7_4t6i4")
-hit_sound = ExtResource("5_28x5q")
-
-[sub_resource type="Resource" id="Resource_qhmxt"]
-script = ExtResource("1_7axua")
-display_name = "Cornata"
-animation = &"normal_forward"
-slot = &"normal_forward"
-cooldown_from_active = true
-startup = 10
-active = 5
-recovery = 20
-landing_continues = true
-damage = 10.0
-base_knockback = 130.0
-knockback_scaling = 0.91
-launch_multiplier = 1.3
-outward = true
-launch_angle = 35.0
-hitbox_size = Vector2(49, 25)
-hitbox_offset = Vector2(30.5, -26.5)
-impulse = Vector2(216, 0)
-impulse_frame = 10
-hold_impulse = true
-hold_keeps_fall = true
-stop_after_hold = true
-phase_sprites = Vector2i(3, 2)
-effect = 0
-effect_color = Color(0.8784314, 0.6901961, 0.41568628, 1)
-hit_sound = ExtResource("5_28x5q")
-
-[sub_resource type="Resource" id="Resource_e7ka8"]
-script = ExtResource("1_7axua")
-display_name = "Morso"
-animation = &"normal_neutral"
-slot = &"normal_neutral"
-cooldown_from_active = true
-startup = 8
-active = 5
-recovery = 15
-landing_continues = true
-knockback_scaling = 0.7
-launch_multiplier = 1.0
-outward = true
-launch_angle = 30.0
-hitbox_size = Vector2(39, 19)
-hitbox_offset = Vector2(30.5, -26.5)
-phase_sprites = Vector2i(2, 2)
-effect = 0
-effect_color = Color(0.8784314, 0.6901961, 0.41568628, 1)
-hit_sound = ExtResource("5_28x5q")
-
-[sub_resource type="Resource" id="Resource_28x5q"]
-script = ExtResource("1_7axua")
-display_name = "Cornata ascendente"
-animation = &"normal_up"
-slot = &"normal_up"
-cooldown_from_active = true
-startup = 9
-active = 5
-recovery = 17
-landing_continues = true
-damage = 8.0
-base_knockback = 120.0
-knockback_scaling = 0.84
-launch_multiplier = 1.2
-outward = true
-launch_angle = 85.0
-hitbox_size = Vector2(43, 48)
-hitbox_offset = Vector2(24.5, -40)
-phase_sprites = Vector2i(3, 2)
-effect = 0
-effect_color = Color(0.8784314, 0.6901961, 0.41568628, 1)
-hit_sound = ExtResource("5_28x5q")
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_28x5q"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_yndfx"]
 atlas = ExtResource("8_m3ycr")
 region = Rect2(117, 686, 36, 36)
-
-[sub_resource type="Resource" id="Resource_4t6i4"]
-script = ExtResource("1_7axua")
-display_name = "Raffica di sabbia"
-animation = &"special_backward"
-slot = &"special_backward"
-cooldown_from_active = true
-startup = 10
-active = 8
-recovery = 22
-landing_continues = true
-damage = 7.0
-base_knockback = 110.0
-knockback_scaling = 0.77
-launch_multiplier = 1.1
-outward = true
-launch_angle = 25.0
-hitbox_size = Vector2(110, 26)
-hitbox_offset = Vector2(0, -13)
-phase_sprites = Vector2i(2, 3)
-dust = 16
-effect = 0
-effect_color = Color(0.8784314, 0.6901961, 0.41568628, 1)
-sound = ExtResource("7_4t6i4")
-hit_sound = ExtResource("5_28x5q")
-
-[sub_resource type="Resource" id="Resource_m3ycr"]
-script = ExtResource("1_7axua")
-display_name = "Imboscata"
-animation = &"special_down"
-slot = &"special_down"
-usable_in_air = false
-cooldown = 240
-cooldown_from_active = true
-startup = 54
-active = 7
-recovery = 25
-landing_continues = true
-damage = 13.0
-base_knockback = 150.0
-knockback_scaling = 1.0499999999999998
-launch_multiplier = 1.5
-outward = true
-launch_angle = 75.0
-circular = true
-hitbox_size = Vector2(92, 92)
-hitbox_offset = Vector2(0, -17)
-burrow_start = 6
-burrow_end = 54
-phase_sprites = Vector2i(4, 2)
-dust = 26
-effect = 0
-effect_color = Color(0.8784314, 0.6901961, 0.41568628, 1)
-sound = ExtResource("7_4t6i4")
-hit_sound = ExtResource("5_28x5q")
-
-[sub_resource type="Resource" id="Resource_7w713"]
-script = ExtResource("1_7axua")
-display_name = "Carica sotterranea"
-animation = &"special_forward"
-slot = &"special_forward"
-usable_in_air = false
-cooldown = 180
-cooldown_from_active = true
-startup = 40
-active = 15
-recovery = 30
-landing_continues = true
-damage = 16.0
-base_knockback = 160.0
-knockback_scaling = 1.12
-launch_multiplier = 1.6
-outward = true
-launch_angle = 40.0
-hitbox_size = Vector2(57, 56)
-hitbox_offset = Vector2(19.5, -28)
-impulse_frame = 12
-burrow_start = 4
-burrow_end = 40
-burrow_range = Vector2(84, 162)
-phase_sprites = Vector2i(4, 4)
-dust = 22
-effect = 0
-effect_color = Color(0.8784314, 0.6901961, 0.41568628, 1)
-sound = ExtResource("7_4t6i4")
-hit_sound = ExtResource("5_28x5q")
-
-[sub_resource type="Resource" id="Resource_a0vsa"]
-script = ExtResource("1_7axua")
-display_name = "Ruggito stordente"
-animation = &"special_neutral"
-slot = &"special_neutral"
-usable_in_air = false
-cooldown = 300
-cooldown_from_active = true
-startup = 19
-active = 10
-recovery = 37
-landing_continues = true
-damage = 0.0
-base_knockback = 0.0
-knockback_scaling = 0.0
-outward = true
-launch_angle = 0.0
-stun_frames = 24
-circular = true
-hitbox_size = Vector2(116, 116)
-hitbox_offset = Vector2(0, -24)
-phase_sprites = Vector2i(3, 3)
-effect = 0
-effect_color = Color(0.8784314, 0.6901961, 0.41568628, 1)
-sound = ExtResource("10_7w713")
-
-[sub_resource type="Resource" id="Resource_l8os2"]
-script = ExtResource("1_7axua")
-display_name = "Eruzione verticale"
-animation = &"special_up"
-slot = &"special_up"
-air_uses = 1
-cooldown_from_active = true
-startup = 13
-active = 7
-recovery = 35
-landing_lag = 16
-landing_continues = true
-damage = 12.0
-base_knockback = 140.0
-knockback_scaling = 0.98
-launch_multiplier = 1.4
-outward = true
-launch_angle = 85.0
-hitbox_size = Vector2(44, 47)
-hitbox_offset = Vector2(24, -36.5)
-impulse = Vector2(0, -260)
-impulse_frame = 13
-phase_sprites = Vector2i(3, 2)
-dust = 24
-effect = 0
-effect_color = Color(0.8784314, 0.6901961, 0.41568628, 1)
-hit_sound = ExtResource("5_28x5q")
 
 [sub_resource type="Resource" id="Resource_fu6in"]
 script = ExtResource("4_4wn6t")
@@ -304,11 +51,14 @@ role = "Pesante da imboscata"
 passive_name = "Scavo"
 passive_text = "Attraversa il rivale in scavo con →B e riemergi verso di lui. Solo la scia a terra resta vulnerabile."
 rage_text = "Carica sotterranea e Imboscata infliggono 2 danni extra."
-sort_order = 4
+sort_order = 2
+home_stage = "plains"
 theme_color = Color(0.8039216, 0.64705884, 0.4117647, 1)
 stats = SubResource("Resource_fu6in")
 body_boxes = Array[Rect2]([Rect2(-16, -16, 38, 16), Rect2(-24, -38, 46, 28), Rect2(17, -36, 22, 14)])
 sprite_frames = ExtResource("11_a0vsa")
+level_frames = PackedStringArray()
+level_effects = PackedStringArray()
 sprite_origin = Vector2(96, 105)
 portrait_region = Rect2(88, 54, 36, 36)
 animation_names = Dictionary[StringName, StringName]({
@@ -323,18 +73,22 @@ stride = Dictionary[StringName, float]({
 &"run": 33.0,
 &"walk": 31.25
 })
-portrait = SubResource("AtlasTexture_28x5q")
+icon = ExtResource("5_yndfx")
+portrait = SubResource("AtlasTexture_yndfx")
 ability = ExtResource("1_4yaaa")
-normal_neutral = SubResource("Resource_e7ka8")
-normal_up = SubResource("Resource_28x5q")
-normal_down = SubResource("Resource_w66r4")
-normal_forward = SubResource("Resource_qhmxt")
-normal_back = SubResource("Resource_in1fj")
+rage_cells = PackedInt32Array(0, 1, 12, 2, 2, 3, 12, 1, 0)
+rage_mouth = Vector2(24, -49)
+roar_pitch = 0.82
+normal_neutral = ExtResource("9_37e03")
+normal_up = ExtResource("10_c1emu")
+normal_down = ExtResource("7_wedh3")
+normal_forward = ExtResource("8_o370t")
+normal_back = ExtResource("6_rfcel")
 chain_2 = ExtResource("3_e7ka8")
 chain_3 = ExtResource("4_28x5q")
 air_down = ExtResource("2_qhmxt")
-special_neutral = SubResource("Resource_a0vsa")
-special_up = SubResource("Resource_l8os2")
-special_down = SubResource("Resource_m3ycr")
-special_forward = SubResource("Resource_7w713")
-special_back = SubResource("Resource_4t6i4")
+special_neutral = ExtResource("16_fcjfw")
+special_up = ExtResource("17_e55u2")
+special_down = ExtResource("14_i1ls0")
+special_forward = ExtResource("15_d64wg")
+special_back = ExtResource("13_xhisg")

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="StageData" format=3]
+
+[ext_resource type="Script" path="res://src/data/stage_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://stages/moga/backdrop.png" id="2"]
+[ext_resource type="Texture2D" path="res://stages/moga/floor.png" id="3"]
+
+[resource]
+script = ExtResource("1")
+id = "moga"
+display_name = "Moga Village"
+sort_order = 1
+backdrop = ExtResource("2")
+floor_texture = ExtResource("3")
+thumbnail = Vector2(370, 0)
+effects = "res://stages/moga/effects.json"
+shade = 0.23

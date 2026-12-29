@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_eaosn"]
+[ext_resource type="AudioStream" path="res://assets/sounds/impact.wav" id="1_t6e46"]
+
+[resource]
+script = ExtResource("1_eaosn")
+display_name = "Artiglio radente"
+animation = &"normal_down"
+slot = &"normal_down"
+usable_in_air = false
+cooldown_from_active = true
+startup = 9
+active = 6
+recovery = 18
+landing_continues = true
+damage = 7.0
+launch_multiplier = 1.0
+outward = true
+launch_angle = 20.0
+hitbox_size = Vector2(46, 13)
+hitbox_offset = Vector2(26, -6.5)
+impulse = Vector2(160, 0)
+impulse_frame = 9
+hold_impulse = true
+hold_keeps_fall = true
+stop_after_hold = true
+phase_sprites = Vector2i(2, 2)
+effect = 0
+effect_color = Color(0.9647059, 0.5921569, 0.3019608, 1)
+hit_sound = ExtResource("1_t6e46")

@@ -1,0 +1,21 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/match/stage_platform.gd" id="1_arena"]
+
+[node name="StagePlatform" type="Node2D"]
+script = ExtResource("1_arena")
+
+[node name="Distance" type="CanvasLayer" parent="."]
+layer = -10
+
+[node name="Ground" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Surface" type="CollisionShape2D" parent="Ground"]
+one_way_collision = true
+one_way_collision_margin = 4.0
+
+[node name="Camera" type="Camera2D" parent="."]
+enabled = false
+position = Vector2(240, 135)

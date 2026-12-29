@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="AudioStream" path="res://assets/sounds/impact.wav" id="1_5fx2c"]
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_xmpi3"]
+
+[resource]
+script = ExtResource("1_xmpi3")
+display_name = "Morso lampo"
+animation = &"normal_neutral"
+slot = &"normal_neutral"
+cooldown_from_active = true
+startup = 5
+recovery = 11
+landing_lag = 8
+landing_continues = true
+damage = 5.0
+base_knockback = 80.0
+knockback_scaling = 0.5599999999999999
+launch_multiplier = 0.8
+outward = true
+launch_angle = 25.0
+hitbox_size = Vector2(38, 24)
+hitbox_offset = Vector2(28, -26)
+phase_sprites = Vector2i(2, 2)
+effect = 0
+effect_color = Color(1, 0.9137255, 0.627451, 1)
+hit_sound = ExtResource("1_5fx2c")

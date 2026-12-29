@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_o4sul"]
+[ext_resource type="AudioStream" path="res://assets/sounds/impact.wav" id="1_si86l"]
+
+[resource]
+script = ExtResource("1_o4sul")
+display_name = "Zampata in corsa"
+animation = &"chain_3"
+slot = &"chain_3"
+usable_in_air = false
+cooldown_from_active = true
+startup = 8
+active = 5
+recovery = 21
+landing_keeps_recovery = true
+damage = 7.0
+launch_multiplier = 1.35
+outward = true
+launch_angle = 22.0
+hitbox_size = Vector2(50, 25)
+hitbox_offset = Vector2(28, -24.5)
+phase_sprites = Vector2i(2, 2)
+effect = 0
+effect_color = Color(0.9647059, 0.5921569, 0.3019608, 1)
+hit_sound = ExtResource("1_si86l")

@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="AudioStream" path="res://assets/sounds/impact.wav" id="1_k8nxc"]
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="2_fxvg6"]
+[ext_resource type="AudioStream" path="res://assets/sounds/sand.wav" id="3_qtpu6"]
+
+[resource]
+script = ExtResource("2_fxvg6")
+display_name = "Carica sotterranea"
+animation = &"special_forward"
+slot = &"special_forward"
+usable_in_air = false
+cooldown = 180
+cooldown_from_active = true
+startup = 40
+active = 15
+recovery = 30
+landing_continues = true
+damage = 16.0
+base_knockback = 160.0
+knockback_scaling = 1.12
+launch_multiplier = 1.6
+outward = true
+launch_angle = 40.0
+hitbox_size = Vector2(57, 56)
+hitbox_offset = Vector2(19.5, -28)
+impulse_frame = 12
+burrow_start = 4
+burrow_end = 40
+burrow_range = Vector2(84, 162)
+phase_sprites = Vector2i(4, 4)
+dust = 22
+effect = 0
+effect_color = Color(0.8784314, 0.6901961, 0.41568628, 1)
+sound = ExtResource("3_qtpu6")
+hit_sound = ExtResource("1_k8nxc")

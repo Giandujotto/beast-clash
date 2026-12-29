@@ -1,0 +1,117 @@
+[gd_resource type="Resource" script_class="CreatureData" format=4]
+
+[ext_resource type="Script" path="res://creatures/shadow_razor/ability.gd" id="1_txdn7"]
+[ext_resource type="Resource" path="res://creatures/shadow_razor/attacks/normal_backward.tres" id="2_pvpu8"]
+[ext_resource type="Resource" path="res://creatures/shadow_razor/attacks/air_down.tres" id="2_qwol8"]
+[ext_resource type="Resource" path="res://creatures/shadow_razor/attacks/normal_down.tres" id="3_iempy"]
+[ext_resource type="Resource" path="res://creatures/shadow_razor/attacks/chain_2.tres" id="3_mvbkj"]
+[ext_resource type="Resource" path="res://creatures/shadow_razor/attacks/chain_3.tres" id="4_0xwep"]
+[ext_resource type="Resource" path="res://creatures/shadow_razor/attacks/normal_forward.tres" id="4_rukb4"]
+[ext_resource type="Resource" path="res://creatures/shadow_razor/attacks/normal_neutral.tres" id="5_3qlvk"]
+[ext_resource type="Texture2D" path="res://creatures/shadow_razor/icon.png" id="5_ynat0"]
+[ext_resource type="Resource" path="res://creatures/shadow_razor/attacks/normal_up.tres" id="6_qwol8"]
+[ext_resource type="Texture2D" path="res://creatures/shadow_razor/portrait.png" id="7_mvbkj"]
+[ext_resource type="Script" path="res://src/data/creature_data.gd" id="8_0xwep"]
+[ext_resource type="Resource" path="res://creatures/shadow_razor/attacks/special_backward.tres" id="9_7rrmw"]
+[ext_resource type="Resource" path="res://creatures/shadow_razor/attacks/special_down.tres" id="10_735tt"]
+[ext_resource type="Resource" path="res://creatures/shadow_razor/attacks/special_forward.tres" id="11_jvjuy"]
+[ext_resource type="Resource" path="res://creatures/shadow_razor/attacks/special_neutral.tres" id="12_f60u2"]
+[ext_resource type="Resource" path="res://creatures/shadow_razor/attacks/special_up.tres" id="13_jwv6i"]
+[ext_resource type="Script" path="res://src/data/creature_stats.gd" id="14_qbm8g"]
+[ext_resource type="SpriteFrames" path="res://creatures/shadow_razor/art/frames.tres" id="17_3qlvk"]
+
+[sub_resource type="Resource" id="Resource_pp0pw"]
+script = ExtResource("14_qbm8g")
+walk_speed = 122.0
+run_speed = 196.0
+acceleration = 860.0
+deceleration = 920.0
+jump_force = 242.0
+air_jump_force = 242.0
+gravity = 680.0
+air_control = 0.76
+air_speed = 163.0
+restore_air_on_hit = false
+max_hp = 134.0
+weight = 80.0
+hurtbox_size = Vector2(38, 27)
+
+[resource]
+script = ExtResource("8_0xwep")
+id = &"shadow_razor"
+display_name = "SHADOW RAZOR"
+tagline = "Lama notturna"
+real_name = "Nargacuga"
+role = "Schivata e contrattacco"
+passive_name = "Passo ombra"
+passive_text = "Schivando all'ultimo istante, o con un contrattacco riuscito, entra in Ombra per 1,5 s: il primo colpo a segno fa +3 danni."
+rage_text = "L'Ombra non scade finché non la usa e la coda non si incastra più."
+sort_order = 4
+home_stage = "forest"
+theme_color = Color(0.7411765, 0.5647059, 1, 1)
+stats = SubResource("Resource_pp0pw")
+body_boxes = Array[Rect2]([Rect2(-21, -17, 46, 17), Rect2(-23, -37, 50, 24), Rect2(37, -22, 18, 16)])
+pose_boxes = Dictionary[StringName, PackedVector4Array]({
+&"air_down": PackedVector4Array(-17, -25, 32, 25, -19, -55, 36, 36, 0, -66, 18, 16, -19, -46, 38, 14, -21, -63, 42, 20, 12, -48, 18, 16, -19, -46, 38, 14, -21, -63, 42, 20, 12, -48, 18, 16, -20, -19, 46, 19, -22, -43, 50, 28, 36, -37, 18, 16),
+&"chain_2": PackedVector4Array(-17, -18, 46, 18, -19, -40, 50, 26, 35, -33, 18, 16, -21, -20, 46, 20, -23, -45, 50, 29, 34, -38, 18, 16, -21, -20, 46, 20, -23, -45, 50, 29, 34, -38, 18, 16, -21, -17, 46, 17, -23, -37, 50, 24, 37, -22, 18, 16),
+&"chain_3": PackedVector4Array(-24, -26, 46, 26, -26, -57, 50, 37, 4, -46, 18, 16, -17, -16, 46, 16, -19, -36, 50, 23, -12, -44, 18, 16, -21, -16, 46, 16, -23, -35, 50, 23, -48, -26, 18, 16, -21, -16, 46, 16, -23, -35, 50, 23, -48, -26, 18, 16, -24, -26, 46, 26, -26, -57, 50, 37, 4, -46, 18, 16, -21, -17, 46, 17, -23, -37, 50, 24, 37, -22, 18, 16),
+&"charge": PackedVector4Array(-19, -22, 46, 22, -21, -49, 50, 32, 34, -46, 18, 16, -20, -22, 46, 22, -22, -49, 50, 32, 33, -46, 18, 16, -21, -22, 46, 22, -23, -49, 50, 32, 32, -46, 18, 16, -22, -22, 46, 22, -24, -49, 50, 32, 31, -46, 18, 16, -21, -22, 46, 22, -23, -49, 50, 32, 32, -46, 18, 16),
+&"counter": PackedVector4Array(-25, -17, 46, 17, -27, -38, 50, 25, 23, -40, 18, 16, -25, -17, 46, 17, -27, -38, 50, 25, 23, -40, 18, 16, -25, -17, 46, 17, -27, -38, 50, 25, 23, -40, 18, 16, -21, -17, 46, 17, -23, -37, 50, 24, 37, -22, 18, 16),
+&"dodge": PackedVector4Array(-23, -12, 46, 12, -25, -27, 50, 18, 33, -15, 18, 15, -13, -12, 46, 12, -15, -27, 50, 18, 44, -17, 18, 16, -21, -17, 46, 17, -23, -37, 50, 24, 37, -22, 18, 16),
+&"fall": PackedVector4Array(-20, -19, 46, 19, -22, -43, 50, 28, 36, -37, 18, 16),
+&"hit": PackedVector4Array(-15, -19, 46, 19, -17, -43, 50, 28, 11, -59, 18, 16, -21, -17, 46, 17, -23, -37, 50, 24, 37, -22, 18, 16),
+&"idle": PackedVector4Array(-21, -17, 46, 17, -23, -37, 50, 24, 37, -22, 18, 16, -21, -17, 46, 17, -23, -38, 50, 25, 37, -22, 18, 16),
+&"jump": PackedVector4Array(-23, -12, 46, 12, -25, -27, 50, 18, 33, -15, 18, 15, -16, -32, 46, 16, -18, -51, 50, 23, 31, -59, 18, 16),
+&"ko": PackedVector4Array(-15, -19, 46, 19, -17, -43, 50, 28, 11, -59, 18, 16, -16, -11, 46, 11, -18, -25, 50, 16, 49, -15, 18, 15),
+&"land": PackedVector4Array(-23, -12, 46, 12, -25, -27, 50, 18, 33, -15, 18, 15, -21, -17, 46, 17, -23, -37, 50, 24, 37, -22, 18, 16),
+&"normal_backward": PackedVector4Array(-24, -26, 46, 26, -26, -57, 50, 37, 4, -46, 18, 16, -17, -16, 46, 16, -19, -36, 50, 23, -12, -44, 18, 16, -21, -16, 46, 16, -23, -35, 50, 23, -48, -26, 18, 16, -21, -16, 46, 16, -23, -35, 50, 23, -48, -26, 18, 16, -24, -26, 46, 26, -26, -57, 50, 37, 4, -46, 18, 16, -21, -17, 46, 17, -23, -37, 50, 24, 37, -22, 18, 16),
+&"normal_down": PackedVector4Array(-23, -12, 46, 12, -25, -27, 50, 18, 33, -15, 18, 15, -25, -13, 46, 13, -27, -29, 50, 19, 29, -24, 18, 16, -25, -13, 46, 13, -27, -29, 50, 19, 29, -24, 18, 16, -23, -12, 46, 12, -25, -27, 50, 18, 33, -15, 18, 15),
+&"normal_forward": PackedVector4Array(-19, -22, 46, 22, -21, -49, 50, 32, 34, -46, 18, 16, -21, -22, 46, 22, -23, -49, 50, 32, 32, -46, 18, 16, -17, -19, 46, 19, -19, -42, 50, 27, 31, -34, 18, 16, -17, -19, 46, 19, -19, -42, 50, 27, 31, -34, 18, 16, -21, -17, 46, 17, -23, -37, 50, 24, 37, -22, 18, 16),
+&"normal_neutral": PackedVector4Array(-20, -20, 46, 20, -22, -45, 50, 29, 38, -30, 18, 16, -17, -18, 46, 18, -19, -40, 50, 26, 35, -33, 18, 16, -17, -18, 46, 18, -19, -40, 50, 26, 35, -33, 18, 16, -21, -17, 46, 17, -23, -37, 50, 24, 37, -22, 18, 16),
+&"normal_up": PackedVector4Array(-23, -12, 46, 12, -25, -27, 50, 18, 33, -15, 18, 15, -16, -19, 40, 19, -18, -42, 44, 27, 18, -36, 18, 16, -16, -19, 40, 19, -18, -42, 44, 27, 18, -36, 18, 16, -21, -17, 46, 17, -23, -37, 50, 24, 37, -22, 18, 16),
+&"rage": PackedVector4Array(-23, -12, 46, 12, -25, -27, 50, 18, 33, -15, 18, 15, -11, -20, 46, 20, -13, -45, 50, 29, 27, -59, 18, 16, -21, -17, 46, 17, -23, -37, 50, 24, 37, -22, 18, 16),
+&"run": PackedVector4Array(-24, -16, 46, 14, -26, -34, 50, 21, 31, -28, 18, 16, -14, -20, 46, 20, -16, -44, 50, 29, 33, -27, 18, 16),
+&"special_backward": PackedVector4Array(-19, -19, 46, 19, -21, -43, 50, 28, 21, -33, 18, 16, -19, -19, 46, 19, -21, -43, 50, 28, 21, -33, 18, 16, -19, -19, 46, 19, -21, -43, 50, 28, 21, -33, 18, 16, -21, -17, 46, 17, -23, -37, 50, 24, 37, -22, 18, 16),
+&"special_down": PackedVector4Array(-23, -12, 46, 12, -25, -27, 50, 18, 33, -15, 18, 15, -25, -27, 42, 15, -27, -45, 46, 21, 5, -30, 18, 16, -25, -39, 42, 15, -27, -57, 46, 21, 5, -42, 18, 16, -25, -45, 42, 15, -27, -63, 46, 21, 5, -48, 18, 16, -25, -35, 42, 15, -27, -53, 46, 21, 5, -38, 18, 16, -35, -15, 46, 15, -37, -33, 50, 21, -57, -29, 18, 16, -47, -16, 46, 16, -49, -35, 50, 23, -77, -34, 18, 16, -48, -17, 46, 17, -50, -37, 50, 24, -73, -27, 18, 16, -21, -17, 46, 17, -23, -37, 50, 24, 37, -22, 18, 16),
+&"special_forward": PackedVector4Array(-13, -12, 46, 12, -15, -27, 50, 18, 44, -17, 18, 16, -23, -12, 46, 12, -25, -27, 50, 18, 33, -15, 18, 15, -28, -21, 46, 16, -30, -41, 50, 23, 16, -40, 18, 16, -28, -21, 46, 16, -30, -41, 50, 23, 16, -40, 18, 16, -20, -19, 46, 19, -22, -43, 50, 28, 36, -37, 18, 16, -21, -17, 46, 17, -23, -37, 50, 24, 37, -22, 18, 16),
+&"special_neutral": PackedVector4Array(-26, -14, 46, 14, -28, -31, 50, 20, 28, -23, 18, 16, -28, -14, 46, 14, -30, -31, 50, 20, 26, -23, 18, 16, -28, -12, 46, 12, -30, -26, 50, 17, 21, -16, 18, 16, -28, -12, 46, 12, -30, -26, 50, 17, 21, -16, 18, 16, -21, -17, 46, 17, -23, -37, 50, 24, 37, -22, 18, 16),
+&"special_up": PackedVector4Array(-23, -12, 46, 12, -25, -27, 50, 18, 33, -15, 18, 15, -17, -25, 32, 25, -19, -55, 36, 36, 0, -66, 18, 16, -39, -20, 46, 20, -41, -45, 50, 29, 7, -23, 18, 16, -39, -20, 46, 20, -41, -45, 50, 29, 7, -23, 18, 16, -20, -19, 46, 19, -22, -43, 50, 28, 36, -37, 18, 16),
+&"walk": PackedVector4Array(-20, -18, 46, 18, -22, -39, 50, 25, 37, -29, 18, 16, -21, -17, 46, 17, -23, -37, 50, 24, 37, -22, 18, 16, -16, -20, 46, 20, -18, -44, 50, 29, 37, -27, 18, 16, -21, -17, 46, 17, -23, -37, 50, 24, 37, -22, 18, 16),
+&"win": PackedVector4Array(-11, -20, 46, 20, -13, -45, 50, 29, 27, -59, 18, 16, -17, -23, 34, 23, -19, -51, 38, 33, 0, -61, 18, 16)
+})
+sprite_frames = ExtResource("17_3qlvk")
+level_frames = PackedStringArray()
+level_effects = PackedStringArray()
+sprite_origin = Vector2(96, 105)
+animation_names = Dictionary[StringName, StringName]({
+&"hurt": &"hit",
+&"stun": &"hit",
+&"tumble": &"hit",
+&"victory": &"win"
+})
+timed_frames = true
+detailed_motion = true
+stride = Dictionary[StringName, float]({
+&"run": 71.86666666666666,
+&"walk": 48.8
+})
+icon = ExtResource("5_ynat0")
+portrait = ExtResource("7_mvbkj")
+ability = ExtResource("1_txdn7")
+rage_cells = PackedInt32Array()
+rage_clip = &"rage"
+rage_mouth = Vector2(43, -50)
+roar_pitch = 1.26
+normal_neutral = ExtResource("5_3qlvk")
+normal_up = ExtResource("6_qwol8")
+normal_down = ExtResource("3_iempy")
+normal_forward = ExtResource("4_rukb4")
+normal_back = ExtResource("2_pvpu8")
+chain_2 = ExtResource("3_mvbkj")
+chain_3 = ExtResource("4_0xwep")
+air_down = ExtResource("2_qwol8")
+special_neutral = ExtResource("12_f60u2")
+special_up = ExtResource("13_jwv6i")
+special_down = ExtResource("10_735tt")
+special_forward = ExtResource("11_jvjuy")
+special_back = ExtResource("9_7rrmw")

@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_5ikcv"]
+[ext_resource type="AudioStream" path="res://assets/sounds/impact.wav" id="1_f2mdh"]
+
+[resource]
+script = ExtResource("1_5ikcv")
+display_name = "Falciata bassa"
+animation = &"normal_down"
+slot = &"normal_down"
+usable_in_air = false
+cooldown_from_active = true
+active = 5
+recovery = 14
+landing_lag = 8
+landing_continues = true
+base_knockback = 85.0
+knockback_scaling = 0.595
+launch_multiplier = 0.85
+outward = true
+launch_angle = 28.0
+hitbox_size = Vector2(49, 14)
+hitbox_offset = Vector2(28.5, -7)
+impulse = Vector2(132, 0)
+impulse_frame = 6
+hold_impulse = true
+hold_keeps_fall = true
+stop_after_hold = true
+phase_sprites = Vector2i(2, 2)
+effect = 0
+effect_color = Color(1, 0.9019608, 0.65882355, 1)
+hit_sound = ExtResource("1_f2mdh")

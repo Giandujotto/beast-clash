@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="AudioStream" path="res://assets/sounds/impact.wav" id="1_7t6yg"]
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_vnw1v"]
+
+[resource]
+script = ExtResource("1_vnw1v")
+display_name = "Taglio di ritorno"
+animation = &"chain_2"
+slot = &"chain_2"
+usable_in_air = false
+cooldown_from_active = true
+startup = 5
+landing_keeps_recovery = true
+damage = 5.0
+launch_multiplier = 0.2
+outward = true
+launch_angle = 0.0
+hitbox_size = Vector2(46, 31)
+hitbox_offset = Vector2(25, -27.5)
+phase_sprites = Vector2i(4, 4)
+effect = 0
+effect_color = Color(1, 0.5176471, 0.30980393, 1)
+hit_sound = ExtResource("1_7t6yg")

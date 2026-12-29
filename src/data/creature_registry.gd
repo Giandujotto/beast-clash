@@ -1,26 +1,21 @@
 class_name CreatureRegistry
 extends RefCounted
-## Trova le creature in res://creatures/<id>/creature.tres e in res://resources/creatures/<id>.tres:
-## per aggiungerne una basta il file.
+## Tutte le creature: una cartella per ciascuna in res://creatures/<id>/, con la scheda creature.tres.
 
 const ROOT := "res://creatures"
-const RESOURCES := "res://resources/creatures"
 
 static var _cache: Array[CreatureData] = []
 
 
 static func all() -> Array[CreatureData]:
 	if _cache.is_empty():
-		for entry in ResourceLoader.list_directory(ROOT):
-			var path := "%s/%s/creature.tres" % [ROOT, entry.trim_suffix("/")]
-			if entry.ends_with("/") and ResourceLoader.exists(path):
-				_cache.append(load(path) as CreatureData)
-		for file in ResourceLoader.list_directory(RESOURCES):
-			if file.get_extension() == "tres":
-				_cache.append(load(RESOURCES.path_join(file)) as CreatureData)
-		_cache.sort_custom(func(a: CreatureData, b: CreatureData) -> bool:
-			return a.sort_order < b.sort_order)
+		_cache.assign(ContentFolder.load_all(ROOT, "creature.tres"))
 	return _cache
+
+
+## Quelle proposte nella schermata di selezione.
+static func selectable() -> Array[CreatureData]:
+	return all().filter(func(creature: CreatureData) -> bool: return creature.selectable)
 
 
 static func find(id: StringName) -> CreatureData:

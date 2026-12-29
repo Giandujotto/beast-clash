@@ -1,7 +1,7 @@
 class_name ClassicRules
 extends Resource
-## Parametri condivisi della modalita' Classic. Generati da concept/classic/data/rules.json
-## con tools/import_roster.gd.
+## Parametri condivisi della modalita' Classic. Generati da rules/classic.json
+## con tools/import_creatures.gd.
 
 @export var wins := 2
 @export var starting_gap := 108.0

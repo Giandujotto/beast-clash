@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="AudioStream" path="res://assets/sounds/impact.wav" id="1_hsr6h"]
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="2_ayyv3"]
+
+[resource]
+script = ExtResource("2_ayyv3")
+display_name = "Cornata ascendente"
+animation = &"normal_up"
+slot = &"normal_up"
+cooldown_from_active = true
+startup = 9
+active = 5
+recovery = 17
+landing_continues = true
+damage = 8.0
+base_knockback = 120.0
+knockback_scaling = 0.84
+launch_multiplier = 1.2
+outward = true
+launch_angle = 85.0
+hitbox_size = Vector2(43, 48)
+hitbox_offset = Vector2(24.5, -40)
+phase_sprites = Vector2i(3, 2)
+effect = 0
+effect_color = Color(0.8784314, 0.6901961, 0.41568628, 1)
+hit_sound = ExtResource("1_hsr6h")

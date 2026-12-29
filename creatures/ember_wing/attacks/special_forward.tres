@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Texture2D" path="res://creatures/ember_wing/art/impact.png" id="1_ccn8j"]
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_frnyt"]
+[ext_resource type="AudioStream" path="res://assets/sounds/impact.wav" id="1_qvt3g"]
+
+[resource]
+script = ExtResource("1_frnyt")
+display_name = "Carica volante"
+animation = &"special_forward"
+slot = &"special_forward"
+cooldown = 120
+cooldown_from_active = true
+startup = 15
+active = 13
+recovery = 27
+landing_lag = 8
+landing_continues = true
+damage = 13.0
+base_knockback = 140.0
+knockback_scaling = 0.98
+launch_multiplier = 1.4
+outward = true
+launch_angle = 38.0
+hitbox_size = Vector2(40, 26)
+hitbox_offset = Vector2(23, -26)
+impulse = Vector2(323.07693, 0)
+impulse_frame = 15
+hold_impulse = true
+hold_keeps_fall = true
+stop_after_hold = true
+phase_sprites = Vector2i(4, 4)
+effect = 0
+effect_color = Color(1, 0.6901961, 0.4392157, 1)
+hit_sound = ExtResource("1_qvt3g")
+impact_strip = ExtResource("1_ccn8j")
+impact_columns = 6

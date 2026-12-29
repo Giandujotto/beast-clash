@@ -19,8 +19,8 @@ var _battle: Battle
 var _p1: ScriptedInput
 var _p2: ScriptedInput
 var _started := false
-## Le prove di combattimento usano l'arena originale; quelle delle arene la cambiano.
-var _stage := GameSession.ORIGINAL_STAGE
+## Le prove di combattimento usano l'arena predefinita, corta nella modalita' precedente; quelle delle arene la cambiano.
+var _stage := GameSession.DEFAULT_STAGE
 var _stage_width := 640
 ## Falso = regole di espulsione precedenti, ancora coperte dai loro test.
 var _classic := false
@@ -38,9 +38,9 @@ func _physics_process(_delta: float) -> void:
 		var test: String = method.name
 		if test.begins_with("test_") and _selected(test):
 			var before := _failures
-			_stage = GameSession.ORIGINAL_STAGE
-			_stage_width = 640
 			_classic = test.begins_with("test_classic")
+			_stage = GameSession.DEFAULT_STAGE
+			_stage_width = 640 if _classic else 374
 			GameSession.classic = _classic
 			# I test che non parlano di Rage usano danni alti: la scena li fermerebbe.
 			GameSession.rage_enabled = false
@@ -105,7 +105,8 @@ func f(index := 0) -> Fighter:
 
 func test_creature_data() -> void:
 	var all := CreatureRegistry.all()
-	check(all.size() == 14, "quattordici creature: %d" % all.size())
+	for id in FOURTEEN:
+		check(CreatureRegistry.find(id) != null, "%s e' nel gioco" % id)
 	for removed: StringName in [&"pyrax", &"voltyx", &"gorhorn", &"spinax"]:
 		check(CreatureRegistry.find(removed) == null, "%s non e' piu' nel gioco" % removed)
 	for creature in all:
@@ -530,7 +531,7 @@ func test_titan_burrowing_charge() -> void:
 	await start(&"dune_titan", &"pyrax")
 	f().position.x = 380
 	_p1.hold([RIGHT, B]); step(41); _p1.hold([])
-	check(absf(f().position.x - (Arena.GROUND.end.x - 28.0)) < 0.6, "si ferma prima del bordo: %s" % f().position.x)
+	check(absf(f().position.x - (_battle.arena.ground.end.x - 28.0)) < 0.6, "si ferma prima del bordo: %s" % f().position.x)
 
 
 func test_titan_never_burrows_off_the_edge() -> void:
@@ -539,7 +540,7 @@ func test_titan_never_burrows_off_the_edge() -> void:
 			await start(&"dune_titan", &"pyrax")
 			f(1).position.x = 240
 			f().facing = side
-			f().position.x = Arena.GROUND.end.x - 22 if side == 1 else Arena.GROUND.position.x + 22
+			f().position.x = _battle.arena.ground.end.x - 22 if side == 1 else _battle.arena.ground.position.x + 22
 			_p1.hold(keys); step()
 			check(f().runner.is_running(), "scavo avviato")
 			_p1.hold([RIGHT if side == 1 else LEFT])
@@ -549,7 +550,7 @@ func test_titan_never_burrows_off_the_edge() -> void:
 				step()
 			_p1.hold([])
 			step(40)
-			check(f().is_on_floor() and f().is_alive() and Arena.GROUND.grow(1).has_point(f().position),
+			check(f().is_on_floor() and f().is_alive() and _battle.arena.ground.grow(1).has_point(f().position),
 				"resta sul terreno: %s" % f().position)
 
 
@@ -577,7 +578,7 @@ func _place_in_air(fighter: Fighter, at: Vector2) -> void:
 
 func test_roster_matches_kit_json() -> void:
 	var roster := _roster()
-	check(roster.size() == 14, "14 schede")
+	check(roster.size() == CreatureRegistry.all().size() and roster.size() >= 14, "una scheda per creatura: %d" % roster.size())
 	for id: StringName in roster:
 		var creature := _creature(id)
 		check(creature != null, "%s registrato" % id)
@@ -887,8 +888,8 @@ const GROUPS := {
 ## Schede del kit, lette dalla fonte numerica.
 func _roster() -> Dictionary:
 	var result := {}
-	for entry: Dictionary in JSON.parse_string(FileAccess.get_file_as_string("res://concept/classic/data/roster.json")):
-		result[StringName(entry.id)] = entry
+	for creature in CreatureRegistry.all():
+		result[creature.id] = JSON.parse_string(FileAccess.get_file_as_string("res://creatures/%s/data.json" % creature.id))
 	return result
 
 
@@ -1371,12 +1372,12 @@ func test_rage_is_optional() -> void:
 # --- Pose base di prova ----------------------------------------------------
 
 func test_base_models_match_manifest() -> void:
-	var manifest: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://modelli_base/roster.json"))
+	var manifest: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/data/base_models.json"))
 	check(manifest.fighters.size() == 14, "14 modelli")
 	for entry: Dictionary in manifest.fighters:
 		check(_creature(StringName(entry.id)) != null, "%s esiste nel gioco" % entry.id)
 		for size: String in ["standard", "grande"]:
-			var image := (load("res://modelli_base/" + entry[size].file) as Texture2D).get_image()
+			var image := (load("res://creatures/%s/%s/base.png" % [entry.id, "art" if size == "standard" else "large"]) as Texture2D).get_image()
 			var expected := Rect2i(entry[size].rect[0], entry[size].rect[1], entry[size].rect[2], entry[size].rect[3])
 			# Il manifest di Bubble Spirit include una colonna trasparente in piu' sulla coda.
 			var used := image.get_used_rect()
@@ -1420,8 +1421,9 @@ func test_static_poses_replace_silhouettes() -> void:
 	var still: Array[StringName] = []
 	for creature in CreatureRegistry.all():
 		if creature.static_pose:
-			still.append(creature.id)
-			check(creature.sprite_frames.get_frame_texture(&"idle", 0).resource_path == "res://modelli_base/standard/%s.png" % creature.id
+			if creature.id in FOURTEEN:
+				still.append(creature.id)
+			check(creature.sprite_frames.get_frame_texture(&"idle", 0).resource_path == "res://creatures/%s/art/base.png" % creature.id
 				and creature.sprite_origin == Vector2(96, 105), "%s: posa e appoggio" % creature.id)
 		check(creature.get_portrait().get_size() == Vector2(36, 36) or creature.portrait == null, "%s: ritratto 36x36" % creature.id)
 	check(still.size() == 8 and &"shadow_razor" not in still and &"inferno_blade" not in still and &"savage_rex" not in still and &"ember_wing" not in still and &"pyrax" not in still, "otto pose: %s" % [still])
@@ -1442,18 +1444,17 @@ func test_static_poses_replace_silhouettes() -> void:
 
 
 func test_stages_match_catalog_measures() -> void:
-	for entry: Dictionary in Arena.Catalog.STAGES:
+	for id: String in SCENERIES:
 		for width in GameSession.STAGE_WIDTHS:
-			_stage = entry.id
+			_stage = id
 			_stage_width = width
 			await start(&"pyrax", &"gorhorn")
-			var tag := "%s %d" % [entry.id, width]
+			var tag := "%s %d" % [id, width]
 			var arena := _battle.arena
 			var left := 240.0 - width * 0.5
 			var right := 240.0 + width * 0.5
 			check(arena.ground.position == Vector2(left, 203) and arena.ground.end.x == right, "%s: piano" % tag)
 			check(arena.limits == Rect2(left - 85, -32, width + 170, 334), "%s: limiti %s" % [tag, arena.limits])
-			check(not _battle.background.visible, "%s: sfondo originale nascosto" % tag)
 			step(10)
 			for i in 2:
 				check(f(i).is_on_floor() and absf(f(i).position.y - 203.0) < 0.2 and absf(f(i).position.x - [128.0, 352.0][i]) < 1.0,
@@ -1473,7 +1474,7 @@ func test_stages_match_catalog_measures() -> void:
 
 
 func test_stage_platform_is_one_way() -> void:
-	_stage = "caldera"
+	_stage = "crystal"
 	await start(&"pyrax", &"gorhorn")
 	step(5)
 	var edge := _battle.arena.ground.end.x
@@ -1492,7 +1493,7 @@ func test_stage_platform_is_one_way() -> void:
 
 
 func test_stage_knockout_and_camera() -> void:
-	_stage = "giada"
+	_stage = "moga"
 	_stage_width = 640
 	await start(&"pyrax", &"gorhorn")
 	f().position = Vector2(-60, 203)
@@ -1516,22 +1517,19 @@ func test_stage_knockout_and_camera() -> void:
 
 
 func test_stage_choice_is_kept_and_validated() -> void:
-	GameSession.set_stage("geode", 800)
-	check(GameSession.stage_id == "geode" and GameSession.stage_width == 800, "scelta memorizzata")
+	GameSession.set_stage("forest", 800)
+	check(GameSession.stage_id == "forest" and GameSession.stage_width == 800, "scelta memorizzata")
 	GameSession.set_stage("sconosciuta", 123)
 	check(GameSession.stage_id == "plains" and GameSession.stage_width == 640, "valori predefiniti")
-	GameSession.set_stage(GameSession.ORIGINAL_STAGE, 640)
-	await start()
-	check(_battle.arena.is_original() and _battle.background.visible and _battle.arena.ground == Arena.GROUND, "arena originale intatta")
 
 
 func test_every_creature_fights_on_a_stage() -> void:
 	seed(7)
 	var all := CreatureRegistry.all()
 	for i in range(0, all.size(), 2):
-		_stage = Arena.Catalog.STAGES[(i / 2) % 6].id
+		_stage = SCENERIES[(i / 2) % SCENERIES.size()]
 		_stage_width = GameSession.STAGE_WIDTHS[(i / 2) % 3]
-		await start(all[i].id, all[i + 1].id)
+		await start(all[i].id, all[(i + 1) % all.size()].id)
 		for n in 45:
 			for p: ScriptedInput in [_p1, _p2]:
 				p.hold([[LEFT, RIGHT, UP, DOWN].pick_random(), [A, B, UP].pick_random()])
@@ -1544,13 +1542,13 @@ func test_every_creature_fights_on_a_stage() -> void:
 
 
 func test_idle_set_loops_at_declared_pace() -> void:
-	var spec: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://bc_idle/idle.json"))
+	var spec: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/data/idle.json"))
 	check(spec.fighters.size() == 14, "14 attese")
 	for entry: Dictionary in spec.fighters:
 		var id := StringName(entry.id)
 		var data := _creature(id)
 		if data.idle_set == null:
-			continue # Scollegata con tools/use_idle.gd.
+			continue # Scollegata con tools/art/use_idle.gd.
 		await start(id, id)
 		var ticks := int(entry.frame_ticks)
 		f()._set_state(Fighter.State.IDLE)
@@ -1597,8 +1595,6 @@ const FOURTEEN: Array[StringName] = [&"ember_wing", &"dune_titan", &"storm_fang"
 
 
 func _classic_duel(p1: StringName, p2: StringName, gap := 0.0, side := 1) -> void:
-	if _stage == GameSession.ORIGINAL_STAGE:
-		_stage = "giada"
 	await start(p1, p2)
 	if gap > 0.0:
 		_place_duel(gap, side)
@@ -1874,7 +1870,7 @@ func test_classic_aerials_and_sides() -> void:
 
 
 func test_classic_walls() -> void:
-	for stage: Array in [["giada", 374], ["geode", 640], ["ossa", 800], [GameSession.ORIGINAL_STAGE, 640]]:
+	for stage: Array in [["moga", 374], ["forest", 640], ["crystal", 800]]:
 		_stage = stage[0]
 		_stage_width = stage[1]
 		for index in 7:
@@ -2029,7 +2025,7 @@ func test_classic_specials_and_random_play() -> void:
 	var fights_with_damage := 0
 	for index in 9:
 		var all := CreatureRegistry.all()
-		_stage = Arena.Catalog.STAGES[index % 6].id
+		_stage = SCENERIES[index % SCENERIES.size()]
 		_stage_width = GameSession.STAGE_WIDTHS[index % 3]
 		await start(all[index * 2 % all.size()].id, all[(index * 2 + 1 + index / 7) % all.size()].id)
 		var ground := _battle.arena.ground
@@ -2094,7 +2090,7 @@ func test_classic_input_defaults_and_old_files() -> void:
 
 ## Regole e mosse nuove coincidono con i dati del pacchetto.
 func test_classic_data_matches_package() -> void:
-	var source: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://concept/classic/data/rules.json"))
+	var source: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://rules/classic.json"))
 	var rules := GameSession.rules()
 	check(rules.wins == int(source.wins) and rules.hitstop == int(source.hitstop)
 		and rules.starting_gap == source.starting_gap, "regole generali")
@@ -2105,7 +2101,7 @@ func test_classic_data_matches_package() -> void:
 		and rules.electric_echo == int(source.electric.echo_delay) and rules.electric_mark == int(source.electric.mark_ticks), "elettricita' e scavo")
 	check(rules.dodge_cooldown == int(source.dodge.cooldown) and rules.charge_max == int(source.charge.max_ticks), "schivata e carica")
 	var compared := 0
-	for entry: Dictionary in JSON.parse_string(FileAccess.get_file_as_string("res://concept/classic/data/roster.json")):
+	for entry: Dictionary in _roster().values():
 		var data := _creature(StringName(entry.id))
 		for move: Dictionary in entry.tech:
 			var attack: AttackData = data.get(move.id)
@@ -2113,7 +2109,7 @@ func test_classic_data_matches_package() -> void:
 				and attack.recovery == int(move.recovery) and attack.launch_angle == float(move.angle_deg)
 				and is_equal_approx(attack.launch_multiplier, move.kb), "%s %s" % [entry.id, move.id])
 			compared += 1
-	check(compared == 42, "mosse confrontate: %d" % compared)
+	check(compared == CreatureRegistry.all().size() * 3, "mosse confrontate: %d" % compared)
 
 
 # --- Savage Rex ------------------------------------------------------------
@@ -2163,7 +2159,7 @@ func test_classic_rex_matches_reference() -> void:
 
 
 func test_classic_rex_roar() -> void:
-	var roar := load("res://savage_rex/roar.wav")
+	var roar := load("res://assets/sounds/roar.wav")
 	for side: int in [1, -1]:
 		for row: Array in [[58.0, 8.0], [84.0, 8.0], [87.0, 0.0], [150.0, 0.0]]:
 			await _rex(&"savage_rex", row[0], side)
@@ -2546,7 +2542,7 @@ func test_classic_beta_reference_storm_vs_storm() -> void:
 
 
 func _set_folder(id: StringName) -> String:
-	return "res://savage_rex/" if id == &"savage_rex" else "res://bc_beta/%s/" % id
+	return "res://creatures/%s/art/" % id
 
 
 func test_classic_beta_clips() -> void:
@@ -2722,9 +2718,8 @@ func test_classic_beta_burrow() -> void:
 			check(f(1).percent == (0.0 if low else 13.0), "riemersione: %s" % f(1).percent)
 	# Contro i due muri, in tutte le lunghezze.
 	for width: int in [374, 640, 800]:
-		GameSession.set_stage("giada", width)
 		for side: int in [1, -1]:
-			_stage = "giada"
+			_stage_width = width
 			await start(&"dune_titan", &"ember_wing")
 			var ground := _battle.arena.ground
 			f().position.x = ground.end.x - 40 if side > 0 else ground.position.x + 40
@@ -2830,11 +2825,11 @@ func test_classic_beta_sounds_and_rounds() -> void:
 			check(_battle.phase == Battle.Phase.FINISHED and _battle.winner == 0, "%s-%s partita vinta" % [a, b])
 
 
-# --- Selezione con bc_portraits ---------------------------------------------
+# --- Selezione -----------------------------------------------------------
 
 func _select_screen(first: StringName, second: StringName) -> Control:
-	GameSession.creatures[0] = CreatureRegistry.find(first)
-	GameSession.creatures[1] = CreatureRegistry.find(second)
+	GameSession.creatures[0] = _creature(first)
+	GameSession.creatures[1] = _creature(second)
 	var screen: Control = load(GameSession.CHARACTER_SELECT).instantiate()
 	add_child(screen)
 	return screen
@@ -2854,20 +2849,18 @@ func _select_press(screen: Control, player: int, action: StringName, pad := fals
 
 
 func test_select_grid_and_icons() -> void:
-	var portraits := preload("res://bc_portraits/Portraits.gd")
 	var catalog: Array = JSON.parse_string(FileAccess.get_file_as_string("res://concept/tuono/catalog.json"))
 	var roster := _roster()
 	var screen := _select_screen(&"ember_wing", &"dune_titan")
-	check(screen._creatures.size() == 13 and screen._icons.size() == 13, "13 tessere")
+	check(screen._creatures == CreatureRegistry.selectable() and screen._creatures.size() >= 13, "una tessera per creatura")
 	for i in 13:
-		var id: String = portraits.ORDER[i]
+		var id: String = screen._creatures[i].id
 		var creature: CreatureData = screen._creatures[i]
 		# I set completi hanno i testi nella propria scheda.
 		var entry: Dictionary = catalog[i] if catalog[i].has("real") and StringName(id) not in COMPLETE else roster[id]
 		check(id == catalog[i].id and creature != null and creature.id == StringName(id), "%s: ordine del catalogo" % id)
 		check(creature.title() == String(entry.real).to_upper(), "%s: nome %s" % [id, creature.title()])
-		var icon: AtlasTexture = screen._icons[i]
-		check(icon.region == Rect2(Vector2(portraits.CELLS[i]) * 28.0, Vector2(28, 28)), "%s: regione" % id)
+		check(creature.icon != null and creature.get_icon() == creature.icon and creature.icon.get_size() == Vector2(28, 28), "%s: icona" % id)
 		var tile: Rect2 = screen._tile(i)
 		check(tile.position == tile.position.round() and tile.position.x >= 8 and tile.end.x <= 472, "%s: tessera" % id)
 		# La scheda mostra i valori con cui si combatte.
@@ -2885,11 +2878,10 @@ func test_select_grid_and_icons() -> void:
 			check(_drawable(creature.get(slot).display_name), "%s %s: carattere assente" % [id, slot])
 			check(screen._width(creature.get(slot).display_name, 10) <= 150.0, "%s %s: nome troppo lungo" % [id, slot])
 	screen.free()
-	check(CreatureRegistry.find(&"thunder_ape") != null, "Thunder Ape resta nel registro")
 	# Una scelta precedente fuori dalla fila torna a una valida.
 	for player in 2:
 		var picks: Array[StringName] = [&"savage_rex", &"savage_rex"]
-		picks[player] = &"thunder_ape"
+		picks[player] = &"pyrax"
 		screen = _select_screen(picks[0], picks[1])
 		check(screen._cursor[player] == player and screen._cursor[1 - player] == 2, "ripiego: %s" % [screen._cursor])
 		screen.free()
@@ -2905,10 +2897,11 @@ func _drawable(text: String) -> bool:
 
 
 func test_select_navigation() -> void:
+	var last := CreatureRegistry.selectable().size() - 1
 	for pad in [false, true]:
 		for player in 2:
 			var screen := _select_screen(&"savage_rex", &"savage_rex")
-			for row: Array in [[&"right", 3], [&"left", 2], [&"left", 1], [&"left", 0], [&"left", 12], [&"right", 0]]:
+			for row: Array in [[&"right", 3], [&"left", 2], [&"left", 1], [&"left", 0], [&"left", last], [&"right", 0]]:
 				_select_press(screen, player, row[0], pad)
 				check(screen._cursor[player] == row[1], "g%d %s: %d" % [player, row[0], screen._cursor[player]])
 				check(screen._sprites[player].sprite_frames == screen._creatures[screen._cursor[player]].shown_frames(), "anteprima")
@@ -3010,7 +3003,7 @@ func test_classic_rage_threshold_and_scene() -> void:
 				var played := Sfx._voices.filter(func(voice: AudioStreamPlayer) -> bool: return voice.stream == Battle.RAGE_ROAR)
 				check(played.size() == int(i >= 12), "%s: urlo al tick 13" % id)
 				if i == 12:
-					check(is_equal_approx(played[0].pitch_scale, RageCut.LOOKS[id].pitch), "%s: intonazione" % id)
+					check(is_equal_approx(played[0].pitch_scale, who.data.roar_pitch), "%s: intonazione" % id)
 				check(_battle.in_cut() and _snapshot() == before, "%s: fermo al tick %d" % [id, i])
 			check(not who.visible and f(1 - player).visible, "%s: disegno in primo piano" % id)
 			step()
@@ -3030,17 +3023,17 @@ func test_classic_rage_threshold_and_scene() -> void:
 
 func test_classic_rage_poses() -> void:
 	for id in FOURTEEN:
-		check(RageCut.LOOKS.has(id), "%s: pose e urlo assegnati" % id)
+		check(_creature(id).rage_mouth != Vector2.ZERO, "%s: punto del ruggito assegnato" % id)
 		var poses := RageCut.poses_for(_creature(id))
-		var whole: StringName = RageCut.LOOKS[id].get("clip", &"")
+		var whole := _creature(id).rage_clip
 		check(poses.size() == (_creature(id).sprite_frames.get_frame_count(whole) if whole else 9), "%s: pose" % id)
 		for pose: Array in poses:
 			var image: Image = (pose[0] as Texture2D).get_image()
 			check(not image.is_invisible() and image.get_size() == Vector2i(192, 128) if id != &"storm_fang" else not image.is_invisible(), "%s: posa" % id)
-	# Una creatura senza voce usa la propria attesa.
-	var stranger := _creature(&"solar_ram").duplicate() as CreatureData
-	stranger.id = &"sconosciuta"
-	check(RageCut.poses_for(stranger).size() == 9 and RageCut.pitch_for(stranger) == 1.0, "ripiego")
+	# Una creatura senza pose assegnate usa la propria attesa.
+	var plain := CreatureData.new()
+	plain.sprite_frames = _creature(&"solar_ram").sprite_frames
+	check(RageCut.poses_for(plain).size() == 9 and plain.roar_pitch == 1.0, "ripiego")
 
 
 func test_classic_rage_input_and_pause() -> void:
@@ -3156,25 +3149,84 @@ const SCENERIES: Array[String] = ["moga", "forest", "crystal", "plains"]
 
 
 func test_classic_scenery_module() -> void:
-	check(Backdrop.list().map(func(entry: Dictionary) -> String: return entry.id) == Array(SCENERIES), "quattro arene in ordine")
-	var scenery := Backdrop.module()
-	for i in 4:
-		check(scenery.BG[i].get_size() == Vector2(608, 160) and scenery.FLOORS[i].get_size() == Vector2(1024, 56), "%s: misure" % SCENERIES[i])
-		var track: Dictionary = scenery.tracks[i]
-		check(track.frames.size() == 180 and track.step == 4, "%s: 180 fotogrammi a 15 Hz" % SCENERIES[i])
+	var listed := StageRegistry.selectable().map(func(stage: StageData) -> String: return stage.id)
+	check(listed.slice(0, 4) == Array(SCENERIES), "le quattro arene in ordine: %s" % [listed])
+	for id in SCENERIES:
+		var track := StageRegistry.find(id).track()
+		check(track.frames.size() == 180 and track.step == 4, "%s: 180 fotogrammi a 15 Hz" % id)
+
+
+# --- Cartelle dei contenuti --------------------------------------------------
+
+## Vale per ogni arena, anche aggiunta dopo: disegni delle misure giuste ed effetti leggibili.
+func test_content_stages() -> void:
+	check(StageRegistry.all().size() == DirAccess.get_directories_at(StageRegistry.ROOT).size(), "ogni cartella ha una scheda valida")
+	for id: String in SCENERIES:
+		check(StageRegistry.find(id) != null, "%s e' nel gioco" % id)
+	for stage in StageRegistry.all():
+		check(stage.display_name != "" and _drawable(stage.display_name.to_upper()), "%s: nome" % stage.id)
+		check(stage.backdrop != null and stage.backdrop.get_size() == Vector2(608, 160), "%s: misure del fondale" % stage.id)
+		check(stage.floor_texture != null and stage.floor_texture.get_size() == Vector2(1024, 56), "%s: misure del piano" % stage.id)
+		var track := stage.track()
+		if track.is_empty():
+			continue
+		check(track.step > 0 and track.frames.size() > 0, "%s: effetti" % stage.id)
 		for frame: PackedByteArray in track.frames:
 			var fine := frame.size() % 6 == 0
 			for k in range(5, frame.size(), 6):
 				fine = fine and frame[k] < track.colors.size()
 			if not fine:
-				check(false, "%s: traccia non valida" % SCENERIES[i])
+				check(false, "%s: traccia non valida" % stage.id)
 
 
-## Stessi comandi su un'arena di prima e sulle quattro nuove: la partita e' identica.
+## Vale per ogni creatura, anche aggiunta dopo: tutto cio' che usa sta nella sua cartella.
+func test_content_creatures() -> void:
+	check(CreatureRegistry.all().size() == DirAccess.get_directories_at(CreatureRegistry.ROOT).size(), "ogni cartella ha una scheda valida")
+	var screen := _select_screen(&"ember_wing", &"dune_titan")
+	for creature in CreatureRegistry.all():
+		var folder := "res://creatures/%s/" % creature.id
+		var lines: int = screen._wrap(creature.passive_text, 212.0).size() + screen._wrap(creature.rage_text, 212.0).size()
+		check(lines <= 7 and screen._wrap(creature.role, 106.0).size() <= 2, "%s: testi troppo lunghi per la scheda, %d righe" % [creature.id, lines])
+		for slot: String in screen.MOVES:
+			check(screen._width(creature.get(slot).display_name, 10) <= 150.0, "%s %s: nome troppo lungo" % [creature.id, slot])
+		check(creature.ability != null and creature.ability.resource_path == folder + "ability.gd", "%s: abilita'" % creature.id)
+		check(creature.get_icon().get_size() == Vector2(28, 28), "%s: icona 28x28" % creature.id)
+		check(StageRegistry.find(creature.home_stage) != null, "%s: arena di casa" % creature.id)
+		for slot: String in ["normal_neutral", "normal_up", "normal_down", "normal_forward", "normal_back", "chain_2", "chain_3", "air_down",
+				"special_neutral", "special_up", "special_down", "special_forward", "special_back"]:
+			var attack: AttackData = creature.get(slot)
+			check(attack != null and attack.resource_path == folder + "attacks/%s.tres" % attack.slot, "%s %s: file della mossa" % [creature.id, slot])
+		for path in ResourceLoader.get_dependencies(folder + "creature.tres"):
+			path = path.get_slice("::", path.get_slice_count("::") - 1)
+			check(path.begins_with(folder) or path.begins_with("res://src/") or path.begins_with("res://assets/"), "%s usa %s" % [creature.id, path])
+		var large := folder + "large/idle.tres"
+		if ResourceLoader.exists(large):
+			var idle: SpriteFrames = load(large)
+			check(idle.get_frame_count(&"idle") == 16 and idle.get_animation_loop(&"idle")
+				and idle.get_frame_texture(&"idle", 15).get_size() == Vector2(192, 128), "%s: attesa grande" % creature.id)
+	screen.free()
+
+
+## Le file di tessere e miniature restano nello schermo anche con molti contenuti in piu'.
+func test_select_rows_fit() -> void:
+	var fighters := _select_screen(&"ember_wing", &"dune_titan")
+	var stages: Control = load("res://scenes/stage_select.tscn").instantiate()
+	for count in [13, 14, 15, 20, 26]:
+		fighters._creatures.resize(count)
+		stages._stages.resize(count - 9)
+		for i in count - 1:
+			check(fighters._tile(i).end.x <= fighters._tile(i + 1).position.x and fighters._tile(i + 1).end.x <= 476, "%d creature: tessera %d" % [count, i])
+		for i in count - 10:
+			check(stages._thumb(i).end.x <= stages._thumb(i + 1).position.x and stages._thumb(0).position.x >= 4 and stages._thumb(i + 1).end.x <= 476, "%d arene: miniatura %d" % [count - 9, i])
+	fighters.free()
+	stages.free()
+
+
+## Stessi comandi sulle quattro arene: la partita e' identica.
 func test_classic_scenery_same_fight() -> void:
 	for width: int in GameSession.STAGE_WIDTHS:
 		var expected: Array = []
-		for id: String in ["giada"] + SCENERIES:
+		for id: String in SCENERIES:
 			_stage = id
 			_stage_width = width
 			await _classic_duel(&"savage_rex", &"dune_titan", 90.0)
@@ -3186,14 +3238,14 @@ func test_classic_scenery_same_fight() -> void:
 				_p2.hold([[LEFT, LEFT, UP, DOWN].pick_random(), [A, B, JUMP, A].pick_random()])
 				# Il cambio a round iniziato tocca solo il disegno.
 				if id == "plains" and i == 30:
-					GameSession.stage_id = "moga"
+					_battle.arena.backdrop.stage = StageRegistry.find("moga")
 				step(8)
 				_p1.hold([])
 				_p2.hold([])
 				step(4)
 				found.append(str(_snapshot(), f().position, f(1).position, _battle.rounds_won))
-			check(_battle.arena.backdrop != null if id != "giada" else _battle.arena.backdrop == null, "%s: fondale" % id)
-			if id == "giada":
+			check(_battle.arena.backdrop.stage == StageRegistry.find("moga" if id == "plains" else id), "%s: fondale" % id)
+			if id == SCENERIES[0]:
 				expected = found
 			else:
 				check(found == expected, "%s %d: partita identica" % [id, width])
@@ -3209,7 +3261,6 @@ func test_classic_scenery_camera() -> void:
 			var cam: Camera2D = arena.stage.cam
 			var left := 240.0 - width * 0.5
 			check(arena.ground.position == Vector2(left, 203) and arena.ground.end.x == left + width, "%s %d: piano" % [id, width])
-			check(not arena.stage.slab.visible and not arena.stage.sky.visible, "un solo piano disegnato")
 			for spots: Array in [[Vector2(left, 203), Vector2(left + 60, 203)], [Vector2(left + width - 60, 203), Vector2(left + width, 203)],
 					[Vector2(left, 203), Vector2(left + width, 203)], [Vector2(230, 60), Vector2(290, 203)]]:
 				for i in 90:
@@ -3243,9 +3294,6 @@ func test_classic_scenery_clock_and_rounds() -> void:
 	check(_battle.round_number == 2 and _battle.arena.backdrop == backdrop and GameSession.stage_id == "forest", "stessa arena nel nuovo round: %d" % _battle.round_number)
 	await start(&"savage_rex", &"dune_titan")
 	check(GameSession.stage_id == "forest" and _battle.arena.backdrop != null, "stessa arena nella rivincita")
-	for id: String in ["giada", "geode"]:
-		GameSession.set_stage(id, 800)
-		check(GameSession.stage_id == id, "%s resta disponibile come risorsa" % id)
 
 
 func test_select_scenery_screen() -> void:
@@ -3253,8 +3301,9 @@ func test_select_scenery_screen() -> void:
 	var screen: Control = load("res://scenes/stage_select.tscn").instantiate()
 	add_child(screen)
 	check(screen._choice == 3, "parte dalla scelta attuale")
+	screen._choice = StageRegistry.selectable().size() - 1
 	for player in InputConfig.PLAYERS:
-		for step_to: Array in [[&"right", 0], [&"right", 1], [&"left", 0], [&"left", 3]]:
+		for step_to: Array in [[&"right", 0], [&"right", 1], [&"left", 0], [&"left", screen._stages.size() - 1]]:
 			var event := InputEventAction.new()
 			event.action = InputConfig.action_name(player, step_to[0])
 			event.pressed = true
@@ -3395,7 +3444,7 @@ func test_classic_volt_mirror_and_rounds() -> void:
 
 # --- Glavenus --------------------------------------------------------------
 
-const GLAVENUS := "res://bc_beta/inferno_blade/"
+const GLAVENUS := "res://creatures/inferno_blade/art/"
 
 
 ## Le zone vulnerabili sono quelle consegnate per la cella mostrata, a ogni tick e nei due versi.
@@ -3831,8 +3880,6 @@ func test_classic_burrow_lengths() -> void:
 
 ## Partita con il bot vero al posto del secondo giocatore; "both" ne mette uno anche al primo.
 func _bot_duel(p1: StringName, p2: StringName, mode: BotInput.Mode, level: BotInput.Level, seed_value: int, both := false) -> void:
-	if _stage == GameSession.ORIGINAL_STAGE:
-		_stage = "plains"
 	GameSession.bot_mode = mode
 	GameSession.bot_level = level
 	await start(p1, p2)

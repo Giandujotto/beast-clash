@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_fvry0"]
+[ext_resource type="AudioStream" path="res://assets/sounds/rumble.wav" id="2_c77yh"]
+
+[resource]
+script = ExtResource("1_fvry0")
+display_name = "Ruggito stordente"
+animation = &"special_neutral"
+slot = &"special_neutral"
+usable_in_air = false
+cooldown = 300
+cooldown_from_active = true
+startup = 19
+active = 10
+recovery = 37
+landing_continues = true
+damage = 0.0
+base_knockback = 0.0
+knockback_scaling = 0.0
+outward = true
+launch_angle = 0.0
+stun_frames = 24
+circular = true
+hitbox_size = Vector2(116, 116)
+hitbox_offset = Vector2(0, -24)
+phase_sprites = Vector2i(3, 3)
+effect = 0
+effect_color = Color(0.8784314, 0.6901961, 0.41568628, 1)
+sound = ExtResource("2_c77yh")

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="AudioStream" path="res://assets/sounds/impact.wav" id="1_mlsfh"]
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="2_rada3"]
+[ext_resource type="AudioStream" path="res://assets/sounds/sand.wav" id="3_dkn1t"]
+
+[resource]
+script = ExtResource("2_rada3")
+display_name = "Schianto a terra"
+animation = &"normal_down"
+slot = &"normal_down"
+usable_in_air = false
+cooldown_from_active = true
+startup = 13
+active = 3
+recovery = 23
+landing_continues = true
+damage = 9.0
+base_knockback = 110.0
+knockback_scaling = 0.77
+launch_multiplier = 1.1
+outward = true
+launch_angle = 52.0
+hitbox_size = Vector2(47, 15)
+hitbox_offset = Vector2(27.5, -7.5)
+phase_sprites = Vector2i(3, 1)
+dust = 18
+effect = 0
+effect_color = Color(0.8784314, 0.6901961, 0.41568628, 1)
+sound = ExtResource("3_dkn1t")
+hit_sound = ExtResource("1_mlsfh")

@@ -8,7 +8,7 @@ const STAGE_SELECT := "res://scenes/stage_select.tscn"
 const CONTROLS := "res://scenes/controls_menu.tscn"
 const PLAYER_COLORS: Array[Color] = [Color("5ac8ff"), Color("ff7a6b")]
 
-const CLASSIC_RULES := preload("res://resources/classic_rules.tres")
+const CLASSIC_RULES := preload("res://rules/classic.tres")
 
 ## Classic e' la modalita' del gioco: vita, round e muri. Falso riporta alle regole di espulsione
 ## precedenti, conservate per i test e senza voci nei menu.
@@ -16,8 +16,6 @@ var classic := true
 ## Opzione della partita, si cambia nella scelta dell'arena.
 var dodge_enabled := CLASSIC_RULES.dodge_enabled
 
-## Arena presente prima di bc_arenas. Con le sei di bc_arenas resta nel gioco come risorsa, fuori dalla scelta.
-const ORIGINAL_STAGE := "tramonto"
 const DEFAULT_STAGE := "plains"
 const DEFAULT_WIDTH := 640
 const STAGE_WIDTHS: Array[int] = [374, 640, 800]
@@ -61,8 +59,7 @@ func creature_for(player: int) -> CreatureData:
 
 ## Valori sconosciuti tornano a quelli predefiniti.
 func set_stage(id: String, width: int) -> void:
-	var known := id == ORIGINAL_STAGE or Backdrop.index_of(id) >= 0 or Arena.stage_index(id) >= 0
-	stage_id = id if known else DEFAULT_STAGE
+	stage_id = id if StageRegistry.find(id) else DEFAULT_STAGE
 	stage_width = width if width in STAGE_WIDTHS else DEFAULT_WIDTH
 
 

@@ -16,7 +16,7 @@ const ROUND_RESULT := 130
 const RESPAWN_FRAMES := 90
 const PUSH_SPEED := 0.6
 const REFILL_DELAY := 120
-const RAGE_ROAR := preload("res://savage_rex/roar.wav")
+const RAGE_ROAR := preload("res://assets/sounds/roar.wav")
 
 ## Disattivato dai test, che chiamano step() direttamente.
 @export var auto_step := true
@@ -56,7 +56,6 @@ var _order := 1.0
 var _debug: DebugOverlay
 var _models_notice: CanvasLayer
 
-@onready var background: Sprite2D = $Background
 @onready var arena: Arena = $World/Arena
 @onready var particles: ParticleLayer = $World/Particles
 @onready var _fighter_layer: Node2D = $World/Fighters
@@ -65,11 +64,7 @@ var _models_notice: CanvasLayer
 
 
 func _ready() -> void:
-	# Il fondale delle nuove arene sta dietro al mondo: quello originale lo coprirebbe.
-	background.visible = arena.is_original()
 	rules = GameSession.rules()
-	if rules:
-		arena.extend_floor()
 	for player in InputConfig.PLAYERS:
 		_add_fighter(player)
 	fighters[1].visual.set_alternate_palette(fighters[0].data == fighters[1].data)
@@ -111,7 +106,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			add_child(_debug)
 
 
-## Mostra o toglie le pose statiche di modelli_base; fisica, mosse e pannelli non cambiano.
+## Mostra o toglie le pose statiche (art/base.png); fisica, mosse e pannelli non cambiano.
 func set_test_models(enabled: bool) -> void:
 	GameSession.test_models = enabled
 	for fighter in fighters:
@@ -169,14 +164,9 @@ func _update_camera() -> void:
 	_shake = maxf(_shake * 0.86 - 0.05, 0.0)
 	# Trema solo l'inquadratura: spostare il nodo World muoverebbe anche i corpi fisici.
 	var tremor := Vector2(randf_range(-_shake, _shake), randf_range(-_shake, _shake)).round()
-	if not arena.is_original():
-		if phase != Phase.ROUND_OVER:
-			arena.follow(fighters)
-		arena.shake(tremor)
-		return
-	get_viewport().canvas_transform.origin = tremor
-	# Lo sfondo resta fermo, cosi' non si scoprono i bordi.
-	background.position = -get_viewport().canvas_transform.origin
+	if phase != Phase.ROUND_OVER:
+		arena.follow(fighters)
+	arena.shake(tremor)
 
 
 func _add_fighter(player: int) -> void:
@@ -529,7 +519,7 @@ func _step_cut() -> void:
 	for fighter in fighters:
 		fighter.input.resync()
 	if cut_tick == rules.roar_tick:
-		Sfx.play_stream(RAGE_ROAR, -2.0, RageCut.pitch_for(fighters[cut_sides[0]].data))
+		Sfx.play_stream(RAGE_ROAR, -2.0, fighters[cut_sides[0]].data.roar_pitch)
 	if cut_tick >= rules.cut_ticks:
 		cut_tick = -1
 		_show_cut(false)
