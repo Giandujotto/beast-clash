@@ -99,8 +99,6 @@ Il gioco parte a schermo intero. **F11**, **Alt+Invio** o la voce **SCHERMO INTE
 | `bubble_spirit` | Mizutsune | 138 |
 | `shadow_razor` | Nargacuga | 134 |
 
-I nomi mostrati (`real` nei `data.json`) sono quelli di Monster Hunter: vanno cambiati prima di pubblicare.
-
 Le regole di espulsione precedenti restano nel codice (`GameSession.classic = false`), solo per i loro test.
 
 ### Allenamento contro il bot

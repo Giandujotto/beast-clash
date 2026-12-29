@@ -47,7 +47,7 @@ Senza id importa tutti i mostri e anche `rules/classic.json`. In caso di errore 
 | `home_stage` | Id dell'arena dietro al mostro nel bestiario |
 | `color`, `role`, `tagline`, `passive_name`, `passive`, `rage` | Colore e testi del bestiario. I testi descrivono soltanto: l'effetto è in `ability.gd` |
 | `hurtbox_wh` | Larghezza e altezza del corpo solido |
-| `body_boxes` | Zone vulnerabili `[sinistra, destra, basso, alto]` dai piedi; senza, vale tutto il corpo |
+| `body_boxes` | Zone vulnerabili `[sinistra, destra, basso, alto]` dai piedi: zampe, corpo e testa, senza coda e ali. Senza, vale il corpo solido |
 | `stats` | PV (`hp`), peso, velocità, salto, gravità. Facoltativi: `max_charges`, `glides`, `air_speed_ratio` |
 | `moves` | Le dieci mosse |
 | `tech` | `chain_2`, `chain_3` e `air_down` |
@@ -75,13 +75,13 @@ Voci di `shape`, combinabili:
 | `recoil: px` | Arretra durante l'avvio |
 | `ring: raggio` | Colpo circolare attorno al corpo |
 | `box: [sinistra, destra, altezza, centro y]` | Area rettangolare |
-| `shot: [velocità, tick, dimensione]` | Proiettile |
+| `shot: [velocità, tick, dimensione, x, altezza]` | Proiettile; gli ultimi due numeri, facoltativi, sono il punto di partenza (la bocca) |
 | `burrow: [inizio, fine]` | Sottoterra in quei tick; `crosses` passa sotto il rivale |
 | `counter: [tick attivi, recupero, avanzata]` | Contrattacco |
 | `grab`, `area`, `gain`, `outward` | Presa, esplosione ad area, guadagna una carica, lancia verso l'esterno |
 | `none` | Nessuna area di colpo |
 
-`import_creatures.gd` riscrive in `creature.tres` e `attacks/*.tres` tutto ciò che è nel `data.json`. Dall'Inspector conviene quindi ritoccare solo ciò che il JSON non indica: per una mossa senza `hit_shape`, `box` o `ring`, l'area del colpo ritoccata nell'Inspector resta. F1 in battaglia mostra le aree.
+`import_creatures.gd` riscrive in `creature.tres` e `attacks/*.tres` tutto ciò che è nel `data.json`. Dall'Inspector conviene quindi ritoccare solo ciò che il JSON non indica: per una mossa senza `hit_shape`, `box` o `ring`, l'area del colpo ritoccata nell'Inspector resta. F1 in battaglia mostra le aree. I lottatori si guardano sempre: un'area solo alle spalle non colpisce mai, quindi gli attacchi "indietro" devono coprire i due lati.
 
 ## La meccanica unica
 

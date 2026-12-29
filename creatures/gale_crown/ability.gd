@@ -1,8 +1,9 @@
 extends FighterAbility
 ## Vela di ritorno: rimanda il primo proiettile nemico, dissolve quelli gia' riflessi.
 
-const RADIUS := 32.0
-const HEIGHT := 22.0
+## Copre tutto il corpo, testa compresa: un proiettile lo tocca sempre prima della creatura.
+const RADIUS := 48.0
+const HEIGHT := 24.0
 const DURATION := 100
 const RAGE_DURATION := 145
 const WARNING := 20

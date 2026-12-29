@@ -111,10 +111,12 @@ func _resolve_grabs(grabs: Array[Hit], hits: Array[Hit]) -> void:
 
 func _intercept_projectiles(fighters: Array[Fighter], projectiles: Array[Projectile]) -> void:
 	for projectile in projectiles:
-		for fighter in fighters:
-			if not projectile.expired and projectile.can_be_reflected() and fighter.is_alive() and fighter.ability.intercept(projectile):
-				intercepted.emit(projectile.position, fighter)
-				break
+		# Un riflesso da vicino puo' finire subito nel campo dell'altro: si ricontrollano tutti.
+		for pass_index in fighters.size():
+			for fighter in fighters:
+				if not projectile.expired and projectile.can_be_reflected() and fighter.is_alive() and fighter.ability.intercept(projectile):
+					intercepted.emit(projectile.position, fighter)
+					break
 
 
 func _clash_projectiles(projectiles: Array[Projectile]) -> void:

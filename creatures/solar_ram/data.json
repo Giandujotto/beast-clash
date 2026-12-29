@@ -11,6 +11,7 @@
 	"passive": "Accendi tre fiamme con B o i normali a segno. ↓B le consuma tutte per esplodere.",
 	"rage": "Accendi una fiamma, fino a un massimo di tre.",
 	"hurtbox_wh": [50, 37],
+	"body_boxes": [[-24, 34, 0, 14], [-24, 18, 12, 38], [14, 39, 12, 47]],
 	"stats": {
 		"weight": 125,
 		"move_speed": 84,
@@ -38,6 +39,7 @@
 			"kb": 0.9,
 			"cooldown": 0,
 			"use": "TA",
+			"hit_shape": [14, 46, 14, 42],
 			"chain_opener": true,
 			"target_poses": 8,
 			"notes": "Morso breve."
@@ -53,6 +55,7 @@
 			"kb": 1.2,
 			"cooldown": 0,
 			"use": "TA",
+			"hit_shape": [10, 52, 10, 48],
 			"chargeable": true,
 			"target_poses": 12,
 			"shape": {"adv": 18},
@@ -69,6 +72,7 @@
 			"kb": 1.2,
 			"cooldown": 0,
 			"use": "TA",
+			"hit_shape": [2, 46, 18, 64],
 			"target_poses": 12,
 			"notes": "Solleva il capo di scatto."
 		},
@@ -97,6 +101,7 @@
 			"kb": 1.12,
 			"cooldown": 0,
 			"use": "TA",
+			"hit_shape": [-58, 46, 2, 26],
 			"target_poses": 12,
 			"notes": "Scalcia alle spalle."
 		},
@@ -126,6 +131,7 @@
 			"kb": 1.3,
 			"cooldown": 105,
 			"use": "TA",
+			"hit_shape": [8, 54, 6, 46],
 			"target_poses": 16,
 			"shape": {"adv": 60},
 			"notes": "Avanza di 60 px. Le scintille sono decorative."
@@ -141,6 +147,7 @@
 			"kb": 1.25,
 			"cooldown": 0,
 			"use": "TA",
+			"hit_shape": [2, 48, 12, 64],
 			"target_poses": 14,
 			"shape": {"up": [0, 256]},
 			"notes": "Impulso verticale 256 px/s."
@@ -171,8 +178,9 @@
 			"kb": 1.13,
 			"cooldown": 85,
 			"use": "TA",
+			"hit_shape": [-54, 46, 0, 32],
 			"target_poses": 12,
-			"shape": {"adv": 24, "box": [-42, 0, 22, -18]},
+			"shape": {"adv": 24},
 			"notes": "Balza avanti di 24 px lasciando un colpo posteriore lungo 42 px."
 		}
 	],

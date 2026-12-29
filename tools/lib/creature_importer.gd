@@ -259,7 +259,8 @@ func _apply_shape(attack: AttackData, shape: Dictionary) -> void:
 		shot.speed = Vector2(shape.shot[0], 0)
 		shot.lifetime = shape.shot[1]
 		shot.size = Vector2.ONE * shape.shot[2]
-		shot.spawn_offset = Vector2(w / 2 + 2, -h * 0.65)
+		# Dalla bocca, se indicata: x e altezza dai piedi.
+		shot.spawn_offset = Vector2(shape.shot[3], -shape.shot[4]) if shape.shot.size() > 3 else Vector2(w / 2 + 2, -h * 0.65)
 		attack.projectile = shot
 		if attack.effect in [F.WIND, F.LIGHTNING, F.SPIKES, F.SLASH]:
 			attack.effect = F.ORB

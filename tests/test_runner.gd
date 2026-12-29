@@ -596,7 +596,7 @@ func test_roster_matches_kit_json() -> void:
 				and is_equal_approx(attack.launch_multiplier, move.kb) and attack.display_name == move.name.replace("\u2019", "'")
 				and attack.slot == StringName(move.id), "%s %s: dati" % [id, move.id])
 			# Nei colpi sui due lati il verso lo da' il bersaglio: 150 gradi diventano 30.
-			var mirrored: bool = move.angle_deg != null and attack.outward and move.angle_deg > 120
+			var mirrored: bool = move.angle_deg != null and move.has("hit_shape") and move.angle_deg > 120
 			check(move.angle_deg == null or attack.launch_angle == (180.0 - move.angle_deg if mirrored else move.angle_deg), "%s %s: angolo" % [id, move.id])
 			check(attack.usable_on_ground == ("T" in move.use) and attack.usable_in_air == ("A" in move.use), "%s %s: uso" % [id, move.id])
 
@@ -3205,6 +3205,28 @@ func test_content_creatures() -> void:
 			check(idle.get_frame_count(&"idle") == 16 and idle.get_animation_loop(&"idle")
 				and idle.get_frame_texture(&"idle", 15).get_size() == Vector2(192, 128), "%s: attesa grande" % creature.id)
 	screen.free()
+
+
+## Ogni mossa con danno, di ogni creatura, deve toccare un rivale fermo davanti: i lottatori si guardano sempre.
+func test_classic_every_move_connects() -> void:
+	for creature in CreatureRegistry.all():
+		for slot: String in ["normal_neutral", "normal_forward", "normal_up", "normal_down", "normal_back",
+				"special_neutral", "special_forward", "special_up", "special_down", "special_back"]:
+			var attack: AttackData = creature.get(slot)
+			if attack.damage <= 0.0 or attack.counter:
+				continue
+			await start(creature.id, &"savage_rex")
+			_place_duel(60.0)
+			f().set_charges(f().stats.max_charges)
+			step(2)
+			if not attack.usable_on_ground:
+				f().position.y -= 38.0
+			f()._begin_attack(attack, Vector2.ZERO)
+			for i in attack.total_frames() + 40:
+				if f(1).percent > 0.0:
+					break
+				step()
+			check(f(1).percent > 0.0, "%s %s: non tocca il rivale davanti" % [creature.id, slot])
 
 
 ## Le file di tessere e miniature restano nello schermo anche con molti contenuti in piu'.

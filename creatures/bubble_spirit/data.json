@@ -11,6 +11,7 @@
 	"passive": "Sulla tua scia di bolle corri il 12% più veloce e il rivale fatica a frenare.",
 	"rage": "Le nuove scie durano 4 s.",
 	"hurtbox_wh": [38, 30],
+	"body_boxes": [[-18, 24, 0, 12], [-20, 18, 8, 36], [18, 47, 9, 35]],
 	"stats": {
 		"weight": 85,
 		"move_speed": 104,
@@ -37,6 +38,7 @@
 			"kb": 0.8,
 			"cooldown": 0,
 			"use": "TA",
+			"hit_shape": [18, 50, 8, 34],
 			"chain_opener": true,
 			"target_poses": 8,
 			"notes": "Lingua retrattile."
@@ -52,6 +54,7 @@
 			"kb": 1,
 			"cooldown": 0,
 			"use": "TA",
+			"hit_shape": [10, 52, 4, 34],
 			"chargeable": true,
 			"target_poses": 10,
 			"shape": {"adv": 16},
@@ -68,6 +71,7 @@
 			"kb": 1.05,
 			"cooldown": 0,
 			"use": "TA",
+			"hit_shape": [2, 48, 18, 58],
 			"target_poses": 10,
 			"notes": "Bolla a contatto sopra il capo."
 		},
@@ -97,6 +101,7 @@
 			"kb": 1.05,
 			"cooldown": 0,
 			"use": "TA",
+			"hit_shape": [-52, 44, 2, 26],
 			"target_poses": 10,
 			"notes": "Zampe dietro."
 		},
@@ -112,7 +117,7 @@
 			"cooldown": 90,
 			"use": "TA",
 			"target_poses": 14,
-			"shape": {"shot": [95, 85, 24]},
+			"shape": {"shot": [95, 85, 24, 46, 20]},
 			"notes": "Proiettile di diametro 24 px, 95 px/s per 85 tick."
 		},
 		{
@@ -126,6 +131,7 @@
 			"kb": 1.23,
 			"cooldown": 85,
 			"use": "T",
+			"hit_shape": [6, 52, 2, 34],
 			"target_poses": 14,
 			"shape": {"adv": 52},
 			"notes": "Avanza 52 px, oppure 74 se parti sulla tua pista."
@@ -141,6 +147,7 @@
 			"kb": 1,
 			"cooldown": 0,
 			"use": "TA",
+			"hit_shape": [2, 48, 12, 58],
 			"target_poses": 14,
 			"shape": {"up": [0, 276]},
 			"notes": "Impulso verticale 276 px/s."
@@ -171,8 +178,8 @@
 			"kb": 1.08,
 			"cooldown": 80,
 			"use": "TA",
+			"hit_shape": [-54, 46, 0, 30],
 			"target_poses": 12,
-			"shape": {"box": [-40, 0, 28, -15]},
 			"notes": "Ventaglio posteriore di 40 px."
 		}
 	],
@@ -223,7 +230,7 @@
 			"notes": "Colpisci davanti e sotto il corpo durante il salto. Il pavimento ferma il lancio verso il basso."
 		}
 	],
-	"rage_scene": {"mouth": [47, -14], "pitch": 1.32},
+	"rage_scene": {"mouth": [48, -17], "pitch": 1.32},
 	"icon": {
 		"drawing": "res://concept/modelli/bubble_spirit.png",
 		"head": [0.755, -0.01, 0.25, 0.55, 0.47, 0.56, 0.47]

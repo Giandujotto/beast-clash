@@ -11,6 +11,7 @@
 	"passive": "I normali lasciano sigilli. Con tre sigilli usa ↓B per trasformarti e potenziare i normali.",
 	"rage": "Ogni normale a segno applica due sigilli.",
 	"hurtbox_wh": [44, 37],
+	"body_boxes": [[-20, 32, 0, 16], [-22, 28, 12, 41], [24, 47, 16, 38]],
 	"stats": {
 		"weight": 107,
 		"move_speed": 93,
@@ -37,6 +38,7 @@
 			"kb": 0.88,
 			"cooldown": 0,
 			"use": "TA",
+			"hit_shape": [18, 50, 14, 38],
 			"chain_opener": true,
 			"target_poses": 8,
 			"notes": "Puntura breve."
@@ -52,6 +54,7 @@
 			"kb": 1.12,
 			"cooldown": 0,
 			"use": "TA",
+			"hit_shape": [8, 54, 8, 42],
 			"chargeable": true,
 			"target_poses": 12,
 			"notes": "Taglio a mezzaluna."
@@ -67,6 +70,7 @@
 			"kb": 1.1,
 			"cooldown": 0,
 			"use": "TA",
+			"hit_shape": [2, 48, 18, 62],
 			"target_poses": 10,
 			"notes": "Antiaereo."
 		},
@@ -95,6 +99,7 @@
 			"kb": 1.1,
 			"cooldown": 0,
 			"use": "TA",
+			"hit_shape": [-54, 46, 6, 36],
 			"target_poses": 10,
 			"notes": "Soffio dietro il dorso."
 		},
@@ -110,7 +115,7 @@
 			"cooldown": 90,
 			"use": "TA",
 			"target_poses": 14,
-			"shape": {"shot": [155, 62, 14]},
+			"shape": {"shot": [155, 62, 14, 46, 24]},
 			"notes": "Proiettile a 155 px/s per 62 tick."
 		},
 		{
@@ -124,6 +129,7 @@
 			"kb": 1.27,
 			"cooldown": 95,
 			"use": "TA",
+			"hit_shape": [8, 54, 8, 42],
 			"target_poses": 14,
 			"shape": {"adv": 52},
 			"notes": "Scatta avanti di 52 px."
@@ -139,6 +145,7 @@
 			"kb": 1.1,
 			"cooldown": 0,
 			"use": "TA",
+			"hit_shape": [2, 50, 12, 62],
 			"target_poses": 14,
 			"shape": {"up": [0, 272]},
 			"notes": "Impulso verticale 272 px/s."
@@ -169,6 +176,7 @@
 			"kb": 1.15,
 			"cooldown": 80,
 			"use": "TA",
+			"hit_shape": [-52, 50, 4, 40],
 			"target_poses": 12,
 			"shape": {"adv": -32},
 			"notes": "Arretra di 32 px."
@@ -221,7 +229,7 @@
 			"notes": "Colpisci davanti e sotto il corpo durante il salto. Il pavimento ferma il lancio verso il basso."
 		}
 	],
-	"rage_scene": {"mouth": [43, -18], "pitch": 1.04},
+	"rage_scene": {"mouth": [45, -21], "pitch": 1.04},
 	"icon": {
 		"drawing": "res://concept/modelli/plague_eclipse.png",
 		"head": [0.74, -0.03, 0.27, 0.56, 0.42, 0.54, 0.4]

@@ -22,7 +22,7 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yndfx"]
 atlas = ExtResource("8_m3ycr")
-region = Rect2(117, 686, 36, 36)
+region = Rect2(122, 681, 36, 36)
 
 [sub_resource type="Resource" id="Resource_fu6in"]
 script = ExtResource("4_4wn6t")
@@ -77,7 +77,7 @@ icon = ExtResource("5_yndfx")
 portrait = SubResource("AtlasTexture_yndfx")
 ability = ExtResource("1_4yaaa")
 rage_cells = PackedInt32Array(0, 1, 12, 2, 2, 3, 12, 1, 0)
-rage_mouth = Vector2(24, -49)
+rage_mouth = Vector2(27, -55)
 roar_pitch = 0.82
 normal_neutral = ExtResource("9_37e03")
 normal_up = ExtResource("10_c1emu")

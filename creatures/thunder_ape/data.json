@@ -10,6 +10,7 @@
 	"passive": "→B e ↓B afferrano chi è a terra e lo lanciano. Poi 1 s di immunità alle prese. Due prese insieme falliscono.",
 	"rage": "Gli anelli si accendono e la presa guadagna 6 px di portata.",
 	"hurtbox_wh": [42, 38],
+	"body_boxes": [[-20, 30, 0, 16], [-18, 26, 12, 41], [20, 44, 14, 37]],
 	"stats": {
 		"weight": 116,
 		"move_speed": 100,
@@ -36,6 +37,7 @@
 			"kb": 0.9,
 			"cooldown": 0,
 			"use": "TA",
+			"hit_shape": [14, 46, 6, 34],
 			"chain_opener": true,
 			"target_poses": 8,
 			"notes": "Pugno corto."
@@ -51,6 +53,7 @@
 			"kb": 1.2,
 			"cooldown": 0,
 			"use": "TA",
+			"hit_shape": [12, 52, 8, 42],
 			"chargeable": true,
 			"target_poses": 12,
 			"shape": {"adv": 18},
@@ -67,6 +70,7 @@
 			"kb": 1.1,
 			"cooldown": 0,
 			"use": "TA",
+			"hit_shape": [4, 46, 16, 62],
 			"target_poses": 10,
 			"notes": "Manata antiaerea."
 		},
@@ -95,6 +99,7 @@
 			"kb": 1.15,
 			"cooldown": 0,
 			"use": "TA",
+			"hit_shape": [-46, 42, 4, 34],
 			"target_poses": 10,
 			"notes": "Colpo alle spalle."
 		},
@@ -139,6 +144,7 @@
 			"kb": 1.2,
 			"cooldown": 0,
 			"use": "TA",
+			"hit_shape": [4, 48, 12, 64],
 			"target_poses": 14,
 			"shape": {"up": [0, 262]},
 			"notes": "Impulso verticale 262 px/s."
@@ -169,6 +175,7 @@
 			"kb": 1.15,
 			"cooldown": 85,
 			"use": "TA",
+			"hit_shape": [-46, 46, 4, 38],
 			"target_poses": 12,
 			"shape": {"adv": -34},
 			"notes": "Arretra di 34 px con i pugni tesi."
@@ -221,7 +228,7 @@
 			"notes": "Colpisci davanti e sotto il corpo durante il salto. Il pavimento ferma il lancio verso il basso."
 		}
 	],
-	"rage_scene": {"mouth": [33, -28], "pitch": 0.96},
+	"rage_scene": {"mouth": [36, -25], "pitch": 0.96},
 	"icon": {
 		"drawing": "res://concept/modelli/thunder_ape.png",
 		"head": [0.55, -0.05, 0.47, 0.49, 0.41, 0.57, 0.45]

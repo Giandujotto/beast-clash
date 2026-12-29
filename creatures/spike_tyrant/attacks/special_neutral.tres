@@ -8,7 +8,7 @@ script = ExtResource("1_uu004")
 speed = Vector2(210, 0)
 lifetime = 46
 size = Vector2(14, 14)
-spawn_offset = Vector2(29, -27.3)
+spawn_offset = Vector2(44, -26)
 speeds = PackedVector2Array()
 
 [resource]

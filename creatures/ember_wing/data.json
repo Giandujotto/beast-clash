@@ -245,7 +245,7 @@
 			"notes": "Colpisci davanti e sotto il corpo durante il salto. Il pavimento ferma il lancio verso il basso."
 		}
 	],
-	"rage_scene": {"cells": [0, 3, 1, 16, 16, 2, 3, 1, 0], "mouth": [39, -37], "pitch": 1.16},
+	"rage_scene": {"cells": [0, 3, 1, 16, 16, 2, 3, 1, 0], "mouth": [43, -38], "pitch": 1.16},
 	"set": {
 		"frames": "frames.tres",
 		"portrait": "portrait.png",

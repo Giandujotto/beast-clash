@@ -11,6 +11,7 @@
 	"passive": "Crea fino a due pozze. Con ↓B scarichi elettricità in entrambe, con un solo impatto.",
 	"rage": "Le nuove pozze durano 5 s.",
 	"hurtbox_wh": [55, 26],
+	"body_boxes": [[-26, 32, 0, 12], [-28, 26, 8, 32], [22, 57, 20, 46]],
 	"stats": {
 		"weight": 118,
 		"move_speed": 88,
@@ -37,6 +38,7 @@
 			"kb": 0.85,
 			"cooldown": 0,
 			"use": "TA",
+			"hit_shape": [22, 55, 16, 44],
 			"chain_opener": true,
 			"target_poses": 8,
 			"notes": "Chiudi il becco a corta distanza."
@@ -52,9 +54,9 @@
 			"kb": 1.15,
 			"cooldown": 0,
 			"use": "TA",
+			"hit_shape": [14, 68, 14, 46],
 			"chargeable": true,
 			"target_poses": 12,
-			"shape": {"box": [14, 52, 16, -14]},
 			"notes": "Allunga il collo di 24 px oltre il muso."
 		},
 		{
@@ -68,6 +70,7 @@
 			"kb": 1.1,
 			"cooldown": 0,
 			"use": "TA",
+			"hit_shape": [4, 50, 20, 62],
 			"target_poses": 10,
 			"notes": "Apri la pinna sopra la testa."
 		},
@@ -97,6 +100,7 @@
 			"kb": 1.1,
 			"cooldown": 0,
 			"use": "TA",
+			"hit_shape": [-62, 50, 2, 26],
 			"target_poses": 12,
 			"notes": "Frusta dietro il corpo."
 		},
@@ -112,7 +116,7 @@
 			"cooldown": 65,
 			"use": "T",
 			"target_poses": 12,
-			"shape": {"shot": [180, 30, 14]},
+			"shape": {"shot": [180, 30, 14, 56, 30]},
 			"notes": "Lancia a 180 px/s. All’impatto o dopo 30 tick deposita una pozza sul suolo sottostante se presente."
 		},
 		{
@@ -126,6 +130,7 @@
 			"kb": 1.25,
 			"cooldown": 105,
 			"use": "TA",
+			"hit_shape": [10, 62, 8, 46],
 			"target_poses": 16,
 			"shape": {"adv": 62},
 			"notes": "Avanza di 62 px, colpisci di testa."
@@ -141,6 +146,7 @@
 			"kb": 1.2,
 			"cooldown": 0,
 			"use": "TA",
+			"hit_shape": [4, 52, 14, 62],
 			"target_poses": 14,
 			"shape": {"up": [0, 250]},
 			"notes": "Getto verticale da 250 px/s."
@@ -171,8 +177,8 @@
 			"kb": 1.1,
 			"cooldown": 80,
 			"use": "TA",
+			"hit_shape": [-64, 56, 0, 30],
 			"target_poses": 12,
-			"shape": {"box": [-48, 0, 20, -13]},
 			"notes": "Arco posteriore lungo 48 px."
 		}
 	],
@@ -188,6 +194,7 @@
 			"kb": 0.2,
 			"cooldown": 0,
 			"use": "T",
+			"hit_shape": [4, 54, 6, 44],
 			"reach": 48,
 			"target_poses": "da definire",
 			"notes": "Seconda pressione dopo il primo impatto. Avanza di 5 px e trattieni il rivale vicino."
@@ -203,6 +210,7 @@
 			"kb": 1.35,
 			"cooldown": 0,
 			"use": "T",
+			"hit_shape": [4, 60, 6, 46],
 			"reach": 52,
 			"target_poses": "da definire",
 			"notes": "Terza pressione. Colpo frontale che separa i due combattenti. Fine della catena."
@@ -223,7 +231,7 @@
 			"notes": "Colpisci davanti e sotto il corpo durante il salto. Il pavimento ferma il lancio verso il basso."
 		}
 	],
-	"rage_scene": {"mouth": [49, -28], "pitch": 0.98},
+	"rage_scene": {"mouth": [58, -33], "pitch": 0.98},
 	"icon": {
 		"drawing": "res://concept/modelli/abyss_leviathan.png",
 		"head": [0.74, -0.03, 0.265, 0.56, 0.42, 0.56, 0.47]

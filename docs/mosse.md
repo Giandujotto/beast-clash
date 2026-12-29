@@ -25,7 +25,7 @@ Com'è adesso ogni creatura. I numeri veri sono nei `creatures/<id>/data.json`; 
 
 - **Di spalle** (`turned`): tick in cui il disegno e le zone del corpo si girano per colpire con la coda chi sta davanti (Frusta caudale di Storm Fang). Verso logico e hitbox non cambiano.
 - **Stordimento** (`stun_frames`): il bersaglio è immune per 2 secondi dal contatto.
-- **Zone del corpo** (`body_boxes`): tre aree vulnerabili (zampe, corpo, testa; la coda resta fuori) per i sei set completi; le altre creature hanno un rettangolo solo. Con `pose_boxes` (Inferno Blade e Shadow Razor) le tre aree cambiano a ogni posa e seguono il disegno mostrato. Il corpo solido (`hurtbox_size`) serve a muri e distanza.
+- **Zone del corpo** (`body_boxes`): tre aree vulnerabili (zampe, corpo, testa; la coda resta fuori) per tutte le creature; senza `body_boxes` vale un rettangolo solo. Con `pose_boxes` (Inferno Blade e Shadow Razor) le tre aree cambiano a ogni posa e seguono il disegno mostrato. Il corpo solido (`hurtbox_size`) serve a muri e distanza.
 - **Scavo** (`burrow_*`): sottoterra è colpibile solo la scia a terra. Con `burrow_range` passa sotto il rivale e sbuca dall'altra parte, girato verso di lui; se manca lo spazio esce prima.
 - **Veleno** (`Fighter.poison`): 1 PV al secondo; un nuovo colpo conserva la durata maggiore, senza sommare.
 - **Scarto** (`recoil`): pixel percorsi all'indietro durante l'avvio, prima dello slancio (Balzo a zigzag).
@@ -83,7 +83,7 @@ Disegni e tempi sono in `creatures/storm_fang/art/`, gli effetti elettrici in `c
 
 ### GALE CROWN
 
-Vela: l'anello rimanda il primo proiettile nemico.
+Vela: l'anello copre tutto il corpo e rimanda il primo proiettile nemico. Il Risucchio tira il rivale verso di sé.
 
 | Direzione | Attacco normale | Attacco speciale |
 |---|---|---|
@@ -91,7 +91,7 @@ Vela: l'anello rimanda il primo proiettile nemico.
 | Su | Spirale alta (8%) | Ascensore d’aria (8%) |
 | Giù | Nastro basso (7%, solo a terra) | Vela di ritorno (0%) |
 | Avanti | Vela tesa (9%) | Fronte di vento (10%) |
-| Indietro | Bandiera (8%) | Risucchio (7%) |
+| Indietro | Bandiera (8%, sui due lati) | Risucchio (7%, sui due lati) |
 
 ### SOLAR RAM
 
@@ -103,7 +103,7 @@ Fornace: 3 finestre accese (B o normali a segno) sbloccano la detonazione; se ne
 | Su | Meridiana (9%) | Colonna solare (10%) |
 | Giù | Zoccolo di cenere (8%, solo a terra) | Mezzogiorno (19%, solo a terra) |
 | Avanti | Corno solare (10%) | Cometa (12%) |
-| Indietro | Calcio rovente (9%) | Scia di cenere (8%) |
+| Indietro | Calcio rovente (9%, sui due lati) | Scia di cenere (8%, sui due lati) |
 
 ### SAVAGE REX
 
@@ -148,7 +148,7 @@ Prese: solo su bersagli a terra, poi 1 secondo di immunità.
 | Su | Palmo alto (8%) | Pugno a razzo (10%) |
 | Giù | Tamburo (8%, solo a terra) | Ribaltamento (12%, solo a terra) |
 | Avanti | Ariete (10%) | Presa a molla (14%, solo a terra) |
-| Indietro | Gomito di rame (9%) | Salto inverso (9%) |
+| Indietro | Gomito di rame (9%, sui due lati) | Salto inverso (9%, sui due lati) |
 
 ### ABYSS LEVIATHAN
 
@@ -160,7 +160,7 @@ Pozze: la sfera ne lascia fino a 2; la scarica le consuma e colpisce anche lì.
 | Su | Pinna alta (8%) | Geyser (9%) |
 | Giù | Risacca (6%, solo a terra) | Scarica di marea (12%, solo a terra) |
 | Avanti | Collo elastico (9%) | Carica serpentina (12%) |
-| Indietro | Timone (8%) | Frustata acquatica (8%) |
+| Indietro | Timone (8%, sui due lati) | Frustata acquatica (8%, sui due lati) |
 
 ### BUBBLE SPIRIT
 
@@ -172,7 +172,7 @@ Schiuma: rallenta le frenate avversarie e allunga il surf di chi la posa.
 | Su | Bolla alta (7%) | Rimbalzo (8%) |
 | Giù | Slittata (6%, solo a terra) | Pista di schiuma (0%, solo a terra) |
 | Avanti | Schiaffo (7%) | Surf (10%, solo a terra) |
-| Indietro | Calcio palmato (8%) | Spruzzo inverso (8%) |
+| Indietro | Calcio palmato (8%, sui due lati) | Spruzzo inverso (8%, sui due lati) |
 
 ### BLAST FIST
 
@@ -184,7 +184,7 @@ Capsule: massimo 2; mina a terra o marchio sul bersaglio, esplode dopo 1,5 secon
 | Su | Montante (8%) | Montante detonante (11%) |
 | Giù | Martello (9%, solo a terra) | Mina esplosiva (0%, solo a terra) |
 | Avanti | Gancio (10%) | Diretto a tempo (10%) |
-| Indietro | Gomito (7%) | Esplosione evasiva (8%) |
+| Indietro | Gomito (7%, sui due lati) | Esplosione evasiva (8%, sui due lati) |
 
 ### INFERNO BLADE
 
@@ -210,7 +210,7 @@ Spine: massimo 3, -3% di danni subiti ciascuna; si spendono con le speciali.
 | Su | Cresta (9%) | Colonna (10%) |
 | Giù | Pestone (9%, solo a terra) | Rottura (10%, solo a terra) |
 | Avanti | Scudo (11%) | Frana (13%, solo a terra) |
-| Indietro | Coda ferrata (10%) | Guscio rotante (10%) |
+| Indietro | Coda ferrata (10%, sui due lati) | Guscio rotante (10%, sui due lati) |
 
 ### PLAGUE ECLIPSE
 
@@ -222,4 +222,4 @@ Sigilli: 3 normali a segno permettono la metamorfosi (normali +2 danni per 3,5 s
 | Su | Falce alta (8%) | Ascesa lunare (9%) |
 | Giù | Velo (7%, solo a terra) | Metamorfosi (0%, solo a terra) |
 | Avanti | Ala lunare (8%) | Oscuramento (11%) |
-| Indietro | Polvere (8%) | Ombra inversa (9%) |
+| Indietro | Polvere (8%, sui due lati) | Ombra inversa (9%, sui due lati) |

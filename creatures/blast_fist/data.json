@@ -11,6 +11,7 @@
 	"passive": "Con →B marchi il rivale. Con ↓B piazzi una capsula a terra. Esplode dopo 1,5 s.",
 	"rage": "Recuperi una capsula, fino a un massimo di due.",
 	"hurtbox_wh": [43, 39],
+	"body_boxes": [[-20, 38, 0, 20], [-18, 34, 18, 49], [32, 52, 24, 44]],
 	"stats": {
 		"weight": 124,
 		"move_speed": 87,
@@ -38,6 +39,7 @@
 			"kb": 0.8,
 			"cooldown": 0,
 			"use": "TA",
+			"hit_shape": [14, 48, 6, 32],
 			"chain_opener": true,
 			"target_poses": 8,
 			"notes": "Chela corta."
@@ -53,6 +55,7 @@
 			"kb": 1.2,
 			"cooldown": 0,
 			"use": "TA",
+			"hit_shape": [10, 54, 8, 44],
 			"chargeable": true,
 			"target_poses": 12,
 			"shape": {"adv": 12},
@@ -69,6 +72,7 @@
 			"kb": 1.15,
 			"cooldown": 0,
 			"use": "TA",
+			"hit_shape": [4, 46, 18, 66],
 			"target_poses": 10,
 			"notes": "Chela sopra il capo."
 		},
@@ -97,6 +101,7 @@
 			"kb": 1,
 			"cooldown": 0,
 			"use": "TA",
+			"hit_shape": [-46, 42, 8, 40],
 			"target_poses": 10,
 			"notes": "Colpisci di guscio."
 		},
@@ -126,6 +131,7 @@
 			"kb": 1.2,
 			"cooldown": 80,
 			"use": "TA",
+			"hit_shape": [8, 54, 6, 44],
 			"target_poses": 14,
 			"shape": {"adv": 32},
 			"notes": "Avanza di 32 px e applica il marchio se disponibile. Il marchio infligge altri 6 danni dopo 90 tick.",
@@ -142,6 +148,7 @@
 			"kb": 1.25,
 			"cooldown": 0,
 			"use": "TA",
+			"hit_shape": [4, 48, 12, 66],
 			"target_poses": 14,
 			"shape": {"up": [0, 258]},
 			"notes": "Impulso verticale 258 px/s."
@@ -173,6 +180,7 @@
 			"kb": 1,
 			"cooldown": 90,
 			"use": "TA",
+			"hit_shape": [-48, 48, 0, 42],
 			"target_poses": 12,
 			"shape": {"adv": 20},
 			"notes": "Scatta avanti di 20 px, esplodi alle spalle."
@@ -225,7 +233,7 @@
 			"notes": "Colpisci davanti e sotto il corpo durante il salto. Il pavimento ferma il lancio verso il basso."
 		}
 	],
-	"rage_scene": {"mouth": [46, -28], "pitch": 0.94},
+	"rage_scene": {"mouth": [48, -30], "pitch": 0.94},
 	"icon": {
 		"drawing": "res://concept/modelli/blast_fist.png",
 		"head": [0.68, -0.02, 0.33, 0.55, 0.42, 0.55, 0.45]

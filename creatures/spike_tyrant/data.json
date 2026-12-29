@@ -11,6 +11,7 @@
 	"passive": "Una spina ricresce ogni 3 s. Ogni spina riduce i danni del 3%, fino a tre spine.",
 	"rage": "Le spine ricrescono al doppio della velocità.",
 	"hurtbox_wh": [54, 42],
+	"body_boxes": [[-26, 36, 0, 14], [-27, 24, 12, 46], [20, 46, 17, 40]],
 	"stats": {
 		"weight": 139,
 		"move_speed": 84,
@@ -38,6 +39,7 @@
 			"kb": 1,
 			"cooldown": 0,
 			"use": "TA",
+			"hit_shape": [18, 51, 14, 40],
 			"chain_opener": true,
 			"target_poses": 8,
 			"notes": "Morso breve."
@@ -53,6 +55,7 @@
 			"kb": 1.3,
 			"cooldown": 0,
 			"use": "TA",
+			"hit_shape": [12, 54, 8, 42],
 			"chargeable": true,
 			"target_poses": 12,
 			"shape": {"adv": 18},
@@ -69,6 +72,7 @@
 			"kb": 1.18,
 			"cooldown": 0,
 			"use": "TA",
+			"hit_shape": [-2, 47, 18, 66],
 			"target_poses": 12,
 			"notes": "Solleva il dorso."
 		},
@@ -97,6 +101,7 @@
 			"kb": 1.25,
 			"cooldown": 0,
 			"use": "TA",
+			"hit_shape": [-62, 48, 2, 26],
 			"target_poses": 12,
 			"notes": "Coda pesante dietro."
 		},
@@ -112,7 +117,7 @@
 			"cooldown": 70,
 			"use": "TA",
 			"target_poses": 12,
-			"shape": {"shot": [210, 46, 14]},
+			"shape": {"shot": [210, 46, 14, 44, 26]},
 			"notes": "Richiede e spende una spina. Proiettile a 210 px/s per 46 tick."
 		},
 		{
@@ -126,6 +131,7 @@
 			"kb": 1.46,
 			"cooldown": 110,
 			"use": "T",
+			"hit_shape": [10, 56, 4, 42],
 			"target_poses": 16,
 			"shape": {"adv": 58},
 			"notes": "Avanza di 58 px. Se presente spendi una spina per +2 danni."
@@ -141,6 +147,7 @@
 			"kb": 1.2,
 			"cooldown": 0,
 			"use": "TA",
+			"hit_shape": [-2, 50, 12, 66],
 			"target_poses": 14,
 			"shape": {"up": [0, 246]},
 			"notes": "Impulso verticale 246 px/s."
@@ -171,6 +178,7 @@
 			"kb": 1.25,
 			"cooldown": 85,
 			"use": "TA",
+			"hit_shape": [-52, 52, 4, 44],
 			"target_poses": 14,
 			"shape": {"adv": -22},
 			"notes": "Arretra di 22 px."
@@ -223,7 +231,7 @@
 			"notes": "Colpisci davanti e sotto il corpo durante il salto. Il pavimento ferma il lancio verso il basso."
 		}
 	],
-	"rage_scene": {"mouth": [36, -18], "pitch": 0.78},
+	"rage_scene": {"mouth": [39, -20], "pitch": 0.78},
 	"icon": {
 		"drawing": "res://concept/modelli/spike_tyrant.png",
 		"head": [0.655, 0.09, 0.35, 0.56, 0.5, 0.54, 0.38]

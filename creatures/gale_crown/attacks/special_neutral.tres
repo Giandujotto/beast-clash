@@ -8,7 +8,7 @@ script = ExtResource("1_wnmup")
 speed = Vector2(180, 0)
 lifetime = 58
 size = Vector2(18, 18)
-spawn_offset = Vector2(26.5, -18.85)
+spawn_offset = Vector2(40, -32)
 speeds = PackedVector2Array()
 
 [resource]

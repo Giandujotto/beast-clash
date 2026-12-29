@@ -246,7 +246,7 @@
 		}
 	],
 	"rocks": {"vx": [325, 285, 240], "vy": [24, 122, 205], "gravity": 490, "ttl": 65, "radius": 6},
-	"rage_scene": {"cells": [0, 1, 12, 2, 2, 3, 12, 1, 0], "mouth": [16, -55], "pitch": 1},
+	"rage_scene": {"cells": [0, 1, 12, 2, 2, 3, 12, 1, 0], "mouth": [17, -57], "pitch": 1},
 	"set": {"frames": "frames.tres", "shot": "rock", "sounds": {"special_neutral": "roar.wav"}},
 	"icon": {
 		"drawing": "res://concept/modelli/savage_rex.png",
