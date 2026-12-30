@@ -8,6 +8,8 @@ const KO_VISIBLE_FRAMES := 36
 const COLLAPSE_TICKS := 20.0
 const COLLAPSE_SLIDE := 14.0
 const COLLAPSE_DEPTH := 13.0
+## Pixel per tick con cui il disegno torna a terra dopo un salto annullato.
+const SETTLE_SPEED := 4.0
 ## Velocita' (frame di gioco per fotogramma) delle animazioni cicliche.
 const LOOP_SPEED := {&"idle": 12, &"walk": 7, &"run": 5, &"jump": 6, &"fall": 8,
 	&"hurt": 6, &"tumble": 4, &"land": 3, &"ko": 5, &"victory": 10, &"stun": 8}
@@ -20,6 +22,7 @@ const MODEL_OFFSET := Vector2(0, -41)
 
 var _fighter: Fighter
 var _flash := 0
+var _settling := 0.0
 var _travelled := 0.0
 ## Posa statica di prova mostrata al posto del disegno animato, che intanto continua ad aggiornarsi.
 var _model: Sprite2D
@@ -61,6 +64,11 @@ func flash() -> void:
 	_flash = FLASH_FRAMES
 
 
+## I piedi sono gia' a terra: il disegno scende da questa altezza in pochi tick invece di scattare.
+func settle(height: float) -> void:
+	_settling = height
+
+
 func refresh() -> void:
 	if _fighter == null or _fighter.data == null:
 		return
@@ -90,6 +98,8 @@ func refresh() -> void:
 	# Tremolio durante l'hitstop di chi e' stato colpito.
 	var shaking := _fighter.hitstop > 0 and _fighter.state in [Fighter.State.HITSTUN, Fighter.State.KO]
 	position = _static_motion() if _fighter.data.static_pose else Vector2.ZERO
+	position.y -= roundf(_settling)
+	_settling = move_toward(_settling, 0.0, SETTLE_SPEED)
 	if _fighter.state == Fighter.State.GUARD:
 		position.x -= (5.0 if _fighter.guard_stun > 0 else 2.0) * _fighter.facing
 	if shaking:

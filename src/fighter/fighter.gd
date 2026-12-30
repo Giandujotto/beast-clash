@@ -23,6 +23,8 @@ const KNOCKDOWN_FRAMES := 16
 const TURN_GRACE_FRAMES := 7
 ## La direzione puo' arrivare qualche frame dopo il pulsante.
 const REAIM_FRAMES := 2
+## Classic: "su" premuto entro questi tick prima di un attacco era la mira, non un salto.
+const UP_ATTACK_WINDOW := 8
 const BOUNCE_SPEED := 300.0
 ## Tempo dal contatto in cui non si puo' subire un altro stordimento.
 const STUN_IMMUNITY := 120
@@ -98,6 +100,11 @@ var _lag_frames := 0
 var _hitstun := 0
 var _stun := 0
 var _has_jumped := false
+## Ultimo salto, per annullarlo se "su" era la mira di un attacco: eta' della pressione, da terra o in aria, velocita' di prima.
+var _jump_age := 999
+var _jump_from_ground := false
+var _jump_height := 0.0
+var _speed_before_jump := Vector2.ZERO
 var _rage_used := false
 var _poison_clock := 0
 var _pending_launch := Vector2.ZERO
@@ -159,6 +166,7 @@ func spawn(at: Vector2, new_facing: int, protected := false) -> void:
 	ability.reset()
 	invulnerable = RESPAWN_INVULNERABILITY if protected else 0
 	_pending_launch = Vector2.ZERO
+	_jump_age = 999
 	runner.reset()
 	input.clear_buffer()
 	_restore_air_options()
@@ -274,6 +282,7 @@ func tick() -> void:
 		return
 	state_frame += 1
 	_turn_age += 1
+	_jump_age += 1
 	invulnerable = maxi(invulnerable - 1, 0)
 	stun_immunity = maxi(stun_immunity - 1, 0)
 	grab_immunity = maxi(grab_immunity - 1, 0)
@@ -538,6 +547,7 @@ func _tick_ground() -> void:
 		return
 	if controls_enabled and _jump_requested():
 		_consume_jump()
+		_remember_jump(true)
 		_set_state(State.JUMP_SQUAT)
 		return
 	if _try_guard():
@@ -560,8 +570,12 @@ func _tick_ground() -> void:
 
 func _tick_jump_squat() -> void:
 	# L'attacco ha la precedenza sul salto: SU + attacco funziona anche da terra.
-	# In Classic il salto e' gia' deciso: l'attacco premuto adesso esce in aria.
+	# In Classic vale solo per la mossa alta: gli altri attacchi premuti adesso escono in aria.
 	if rules == null and _try_attack():
+		return
+	if rules and _aimed_up():
+		if not _try_attack():
+			_set_state(State.IDLE)
 		return
 	if state_frame < JUMP_SQUAT_FRAMES:
 		return
@@ -573,10 +587,13 @@ func _tick_jump_squat() -> void:
 
 
 func _tick_air() -> void:
+	if rules and _jump_age <= UP_ATTACK_WINDOW:
+		_take_back_jump()
 	if _try_attack():
 		return
 	if controls_enabled and _jump_requested() and jumps_left > 0:
 		_consume_jump()
+		_remember_jump(false)
 		jumps_left -= 1
 		velocity.y = -stats.air_jump_force
 		_has_jumped = true
@@ -665,10 +682,10 @@ func _update_charges(attack: AttackData) -> void:
 		charges_changed.emit()
 
 
-func _can_use(attack: AttackData) -> bool:
+func _can_use(attack: AttackData, grounded := is_on_floor()) -> bool:
 	if attack and attack.grants_charge and charges >= stats.max_charges:
 		return false
-	return runner.can_start(attack, is_on_floor()) and ability.can_use(attack)
+	return runner.can_start(attack, grounded) and ability.can_use(attack)
 
 
 func _tick_hitstun() -> void:
@@ -932,11 +949,11 @@ func _queue_follow_up() -> void:
 		return
 	if _contact_frame >= 0 and runner.frame + 1 - _contact_frame > rules.chain_window:
 		return
+	if _aimed_up():
+		input.consume(&"up") # Mira del finale, non un salto.
 	if not _follow_up_queued:
 		_follow_up_queued = true
 		_follow_up_aim = int(input.aim_at_press(&"normal").y)
-		if _follow_up_aim < 0:
-			input.consume(&"up") # Mira del finale, non un salto.
 	input.consume(&"normal")
 
 
@@ -1142,7 +1159,45 @@ func _steer_in_air(factor: float) -> void:
 
 
 func _jump_requested() -> bool:
+	if rules and _aimed_up():
+		# Mossa alta che adesso non puo' partire, per esempio in ricarica: non diventa un salto.
+		input.consume(&"up")
 	return input.is_buffered(&"up")
+
+
+## Attacco appena premuto con "su" tenuto, non ancora partito. Null se non c'e'.
+func _aimed_up() -> AttackData:
+	if controls_enabled:
+		for button: AttackData.AttackButton in [AttackData.AttackButton.SPECIAL, AttackData.AttackButton.NORMAL]:
+			var action := &"special" if button == AttackData.AttackButton.SPECIAL else &"normal"
+			if input.is_buffered(action) and input.aim_at_press(action) == Vector2.UP:
+				return data.get_attack(button, AttackData.Direction.UP)
+	return null
+
+
+func _remember_jump(from_ground: bool) -> void:
+	_jump_age = 0
+	_jump_from_ground = from_ground
+	_jump_height = position.y
+	_speed_before_jump = velocity
+
+
+## "Su" e attacco non arrivano mai nello stesso tick: se l'attacco segue da vicino il salto non c'e' stato.
+## Da terra si torna a terra, in aria si riprende la caduta di prima con il salto ancora da spendere.
+func _take_back_jump() -> void:
+	var attack := _aimed_up()
+	if attack == null or not _can_use(attack, _jump_from_ground):
+		return
+	if _jump_from_ground:
+		visual.settle(_jump_height - position.y)
+		position.y = _jump_height
+		velocity.y = 0.0
+		apply_floor_snap()
+		_restore_air_options()
+	else:
+		velocity.y = minf(_speed_before_jump.y + stats.gravity * _jump_age * _delta(), stats.max_fall_speed)
+		jumps_left += 1
+	_jump_age = 999
 
 
 func _jump_held() -> bool:

@@ -4187,6 +4187,92 @@ func test_classic_tuono_up_and_jump() -> void:
 	check(f(1).percent == 18.0 and f().is_on_floor() and f().state == Fighter.State.IDLE, "finale alto")
 
 
+## Le dita non premono mai nello stesso tick: "su" puo' arrivare un po' prima dell'attacco.
+func test_classic_up_normal_never_jumps() -> void:
+	await _check_up_attack(A, &"normal_up")
+
+
+func test_classic_up_special_never_jumps() -> void:
+	await _check_up_attack(B, &"special_up")
+
+
+func _check_up_attack(button: StringName, slot: StringName) -> void:
+	for id in FOURTEEN:
+		await _classic_duel(id, &"ember_wing", 250.0)
+		var attack: AttackData = f().data.get(slot)
+		var from := f().position
+		var hops := [0]
+		f().jumped.connect(func() -> void: hops[0] += 1)
+		for early in range(0, Fighter.UP_ATTACK_WINDOW + 1):
+			var tag := "%s %s, su %d tick prima" % [id, slot, early]
+			if early > 0:
+				_p1.hold([UP]); step(early)
+			_p1.hold([UP, button]); step()
+			check(f().state == Fighter.State.ATTACK and f().runner.attack == attack, "%s: mossa alta" % tag)
+			check(f().is_on_floor() and absf(f().position.y - from.y) < 0.1, "%s: da terra (%s)" % [tag, from.y - f().position.y])
+			check(f().jumps_left == f().stats.max_jumps - 1, "%s: nessun salto speso" % tag)
+			# Fino allo slancio previsto dalla mossa stessa si resta a terra, e dopo non parte un salto.
+			hops[0] = 0
+			while f().state == Fighter.State.ATTACK and (attack.impulse.y == 0.0 or f().runner.frame < attack.impulse_frame):
+				check(f().is_on_floor(), "%s: resta a terra" % tag)
+				step()
+			step(10)
+			_p1.hold([]); step(80)
+			check(hops[0] == 0 and f().is_on_floor() and f().state == Fighter.State.IDLE, "%s: nessun salto dopo" % tag)
+			f().runner.reset()
+			f().position.x = from.x
+
+
+func test_classic_up_attack_and_real_jumps() -> void:
+	# Passato il margine e' un salto vero: la mossa alta esce in aria.
+	await _classic_duel(&"dune_titan", &"ember_wing", 250.0)
+	_p1.hold([UP]); step(Fighter.UP_ATTACK_WINDOW + 2); _p1.hold([UP, A]); step()
+	check(f().runner.attack == f().data.normal_up and not f().is_on_floor(), "mossa alta in salto")
+	# Chi lascia "su" prima dell'attacco vuole saltare.
+	await _classic_duel(&"dune_titan", &"ember_wing", 250.0)
+	_p1.hold([UP]); step(2); _p1.hold([A]); step(4)
+	check(f().state == Fighter.State.ATTACK and f().runner.attack == f().data.normal_neutral and not f().is_on_floor(), "colpo in salto")
+	# Annullando il salto i piedi sono subito a terra, ma il disegno scende senza scatti.
+	for id: StringName in [&"dune_titan", &"gale_crown"]:
+		await _classic_duel(id, &"ember_wing", 250.0)
+		var floor_y := f().position.y
+		_p1.hold([UP]); step(Fighter.UP_ATTACK_WINDOW)
+		var shown := f().position.y + f().visual.position.y
+		check(floor_y - shown > 8.0, "%s: era gia' in volo" % id)
+		_p1.hold([UP, A])
+		var trace := []
+		# Chi ha una sola posa scatta poi verso l'alto con il colpo: si guarda solo l'avvio.
+		for i in 6:
+			step()
+			var now := f().position.y + f().visual.position.y
+			trace.append(snappedf(floor_y - now, 0.1))
+			check(absf(now - shown) <= 6.0, "%s: disegno senza scatti %s" % [id, trace])
+			shown = now
+		check(absf(shown - floor_y) <= 3.0, "%s: disegno a terra %s" % [id, trace])
+	# In aria la mossa alta non spende il secondo salto.
+	await _classic_duel(&"dune_titan", &"ember_wing", 250.0)
+	_p1.hold([UP]); step(14); _p1.hold([]); step(2)
+	var speed := f().velocity.y
+	_p1.hold([UP]); step(3)
+	check(f().jumps_left == 0 and f().velocity.y < speed, "secondo salto partito")
+	_p1.hold([UP, A]); step()
+	check(f().jumps_left == 1 and f().velocity.y > speed and f().runner.attack == f().data.normal_up, "secondo salto restituito")
+	# Con la mossa in ricarica non succede nulla, e soprattutto non si salta.
+	await _classic_duel(&"dune_titan", &"ember_wing", 250.0)
+	f().runner._cooldowns[f().data.special_up] = 200
+	for early in [0, 2]:
+		_p1.hold([UP] if early else []); step(maxi(early, 1)); _p1.hold([UP, B]); step(); _p1.hold([UP]); step(25)
+		check(f().is_on_floor() and f().state == Fighter.State.IDLE, "in ricarica non salta (%d)" % early)
+		_p1.hold([]); step(20)
+	# Catena gia' prenotata: ripetere su + attacco non lascia un salto in sospeso.
+	await _classic_duel(&"ember_wing", &"dune_titan", 58.0)
+	var hops := [0]
+	f().jumped.connect(func() -> void: hops[0] += 1)
+	for i in 80:
+		_p1.hold([A] if i in [0, 6, 14] else [A, UP] if i in [16, 18, 20, 22] else []); step()
+	check(hops[0] == 0, "ripetere la mira non salta")
+
+
 func test_classic_tuono_panels() -> void:
 	# I pannelli si disegnano in ogni stato, anche con due creature uguali.
 	GameSession.rage_enabled = true

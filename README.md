@@ -62,7 +62,7 @@ Il gioco parte a schermo intero. **F11**, **Alt+Invio** o la voce **SCHERMO INTE
 | Parata (tenuta) | L | 3 (anche tastierino) | A |
 | Schivata | H | 0 (anche tastierino) | RB o RT |
 
-- Si salta con W, ↑, croce o leva su. Su + attacco nello stesso istante dà la mossa alta, senza salto. Tenere premuto non spende il secondo salto.
+- Si salta con W, ↑, croce o leva su. Su + attacco, normale o speciale, dà la mossa alta senza salto, anche se "su" arriva fino a 8 tick prima dell'attacco: oltre è un salto vero e la mossa esce in aria. Una mossa alta in ricarica non fa saltare. Tenere premuto non spende il secondo salto.
 - Corsa: doppio tocco nella direzione. Pausa: Esc o Start.
 - Il primo controller è del giocatore 1, il secondo del giocatore 2.
 - Tutto si rimappa dal menu **Comandi**; le scelte vengono salvate.
