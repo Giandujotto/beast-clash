@@ -26,7 +26,12 @@
     "min_reach": 48,
     "advance": 5,
     "tap_buffer": 1,
-    "break_gap": 4
+    "break_gap": 4,
+    "finish_push": 220
+  },
+  "front": {
+    "share": 0.5,
+    "ease": 3
   },
   "charge": {
     "input": "normal_forward",

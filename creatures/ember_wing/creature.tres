@@ -58,6 +58,7 @@ home_stage = "plains"
 theme_color = Color(0.9490196, 0.41960785, 0.3137255, 1)
 stats = SubResource("Resource_eox2n")
 body_boxes = Array[Rect2]([Rect2(-15, -15, 33, 15), Rect2(-21, -38, 41, 27), Rect2(16, -35, 18, 14)])
+front = 46.0
 sprite_frames = ExtResource("17_0rtik")
 level_frames = PackedStringArray()
 level_effects = PackedStringArray()

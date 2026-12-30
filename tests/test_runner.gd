@@ -22,6 +22,8 @@ var _p2: ScriptedInput
 var _started := false
 var _shared_rules: ClassicRules = GameSession.CLASSIC_RULES
 var _hitstop_growth := _shared_rules.hitstop_per_damage
+var _front_share := _shared_rules.front_share
+var _finish_push := _shared_rules.chain_finish_push
 ## Le prove di combattimento usano l'arena predefinita, corta nella modalita' precedente; quelle delle arene la cambiano.
 var _stage := GameSession.DEFAULT_STAGE
 var _stage_width := 640
@@ -49,8 +51,11 @@ func _physics_process(_delta: float) -> void:
 			GameSession.rage_enabled = false
 			GameSession.training = false
 			GameSession.endless_life = false
-			# Le simulazioni di confronto fermano ogni colpo per gli stessi 3 tick: qui si fa altrettanto.
-			_shared_rules.hitstop_per_damage = 0.0 if "reference" in test else _hitstop_growth
+			# Le simulazioni di confronto non hanno pausa variabile, ingombro del muso ne' spinta di fine catena.
+			var compared := "reference" in test
+			_shared_rules.hitstop_per_damage = 0.0 if compared else _hitstop_growth
+			_shared_rules.front_share = 0.0 if compared else _front_share
+			_shared_rules.chain_finish_push = 0.0 if compared else _finish_push
 			await call(test)
 			print("%s %s" % ["ok  " if _failures == before else "FAIL", test])
 			if _battle:
@@ -1622,7 +1627,11 @@ func _tap(keys: Array, who: ScriptedInput = null) -> void:
 
 
 func _touching(id: StringName, rival: StringName) -> float:
-	return (_creature(id).stats.hurtbox_size.x + _creature(rival).stats.hurtbox_size.x) * 0.5
+	var gap := 0.0
+	for creature: CreatureData in [_creature(id), _creature(rival)]:
+		var half := creature.stats.hurtbox_size.x * 0.5
+		gap += half + maxf(creature.front - half, 0.0) * _shared_rules.front_share
+	return gap
 
 
 func test_classic_reference_combo() -> void:
@@ -1903,7 +1912,7 @@ func test_classic_walls() -> void:
 								if f(k).position.x < ground.position.x + half - 0.01 or f(k).position.x > ground.end.x - half + 0.01:
 									check(false, "%s %s: fuori dai muri a %s" % [f(k).data.id, slot, f(k).position.x])
 							if not f().is_burrowed() and not f(1).is_burrowed() and absf(f().position.y - f(1).position.y) < 10:
-								check(absf(f().position.x - f(1).position.x) >= _touching(f().data.id, f(1).data.id) - 0.01, "corpi separati")
+								check(absf(f().position.x - f(1).position.x) >= f().half_width() + f(1).half_width() - 0.01, "corpi separati")
 					check(f().is_alive() and f(1).is_alive(), "nessuna espulsione")
 			step(80)
 			check(f().is_on_floor() and f(1).is_on_floor(), "di nuovo a terra")
@@ -2112,7 +2121,10 @@ func test_classic_data_matches_package() -> void:
 	check(rules.wins == int(source.wins) and rules.hitstop == int(source.hitstop)
 		and rules.starting_gap == source.starting_gap, "regole generali")
 	check(rules.chain_window == int(source.chain.window) and rules.chain_hitstun == int(source.chain.hitstun)
-		and rules.chain_break_gap == int(source.chain.break_gap), "catena")
+		and rules.chain_break_gap == int(source.chain.break_gap) and rules.chain_finish_push == source.chain.finish_push, "catena")
+	check(is_equal_approx(rules.front_share, source.front.share) and rules.front_ease == source.front.ease, "ingombro")
+	for creature in CreatureRegistry.all():
+		check(creature.front > 0.0 and creature.front == creature.measure_front(), "%s: rilanciare import_creatures.gd, il disegno e' cambiato" % creature.id)
 	check(rules.frenzy_hp == source.frenzy_hp and rules.buried_box == Rect2(-19, -9, 38, 9) and rules.electric_ticks == int(source.electric.ticks)
 		and rules.electric_charges == int(source.electric.charges) and rules.electric_speed == source.electric.speed
 		and rules.electric_echo == int(source.electric.echo_delay) and rules.electric_mark == int(source.electric.mark_ticks), "elettricita' e scavo")
@@ -2764,7 +2776,7 @@ func test_classic_beta_burrow() -> void:
 func test_classic_beta_roar() -> void:
 	for rival in BETA:
 		for side: int in [1, -1]:
-			await _classic_duel(&"dune_titan", rival, 58.0, side)
+			await _classic_duel(&"dune_titan", rival, _touching(&"dune_titan", rival), side)
 			_tap([B])
 			while f(1).state != Fighter.State.STUNNED and f().runner.is_running():
 				step()
@@ -3224,6 +3236,54 @@ func test_content_creatures() -> void:
 			check(idle.get_frame_count(&"idle") == 16 and idle.get_animation_loop(&"idle")
 				and idle.get_frame_texture(&"idle", 15).get_size() == Vector2(192, 128), "%s: attesa grande" % creature.id)
 	screen.free()
+
+
+## Fermi, in cammino uno contro l'altro o in guardia i musi restano separati; a contatto il morso base arriva.
+func test_classic_front_room() -> void:
+	for id in FOURTEEN:
+		for rival: StringName in [&"dune_titan", &"savage_rex", &"shadow_razor", id]:
+			var wanted := _touching(id, rival)
+			await _classic_duel(id, rival, 58.0)
+			step(14)
+			check(absf(f().position.x - f(1).position.x) >= wanted - 0.01, "%s-%s: si allontanano da fermi" % [id, rival])
+			_p1.hold([RIGHT]); _p2.hold([LEFT]); step(40)
+			check(absf(f().position.x - f(1).position.x) >= wanted - 0.01, "%s-%s: camminando" % [id, rival])
+			_p1.hold([RIGHT]); _p2.hold([GUARD]); step(40)
+			check(absf(f().position.x - f(1).position.x) >= wanted - 0.01, "%s-%s: contro la guardia" % [id, rival])
+			_p1.hold([]); _p2.hold([]); step(4)
+			_tap([A])
+			var closest := 999.0
+			while f().state == Fighter.State.ATTACK:
+				step()
+				closest = minf(closest, absf(f().position.x - f(1).position.x))
+			check(f(1).percent > 0.0, "%s-%s: il morso arriva" % [id, rival])
+			check(closest >= f().half_width() + f(1).half_width() - 0.01, "%s-%s: affondo oltre il corpo" % [id, rival])
+			step(20)
+			check(absf(f().position.x - f(1).position.x) >= wanted - 0.01, "%s-%s: dopo il colpo" % [id, rival])
+	# Da lontano nessun affondo.
+	await _classic_duel(&"ember_wing", &"dune_titan", 120.0)
+	var from := f().position.x
+	_tap([A]); step(8)
+	check(f().position.x == from, "da lontano resta fermo")
+
+
+## Il terzo colpo separa; al muro arretra chi ha colpito.
+func test_classic_chain_finish_parts() -> void:
+	for id in FOURTEEN:
+		for corner in [false, true]:
+			await _classic_duel(id, &"dune_titan")
+			_place_duel(_touching(id, &"dune_titan"))
+			if corner:
+				f(1).position.x = _battle.arena.ground.end.x - f(1).half_width()
+				f().position.x = f(1).position.x - _touching(id, &"dune_titan")
+				step(2)
+			_tap([A])
+			for i in 90:
+				_p1.hold([A] if i % 4 < 2 and f().chain_stage in [1, 2] and f()._contact_frame >= 0 else [])
+				step()
+			_p1.hold([])
+			var apart := absf(f().position.x - f(1).position.x) - _touching(id, &"dune_titan")
+			check(f(1).percent > 10.0 and apart > 15.0, "%s%s: %d px" % [id, " al muro" if corner else "", apart])
 
 
 ## Il secondo sta in guardia da "age" tick quando arriva il colpo del primo.
@@ -3846,7 +3906,7 @@ func test_classic_glavenus_moves() -> void:
 	step(60)
 	_reset_duel(40.0, 1)
 	f(1).percent = 0.0
-	f().position.y -= 40
+	f().position = f(1).position - Vector2(40, 40)
 	f()._set_state(Fighter.State.AIR)
 	f()._begin_attack(f().data.air_down, Vector2.ZERO); step(40)
 	check(f(1).percent == 10.0, "lama a piombo: %s" % f(1).percent)
@@ -4088,7 +4148,7 @@ func _dig(digger: Fighter, rival: Fighter, player: int, side: int, gap: float, c
 			check(false, "%s: tick %d" % [tag, i])
 	step()
 	var away := (digger.position.x - rival.position.x) * side
-	var body := (digger.stats.hurtbox_size.x + rival.stats.hurtbox_size.x) * 0.5
+	var body := digger.half_width() + rival.half_width()
 	check(not digger.is_burrowed() and rival.position.x == still and absf(away) >= body - 0.01, "%s: corpi separati (%s)" % [tag, away])
 	check((away > 0.0) == (gap < 200.0 and not corner), "%s: lato di uscita" % tag)
 	check(digger.facing == (-side if away > 0.0 else side) and rival.facing == -digger.facing, "%s: di fronte" % tag)

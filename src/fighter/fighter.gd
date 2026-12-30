@@ -33,6 +33,12 @@ const HITSTUN_AIR_DRAG := 0.992
 const RESPAWN_INVULNERABILITY := 90
 ## Spinta dei primi due colpi della catena, in px/s.
 const CHAIN_PUSH := 14.0
+## Oltre l'ingombro dei due musi, distanza da cui un attacco affonda ancora.
+const LUNGE_MARGIN := 4.0
+## Distanza dal muro sotto cui il rivale non ha spazio per arretrare, e quota di spinta che torna indietro:
+## chi attacca frena piu' lentamente di chi e' colpito.
+const WALL_NEAR := 20.0
+const RECOIL_SHARE := 1.0
 const GRAB_HOLD_FRAMES := 8
 const GRAB_IMMUNITY := 60
 const RAGE_PERCENT := 100.0
@@ -882,6 +888,16 @@ func receive_guarded(attack: AttackData, source_facing: int, bonus_damage := 0.0
 	return false
 
 
+## Fine di una catena: i due si separano. Se il rivale e' al muro arretra chi ha colpito.
+func part_from(rival: Fighter) -> void:
+	var side := signf(rival.position.x - position.x)
+	var wall := rival.ground_limits.y - rival.half_width() if side > 0.0 else rival.ground_limits.x + rival.half_width()
+	if absf(wall - rival.position.x) < WALL_NEAR:
+		velocity.x = -side * rules.chain_finish_push * RECOIL_SHARE
+	else:
+		rival.velocity.x += side * rules.chain_finish_push
+
+
 ## Il proprio colpo ha trovato una parata perfetta: niente seguito e recupero piu' lungo.
 func suffer_perfect_guard() -> void:
 	runner.extra_recovery += rules.guard_perfect_recoil
@@ -976,12 +992,43 @@ func aim_burrow(rival: Fighter) -> void:
 			or runner.frame != runner.attack.burrow_start:
 		return
 	var beyond := (rival.position.x - position.x) * facing + 2.0 \
-		+ (stats.hurtbox_size.x + rival.stats.hurtbox_size.x) * 0.5
+		+ front_room() + rival.front_room()
 	var length := clampf(beyond, runner.attack.burrow_range.x, runner.attack.burrow_range.y)
 	var pace := length / (runner.attack.burrow_end - runner.attack.burrow_start)
 	runner.burrow_speed = pace / _delta()
 	position.x += facing * pace
 	keep_inside()
+
+
+## Meta' del corpo solido.
+func half_width() -> float:
+	return stats.hurtbox_size.x * 0.5
+
+
+## Spazio davanti ai piedi: corpo solido piu' una parte del muso disegnato.
+func front_room() -> float:
+	return half_width() + (maxf(data.front - half_width(), 0.0) * rules.front_share if rules else 0.0)
+
+
+## Sta portando un colpo con il corpo: dall'avvio alla fine dei tick attivi puo' affondare sul rivale.
+func is_striking() -> bool:
+	return state == State.ATTACK and runner.attack.has_hitbox() and runner.frame < runner.attack.startup + runner.attack.active
+
+
+## Affondo: a contatto di muso, i pixel di questo tick che servono perche' il colpo arrivi, e non oltre i corpi.
+func lunge_step(rival: Fighter) -> float:
+	if rules.front_share <= 0.0 or not is_striking() or is_burrowed() \
+			or runner.frame > runner.attack.startup or not is_on_floor() or not rival.is_on_floor():
+		return 0.0
+	var away := (rival.position.x - position.x) * facing
+	if away <= 0.0 or away > front_room() + rival.front_room() + LUNGE_MARGIN:
+		return 0.0
+	var boxes := rival.hurtboxes()
+	for step in range(0, ceili(maxf(away - half_width() - rival.half_width(), 0.0)) + 1):
+		var origin := position + Vector2(step * facing, 0)
+		if boxes.any(func(box: Rect2) -> bool: return runner.overlaps(origin, facing, box)):
+			return 0.0 if step == 0 else float(step + 1) * facing / (runner.attack.startup - runner.frame + 1)
+	return 0.0
 
 
 ## Senza mosse, colpi o prese in corso.

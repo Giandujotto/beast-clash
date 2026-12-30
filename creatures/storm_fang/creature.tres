@@ -56,6 +56,7 @@ home_stage = "forest"
 theme_color = Color(0.28235295, 0.8039216, 0.92156863, 1)
 stats = SubResource("Resource_dekpa")
 body_boxes = Array[Rect2]([Rect2(-20, -17, 51, 17), Rect2(-24, -40, 48, 30), Rect2(17, -37, 22, 22)])
+front = 56.0
 sprite_frames = ExtResource("17_05pe6")
 level_frames = PackedStringArray()
 level_effects = PackedStringArray()

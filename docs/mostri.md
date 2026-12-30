@@ -46,7 +46,7 @@ Senza id importa tutti i mostri e anche `rules/classic.json`. In caso di errore 
 | `sort_order`, `selectable` | Posto nella selezione; `false` lo nasconde |
 | `home_stage` | Id dell'arena dietro al mostro nel bestiario |
 | `color`, `role`, `tagline`, `passive_name`, `passive`, `rage` | Colore e testi del bestiario. I testi descrivono soltanto: l'effetto è in `ability.gd` |
-| `hurtbox_wh` | Larghezza e altezza del corpo solido |
+| `hurtbox_wh` | Larghezza e altezza del corpo solido. La distanza dal rivale tiene conto anche del muso: `import_creatures.gd` la misura dal disegno, quindi va rilanciato se la posa di attesa cambia |
 | `body_boxes` | Zone vulnerabili `[sinistra, destra, basso, alto]` dai piedi: zampe, corpo e testa, senza coda e ali. Senza, vale il corpo solido |
 | `stats` | PV (`hp`), peso, velocità, salto, gravità. Facoltativi: `max_charges`, `glides`, `air_speed_ratio` |
 | `moves` | Le dieci mosse |

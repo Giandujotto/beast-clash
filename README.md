@@ -83,6 +83,8 @@ Il gioco parte a schermo intero. **F11**, **Alt+Invio** o la voce **SCHERMO INTE
 - **Schivata:** solo a terra, 42 px in 22 tick, con ricarica di 60. È invulnerabile dal tick 3 all'8, ma non alle prese. Si spegne nella scelta dell'arena.
 - **Parata:** a terra, tieni premuto. Passa solo il 20% dei danni, che non mette mai KO, ma ogni colpo consuma la tenuta (barra azzurra, 40 danni). A zero la guardia si rompe e si resta storditi 45 tick. La tenuta torna 45 tick dopo l'ultimo colpo parato, solo fuori dalla guardia. Prese e ruggiti che stordiscono passano sempre.
 - **Parata perfetta:** se il colpo arriva nei primi 6 tick utili della guardia non passa nulla, e chi ha colpito resta scoperto 12 tick in più. Serve mezzo secondo tra una guardia e l'altra. Numeri in `rules/classic.json`, voce `guard`.
+- **Distanza:** a terra i due non si fermano ai corpi solidi ma prima, secondo quanto sporge il muso disegnato (voce `front` di `rules/classic.json`). Chi attacca a contatto affonda solo dei pixel che servono al colpo, poi la distanza torna.
+- **Fine catena:** il terzo colpo separa i due; se il rivale è al muro arretra chi ha colpito (`chain.finish_push`).
 - **Spinta:** non dipende dai danni già subiti e ha un tetto di 250 px/s.
 - **Fermo immagine:** ogni colpo ferma il gioco per 3 tick, che crescono con i danni fino a 12 (`hitstop`, `hitstop_from`, `hitstop_per_damage`, `hitstop_max`). I tasti premuti intanto valgono alla ripresa.
 - **KO:** 12 tick fermi e 48 al rallentatore, dentro la durata normale del risultato (`KO_HOLD` e `KO_SLOW` in `src/match/battle.gd`).

@@ -36,6 +36,7 @@ func _import(id: String, rules: Dictionary) -> int:
 	var failed := 0
 	if data.has("set"):
 		failed += AnimatedSet.dress(creature, data.set)
+	creature.front = creature.measure_front()
 	return failed + importer.save()
 
 
@@ -60,6 +61,9 @@ func _import_rules(source: Dictionary) -> Error:
 	rules.chain_min_reach = source.chain.min_reach
 	rules.chain_advance = source.chain.advance
 	rules.chain_break_gap = int(source.chain.break_gap)
+	rules.chain_finish_push = source.chain.finish_push
+	rules.front_share = source.front.share
+	rules.front_ease = source.front.ease
 	rules.charge_threshold = int(source.charge.threshold)
 	rules.charge_max = int(source.charge.max_ticks)
 	rules.charge_multiplier = source.charge.multiplier

@@ -25,6 +25,8 @@ class Hit:
 	var link := false
 	## Dato con il corpo, non da un proiettile o da una trappola.
 	var direct := false
+	## Terzo colpo di una catena.
+	var finish := false
 
 
 func resolve(fighters: Array[Fighter], projectiles: Array[Projectile], zones: Array[FieldZone] = []) -> void:
@@ -47,6 +49,7 @@ func resolve(fighters: Array[Fighter], projectiles: Array[Projectile], zones: Ar
 				attack.hitbox_at(attacker.position, attacker.facing), attacker.runner.bonus_damage)
 			hit.link = attacker.is_linking()
 			hit.direct = true
+			hit.finish = attacker.chain_stage == 3
 			if attack.grab:
 				if target.can_be_grabbed():
 					grabs.append(hit)
@@ -96,9 +99,13 @@ func resolve(fighters: Array[Fighter], projectiles: Array[Projectile], zones: Ar
 			var held := hit.target.receive_guarded(hit.attack, hit.facing, hit.bonus, hit.link)
 			if perfect and hit.direct:
 				hit.source.suffer_perfect_guard()
+			elif hit.finish and held:
+				hit.source.part_from(hit.target)
 			hit_guarded.emit(hit.at, hit.attack, hit.target, hit.bonus, perfect, not held)
 			continue
 		hit.target.receive_hit(hit.attack, hit.facing, hit.bonus, hit.link)
+		if hit.finish and hit.target.state == Fighter.State.HITSTUN:
+			hit.source.part_from(hit.target)
 		hit.source.ability.on_hit(hit.attack, hit.target)
 		hit_landed.emit(hit.at, hit.attack, hit.target, hit.bonus)
 

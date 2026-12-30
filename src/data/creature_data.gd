@@ -22,6 +22,8 @@ extends Resource
 @export var stats: CreatureStats
 ## Parti vulnerabili rispetto ai piedi, rivolte a destra. Vuoto = tutto il corpo solido.
 @export var body_boxes: Array[Rect2] = []
+## Pixel del disegno davanti ai piedi nella posa di attesa, misurati dall'importazione.
+@export var front := 0.0
 ## Le stesse parti posa per posa (tre per fotogramma) quando il set le fornisce: x, y, larghezza, altezza.
 @export var pose_boxes: Dictionary[StringName, PackedVector4Array] = {}
 @export var sprite_frames: SpriteFrames
@@ -158,3 +160,15 @@ static func slot_name(button: AttackData.AttackButton, direction: AttackData.Dir
 	var prefix := "normal_" if button == AttackData.AttackButton.NORMAL else "special_"
 	var suffix: String = AttackData.Direction.keys()[direction]
 	return StringName(prefix + suffix.to_lower())
+
+
+## Quanto sporge il disegno davanti ai piedi nella prima posa di attesa.
+func measure_front() -> float:
+	var frames := shown_frames()
+	var shown := clip(&"idle")
+	if frames == null or not frames.has_animation(shown):
+		return 0.0
+	var image := frames.get_frame_texture(shown, 0).get_image()
+	if image.is_compressed():
+		image.decompress()
+	return maxf(image.get_used_rect().end.x - origin_for(shown).x, 0.0)

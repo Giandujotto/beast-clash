@@ -22,6 +22,14 @@ extends Resource
 @export var chain_advance := 5.0
 ## Tick in cui il rivale e' gia' libero prima di chi non ha concatenato.
 @export var chain_break_gap := 4
+## Spinta in piu' del terzo colpo (px/s): separa i due. Al muro arretra chi colpisce.
+@export var chain_finish_push := 220.0
+
+@export_group("Ingombro", "front_")
+## Quota del disegno oltre il corpo solido che tiene lontano il rivale, a terra.
+@export var front_share := 0.5
+## Pixel per tick con cui la distanza si ristabilisce dopo un attacco o un atterraggio ravvicinato.
+@export var front_ease := 3.0
 
 @export_group("Carica", "charge_")
 @export var charge_threshold := 8

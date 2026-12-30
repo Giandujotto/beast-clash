@@ -61,6 +61,8 @@ var _last_percent: Array[float] = [0.0, 0.0]
 var _buried: Array[bool] = [false, false]
 ## Segno di (posizione del secondo - posizione del primo): i corpi non si attraversano.
 var _order := 1.0
+## Distanza tra i due alla fine del tick precedente.
+var _last_distance := 0.0
 var _debug: DebugOverlay
 var _models_notice: CanvasLayer
 
@@ -499,6 +501,10 @@ func _simulate_classic() -> void:
 		fighter.keep_inside()
 	_aim_burrows()
 	_surface_all()
+	# Misurati insieme e poi applicati: nessuno dei due parte avvantaggiato.
+	var steps := [fighters[0].lunge_step(fighters[1]), fighters[1].lunge_step(fighters[0])]
+	for i in 2:
+		fighters[i].position.x += steps[i]
 	_separate_bodies()
 	for fighter in fighters:
 		_buried[fighter.player] = fighter.is_burrowed()
@@ -587,6 +593,7 @@ func _separate_bodies() -> void:
 	var a := fighters[0]
 	var b := fighters[1]
 	if a.is_burrowed() or b.is_burrowed():
+		_last_distance = absf(b.position.x - a.position.x)
 		return
 	var over := a.position.y - a.stats.hurtbox_size.y >= b.position.y \
 		or b.position.y - b.stats.hurtbox_size.y >= a.position.y
@@ -596,10 +603,16 @@ func _separate_bodies() -> void:
 		var left_half := left.stats.hurtbox_size.x * 0.5
 		var right_half := right.stats.hurtbox_size.x * 0.5
 		var gap := left_half + right_half
+		# Oltre ai corpi si tengono lontani i musi. Dopo un affondo la distanza torna un po' per volta,
+		# contando dal tick prima: camminare o correre addosso al rivale non la consuma.
+		if a.is_on_floor() and b.is_on_floor() and a.is_alive() and b.is_alive() and not a.grab_target and not b.grab_target \
+				and not a.is_striking() and not b.is_striking():
+			gap = maxf(gap, minf(left.front_room() + right.front_room(), _last_distance + rules.front_ease))
 		if right.position.x - left.position.x < gap:
 			left.position.x = clampf((left.position.x + right.position.x - gap) * 0.5,
 				arena.ground.position.x + left_half, arena.ground.end.x - right_half - gap)
 			right.position.x = left.position.x + gap
+	_last_distance = absf(b.position.x - a.position.x)
 	if a.position.x != b.position.x:
 		_order = signf(b.position.x - a.position.x)
 
@@ -620,7 +633,7 @@ func _surface_all() -> void:
 ## Riemersione: rivolti al rivale e, se i corpi si toccano, sul lato di uscita o su quello libero.
 ## Il rivale non si sposta.
 func _surface(fighter: Fighter, rival: Fighter) -> void:
-	var gap := (fighter.stats.hurtbox_size.x + rival.stats.hurtbox_size.x) * 0.5
+	var gap := fighter.front_room() + rival.front_room()
 	var half := fighter.stats.hurtbox_size.x * 0.5
 	var side := signf(fighter.position.x - rival.position.x)
 	if side == 0.0:
@@ -642,7 +655,7 @@ func _surface(fighter: Fighter, rival: Fighter) -> void:
 
 ## Un lancio alle spalle porta il bersaglio dall'altra parte di chi lo tiene.
 func swap_sides(holder: Fighter, target: Fighter) -> void:
-	var gap := (holder.stats.hurtbox_size.x + target.stats.hurtbox_size.x) * 0.5
+	var gap := holder.front_room() + target.front_room()
 	target.position.x = holder.position.x - holder.facing * gap
 	target.keep_inside()
 	_order = float(-holder.facing) if holder.player == 0 else float(holder.facing)

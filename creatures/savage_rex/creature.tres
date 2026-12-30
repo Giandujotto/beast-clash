@@ -52,6 +52,7 @@ home_stage = "plains"
 theme_color = Color(0.9647059, 0.5921569, 0.3019608, 1)
 stats = SubResource("Resource_hoo3d")
 body_boxes = Array[Rect2]([Rect2(-20, -15, 48, 15), Rect2(-23, -33, 46, 24), Rect2(17, -29, 20, 18)])
+front = 44.0
 sprite_frames = ExtResource("17_qbgfp")
 level_frames = PackedStringArray()
 level_effects = PackedStringArray()

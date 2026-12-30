@@ -54,6 +54,7 @@ home_stage = "crystal"
 theme_color = Color(0.61960787, 0.8509804, 0.29803923, 1)
 stats = SubResource("Resource_kmhhg")
 body_boxes = Array[Rect2]([Rect2(-20, -20, 58, 20), Rect2(-18, -49, 52, 31), Rect2(32, -44, 20, 20)])
+front = 55.0
 sprite_frames = ExtResource("14_7w4fh")
 level_frames = PackedStringArray()
 level_effects = PackedStringArray()

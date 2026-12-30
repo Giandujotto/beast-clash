@@ -260,7 +260,7 @@ func _leap(rival: Fighter, distance: float) -> bool:
 func _step(rival: Fighter, skill: Dictionary) -> void:
 	var distance := absf(rival.position.x - fighter.position.x)
 	var toward := int(signf(rival.position.x - fighter.position.x))
-	var touching := (fighter.stats.hurtbox_size.x + rival.stats.hurtbox_size.x) * 0.5 + 6.0
+	var touching := fighter.front_room() + rival.front_room() + 6.0
 	if _walk_left <= 0:
 		_walk_left = random.randi_range(12, 30)
 		if distance > touching + 12.0:

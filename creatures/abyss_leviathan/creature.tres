@@ -53,6 +53,7 @@ home_stage = "moga"
 theme_color = Color(0.2, 0.60784316, 0.79607844, 1)
 stats = SubResource("Resource_1lhyk")
 body_boxes = Array[Rect2]([Rect2(-26, -12, 58, 12), Rect2(-28, -32, 54, 24), Rect2(22, -46, 35, 26)])
+front = 60.0
 sprite_frames = ExtResource("14_6tii8")
 level_frames = PackedStringArray()
 level_effects = PackedStringArray()

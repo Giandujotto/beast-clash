@@ -50,6 +50,7 @@ home_stage = "plains"
 theme_color = Color(0.95686275, 0.81960785, 0.32156864, 1)
 stats = SubResource("Resource_hi8hn")
 body_boxes = Array[Rect2]([Rect2(-20, -16, 50, 16), Rect2(-18, -41, 44, 29), Rect2(20, -37, 24, 23)])
+front = 44.0
 sprite_frames = ExtResource("14_y7x8x")
 level_frames = PackedStringArray()
 level_effects = PackedStringArray()
