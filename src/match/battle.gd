@@ -20,6 +20,8 @@ const KO_SLOW_RATE := 3
 const RESPAWN_FRAMES := 90
 const PUSH_SPEED := 0.6
 const REFILL_DELAY := 120
+## Fermo immagine di una parata perfetta e di una guardia rotta.
+const PERFECT_FREEZE := 9
 const RAGE_ROAR := preload("res://assets/sounds/roar.wav")
 
 ## Disattivato dai test, che chiamano step() direttamente.
@@ -75,6 +77,7 @@ func _ready() -> void:
 		_add_fighter(player)
 	fighters[1].visual.set_alternate_palette(fighters[0].data == fighters[1].data)
 	_resolver.hit_landed.connect(_on_hit_landed)
+	_resolver.hit_guarded.connect(_on_hit_guarded)
 	_resolver.intercepted.connect(func(at: Vector2, by: Fighter) -> void:
 		particles.burst(at, 22, 190.0, by.data.theme_color)
 		Sfx.play(&"special"))
@@ -371,6 +374,21 @@ func _on_hit_landed(at: Vector2, attack: AttackData, target: Fighter, bonus := 0
 		Sfx.play_stream(attack.hit_sound, -10.0)
 	# I colpi di una catena salgono di tono.
 	Sfx.play_hit(damage, attack.effect, 1.0 + 0.06 * maxi(fighters[1 - target.player].chain_stage - 1, 0))
+
+
+func _on_hit_guarded(at: Vector2, attack: AttackData, target: Fighter, bonus: float, perfect: bool, broken: bool) -> void:
+	var damage := attack.damage + bonus
+	freeze = maxi(freeze, PERFECT_FREEZE if perfect or broken else rules.hitstop_for(damage * 0.5))
+	_shake = maxf(_shake, 4.0 if broken else damage * 0.12)
+	if broken:
+		particles.burst(target.center(), 34, 220.0, AttackFx.GUARD_LOW)
+		Sfx.play_guard(&"guard_break")
+	elif perfect:
+		particles.burst(at, 26, 230.0, Color.WHITE)
+		Sfx.play_guard(&"guard_perfect")
+	else:
+		particles.burst(at, 6 + int(damage * 0.5), 120.0, AttackFx.GUARD)
+		Sfx.play_guard(&"guard")
 
 
 func _check_limits() -> void:

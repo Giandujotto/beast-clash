@@ -5,6 +5,9 @@ extends Node2D
 const SOLID := Color("ffe39a")
 const VULNERABLE := Color("63dcff")
 const HIT := Color("ff4962")
+## Scudo della parata, pieno e quasi rotto.
+const GUARD := Color("8fdcff")
+const GUARD_LOW := Color("ff7a4d")
 
 var fighter: Fighter
 var show_boxes := false
@@ -35,6 +38,8 @@ func _draw() -> void:
 			paint(self, area.grow(6), AttackData.Effect.LIGHTNING, attack.effect_color, runner.frame, side)
 	if fighter.state == Fighter.State.CHARGE:
 		_draw_charge()
+	elif fighter.state == Fighter.State.GUARD:
+		_draw_guard()
 	if fighter.is_burrowed() and runner.attack.effect == AttackData.Effect.SAND:
 		_draw_mound(runner.attack.effect_color, runner.frame)
 	elif fighter.state == Fighter.State.STUNNED:
@@ -93,6 +98,23 @@ func _draw_charge() -> void:
 	var ratio := fighter.charge_ratio()
 	draw_rect(Rect2(at, Vector2(28, 5)), Color("120d1c"))
 	draw_rect(Rect2(at + Vector2.ONE, Vector2(roundf(26.0 * ratio), 3)), Color.WHITE if ratio >= 1.0 else FighterVisual.CHARGE_COLOR)
+
+
+## Scudo davanti alla creatura: vira al rosso con la tenuta e si illumina nella finestra perfetta e sui colpi.
+func _draw_guard() -> void:
+	var size := fighter.stats.hurtbox_size
+	var reach := size.x * 0.5 + 24.0
+	var tall := size.y * 0.5 + 14.0
+	var color := GUARD_LOW.lerp(GUARD, clampf(fighter.guard_left / fighter.rules.guard_stamina, 0.0, 1.0))
+	var ready := fighter.state_frame >= fighter.rules.guard_startup
+	var bright := ready and (fighter.is_perfect_guard() or fighter.guard_stun > 0)
+	for layer in 3:
+		var points := PackedVector2Array()
+		for i in 13:
+			var angle := lerpf(-1.05, 1.05, i / 12.0)
+			points.append((fighter.center() + Vector2(cos(angle) * (reach - layer * 4.0) * fighter.facing, sin(angle) * (tall - layer * 2.0))).round())
+		var tone := Color.WHITE if bright and layer == 0 else color
+		draw_polyline(points, Color(tone, [0.95, 0.5, 0.25][layer] * (1.0 if ready else 0.4)), 2.0)
 
 
 func _draw_stars() -> void:

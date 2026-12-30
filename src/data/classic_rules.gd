@@ -37,6 +37,24 @@ extends Resource
 @export var dodge_safe := Vector2i(3, 8)
 @export var dodge_cooldown := 60
 
+@export_group("Parata", "guard_")
+## Tick dalla pressione prima che la guardia protegga.
+@export var guard_startup := 2
+## Danni che la guardia assorbe prima di rompersi.
+@export var guard_stamina := 40.0
+## Quota di danno che passa e quota di spinta che resta.
+@export var guard_chip := 0.2
+@export var guard_push := 0.6
+## Tick senza parare prima che la tenuta si ricarichi, e ricarica per tick.
+@export var guard_rest := 45
+@export var guard_refill := 0.2
+## Stordimento quando la guardia si rompe.
+@export var guard_break_stun := 45
+## Parata perfetta: finestra dall'inizio della protezione, pausa tra due guardie, recupero in piu' per chi colpisce.
+@export var guard_perfect_ticks := 6
+@export var guard_perfect_rearm := 30
+@export var guard_perfect_recoil := 12
+
 
 @export_group("Rage")
 ## Si attiva una volta per round con PV strettamente sotto questa quota dei PV massimi.

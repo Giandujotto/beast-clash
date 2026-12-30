@@ -5,6 +5,8 @@ extends RefCounted
 ## Ordine: deviazioni, contromosse, colpi diretti, prese, proiettili, detonazioni.
 
 signal hit_landed(at: Vector2, attack: AttackData, target: Fighter, bonus: float)
+## "broken": il colpo ha rotto la guardia.
+signal hit_guarded(at: Vector2, attack: AttackData, target: Fighter, bonus: float, perfect: bool, broken: bool)
 signal projectiles_clashed(at: Vector2)
 signal intercepted(at: Vector2, by: Fighter)
 
@@ -21,6 +23,8 @@ class Hit:
 	var bonus := 0.0
 	## Primo o secondo colpo di una catena Classic: trattiene invece di lanciare.
 	var link := false
+	## Dato con il corpo, non da un proiettile o da una trappola.
+	var direct := false
 
 
 func resolve(fighters: Array[Fighter], projectiles: Array[Projectile], zones: Array[FieldZone] = []) -> void:
@@ -42,6 +46,7 @@ func resolve(fighters: Array[Fighter], projectiles: Array[Projectile], zones: Ar
 			var hit := _make_hit(attack, attacker, target, attacker.facing,
 				attack.hitbox_at(attacker.position, attacker.facing), attacker.runner.bonus_damage)
 			hit.link = attacker.is_linking()
+			hit.direct = true
 			if attack.grab:
 				if target.can_be_grabbed():
 					grabs.append(hit)
@@ -86,6 +91,13 @@ func resolve(fighters: Array[Fighter], projectiles: Array[Projectile], zones: Ar
 	# Piu' fonti nello stesso tick: i danni si sommano e resta il lancio piu' forte, applicato per ultimo.
 	hits.sort_custom(func(a: Hit, b: Hit) -> bool: return _strength(a) < _strength(b))
 	for hit in hits:
+		if hit.target.rules and hit.target.guards(hit.attack):
+			var perfect := hit.target.is_perfect_guard()
+			var held := hit.target.receive_guarded(hit.attack, hit.facing, hit.bonus, hit.link)
+			if perfect and hit.direct:
+				hit.source.suffer_perfect_guard()
+			hit_guarded.emit(hit.at, hit.attack, hit.target, hit.bonus, perfect, not held)
+			continue
 		hit.target.receive_hit(hit.attack, hit.facing, hit.bonus, hit.link)
 		hit.source.ability.on_hit(hit.attack, hit.target)
 		hit_landed.emit(hit.at, hit.attack, hit.target, hit.bonus)

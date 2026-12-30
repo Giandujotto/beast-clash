@@ -69,6 +69,16 @@ func _import_rules(source: Dictionary) -> Error:
 	rules.dodge_duration = int(source.dodge.duration)
 	rules.dodge_safe = Vector2i(int(source.dodge.iframes[0]), int(source.dodge.iframes[1]))
 	rules.dodge_cooldown = int(source.dodge.cooldown)
+	rules.guard_startup = int(source.guard.startup)
+	rules.guard_stamina = source.guard.stamina
+	rules.guard_chip = source.guard.chip
+	rules.guard_push = source.guard.push
+	rules.guard_rest = int(source.guard.rest)
+	rules.guard_refill = source.guard.refill
+	rules.guard_break_stun = int(source.guard.break_stun)
+	rules.guard_perfect_ticks = int(source.guard.perfect_ticks)
+	rules.guard_perfect_rearm = int(source.guard.perfect_rearm)
+	rules.guard_perfect_recoil = int(source.guard.perfect_recoil)
 	rules.rage_hp_ratio = source.rage_hp_ratio
 	rules.rage_ticks = int(source.rage_ticks)
 	rules.cut_ticks = int(source.cut_ticks)

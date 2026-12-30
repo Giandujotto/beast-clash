@@ -10,7 +10,8 @@ const UP := &"up"
 const DOWN := &"down"
 const A := &"normal"
 const B := &"special"
-const JUMP := &"jump"
+const JUMP := &"up"
+const GUARD := &"guard"
 const DODGE := &"dodge"
 
 var _failures := 0
@@ -2036,7 +2037,7 @@ func test_classic_specials_and_random_play() -> void:
 		var ground := _battle.arena.ground
 		for n in 220:
 			for p: ScriptedInput in [_p1, _p2]:
-				p.hold([[LEFT, RIGHT, UP, DOWN].pick_random(), [A, B, JUMP, DODGE, A].pick_random()])
+				p.hold([[LEFT, RIGHT, UP, DOWN].pick_random(), [A, B, JUMP, DODGE, GUARD, A].pick_random()])
 			for k in randi_range(2, 14):
 				step()
 				for i in 2:
@@ -2083,8 +2084,17 @@ func test_classic_input_defaults_and_old_files() -> void:
 	InputConfig.reset_to_defaults(false)
 	InputConfig._load()
 	check(InputConfig.codes_for(0, &"special", InputConfig.Kind.KEYBOARD) == ["key:%d" % KEY_L], "rimappatura conservata")
-	check(InputConfig.codes_for(0, &"jump", InputConfig.Kind.KEYBOARD).is_empty(), "nessun doppione su L")
-	check(InputConfig.codes_for(0, &"jump", InputConfig.Kind.GAMEPAD) == ["btn:0"] and "btn:0" not in InputConfig.codes_for(0, &"up", InputConfig.Kind.GAMEPAD), "pad: salto separato da su")
+	check(InputConfig.codes_for(0, GUARD, InputConfig.Kind.KEYBOARD).is_empty(), "nessun doppione su L")
+	check(InputConfig.codes_for(0, GUARD, InputConfig.Kind.GAMEPAD) == ["btn:0"] and "btn:0" not in InputConfig.codes_for(0, &"up", InputConfig.Kind.GAMEPAD), "pad: parata separata da su")
+	# Chi aveva spostato il salto ritrova li' la parata.
+	file = ConfigFile.new()
+	file.set_value("p1", "up", ["key:%d" % KEY_W, "btn:11"])
+	file.set_value("p1", "jump", ["key:%d" % KEY_M, "btn:3"])
+	file.save(InputConfig.config_path)
+	InputConfig.reset_to_defaults(false)
+	InputConfig._load()
+	check(InputConfig.codes_for(0, GUARD, InputConfig.Kind.KEYBOARD) == ["key:%d" % KEY_M]
+		and InputConfig.codes_for(0, GUARD, InputConfig.Kind.GAMEPAD) == ["btn:3"], "la parata eredita il tasto del salto")
 	InputConfig.reset_to_defaults(false)
 	DirAccess.remove_absolute(InputConfig.config_path)
 	# Direzioni opposte annullate.
@@ -2106,6 +2116,8 @@ func test_classic_data_matches_package() -> void:
 	check(rules.frenzy_hp == source.frenzy_hp and rules.buried_box == Rect2(-19, -9, 38, 9) and rules.electric_ticks == int(source.electric.ticks)
 		and rules.electric_charges == int(source.electric.charges) and rules.electric_speed == source.electric.speed
 		and rules.electric_echo == int(source.electric.echo_delay) and rules.electric_mark == int(source.electric.mark_ticks), "elettricita' e scavo")
+	for key: String in source.guard:
+		check(is_equal_approx(rules.get("guard_" + key), source.guard[key]), "parata: %s" % key)
 	check(rules.dodge_cooldown == int(source.dodge.cooldown) and rules.charge_max == int(source.charge.max_ticks), "schivata e carica")
 	var compared := 0
 	for entry: Dictionary in _roster().values():
@@ -3214,6 +3226,150 @@ func test_content_creatures() -> void:
 	screen.free()
 
 
+## Il secondo sta in guardia da "age" tick quando arriva il colpo del primo.
+func _hit_guard(attack: AttackData, age: int, fresh := true) -> void:
+	_p2.hold([GUARD])
+	step()
+	while f(1).state_frame < age - 1:
+		step()
+	f(1)._fresh_guard = fresh
+	var probe := attack.duplicate() as AttackData
+	probe.hitbox_size = Vector2(900, 80)
+	probe.startup = 1
+	probe.impulse = Vector2.ZERO
+	f()._begin_attack(probe, Vector2.ZERO)
+	step()
+
+
+func test_classic_guard() -> void:
+	var rules := GameSession.rules()
+	# Protegge dal tick 2 in poi; prima il colpo entra intero.
+	for age: int in [1, 2, 30]:
+		await _classic_duel(&"ember_wing", &"dune_titan", 60.0)
+		_hit_guard(f().data.normal_neutral, age, false)
+		var dealt := f().data.normal_neutral.damage
+		var guarded := age >= rules.guard_startup
+		check(is_equal_approx(f(1).percent, dealt * rules.guard_chip if guarded else dealt), "tick %d: %s danni" % [age, f(1).percent])
+		check(f(1).state == (Fighter.State.GUARD if guarded else Fighter.State.HITSTUN), "tick %d: stato" % age)
+		if not guarded:
+			continue
+		check(is_equal_approx(f(1).guard_left, rules.guard_stamina - dealt), "tenuta: %s" % f(1).guard_left)
+		# Bloccata dal colpo: rilasciare o attaccare non serve finche' dura.
+		var stuck := f(1).guard_stun
+		var from := f(1).position.x
+		_p2.hold([])
+		step(_battle.freeze + stuck - 2)
+		_p2.hold([A])
+		step(2)
+		check(f(1).state == Fighter.State.GUARD and f(1).position.x > from, "ancora in guardia, spinta indietro")
+		step(2)
+		check(f(1).state == Fighter.State.ATTACK, "poi risponde con il tasto premuto poco prima")
+	# Si lascia per attaccare, saltare e schivare; in aria non si para.
+	for exit: Array in [[A, Fighter.State.ATTACK], [UP, Fighter.State.JUMP_SQUAT], [DODGE, Fighter.State.DODGE]]:
+		await _classic_duel(&"ember_wing", &"dune_titan", 200.0)
+		_p1.hold([GUARD]); step(12)
+		check(f().state == Fighter.State.GUARD and f().velocity.x == 0.0, "in guardia, ferma")
+		_p1.hold([GUARD, exit[0]]); step(2)
+		check(f().state == exit[1], "esce con %s" % exit[0])
+	await _classic_duel(&"ember_wing", &"dune_titan", 200.0)
+	_tap([JUMP]); step(12)
+	_p1.hold([GUARD]); step(3)
+	check(f().state == Fighter.State.AIR, "non in aria")
+	step(90)
+	check(f().state == Fighter.State.GUARD, "vale all'atterraggio")
+	_p1.hold([]); step(2)
+	check(f().state == Fighter.State.IDLE, "rilasciata")
+
+
+## Il danno che passa non mette KO; senza tenuta la guardia si rompe; prese e ruggiti non si parano.
+func test_classic_guard_limits() -> void:
+	var rules := GameSession.rules()
+	await _classic_duel(&"ember_wing", &"dune_titan", 60.0)
+	f(1).percent = f(1).stats.max_hp - 1.0
+	_hit_guard(f().data.normal_forward, 20, false)
+	check(f(1).hit_points() == 1.0 and _battle.phase == Battle.Phase.FIGHTING, "resta un punto vita")
+	await _classic_duel(&"ember_wing", &"dune_titan", 60.0)
+	f(1).guard_left = 3.0
+	_hit_guard(f().data.normal_neutral, 20, false)
+	check(f(1).state == Fighter.State.STUNNED and f(1).guard_left == rules.guard_stamina, "guardia rotta")
+	step(_battle.freeze + rules.guard_break_stun - 2)
+	check(f(1).state == Fighter.State.STUNNED, "stordito")
+	step(4)
+	check(f(1).state != Fighter.State.STUNNED, "si riprende")
+	# La tenuta torna dopo una pausa, non mentre si para.
+	await _classic_duel(&"ember_wing", &"dune_titan", 200.0)
+	f(1).guard_left = 10.0
+	f(1)._since_block = 0
+	step(rules.guard_rest - 2)
+	check(f(1).guard_left == 10.0, "pausa")
+	step(52)
+	check(f(1).guard_left > 19.0 and f(1).guard_left < 21.0, "ricarica: %s" % f(1).guard_left)
+	_p2.hold([GUARD]); step(2)
+	var left := f(1).guard_left
+	step(60)
+	check(f(1).guard_left == left, "in guardia non si ricarica")
+	# Presa.
+	await _classic_duel(&"thunder_ape", &"ember_wing", 50.0)
+	_p2.hold([GUARD]); step(10)
+	f(1).position.x = f().position.x + 46.0
+	f()._begin_attack(f().data.special_down, Vector2.ZERO)
+	f().runner.frame = f().data.special_down.startup - 1
+	step()
+	check(f(1).state == Fighter.State.GRABBED, "la presa rompe la guardia")
+	# Ruggito.
+	await _classic_duel(&"dune_titan", &"ember_wing", 60.0)
+	_p2.hold([GUARD]); step(10)
+	f()._begin_attack(f().data.special_neutral, Vector2.ZERO)
+	step(40)
+	check(f(1).stun_immunity > 0 and f(1).guard_left == rules.guard_stamina, "il ruggito stordisce")
+
+
+func test_classic_perfect_guard() -> void:
+	var rules := GameSession.rules()
+	var last := rules.guard_startup + rules.guard_perfect_ticks - 1
+	for age: int in [rules.guard_startup, last, last + 1]:
+		await _classic_duel(&"ember_wing", &"dune_titan", 60.0)
+		_hit_guard(f().data.normal_neutral, age)
+		var perfect := age <= last
+		check((f(1).percent == 0.0 and f(1).guard_left == rules.guard_stamina) == perfect, "tick %d: %s danni" % [age, f(1).percent])
+		check(f().runner.extra_recovery == (rules.guard_perfect_recoil if perfect else 0), "tick %d: chi colpisce" % age)
+		if perfect:
+			# Niente seguito, e chi ha parato agisce molto prima.
+			step(_battle.freeze)
+			_p1.hold([A]); _p2.hold([A]); step(3)
+			check(f(1).state == Fighter.State.ATTACK and f().chain_stage == 0, "risposta immediata")
+	# Premere a ripetizione non basta: serve una pausa tra due guardie.
+	await _classic_duel(&"ember_wing", &"dune_titan", 200.0)
+	_p2.hold([GUARD]); step(4); _p2.hold([]); step(5); _p2.hold([GUARD]); step(3)
+	check(f(1).state == Fighter.State.GUARD and not f(1).is_perfect_guard(), "ripetuta")
+	_p2.hold([]); step(rules.guard_perfect_rearm + 2); _p2.hold([GUARD]); step(3)
+	check(f(1).is_perfect_guard(), "dopo una pausa")
+
+
+## Tutte le mosse di tutti contro la guardia: ognuna passa per intero, viene parata o e' una presa.
+func test_classic_guard_against_everyone() -> void:
+	var guarded := 0
+	for creature in CreatureRegistry.all():
+		for slot: String in ["normal_neutral", "normal_forward", "normal_up", "normal_down", "normal_back",
+				"special_neutral", "special_forward", "special_up", "special_down", "special_back"]:
+			var attack: AttackData = creature.get(slot)
+			if attack.damage <= 0.0 or attack.counter:
+				continue
+			await start(creature.id, &"savage_rex")
+			_place_duel(60.0)
+			f().set_charges(f().stats.max_charges)
+			_p2.hold([GUARD]); step(12)
+			f()._begin_attack(attack, Vector2.ZERO)
+			for i in attack.total_frames() + 40:
+				step()
+			var taken := f(1).percent
+			if attack.grab or not attack.usable_on_ground:
+				continue
+			guarded += int(taken > 0.0)
+			check(taken < attack.damage * 0.75 and f(1).poison_left == 0, "%s %s: %s danni in guardia su %s" % [creature.id, slot, taken, attack.damage])
+	check(guarded > 90, "mosse parate: %d" % guarded)
+
+
 ## Il fermo immagine cresce con i danni veri, carica compresa.
 func test_classic_hitstop_grows() -> void:
 	var rules := GameSession.rules()
@@ -4113,6 +4269,33 @@ func test_classic_bot_modes() -> void:
 	check(taken[BotInput.Mode.DODGE] < taken[BotInput.Mode.STAND] * 0.6, "schiva: %s" % [taken])
 
 
+## "Para" tiene la guardia; chi combatte la usa quando serve e mai contro le prese.
+func test_classic_bot_guards() -> void:
+	await _bot_duel(&"ember_wing", &"dune_titan", BotInput.Mode.GUARD, BotInput.Level.EASY, 1)
+	step(10)
+	check(f(1).state == Fighter.State.GUARD, "para")
+	_place_duel(50.0)
+	f()._begin_attack(f().data.normal_neutral, Vector2.ZERO); step(20)
+	check(f(1).percent < 2.0 and f(1).percent > 0.0, "colpo parato: %s" % f(1).percent)
+	var guards := 0
+	for i in 60:
+		await _bot_duel(&"dune_titan", &"ember_wing", BotInput.Mode.FIGHT, BotInput.Level.HARD, i)
+		_place_duel(60.0)
+		var bot := f(1).input as BotInput
+		bot._forget(); bot._memory.clear(); bot._wait = 9999
+		step(5)
+		f()._begin_attack(f().data.normal_forward, Vector2.ZERO)
+		for k in 40:
+			step()
+			if f(1).state == Fighter.State.GUARD:
+				guards += 1
+				break
+	check(guards > 10 and guards < 50, "il bot para a volte: %d su 60" % guards)
+	var bot := f(1).input as BotInput
+	check(not bot._can_guard(_creature(&"thunder_ape").special_down) and not bot._can_guard(_creature(&"dune_titan").special_neutral), "prese e ruggiti no")
+	GameSession.bot_mode = BotInput.Mode.FIGHT
+
+
 ## Il bot non reagisce a cio' che non puo' ancora aver visto, e nei pannelli i suoi tasti sono normali.
 func test_classic_bot_is_fair() -> void:
 	for level: BotInput.Level in [BotInput.Level.EASY, BotInput.Level.MEDIUM, BotInput.Level.HARD]:
@@ -4127,7 +4310,7 @@ func test_classic_bot_is_fair() -> void:
 			f()._begin_attack(f().data.special_neutral, Vector2.ZERO)
 			for i in delay - 1:
 				step()
-				if f(1).state == Fighter.State.DODGE or f(1).state == Fighter.State.JUMP_SQUAT:
+				if f(1).state in [Fighter.State.DODGE, Fighter.State.JUMP_SQUAT, Fighter.State.GUARD]:
 					check(false, "reazione al tick %d con ritardo %d" % [i, delay])
 	# Colpito o stordito non preme nulla.
 	await _bot_duel(&"dune_titan", &"ember_wing", BotInput.Mode.FIGHT, BotInput.Level.HARD, 1)

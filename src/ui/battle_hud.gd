@@ -113,17 +113,17 @@ func _plate(player: int, x: float, y: float, w: float, h: int, color: Color) -> 
 		_bar(player, x + inset, y + row, w - 2 * inset, 1, color)
 
 
-func _meter(player: int, y: float, w: float, h: int, ratio: float, color: Color, light: Color) -> void:
-	_plate(player, BAR_LEFT, y, w, h, PLATE)
-	_plate(player, BAR_LEFT + 1, y + 1, w - 2, h - 2, FRAME)
-	_plate(player, BAR_LEFT + 2, y + 2, w - 4, h - 4, HOLLOW)
+func _meter(player: int, y: float, w: float, h: int, ratio: float, color: Color, light: Color, left := BAR_LEFT) -> void:
+	_plate(player, left, y, w, h, PLATE)
+	_plate(player, left + 1, y + 1, w - 2, h - 2, FRAME)
+	_plate(player, left + 2, y + 2, w - 4, h - 4, HOLLOW)
 	@warning_ignore("integer_division")
 	var middle := (h - 4) / 2
 	for row in h - 4:
 		var inset := absi(middle - row)
 		var width := roundf((w - 4) * ratio) - 2 * inset
 		if width > 0:
-			_bar(player, BAR_LEFT + 2 + inset, y + 2 + row, width, 1, light if row == 0 else color)
+			_bar(player, left + 2 + inset, y + 2 + row, width, 1, light if row == 0 else color)
 
 
 ## Scritta a partire da x (contata dal bordo del giocatore), oppure che finisce in x se "back".
@@ -152,9 +152,15 @@ func _draw_side(player: int, fighter: Fighter) -> void:
 		_bar(player, BAR_LEFT + BAR_WIDTH / 2, 16, 1, 7, Color("24152b9f"))
 		# I decimali restano interni: il testo arrotonda in alto.
 		_write(player, BAR_LEFT + BAR_WIDTH - 2, 12, "%d PV" % ceili(fighter.hit_points()), PALE, true)
+		# Tenuta della guardia, poi ricarica della schivata.
+		var guard := clampf(fighter.guard_left / _battle.rules.guard_stamina, 0.0, 1.0)
+		var weak := guard <= 0.4
+		var half := (BAR_WIDTH - 4) / 2.0
+		_meter(player, 25, half if GameSession.dodge_enabled else half * 2.0, 7, guard,
+			Color("e2623c") if weak else Color("4fa8dc"), Color("ffab84") if weak else Color("a8e6ff"))
 		if GameSession.dodge_enabled:
 			var ready := 1.0 - float(fighter.dodge_cooldown) / _battle.rules.dodge_cooldown
-			_meter(player, 25, BAR_WIDTH - 4, 7, ready, Color("ebb446"), Color("ffe47b"))
+			_meter(player, 25, half, 7, ready, Color("ebb446"), Color("ffe47b"), BAR_LEFT + int(half))
 	else:
 		_write(player, BAR_LEFT + BAR_WIDTH - 2, 12, "%d%%" % int(fighter.percent), PALE, true)
 		for life in fighter.lives:

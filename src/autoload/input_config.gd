@@ -7,26 +7,26 @@ enum Kind { KEYBOARD, GAMEPAD }
 
 const PLAYERS := 2
 const ACTIONS: Array[StringName] = [&"up", &"down", &"left", &"right", &"normal", &"special",
-	&"jump", &"dodge"]
+	&"guard", &"dodge"]
 const LABELS := {
 	&"up": "SU", &"down": "GIÙ", &"left": "SINISTRA",
 	&"right": "DESTRA", &"normal": "ATTACCO", &"special": "SPECIALE",
-	&"jump": "SALTO", &"dodge": "SCHIVATA",
+	&"guard": "PARATA", &"dodge": "SCHIVATA",
 }
 const DEADZONE := 0.5
 
 const DEFAULT_KEYS: Array[Dictionary] = [
 	{&"up": [KEY_W], &"down": [KEY_S], &"left": [KEY_A], &"right": [KEY_D],
-		&"normal": [KEY_J], &"special": [KEY_K], &"jump": [KEY_L], &"dodge": [KEY_H]},
+		&"normal": [KEY_J], &"special": [KEY_K], &"guard": [KEY_L], &"dodge": [KEY_H]},
 	{&"up": [KEY_UP], &"down": [KEY_DOWN], &"left": [KEY_LEFT], &"right": [KEY_RIGHT],
 		&"normal": [KEY_1, KEY_KP_1], &"special": [KEY_2, KEY_KP_2],
-		&"jump": [KEY_3, KEY_KP_3], &"dodge": [KEY_0, KEY_KP_0]},
+		&"guard": [KEY_3, KEY_KP_3], &"dodge": [KEY_0, KEY_KP_0]},
 ]
 ## Pulsanti come "btn:<indice>", assi come "axis:<indice>:<segno>".
 const DEFAULT_PAD := {
 	&"up": ["btn:11", "axis:1:-1"], &"down": ["btn:12", "axis:1:1"],
 	&"left": ["btn:13", "axis:0:-1"], &"right": ["btn:14", "axis:0:1"],
-	&"normal": ["btn:2"], &"special": ["btn:1"], &"jump": ["btn:0"], &"dodge": ["btn:10", "axis:5:1"],
+	&"normal": ["btn:2"], &"special": ["btn:1"], &"guard": ["btn:0"], &"dodge": ["btn:10", "axis:5:1"],
 }
 
 var config_path := "user://controls.cfg"
@@ -215,14 +215,16 @@ func _load() -> void:
 				_set_codes(player, action, codes)
 
 
-## Un file salvato prima che salto e schivata avessero un comando proprio non li contiene:
-## si aggiungono i predefiniti, tranne quelli che il giocatore usa gia' per altro.
+## Un file salvato prima di parata e schivata non le contiene: la parata prende il vecchio tasto del salto
+## (ora si salta con "su"), per il resto valgono i predefiniti che il giocatore non usa gia' per altro.
 func _fit_new_actions(file: ConfigFile, player: int) -> void:
 	var section := "p%d" % (player + 1)
 	if not file.has_section(section):
 		return
-	if not file.has_section_key(section, "jump") and file.has_section_key(section, "up"):
-		# Il pulsante di salto del pad stava insieme a "su".
+	if not file.has_section_key(section, "guard") and not Array(file.get_value(section, "jump", [])).is_empty():
+		file.set_value(section, "guard", file.get_value(section, "jump"))
+	elif not file.has_section_key(section, "guard") and file.has_section_key(section, "up"):
+		# Nei file piu' vecchi il pulsante A del pad stava insieme a "su".
 		var up := Array(file.get_value(section, "up"))
 		up.erase("btn:0")
 		file.set_value(section, "up", up)

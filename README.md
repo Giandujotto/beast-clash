@@ -34,7 +34,7 @@ Il comando copia un contenuto già giocabile, che compare subito nella selezione
 | Ordine o presenza nella selezione | `sort_order`, `selectable` (mostro: `data.json`; arena: `stage.tres`) | mostro: `import_creatures.gd` |
 | Fondale o piano di un'arena | `stages/<id>/backdrop.png`, `floor.png` | apri l'editor (o `--import`) |
 | Regole della partita | `rules/classic.json` | `import_creatures.gd` |
-| Suoni di colpi, mosse e KO | file con lo stesso nome in `assets/sounds/` (`hit_*`, `swing_*`, `element_*`, `growl_*`, `ko`) | apri l'editor (o `--import`) |
+| Suoni di colpi, mosse e KO | file con lo stesso nome in `assets/sounds/` (`hit_*`, `swing_*`, `element_*`, `growl_*`, `guard*`, `ko`) | apri l'editor (o `--import`) |
 
 ```
 godot --headless --script res://tools/import_creatures.gd -- <id>
@@ -59,10 +59,10 @@ Il gioco parte a schermo intero. **F11**, **Alt+Invio** o la voce **SCHERMO INTE
 | Giù, sinistra, destra | S, A, D | ↓, ←, → | croce o leva |
 | Attacco normale | J | 1 (anche tastierino) | X |
 | Attacco speciale | K | 2 (anche tastierino) | B |
-| Salto | L | 3 (anche tastierino) | A |
+| Parata (tenuta) | L | 3 (anche tastierino) | A |
 | Schivata | H | 0 (anche tastierino) | RB o RT |
 
-- W e ↑ saltano come L e 3. Su + attacco nello stesso istante dà la mossa alta, senza salto. Tenere premuto non spende il secondo salto.
+- Si salta con W, ↑, croce o leva su. Su + attacco nello stesso istante dà la mossa alta, senza salto. Tenere premuto non spende il secondo salto.
 - Corsa: doppio tocco nella direzione. Pausa: Esc o Start.
 - Il primo controller è del giocatore 1, il secondo del giocatore 2.
 - Tutto si rimappa dal menu **Comandi**; le scelte vengono salvate.
@@ -81,6 +81,8 @@ Il gioco parte a schermo intero. **F11**, **Alt+Invio** o la voce **SCHERMO INTE
 - **Carica:** a terra, tieni avanti + attacco. Dopo 8 tick il danno cresce fino a +50% al tick 36, quando parte da solo. Un colpo subito la interrompe.
 - **Aereo basso:** in salto, giù + attacco.
 - **Schivata:** solo a terra, 42 px in 22 tick, con ricarica di 60. È invulnerabile dal tick 3 all'8, ma non alle prese. Si spegne nella scelta dell'arena.
+- **Parata:** a terra, tieni premuto. Passa solo il 20% dei danni, che non mette mai KO, ma ogni colpo consuma la tenuta (barra azzurra, 40 danni). A zero la guardia si rompe e si resta storditi 45 tick. La tenuta torna 45 tick dopo l'ultimo colpo parato, solo fuori dalla guardia. Prese e ruggiti che stordiscono passano sempre.
+- **Parata perfetta:** se il colpo arriva nei primi 6 tick utili della guardia non passa nulla, e chi ha colpito resta scoperto 12 tick in più. Serve mezzo secondo tra una guardia e l'altra. Numeri in `rules/classic.json`, voce `guard`.
 - **Spinta:** non dipende dai danni già subiti e ha un tetto di 250 px/s.
 - **Fermo immagine:** ogni colpo ferma il gioco per 3 tick, che crescono con i danni fino a 12 (`hitstop`, `hitstop_from`, `hitstop_per_damage`, `hitstop_max`). I tasti premuti intanto valgono alla ripresa.
 - **KO:** 12 tick fermi e 48 al rallentatore, dentro la durata normale del risultato (`KO_HOLD` e `KO_SLOW` in `src/match/battle.gd`).
@@ -110,7 +112,7 @@ Le regole di espulsione precedenti restano nel codice (`GameSession.classic = fa
 
 | Opzione | Valori |
 |---|---|
-| Bot | Combatte, Fermo, Attacca (non si difende), Schiva (non attacca mai) |
+| Bot | Combatte, Fermo, Attacca (non si difende), Schiva (non attacca mai), Para (tiene la guardia) |
 | Livello | Facile, Medio, Difficile |
 | Vita infinita | Nessun KO; la vita torna piena dopo 2 secondi senza danni |
 

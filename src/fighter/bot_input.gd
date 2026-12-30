@@ -4,21 +4,21 @@ extends FighterInput
 ## niente mosse gratis. Vede il rivale in ritardo, come una persona, e sceglie le mosse dalle misure
 ## in AttackData, quindi vale per qualunque creatura.
 
-enum Mode { FIGHT, STAND, ATTACK, DODGE }
+enum Mode { FIGHT, STAND, ATTACK, DODGE, GUARD }
 enum Level { EASY, MEDIUM, HARD }
 
-const MODE_NAMES: Array[String] = ["COMBATTE", "FERMO", "ATTACCA", "SCHIVA"]
+const MODE_NAMES: Array[String] = ["COMBATTE", "FERMO", "ATTACCA", "SCHIVA", "PARA"]
 const LEVEL_NAMES: Array[String] = ["FACILE", "MEDIO", "DIFFICILE"]
 ## Per livello. delay: tick di ritardo su cio' che vede; wait: attesa tra una decisione e l'altra;
 ## guard: quota di attacchi da cui si difende; chain: quota di catene proseguite; care: quanto spesso
-## preferisce la mossa migliore a una qualsiasi; special: peso delle mosse speciali.
+## preferisce la mossa migliore a una qualsiasi; special: peso delle mosse speciali; block: quota di difese con la parata.
 const SKILL := [
-	{"delay": 26, "wait": Vector2i(35, 75), "guard": 0.12, "chain": 0.3, "care": 0.1, "special": 0.5},
-	{"delay": 17, "wait": Vector2i(14, 38), "guard": 0.45, "chain": 0.7, "care": 0.45, "special": 0.9},
-	{"delay": 11, "wait": Vector2i(3, 14), "guard": 0.8, "chain": 0.95, "care": 0.8, "special": 1.1},
+	{"delay": 26, "wait": Vector2i(35, 75), "guard": 0.12, "chain": 0.3, "care": 0.1, "special": 0.5, "block": 0.5},
+	{"delay": 17, "wait": Vector2i(14, 38), "guard": 0.45, "chain": 0.7, "care": 0.45, "special": 0.9, "block": 0.5},
+	{"delay": 11, "wait": Vector2i(3, 14), "guard": 0.8, "chain": 0.95, "care": 0.8, "special": 1.1, "block": 0.6},
 ]
 ## Chi schiva soltanto vede quasi subito: con riflessi umani le mosse rapide non si potrebbero evitare.
-const DODGER := {"delay": 3, "wait": Vector2i(10, 30), "guard": 0.85, "chain": 0.0, "care": 0.0, "special": 0.0}
+const DODGER := {"delay": 3, "wait": Vector2i(10, 30), "guard": 0.85, "chain": 0.0, "care": 0.0, "special": 0.0, "block": 0.0}
 const MEMORY := 32
 ## Con almeno questi tick davanti conviene uscire subito dal raggio invece di aspettare il colpo.
 const HEAD_START := 14
@@ -80,6 +80,8 @@ func _think() -> Array:
 		_plan.clear()
 		_walk_left = 0
 		return []
+	if GameSession.bot_mode == Mode.GUARD or fighter.guard_stun > 0:
+		return [&"guard"] # Finche' il colpo parato lo blocca, tiene la guardia: puo' arrivarne un altro.
 	if fighter.state == Fighter.State.ATTACK:
 		_follow_through()
 	elif _plan.is_empty():
@@ -153,7 +155,7 @@ func _defend(rival: Fighter, skill: Dictionary) -> bool:
 			_guarded_attack = attack
 			_guarded_frame = seen.frame
 			if random.randf() < skill.guard:
-				return _evade(rival, attack.grab, attack.startup - seen.frame - skill.delay)
+				return _evade(rival, attack, attack.grab, attack.startup - seen.frame - skill.delay)
 	for shot in fighter.battle.projectiles:
 		if shot.shooter == fighter or shot == _guarded_shot or shot is Bolt and shot.velocity == Vector2.ZERO:
 			continue
@@ -162,7 +164,7 @@ func _defend(rival: Fighter, skill: Dictionary) -> bool:
 		if speed > 0.0 and signf(gap) == signf(shot.velocity.x) and absf(gap) / speed < 0.28 and shot.age >= mini(skill.delay, 10):
 			_guarded_shot = shot
 			if random.randf() < skill.guard:
-				return _evade(rival, true)
+				return _evade(rival, shot.attack, true, 14)
 	return false
 
 
@@ -173,9 +175,9 @@ func _threatens(attack: AttackData, at: Vector2, facing: int) -> bool:
 	return fighter.hurtboxes().any(area.intersects)
 
 
-## Schivata, contrattacco o salto, secondo cio' che e' disponibile.
+## Parata, schivata, contrattacco o salto, secondo cio' che e' disponibile.
 ## "left" sono i tick che mancano al colpo: la parte sicura della schivata deve coprirlo.
-func _evade(rival: Fighter, jump_first: bool, left := 0) -> bool:
+func _evade(rival: Fighter, attack: AttackData, jump_first: bool, left := 0) -> bool:
 	var away := &"left" if rival.position.x > fighter.position.x else &"right"
 	var toward := &"right" if away == &"left" else &"left"
 	for slot: StringName in [&"special_neutral", &"special_down", &"special_back"]:
@@ -183,6 +185,10 @@ func _evade(rival: Fighter, jump_first: bool, left := 0) -> bool:
 		if counter and counter.counter and fighter._can_use(counter) and random.randf() < 0.5:
 			_press_move(slot)
 			return true
+	if _can_guard(attack) and random.randf() < _skill().block:
+		_plan = [[[&"guard"], maxi(left, 0) + attack.active + 6]]
+		_wait = mini(_wait, 3)
+		return true
 	var room := absf((fighter.ground_limits.x if away == &"left" else fighter.ground_limits.y) - fighter.position.x)
 	if GameSession.dodge_enabled and fighter.dodge_cooldown <= 0 and not (jump_first and random.randf() < 0.6):
 		_plan = [[[away if room > 50.0 or random.randf() < 0.3 else toward, &"dodge"], 1]]
@@ -190,9 +196,14 @@ func _evade(rival: Fighter, jump_first: bool, left := 0) -> bool:
 		if early > 0 and left < HEAD_START:
 			_plan.push_front([[], early])
 	else:
-		_plan = [[[&"jump", toward if room < 60.0 else away], 2], [[toward if room < 60.0 else away], 12]]
+		_plan = [[[&"up", toward if room < 60.0 else away], 2], [[toward if room < 60.0 else away], 12]]
 	_wait = mini(_wait, 6)
 	return true
+
+
+## Niente guardia contro prese e ruggiti, ne' se il colpo la romperebbe.
+func _can_guard(attack: AttackData) -> bool:
+	return not attack.grab and attack.stun_frames <= 0 and fighter.guard_left > attack.damage + 4.0
 
 
 ## Sceglie tra le mosse che arriverebbero a segno adesso. Falso se nessuna arriva.
@@ -242,7 +253,7 @@ func _leap(rival: Fighter, distance: float) -> bool:
 	if distance < 70.0 or distance > 150.0 or random.randf() > 0.18:
 		return false
 	var toward := &"right" if rival.position.x > fighter.position.x else &"left"
-	_plan = [[[&"jump", toward], 2], [[toward], 10]]
+	_plan = [[[&"up", toward], 2], [[toward], 10]]
 	return true
 
 

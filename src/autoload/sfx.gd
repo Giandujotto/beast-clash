@@ -46,7 +46,8 @@ func _ready() -> void:
 		_load_group(group)
 	for element: StringName in ELEMENTS.values():
 		_files[element] = load(FOLDER + "element_%s.wav" % element)
-	_files[&"ko"] = load(FOLDER + "ko.wav")
+	for sound: StringName in [&"ko", &"guard", &"guard_perfect", &"guard_break"]:
+		_files[sound] = load(FOLDER + "%s.wav" % sound)
 	# Un colpo forte somma piu' voci: il limitatore evita che gracchi.
 	AudioServer.add_bus_effect(0, AudioEffectHardLimiter.new())
 	for i in VOICES:
@@ -95,6 +96,10 @@ func play_attack(attack: AttackData, voice_pitch: float) -> void:
 
 func play_ko() -> void:
 	play_stream(_files[&"ko"], 0.0)
+
+
+func play_guard(sound: StringName) -> void:
+	play_stream(_files[sound], -2.0, randf_range(0.95, 1.06))
 
 
 static func weight_of(damage: float) -> StringName:

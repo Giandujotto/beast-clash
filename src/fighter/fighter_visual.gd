@@ -90,6 +90,8 @@ func refresh() -> void:
 	# Tremolio durante l'hitstop di chi e' stato colpito.
 	var shaking := _fighter.hitstop > 0 and _fighter.state in [Fighter.State.HITSTUN, Fighter.State.KO]
 	position = _static_motion() if _fighter.data.static_pose else Vector2.ZERO
+	if _fighter.state == Fighter.State.GUARD:
+		position.x -= (5.0 if _fighter.guard_stun > 0 else 2.0) * _fighter.facing
 	if shaking:
 		# Piu' lungo e' il fermo, piu' ampio parte il tremolio; poi si smorza.
 		var swing := clampf(ceilf(_fighter.hitstop * 0.5), 2.0, 4.0)
@@ -247,6 +249,8 @@ func _show_frame() -> float:
 		index = _attack_frame(count)
 	elif _fighter.state == Fighter.State.CHARGE and anim != &"charge":
 		index = mini(int(_fighter.charge_ratio() * 2.0), maxi(count / 3 - 1, 0))
+	elif _fighter.state == Fighter.State.GUARD:
+		index = 0 # Ferma e raccolta dietro lo scudo.
 	elif anim == &"idle" and _fighter.data.idle_set:
 		@warning_ignore("integer_division")
 		index = _fighter.state_frame / _fighter.data.idle_ticks() % count

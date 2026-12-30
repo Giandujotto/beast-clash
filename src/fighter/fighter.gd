@@ -14,7 +14,7 @@ signal landed
 
 signal grab_thrown(attack: AttackData, target: Fighter)
 
-enum State { IDLE, WALK, RUN, JUMP_SQUAT, AIR, LAND, ATTACK, HITSTUN, STUNNED, KO, GRABBED, DODGE, CHARGE }
+enum State { IDLE, WALK, RUN, JUMP_SQUAT, AIR, LAND, ATTACK, HITSTUN, STUNNED, KO, GRABBED, DODGE, CHARGE, GUARD }
 
 const JUMP_SQUAT_FRAMES := 3
 const LAND_FRAMES := 3
@@ -76,6 +76,9 @@ var rage_left := 0
 ## Tick di veleno rimasti: 1 PV ogni POISON_PERIOD, senza interrompere ne' spingere.
 var poison_left := 0
 var dodge_cooldown := 0
+## Danni che la guardia puo' ancora assorbire e tick in cui e' bloccata dal colpo parato.
+var guard_left := 0.0
+var guard_stun := 0
 ## Posizione nella catena: 1 e 2 possono proseguire, 3 e' il finale, 0 fuori catena.
 var chain_stage := 0
 ## Effetti del terreno, aggiornati da Battle a ogni tick.
@@ -99,6 +102,10 @@ var _contact_frame := -1
 var _follow_up_queued := false
 var _follow_up_aim := 0
 var _dodge_side := 1
+## Tick passati fuori dalla guardia e dall'ultimo colpo parato; vero se questa guardia puo' essere perfetta.
+var _off_guard := 999
+var _since_block := 999
+var _fresh_guard := false
 
 @onready var visual: FighterVisual = $Visual
 @onready var _collision: CollisionShape2D = $Collision
@@ -137,6 +144,10 @@ func spawn(at: Vector2, new_facing: int, protected := false) -> void:
 	poison_left = 0
 	_rage_used = false
 	dodge_cooldown = 0
+	guard_left = rules.guard_stamina if rules else 0.0
+	guard_stun = 0
+	_off_guard = 999
+	_since_block = 999
 	celebrating = false
 	_leave_chain()
 	ability.reset()
@@ -264,6 +275,8 @@ func tick() -> void:
 		rage_left = maxi(rage_left - 1, 0)
 	runner.tick_cooldowns()
 	dodge_cooldown = maxi(dodge_cooldown - 1, 0)
+	if rules:
+		_tick_guard_stamina()
 	if battle == null or battle.phase == Battle.Phase.FIGHTING:
 		ability.tick()
 		_tick_poison()
@@ -275,7 +288,7 @@ func tick() -> void:
 			_tick_grab()
 		visual.refresh()
 		return
-	if rules and is_free():
+	if rules and (is_free() or state == State.GUARD and guard_stun <= 0):
 		_face_rival()
 	match state:
 		State.IDLE, State.WALK, State.RUN:
@@ -297,6 +310,8 @@ func tick() -> void:
 			_tick_dodge()
 		State.CHARGE:
 			_tick_charge()
+		State.GUARD:
+			_tick_guard()
 		State.STUNNED:
 			_brake(0.5)
 			if state_frame >= _stun:
@@ -518,6 +533,8 @@ func _tick_ground() -> void:
 	if controls_enabled and _jump_requested():
 		_consume_jump()
 		_set_state(State.JUMP_SQUAT)
+		return
+	if _try_guard():
 		return
 	var direction := _move_direction()
 	if direction == 0:
@@ -802,6 +819,75 @@ func _tick_dodge() -> void:
 	_slide()
 
 
+## La guardia si tiene premuta, solo a terra. Attacco, salto e schivata la interrompono.
+func _try_guard() -> bool:
+	if rules == null or not controls_enabled or not input.is_held(&"guard"):
+		return false
+	if state != State.GUARD:
+		_fresh_guard = _off_guard >= rules.guard_perfect_rearm
+		_set_state(State.GUARD)
+	_brake(2.0)
+	return true
+
+
+func _tick_guard() -> void:
+	if guard_stun > 0:
+		guard_stun -= 1
+		velocity.x *= Knockback.CLASSIC_DRAG
+		return
+	_tick_ground()
+
+
+func _tick_guard_stamina() -> void:
+	_since_block += 1
+	_off_guard = 0 if state == State.GUARD else _off_guard + 1
+	if state != State.GUARD and _since_block >= rules.guard_rest:
+		guard_left = minf(guard_left + rules.guard_refill, rules.guard_stamina)
+
+
+## La guardia ferma questo colpo. Prese e ruggiti che stordiscono passano sempre.
+func guards(attack: AttackData) -> bool:
+	return state == State.GUARD and state_frame >= rules.guard_startup and not attack.grab and attack.stun_frames <= 0
+
+
+## Solo i primi tick di una guardia nuova; durante il colpo parato non conta.
+func is_perfect_guard() -> bool:
+	return _fresh_guard and guard_stun <= 0 and state_frame < rules.guard_startup + rules.guard_perfect_ticks
+
+
+## Colpo parato. Restituisce falso se la guardia si e' rotta.
+func receive_guarded(attack: AttackData, source_facing: int, bonus_damage := 0.0, link := false) -> bool:
+	if is_perfect_guard():
+		visual.flash()
+		return true
+	var damage := attack.damage + bonus_damage
+	# Il danno che passa non toglie mai l'ultimo punto vita.
+	percent = maxf(percent, minf(percent + damage * rules.guard_chip, stats.max_hp - 1.0))
+	guard_left -= damage
+	_since_block = 0
+	_fresh_guard = false
+	velocity.x = CHAIN_PUSH * source_facing if link else \
+		absf(Knockback.classic_speed(attack, damage, stats)) * rules.guard_push * source_facing
+	if guard_left > 0.0:
+		guard_stun = rules.chain_hitstun if link else Knockback.classic_hitstun(damage)
+		return true
+	guard_left = rules.guard_stamina
+	guard_stun = 0
+	input.clear_buffer()
+	_stun = rules.guard_break_stun
+	stun_immunity = STUN_IMMUNITY
+	_set_state(State.STUNNED, true)
+	visual.flash()
+	stunned.emit()
+	return false
+
+
+## Il proprio colpo ha trovato una parata perfetta: niente seguito e recupero piu' lungo.
+func suffer_perfect_guard() -> void:
+	runner.extra_recovery += rules.guard_perfect_recoil
+	_leave_chain()
+
+
 func _slide() -> void:
 	velocity.x = _dodge_side * rules.dodge_length / rules.dodge_duration / _delta()
 
@@ -1009,15 +1095,14 @@ func _steer_in_air(factor: float) -> void:
 
 
 func _jump_requested() -> bool:
-	return input.is_buffered(&"jump") or input.is_buffered(&"up")
+	return input.is_buffered(&"up")
 
 
 func _jump_held() -> bool:
-	return input.is_held(&"jump") or input.is_held(&"up")
+	return input.is_held(&"up")
 
 
 func _consume_jump() -> void:
-	input.consume(&"jump")
 	input.consume(&"up")
 
 
