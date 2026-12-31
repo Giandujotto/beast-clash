@@ -57,7 +57,8 @@
 			"hit_shape": [8, 54, 8, 42],
 			"chargeable": true,
 			"target_poses": 12,
-			"notes": "Taglio a mezzaluna."
+			"shape": {"adv": 28},
+			"notes": "Taglio a mezzaluna avanzando di 28 px."
 		},
 		{
 			"id": "normal_up",
@@ -131,8 +132,8 @@
 			"use": "TA",
 			"hit_shape": [8, 54, 8, 42],
 			"target_poses": 14,
-			"shape": {"adv": 52},
-			"notes": "Scatta avanti di 52 px."
+			"shape": {"adv": 80},
+			"notes": "Scatta avanti di 80 px."
 		},
 		{
 			"id": "special_up",

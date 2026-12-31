@@ -38,7 +38,7 @@ Le frecce orizzontali indicano i comandi quando Rathalos guarda a destra. Invert
 - A A ↑ A infligge 18 PV con Atterraggio duro.
 - A A ↓ A infligge 17 PV con Spazzata bassa, più il veleno.
 
-La Carica in avanti si può caricare a terra. La Carica volante percorre fino a 70 px. Rinculo ardente arretra di 28 px e lancia un solo proiettile. In aria, ↓ A scatta con gli artigli in diagonale fino a 48 px in avanti e 60 px in discesa. Il contatto col suolo porta al recupero. Da una quota maggiore il recupero può cominciare in aria.
+La Carica in avanti si può caricare a terra. La Carica volante percorre fino a 105 px. Rinculo ardente arretra di 28 px e lancia un solo proiettile. In aria, ↓ A scatta con gli artigli in diagonale fino a 64 px in avanti e 60 px in discesa. Il contatto col suolo porta al recupero. Da una quota maggiore il recupero può cominciare in aria.
 
 ### Integrazione e controlli
 

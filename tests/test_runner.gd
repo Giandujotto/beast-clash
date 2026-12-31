@@ -438,10 +438,10 @@ func _check_window(ids: Array) -> void:
 
 
 func test_wild_exact_distances() -> void:
-	for row: Array in [[&"ember_wing", "normal_forward", 48.0], [&"ember_wing", "special_forward", 70.0],
-			[&"ember_wing", "special_back", -28.0], [&"storm_fang", "special_forward", 56.0], [&"storm_fang", "special_back", -24.0],
-			[&"savage_rex", "special_forward", 96.0], [&"savage_rex", "normal_down", 16.0], [&"bubble_spirit", "special_forward", 52.0],
-			[&"thunder_ape", "special_back", -34.0], [&"solar_ram", "special_forward", 60.0], [&"dune_titan", "normal_forward", 18.0]]:
+	for row: Array in [[&"ember_wing", "normal_forward", 72.0], [&"ember_wing", "special_forward", 105.0],
+			[&"ember_wing", "special_back", -28.0], [&"storm_fang", "special_forward", 80.0], [&"storm_fang", "special_back", -24.0],
+			[&"savage_rex", "special_forward", 140.0], [&"savage_rex", "normal_down", 32.0], [&"bubble_spirit", "special_forward", 80.0],
+			[&"thunder_ape", "special_back", -34.0], [&"solar_ram", "special_forward", 92.0], [&"dune_titan", "normal_forward", 36.0], [&"dune_titan", "special_forward", 80.0]]:
 		for facing: int in [1, -1]:
 			await start(row[0], &"pyrax")
 			f(1).position.x = 240 + 280 * facing # Lontano: il corpo fermerebbe la mossa.
@@ -453,6 +453,23 @@ func test_wild_exact_distances() -> void:
 				step()
 			check(absf((f().position.x - 240.0) * facing - row[2]) < 0.6, "%s %s: %.1f px invece di %.0f"
 				% [row[0], row[1], (f().position.x - 240.0) * facing, row[2]])
+
+
+## Chi attacca in avanti ci va davvero: a vuoto ogni avanti + A e avanti + B sposta il corpo, a terra e in aria.
+func test_forward_moves_advance() -> void:
+	for data in CreatureRegistry.all():
+		for slot: String in ["normal_forward", "special_forward"]:
+			var attack: AttackData = data.get(slot)
+			for airborne in [false, true]:
+				if not (attack.usable_in_air if airborne else attack.usable_on_ground):
+					continue
+				await _classic_duel(data.id, &"pyrax", 300.0)
+				if airborne:
+					_lift(60.0)
+				var from := f().position.x
+				f()._begin_attack(attack, Vector2.ZERO)
+				step(attack.total_frames())
+				check(f().position.x - from > 23.0, "%s %s aria=%s: %.1f px" % [data.id, slot, airborne, f().position.x - from])
 
 
 func test_wild_cooldown_starts_on_first_active_tick() -> void:
@@ -847,7 +864,7 @@ func test_bubble_foam() -> void:
 		if own:
 			_battle.add_zone(FieldZone.Kind.FOAM, f(), 200, 88, 180, 1)
 		_press([RIGHT, B], 40)
-		check(absf(f().position.x - (274.0 if own else 252.0)) < 0.6, "surf: %s" % f().position.x)
+		check(absf(f().position.x - (312.0 if own else 280.0)) < 0.6, "surf: %s" % f().position.x)
 	_battle.add_zone(FieldZone.Kind.FOAM, f(), 100, 88, 180, 1)
 	check(_battle.zones_of(f(), FieldZone.Kind.FOAM).size() == 1, "una sola pista")
 
@@ -1781,8 +1798,28 @@ func _steps_until_free(limit := 150) -> int:
 	return count
 
 
+## Le simulazioni registrate hanno lo slancio di allora, in pixel: si rigiocano con quello, per verificare tutto il resto.
+const RECORDED_STEPS := {
+	&"savage_rex": {"normal_forward": 20.0, "normal_down": 16.0, "special_forward": 96.0, "special_up": 10.966667},
+	&"storm_fang": {"normal_forward": 14.0, "normal_down": 11.0, "special_forward": 56.0, "special_up": 7.583333},
+}
+var _today_steps := {}
+
+
+func _recorded_steps(on: bool) -> void:
+	for id: StringName in RECORDED_STEPS:
+		for slot: String in RECORDED_STEPS[id]:
+			var attack: AttackData = CreatureRegistry.find(id).get(slot)
+			if on:
+				_today_steps[attack] = attack.impulse.x
+				attack.impulse.x = RECORDED_STEPS[id][slot] * 60.0 / attack.active
+			else:
+				attack.impulse.x = _today_steps[attack]
+
+
 ## Tick per tick contro la simulazione di Prova_Tigrex.html (concept/savage_rex/tracce.json).
 func test_classic_rex_matches_reference() -> void:
+	_recorded_steps(true)
 	for case: Dictionary in JSON.parse_string(FileAccess.get_file_as_string("res://concept/savage_rex/tracce.json")):
 		await _rex(&"savage_rex", case.gap, int(case.side), case.lost)
 		var worst := [0.0, 0.0, 0.0, 0.0]
@@ -1810,6 +1847,7 @@ func test_classic_rex_matches_reference() -> void:
 					busy, busy_there, _battle.projectiles.size(), expected[6]]
 		check(wrong == "", "%s lato %d %s" % [case.name, case.side, wrong])
 		check(worst.max() < 2.0, "%s lato %d: scarto massimo %s px" % [case.name, case.side, worst])
+	_recorded_steps(false)
 
 
 func test_classic_rex_roar() -> void:
@@ -2067,6 +2105,7 @@ func _lift(height: float) -> void:
 ## Tick per tick contro la simulazione di Beast_Clash_Beta.html (concept/beta/tracce.json).
 func _match_beta(attacker: StringName, rival: StringName, file := "res://concept/beta/tracce.json", least := 32) -> void:
 	var count := 0
+	_recorded_steps(true)
 	await _classic_duel(attacker, rival, 58.0)
 	for case: Dictionary in JSON.parse_string(FileAccess.get_file_as_string(file)):
 		if case.a != attacker or case.b != rival:
@@ -2127,6 +2166,7 @@ func _match_beta(attacker: StringName, rival: StringName, file := "res://concept
 		count += 1
 		check(wrong == "", "%s %s" % [tag, wrong])
 		check(worst.max() < 2.5 + maxi(hits - 1, 0) + (2.0 if case.get("power", 0) > 0 else 0.0), "%s: scarto %s px" % [tag, worst])
+	_recorded_steps(false)
 	check(count >= least, "tracce: %d" % count)
 
 
@@ -3570,7 +3610,7 @@ func test_classic_narga_moves() -> void:
 			check(f(1).percent == row[1], "%s lato %d: %s" % [row[0], side, f(1).percent])
 
 
-## Scarta di 14 px, avanza di 70 dal punto raggiunto; la codata arretra di 16.
+## Scarta di 14 px, avanza di 100 dal punto raggiunto; la codata arretra di 16.
 func test_classic_narga_steps() -> void:
 	for side: int in [1, -1]:
 		await _classic_duel(&"shadow_razor", &"dune_titan", 300.0, side)
@@ -3580,7 +3620,7 @@ func test_classic_narga_steps() -> void:
 		while f().state == Fighter.State.ATTACK:
 			step()
 			lowest = minf(lowest, (f().position.x - from) * side)
-		check(absf(lowest + 14.0) < 1.0 and absf((f().position.x - from) * side - 56.0) < 1.5, "zigzag: %s %s" % [lowest, (f().position.x - from) * side])
+		check(absf(lowest + 14.0) < 1.0 and absf((f().position.x - from) * side - 86.0) < 1.5, "zigzag: %s %s" % [lowest, (f().position.x - from) * side])
 		from = f().position.x
 		f()._begin_attack(f().data.normal_back, Vector2.ZERO); step(40)
 		check(absf((f().position.x - from) * side + 16.0) < 1.0, "codata: %s" % ((f().position.x - from) * side))

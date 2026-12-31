@@ -22,7 +22,7 @@ Le frecce orizzontali indicano avanti e indietro rispetto al rivale. I tempi son
 | A A A | Incornata doppia | 4 + 4 | Terra | 8 / 5 / 21 | — |
 | ↓ A | Caduta cornuta | 10 | Aria | 8 / 6 / 17 | — |
 
-**Combo a terra** · A A A e A A ↑A infliggono 19 PV. A A ↓A infligge 20 PV. Premi il comando successivo al contatto. A terra tieni →A per caricare fino a 15 PV e avanzare fino a 60 px. B schianta le corna a terra senza stordire.
+**Combo a terra** · A A A e A A ↑A infliggono 19 PV. A A ↓A infligge 20 PV. Premi il comando successivo al contatto. A terra tieni →A per caricare fino a 15 PV e avanzare fino a 90 px. B schianta le corna a terra senza stordire.
 
 **Scavo** · Premi ↓B, poi muoviti liberamente a destra e sinistra per un massimo di 1,5 s. Solo la scia a terra rimane vulnerabile. Premi di nuovo B per riemergere lanciando in alto il rivale. B con destra o sinistra fa uscire in carica nella direzione scelta. Allo scadere Diablos riemerge in verticale. La ricarica parte alla riemersione.
 

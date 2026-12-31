@@ -58,8 +58,8 @@
 			"hit_shape": [10, 54, 8, 44],
 			"chargeable": true,
 			"target_poses": 12,
-			"shape": {"adv": 12},
-			"notes": "Avanza di 12 px."
+			"shape": {"adv": 30},
+			"notes": "Avanza di 30 px."
 		},
 		{
 			"id": "normal_up",
@@ -133,8 +133,8 @@
 			"use": "TA",
 			"hit_shape": [8, 54, 6, 44],
 			"target_poses": 14,
-			"shape": {"adv": 32},
-			"notes": "Avanza di 32 px e applica il marchio se disponibile. Il marchio infligge altri 6 danni dopo 90 tick.",
+			"shape": {"adv": 60},
+			"notes": "Avanza di 60 px e applica il marchio se disponibile. Il marchio infligge altri 6 danni dopo 90 tick.",
 			"behavior": "Avanza di 32 px e applica il marchio se disponibile."
 		},
 		{
@@ -182,8 +182,8 @@
 			"use": "TA",
 			"hit_shape": [-48, 48, 0, 42],
 			"target_poses": 12,
-			"shape": {"adv": 20},
-			"notes": "Scatta avanti di 20 px, esplodi alle spalle."
+			"shape": {"adv": 38},
+			"notes": "Scatta avanti di 38 px, esplodi alle spalle."
 		}
 	],
 	"tech": [

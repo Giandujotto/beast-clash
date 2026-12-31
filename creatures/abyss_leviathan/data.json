@@ -57,7 +57,8 @@
 			"hit_shape": [14, 68, 14, 46],
 			"chargeable": true,
 			"target_poses": 12,
-			"notes": "Allunga il collo di 24 px oltre il muso."
+			"shape": {"adv": 28},
+			"notes": "Avanza di 28 px e allunga il collo di 24 px oltre il muso."
 		},
 		{
 			"id": "normal_up",
@@ -86,8 +87,8 @@
 			"cooldown": 0,
 			"use": "T",
 			"target_poses": 10,
-			"shape": {"adv": 14},
-			"notes": "Scivola 14 px in avanti."
+			"shape": {"adv": 28},
+			"notes": "Scivola 28 px in avanti."
 		},
 		{
 			"id": "normal_backward",
@@ -132,8 +133,8 @@
 			"use": "TA",
 			"hit_shape": [10, 62, 8, 46],
 			"target_poses": 16,
-			"shape": {"adv": 62},
-			"notes": "Avanza di 62 px, colpisci di testa."
+			"shape": {"adv": 95},
+			"notes": "Avanza di 95 px, colpisci di testa."
 		},
 		{
 			"id": "special_up",

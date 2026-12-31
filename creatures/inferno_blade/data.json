@@ -60,8 +60,8 @@
 			"hit_shape": [4, 66, 8, 47],
 			"chargeable": true,
 			"target_poses": 25,
-			"shape": {"box": [12, 56, 16, -20]},
-			"notes": "Ruota sui piedi e taglia davanti al corpo. Caricabile fino a 16,5 PV."
+			"shape": {"adv": 28, "box": [12, 56, 16, -20]},
+			"notes": "Avanza di 28 px, ruota sui piedi e taglia davanti al corpo. Caricabile fino a 16,5 PV."
 		},
 		{
 			"id": "normal_up",
@@ -143,8 +143,8 @@
 			"reach": 70,
 			"hit_shape": [4, 70, 6, 50],
 			"target_poses": 29,
-			"shape": {"adv": 20, "box": [0, 70, 24, -20]},
-			"notes": "Avanza di 20 px e taglia fino a 70 px dal centro."
+			"shape": {"adv": 50, "box": [0, 70, 24, -20]},
+			"notes": "Avanza di 50 px e taglia fino a 70 px dal centro."
 		},
 		{
 			"id": "special_up",

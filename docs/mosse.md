@@ -61,7 +61,7 @@ Le frecce orizzontali indicano avanti e indietro rispetto al rivale. I tempi son
 | A A A | Incornata doppia | 4 + 4 | Terra | 8 / 5 / 21 | — |
 | ↓ A | Caduta cornuta | 10 | Aria | 8 / 6 / 17 | — |
 
-**Combo a terra** · A A A e A A ↑A infliggono 19 PV. A A ↓A infligge 20 PV. Premi il comando successivo al contatto. A terra tieni →A per caricare fino a 15 PV e avanzare fino a 60 px. B schianta le corna a terra senza stordire.
+**Combo a terra** · A A A e A A ↑A infliggono 19 PV. A A ↓A infligge 20 PV. Premi il comando successivo al contatto. A terra tieni →A per caricare fino a 15 PV e avanzare fino a 90 px. B schianta le corna a terra senza stordire.
 
 **Scavo** · Premi ↓B, poi muoviti liberamente a destra e sinistra per un massimo di 1,5 s. Solo la scia a terra rimane vulnerabile. Premi di nuovo B per riemergere lanciando in alto il rivale. B con destra o sinistra fa uscire in carica nella direzione scelta. Allo scadere Diablos riemerge in verticale. La ricarica parte alla riemersione.
 
@@ -101,7 +101,7 @@ Le frecce orizzontali indicano i comandi quando Rathalos guarda a destra. Invert
 - A A ↑ A infligge 18 PV con Atterraggio duro.
 - A A ↓ A infligge 17 PV con Spazzata bassa, più il veleno.
 
-La Carica in avanti si può caricare a terra. La Carica volante percorre fino a 70 px. Rinculo ardente arretra di 28 px e lancia un solo proiettile. In aria, ↓ A scatta con gli artigli in diagonale fino a 48 px in avanti e 60 px in discesa. Il contatto col suolo porta al recupero. Da una quota maggiore il recupero può cominciare in aria.
+La Carica in avanti si può caricare a terra. La Carica volante percorre fino a 105 px. Rinculo ardente arretra di 28 px e lancia un solo proiettile. In aria, ↓ A scatta con gli artigli in diagonale fino a 64 px in avanti e 60 px in discesa. Il contatto col suolo porta al recupero. Da una quota maggiore il recupero può cominciare in aria.
 
 ### STORM FANG
 
@@ -171,7 +171,7 @@ Ombra: schivando un colpo all'ultimo istante, o mettendo a segno il contrattacco
 | Neutrale | Graffio (4) | Aculei (6, tre a ventaglio, ne conta uno) |
 | Su | Taglio a V (7) | Salto acrobatico (8, una volta per volo) |
 | Giù | Scivolata (6, solo a terra) | Schianto di coda (14, solo a terra) |
-| Avanti | Lama d'ala (8, fino a 12 caricata) | Balzo a zigzag (10, indietro di 14 px e poi avanti di 70) |
+| Avanti | Lama d'ala (8, fino a 12 caricata) | Balzo a zigzag (10, indietro di 14 px e poi avanti di 100) |
 | Indietro | Codata di spalle (8, sui due lati) | Passo ombra (11, contrattacco) |
 
 - **Schianto di coda:** a vuoto la coda resta incastrata e il recupero passa da 34 a 50 tick, tranne che in Rage.

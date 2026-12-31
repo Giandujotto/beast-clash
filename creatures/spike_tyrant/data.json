@@ -58,8 +58,8 @@
 			"hit_shape": [12, 54, 8, 42],
 			"chargeable": true,
 			"target_poses": 12,
-			"shape": {"adv": 18},
-			"notes": "Guscio avanti di 18 px."
+			"shape": {"adv": 34},
+			"notes": "Guscio avanti di 34 px."
 		},
 		{
 			"id": "normal_up",
@@ -133,8 +133,8 @@
 			"use": "T",
 			"hit_shape": [10, 56, 4, 42],
 			"target_poses": 16,
-			"shape": {"adv": 58},
-			"notes": "Avanza di 58 px. Se presente spendi una spina per +2 danni."
+			"shape": {"adv": 88},
+			"notes": "Avanza di 88 px. Se presente spendi una spina per +2 danni."
 		},
 		{
 			"id": "special_up",

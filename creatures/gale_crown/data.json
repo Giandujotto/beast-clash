@@ -57,8 +57,8 @@
 			"hit_shape": [8, 52, 8, 46],
 			"chargeable": true,
 			"target_poses": 12,
-			"shape": {"adv": 14},
-			"notes": "Piega la vela anteriore e avanza di 14 px."
+			"shape": {"adv": 30},
+			"notes": "Piega la vela anteriore e avanza di 30 px."
 		},
 		{
 			"id": "normal_up",
@@ -132,8 +132,8 @@
 			"cooldown": 100,
 			"use": "TA",
 			"target_poses": 16,
-			"shape": {"box": [0, 68, 32, -16]},
-			"notes": "Spingi frontalmente entro 68 px. Resta sul posto e annuncia la direzione con foglie."
+			"shape": {"adv": 28, "falls": true, "box": [0, 68, 32, -16]},
+			"notes": "Avanza di 28 px e spinge frontalmente entro 68 px. Annuncia la direzione con foglie."
 		},
 		{
 			"id": "special_up",

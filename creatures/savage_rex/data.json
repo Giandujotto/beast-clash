@@ -59,8 +59,8 @@
 			"hit_shape": [6, 50, 10, 34],
 			"chargeable": true,
 			"target_poses": 10,
-			"shape": {"adv": 20},
-			"notes": "Avanza di 20 px. A terra tieni premuto fino a 36 tick per arrivare a 15 PV."
+			"shape": {"adv": 38},
+			"notes": "Avanza di 38 px. A terra tieni premuto fino a 36 tick per arrivare a 15 PV."
 		},
 		{
 			"id": "normal_up",
@@ -92,8 +92,8 @@
 			"reach": 49,
 			"hit_shape": [3, 49, 0, 13],
 			"target_poses": 8,
-			"shape": {"adv": 16},
-			"notes": "Scivola per 16 px. Colpisce fino a 13 px dal suolo."
+			"shape": {"adv": 32},
+			"notes": "Scivola per 32 px. Colpisce fino a 13 px dal suolo."
 		},
 		{
 			"id": "normal_backward",
@@ -141,8 +141,8 @@
 			"reach": 44,
 			"hit_shape": [1, 44, 8, 31],
 			"target_poses": 15,
-			"shape": {"adv": 96, "falls": true},
-			"notes": "Scatto fino a 96 px. Si ferma al primo impatto o al muro. Dopo un colpo riuscito accoda ↓B entro 8 tick per la rotazione."
+			"shape": {"adv": 140, "falls": true},
+			"notes": "Scatto fino a 140 px. Si ferma al primo impatto o al muro. Dopo un colpo riuscito accoda ↓B entro 8 tick per la rotazione."
 		},
 		{
 			"id": "special_up",
@@ -158,8 +158,8 @@
 			"reach": 42,
 			"hit_shape": [0, 42, 12, 54],
 			"target_poses": 11,
-			"shape": {"up": [0, 248], "leap": 10.966666666666667, "steady": true},
-			"notes": "Balza in avanti e in alto. Impulso 248 px/s, componente orizzontale 94 px/s nei tick attivi. Una volta per fase aerea."
+			"shape": {"up": [0, 248], "leap": 24, "steady": true},
+			"notes": "Balza in avanti e in alto. Impulso 248 px/s, 24 px in avanti nei tick attivi. Una volta per fase aerea."
 		},
 		{
 			"id": "special_down",

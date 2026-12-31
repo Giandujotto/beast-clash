@@ -58,8 +58,8 @@
 			"hit_shape": [10, 52, 10, 48],
 			"chargeable": true,
 			"target_poses": 12,
-			"shape": {"adv": 18},
-			"notes": "Avanza 18 px spingendo le corna."
+			"shape": {"adv": 36},
+			"notes": "Avanza 36 px spingendo le corna."
 		},
 		{
 			"id": "normal_up",
@@ -133,8 +133,8 @@
 			"use": "TA",
 			"hit_shape": [8, 54, 6, 46],
 			"target_poses": 16,
-			"shape": {"adv": 60},
-			"notes": "Avanza di 60 px. Le scintille sono decorative."
+			"shape": {"adv": 92},
+			"notes": "Avanza di 92 px. Le scintille sono decorative."
 		},
 		{
 			"id": "special_up",
@@ -180,8 +180,8 @@
 			"use": "TA",
 			"hit_shape": [-54, 46, 0, 32],
 			"target_poses": 12,
-			"shape": {"adv": 24},
-			"notes": "Balza avanti di 24 px lasciando un colpo posteriore lungo 42 px."
+			"shape": {"adv": 42},
+			"notes": "Balza avanti di 42 px lasciando un colpo posteriore lungo 42 px."
 		}
 	],
 	"tech": [

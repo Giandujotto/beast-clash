@@ -56,8 +56,8 @@
 			"hit_shape": [12, 52, 8, 42],
 			"chargeable": true,
 			"target_poses": 12,
-			"shape": {"adv": 18},
-			"notes": "Spalla avanti di 18 px."
+			"shape": {"adv": 36},
+			"notes": "Spalla avanti di 36 px."
 		},
 		{
 			"id": "normal_up",
@@ -130,8 +130,8 @@
 			"cooldown": 100,
 			"use": "T",
 			"target_poses": 16,
-			"shape": {"adv": 24, "box": [0, 34, 34, -19], "grab": true},
-			"notes": "Avanza di 24 px e afferra entro 34 px. Lancia avanti."
+			"shape": {"adv": 48, "box": [0, 34, 34, -19], "grab": true},
+			"notes": "Avanza di 48 px e afferra entro 34 px. Lancia avanti."
 		},
 		{
 			"id": "special_up",

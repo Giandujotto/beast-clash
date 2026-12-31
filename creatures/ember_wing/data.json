@@ -93,10 +93,10 @@
 			"chargeable": true,
 			"target_poses": 34,
 			"shape": {
-				"adv": 48,
-				"adv_air": 16
+				"adv": 72,
+				"adv_air": 24
 			},
-			"notes": "Tre passi a terra (48 px), impatto sul terzo. Slancio aereo di 16 px. Tieni premuto A a terra per arrivare a 13,5 PV diretti."
+			"notes": "Tre passi a terra (72 px), impatto sul terzo. Slancio aereo di 24 px. Tieni premuto A a terra per arrivare a 13,5 PV diretti."
 		},
 		{
 			"id": "normal_up",
@@ -201,10 +201,10 @@
 			],
 			"target_poses": 55,
 			"shape": {
-				"adv": 70,
+				"adv": 105,
 				"falls": true
 			},
-			"notes": "Avanza in volo per 70 px. Un solo impatto diretto."
+			"notes": "Avanza in volo per 105 px. Un solo impatto diretto."
 		},
 		{
 			"id": "special_up",
@@ -413,7 +413,7 @@
 				21
 			],
 			"target_poses": 31,
-			"notes": "Scatta in diagonale con entrambe le zampe in avanti. Fino a 48 px in avanti e 60 px in discesa. Il contatto col suolo chiude il colpo."
+			"notes": "Scatta in diagonale con entrambe le zampe in avanti. Fino a 64 px in avanti e 60 px in discesa. Il contatto col suolo chiude il colpo."
 		}
 	],
 	"rage_scene": {

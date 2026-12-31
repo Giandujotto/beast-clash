@@ -60,8 +60,8 @@
 			"hit_shape": [4, 62, 4, 34],
 			"chargeable": true,
 			"target_poses": 5,
-			"shape": {"adv": 18},
-			"notes": "Avanza di 18 px con la lama dell’ala. Caricabile fino a 12 PV."
+			"shape": {"adv": 36},
+			"notes": "Avanza di 36 px con la lama dell’ala. Caricabile fino a 12 PV."
 		},
 		{
 			"id": "normal_up",
@@ -93,8 +93,8 @@
 			"reach": 58,
 			"hit_shape": [4, 58, 0, 13],
 			"target_poses": 4,
-			"shape": {"adv": 24},
-			"notes": "Striscia per 24 px rasoterra."
+			"shape": {"adv": 42},
+			"notes": "Striscia per 42 px rasoterra."
 		},
 		{
 			"id": "normal_backward",
@@ -144,8 +144,8 @@
 			"reach": 60,
 			"hit_shape": [2, 60, 4, 36],
 			"target_poses": 6,
-			"shape": {"adv": 70, "falls": true, "recoil": 14},
-			"notes": "Scarta indietro di 14 px, poi si lancia avanti di 70."
+			"shape": {"adv": 100, "falls": true, "recoil": 14},
+			"notes": "Scarta indietro di 14 px, poi si lancia avanti di 100."
 		},
 		{
 			"id": "special_up",

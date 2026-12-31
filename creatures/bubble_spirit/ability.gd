@@ -4,11 +4,13 @@ extends FighterAbility
 const WIDTH := 88.0
 const DURATION := 180
 const RAGE_DURATION := 240
+## Surf dalla propria pista: 112 px invece di 80.
+const TRACK_BOOST := 1.4
 
 
 func on_start(attack: AttackData) -> void:
 	if attack.slot == &"special_forward" and _on_own_track():
-		fighter.runner.impulse_scale = 74.0 / 52.0
+		fighter.runner.impulse_scale = TRACK_BOOST
 
 
 func on_active(attack: AttackData) -> void:

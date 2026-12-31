@@ -91,9 +91,9 @@
 			"chargeable": true,
 			"target_poses": 35,
 			"shape": {
-				"adv": 18
+				"adv": 36
 			},
-			"notes": "Tieni →A per caricare da 10 a 15 PV e avanzare da 18 a 60 px."
+			"notes": "Tieni →A per caricare da 10 a 15 PV e avanzare da 36 a 90 px."
 		},
 		{
 			"id": "normal_up",
@@ -135,7 +135,10 @@
 				43
 			],
 			"target_poses": 39,
-			"notes": "Spingi con la spalla e l’ala."
+			"notes": "Avanza di 30 px con la spalla e l’ala.",
+			"shape": {
+				"adv": 30
+			}
 		},
 		{
 			"id": "normal_backward",
@@ -198,7 +201,10 @@
 				52
 			],
 			"target_poses": 85,
-			"notes": "Due incornate in avanzamento da 8 PV."
+			"notes": "Due incornate da 8 PV avanzando di 80 px.",
+			"shape": {
+				"adv": 80
+			}
 		},
 		{
 			"id": "special_up",

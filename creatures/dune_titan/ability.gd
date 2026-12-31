@@ -1,7 +1,7 @@
 extends DetailedAbility
 ## Diablos A2. Lo scavo conserva il cooldown della risorsa originale.
 
-const CHARGED_ADVANCE := 60.0
+const CHARGED_ADVANCE := 90.0
 const SAND_SLOTS := [&"special_neutral", &"special_forward", &"special_down", &"normal_down", &"special_backward"]
 const SAND_TICKS := 11
 const SAND := [Color("db9057"), Color("ffcf81"), Color("96564b")]
