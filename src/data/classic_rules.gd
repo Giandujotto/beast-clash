@@ -12,8 +12,6 @@ extends Resource
 @export var hitstop_max := 12
 ## Punti vita a cui scatta la Frenesia.
 @export var frenzy_hp := 70.0
-## Unica parte vulnerabile di chi e' sottoterra, rispetto ai piedi.
-@export var buried_box := Rect2(-19, -9, 38, 9)
 
 @export_group("Catena", "chain_")
 @export var chain_window := 8

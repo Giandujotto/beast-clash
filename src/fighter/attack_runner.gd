@@ -13,6 +13,8 @@ var reach_bonus := 0.0
 ## Velocita' sottoterra, decisa quando si fissa il tragitto.
 var burrow_speed := 0.0
 var exit_direction := 0
+## Pixel percorsi nei tick attivi uscendo in carica dallo scavo.
+var exit_advance := 0.0
 var exit_hit: AttackData
 var extra_areas: Array[Rect2] = []
 ## Area relativa ai piedi e al verso, aggiunta ai seguiti della catena.
@@ -68,6 +70,7 @@ func _clear_modifiers() -> void:
 	impulse_scale = 1.0
 	reach_bonus = 0.0
 	exit_direction = 0
+	exit_advance = 0.0
 	exit_hit = null
 	burrow_speed = 0.0
 	extra_areas = []

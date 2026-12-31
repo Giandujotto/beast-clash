@@ -160,7 +160,7 @@ func _make_hit(attack: AttackData, source: Fighter, target: Fighter, facing: int
 	if attack.outward and target.position.x != source.position.x:
 		hit.facing = int(signf(target.position.x - source.position.x))
 	hit.bonus = bonus
-	hit.at = target.hurtboxes()[0].get_center() if target.is_burrowed() else target.center()
+	hit.at = target.center()
 	for box in target.hurtboxes():
 		if hitbox.intersects(box):
 			hit.at = hitbox.intersection(box).get_center()

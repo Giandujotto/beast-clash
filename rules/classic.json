@@ -146,11 +146,5 @@
   },
   "frenzy_hp": 70,
   "dig_limit": 162,
-  "dig_min": 84,
-  "buried_box": [
-    -19,
-    19,
-    0,
-    9
-  ]
+  "dig_min": 84
 }

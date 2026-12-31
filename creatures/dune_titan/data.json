@@ -7,7 +7,7 @@
 	"color": "#CDA569",
 	"role": "Pesante da imboscata",
 	"passive_name": "Scavo",
-	"passive": "↓B per scavare. Muoviti per 1,5 s. B lancia in alto, ←B o →B carica nella direzione scelta.",
+	"passive": "↓B per scavare: sottoterra sei invulnerabile. Muoviti per 1,5 s. B lancia in alto, ←B o →B carica nella direzione scelta.",
 	"rage": "Scavo dura 2,5 s. Scavo, cariche e incornate guadagnano 2 PV per mossa, 1 per impatto doppio.",
 	"hurtbox_wh": [
 		56,
@@ -384,7 +384,7 @@
 		]
 	},
 	"notes": {
-		"design": "Usa le ali per spingere e le corna per punire. Solo la scia dello Scavo resta vulnerabile.",
+		"design": "Usa le ali per spingere e le corna per punire. Durante lo Scavo è invulnerabile.",
 		"rule": "↓B per scavare. Muoviti per 1,5 s. B lancia in alto, ←B o →B carica nella direzione scelta.",
 		"route": "A A A 19 PV · A A ↑A 19 PV · A A ↓A 20 PV",
 		"charged": "Carica selvaggia da 10 a 15 PV."

@@ -167,9 +167,8 @@ func hurtbox() -> Rect2:
 func hurtboxes() -> Array[Rect2]:
 	var result: Array[Rect2] = []
 	if is_burrowed():
-		var trail := GameSession.CLASSIC_RULES.buried_box
-		result.append(Rect2(position + trail.position, trail.size))
-	elif data.body_boxes.is_empty():
+		return result # Sottoterra non lo tocca nulla.
+	if data.body_boxes.is_empty():
 		result.append(hurtbox())
 	elif data.pose_boxes.has(visual.animation):
 		# Seguono la posa mostrata, che dipende solo dallo stato del lottatore.
@@ -565,7 +564,7 @@ func _tick_attack() -> void:
 	if runner.frame == attack.burrow_end and attack.burrow_end > attack.burrow_start:
 		velocity.x = 0.0
 	if runner.exit_direction != 0 and runner.is_active():
-		velocity.x = runner.exit_direction * 330.0
+		velocity.x = runner.exit_direction * runner.exit_advance / attack.active / _delta()
 	elif runner.exit_direction != 0 and runner.frame == attack.startup + attack.active:
 		velocity.x = 0.0
 	if runner.frame == attack.startup and attack.projectile:

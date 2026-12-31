@@ -26,7 +26,7 @@ Com'è adesso ogni creatura. I numeri veri sono nei `creatures/<id>/data.json`; 
 - **Di spalle** (`turned`): tick in cui il disegno e le zone del corpo si girano per colpire con la coda chi sta davanti (Frusta caudale di Storm Fang). Verso logico e hitbox non cambiano.
 - **Stordimento** (`stun_frames`): il bersaglio è immune per 2 secondi dal contatto.
 - **Zone del corpo** (`body_boxes`): tre aree vulnerabili (zampe, corpo, testa; la coda resta fuori) per tutte le creature; senza `body_boxes` vale un rettangolo solo. Con `pose_boxes` (Inferno Blade e Shadow Razor) le tre aree cambiano a ogni posa e seguono il disegno mostrato. Il corpo solido (`hurtbox_size`) serve a muri e distanza.
-- **Scavo** (`burrow_*`): sottoterra è colpibile solo la scia a terra. Con `burrow_range` passa sotto il rivale e sbuca dall'altra parte, girato verso di lui; se manca lo spazio esce prima.
+- **Scavo** (`burrow_*`): sottoterra è invulnerabile. Con `burrow_range` passa sotto il rivale e sbuca dall'altra parte, girato verso di lui; se manca lo spazio esce prima.
 - **Veleno** (`Fighter.poison`): 1 PV al secondo; un nuovo colpo conserva la durata maggiore, senza sommare.
 - **Scarto** (`recoil`): pixel percorsi all'indietro durante l'avvio, prima dello slancio (Balzo a zigzag).
 - **Presa** (`grab`), **contrattacco** (`counter`), **esplosione ad area** (`area_blast`), **lancio verso l'esterno** (`outward`).
@@ -63,7 +63,7 @@ Le frecce orizzontali indicano avanti e indietro rispetto al rivale. I tempi son
 
 **Combo a terra** · A A A e A A ↑A infliggono 19 PV. A A ↓A infligge 20 PV. Premi il comando successivo al contatto. A terra tieni →A per caricare fino a 15 PV e avanzare fino a 90 px. B schianta le corna a terra senza stordire.
 
-**Scavo** · Premi ↓B, poi muoviti liberamente a destra e sinistra per un massimo di 1,5 s. Solo la scia a terra rimane vulnerabile. Premi di nuovo B per riemergere lanciando in alto il rivale. B con destra o sinistra fa uscire in carica nella direzione scelta. Allo scadere Diablos riemerge in verticale. La ricarica parte alla riemersione.
+**Scavo** · Premi ↓B, poi muoviti liberamente a destra e sinistra per un massimo di 1,5 s. Sottoterra è invulnerabile: non lo toccano colpi, prese, proiettili o esplosioni. Premi di nuovo B per riemergere lanciando in alto il rivale. B con destra o sinistra fa uscire in carica nella direzione scelta, avanzando di 84 px. Allo scadere Diablos riemerge in verticale. La ricarica parte alla riemersione.
 
 **Rage** · Scavo dura fino a 2,5 s. Scavo, cariche, Spallata e attacchi con le corna infliggono 2 PV extra per mossa. Le due incornate di →B e del finale A A A guadagnano 1 PV ciascuna. Le codate e i colpi d’ala semplici restano invariati.
 

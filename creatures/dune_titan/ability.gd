@@ -2,6 +2,8 @@ extends DetailedAbility
 ## Diablos A2. Lo scavo conserva il cooldown della risorsa originale.
 
 const CHARGED_ADVANCE := 90.0
+## Pixel percorsi uscendo in carica dallo scavo.
+const EXIT_ADVANCE := 84.0
 const SAND_SLOTS := [&"special_neutral", &"special_forward", &"special_down", &"normal_down", &"special_backward"]
 const SAND_TICKS := 11
 const SAND := [Color("db9057"), Color("ffcf81"), Color("96564b")]
@@ -31,6 +33,7 @@ func tick() -> void:
 		run.frame = run.attack.startup - 1
 		if run.exit_direction != 0:
 			fighter.facing = run.exit_direction
+			run.exit_advance = EXIT_ADVANCE
 			run.exit_hit = run.attack.duplicate() as AttackData
 			run.exit_hit.launch_angle = 30.0
 			run.exit_hit.hitbox_offset = Vector2(36, -22)

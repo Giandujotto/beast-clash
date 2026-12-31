@@ -44,7 +44,6 @@ func _import_rules(source: Dictionary) -> Error:
 	var path := RULES + ".tres"
 	var rules: ClassicRules = load(path) if ResourceLoader.exists(path) else ClassicRules.new()
 	rules.frenzy_hp = source.frenzy_hp
-	rules.buried_box = Importer.box(source.buried_box)
 	rules.electric_charges = int(source.electric.charges)
 	rules.electric_ticks = int(source.electric.ticks)
 	rules.electric_speed = source.electric.speed

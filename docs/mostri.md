@@ -77,7 +77,7 @@ Voci di `shape`, combinabili:
 | `box: [sinistra, destra, altezza, centro y]` | Area rettangolare |
 | `shot: [velocità, tick, dimensione, x, altezza]` | Proiettile; gli ultimi due numeri, facoltativi, sono il punto di partenza (la bocca) |
 | `fire` | Palla di fuoco; `projectile: [avanti, giù, x, altezza]` ne cambia velocità e partenza. Con un `hit_shape` è un getto che colpisce da sé, senza proiettile |
-| `burrow: [inizio, fine]` | Sottoterra in quei tick; `crosses` passa sotto il rivale |
+| `burrow: [inizio, fine]` | Sottoterra e invulnerabile in quei tick; `crosses` passa sotto il rivale |
 | `counter: [tick attivi, recupero, avanzata]` | Contrattacco |
 | `grab`, `area`, `gain`, `outward` | Presa, esplosione ad area, guadagna una carica, lancia verso l'esterno |
 | `none` | Nessuna area di colpo |

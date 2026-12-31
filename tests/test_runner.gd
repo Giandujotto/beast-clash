@@ -1765,9 +1765,9 @@ func test_classic_data_matches_package() -> void:
 	check(is_equal_approx(rules.front_share, source.front.share) and rules.front_ease == source.front.ease, "ingombro")
 	for creature in CreatureRegistry.all():
 		check(creature.front > 0.0 and creature.front == creature.measure_front(), "%s: rilanciare import_creatures.gd, il disegno e' cambiato" % creature.id)
-	check(rules.frenzy_hp == source.frenzy_hp and rules.buried_box == Rect2(-19, -9, 38, 9) and rules.electric_ticks == int(source.electric.ticks)
+	check(rules.frenzy_hp == source.frenzy_hp and rules.electric_ticks == int(source.electric.ticks)
 		and rules.electric_charges == int(source.electric.charges) and rules.electric_speed == source.electric.speed
-		and rules.electric_echo == int(source.electric.echo_delay) and rules.electric_mark == int(source.electric.mark_ticks), "elettricita' e scavo")
+		and rules.electric_echo == int(source.electric.echo_delay) and rules.electric_mark == int(source.electric.mark_ticks), "elettricita'")
 	for key: String in source.guard:
 		check(is_equal_approx(rules.get("guard_" + key), source.guard[key]), "parata: %s" % key)
 	check(rules.dodge_cooldown == int(source.dodge.cooldown) and rules.charge_max == int(source.charge.max_ticks), "schivata e carica")
@@ -2406,18 +2406,17 @@ func test_classic_beta_burrow() -> void:
 			passed = passed or absf(ball.position.x - f().position.x) < 28.0
 		check(passed and f().percent == 0.0, "la palla di fuoco passa sopra")
 		check(f().facing == side and f().runner.is_active(), "riemerge verso il rivale")
-		# Colpo basso contro immersione: si interrompe tutto. Colpo medio: passa sopra.
+		# Sottoterra non arrivano ne' i colpi bassi ne' i medi.
 		for low in [true, false]:
 			await _classic_duel(&"dune_titan", &"ember_wing", 58.0, side)
 			_p1.hold([DOWN, B]); step(); _p1.hold([])
-			step(3 if low else 5)
+			step(5)
 			_tap([DOWN, A] if low else [A], _p2)
 			step(12 if low else 7)
-			check(f().percent == (7.0 if low else 0.0), "%s: %s" % ["basso" if low else "medio", f().percent])
-			if low:
-				check(not f().is_burrowed() and f().hurtbox().size.y == 40.0 and f().visual.offset.y == -105.0, "corpo ripristinato")
+			check(f().percent == 0.0 and f().is_burrowed(), "%s: %s" % ["basso" if low else "medio", f().percent])
 			step(110)
-			check(f(1).percent == (0.0 if low else 13.0), "riemersione: %s" % f(1).percent)
+			check(f().hurtbox().size.y == 40.0 and f().visual.offset.y == -105.0, "corpo ripristinato")
+			check(f(1).percent == 13.0, "riemersione: %s" % f(1).percent)
 	# Contro i due muri, in tutte le lunghezze.
 	for width: int in [374, 640, 800]:
 		for side: int in [1, -1]:
@@ -4236,6 +4235,38 @@ func test_classic_diablos_a2() -> void:
 
 func test_classic_diablos_a2_chains() -> void:
 	await _all_chains([&"dune_titan"])
+
+
+## Sottoterra non lo tocca nessuna mossa di nessuna creatura: colpi, prese, proiettili ed esplosioni.
+func test_classic_burrow_invulnerable() -> void:
+	for rival in FOURTEEN:
+		await _classic_duel(&"dune_titan", rival, 58.0)
+		for slot: String in ["normal_neutral", "normal_forward", "normal_up", "normal_down", "normal_back", "chain_2", "chain_3",
+				"special_neutral", "special_forward", "special_up", "special_down", "special_back"]:
+			var attack: AttackData = f(1).data.get(slot)
+			if attack.burrow_end > 0:
+				continue # Due che scavano non si incontrano.
+			_reset_duel(58.0, 1)
+			f()._begin_attack(f().data.special_down, Vector2.ZERO)
+			step(8)
+			f(1)._begin_attack(attack, Vector2.ZERO)
+			for i in 80:
+				step()
+				check(f().is_burrowed() and f().percent == 0.0, "%s %s: tick %d, %s danni" % [rival, slot, i, f().percent])
+				if not f().is_burrowed():
+					break
+
+
+## Uscendo in carica avanza di 84 px; verso l'alto resta sul posto.
+func test_classic_burrow_exit_advance() -> void:
+	for side: int in [1, -1]:
+		for charging in [true, false]:
+			await _classic_duel(&"dune_titan", &"ember_wing", 300.0, side)
+			_tap([DOWN, B]); step(20)
+			var from := f().position.x
+			_tap([B, RIGHT if side > 0 else LEFT] if charging else [B])
+			step(45)
+			check(absf((f().position.x - from) * side - (84.0 if charging else 0.0)) < 3.0, "uscita %s: %.1f px" % [charging, (f().position.x - from) * side])
 
 
 func test_classic_diablos_a2_exit() -> void:

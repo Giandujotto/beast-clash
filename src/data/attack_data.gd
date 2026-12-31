@@ -85,7 +85,7 @@ enum Effect { NONE, SLASH, BITE, FIRE, LIGHTNING, IMPACT, SPIKES, WIND, SAND, SH
 
 @export_group("Scavo")
 ## Tra burrow_start (incluso) e burrow_end (escluso) la creatura e' sottoterra: nascosta, confinata
-## sul terreno e colpibile solo nella scia (ClassicRules.buried_box). Uguali = nessuno scavo.
+## sul terreno e invulnerabile. Uguali = nessuno scavo.
 @export var burrow_start := 0
 @export var burrow_end := 0
 ## Velocita' con cui il giocatore puo' spostarsi sottoterra.
