@@ -70,18 +70,19 @@ Voci di `shape`, combinabili:
 
 | Voce | Effetto |
 |---|---|
-| `adv: px` | Avanza di tanti pixel durante il colpo |
+| `adv: px` | Avanza di tanti pixel durante il colpo; `adv_air: px` se in aria la distanza è diversa e quella a terra la gestisce `ability.gd` |
 | `up: [x, y]` | Salto con quella spinta, una volta per volo; `leap: px` fissa la distanza |
 | `recoil: px` | Arretra durante l'avvio |
 | `ring: raggio` | Colpo circolare attorno al corpo |
 | `box: [sinistra, destra, altezza, centro y]` | Area rettangolare |
 | `shot: [velocità, tick, dimensione, x, altezza]` | Proiettile; gli ultimi due numeri, facoltativi, sono il punto di partenza (la bocca) |
+| `fire` | Palla di fuoco; `projectile: [avanti, giù, x, altezza]` ne cambia velocità e partenza. Con un `hit_shape` è un getto che colpisce da sé, senza proiettile |
 | `burrow: [inizio, fine]` | Sottoterra in quei tick; `crosses` passa sotto il rivale |
 | `counter: [tick attivi, recupero, avanzata]` | Contrattacco |
 | `grab`, `area`, `gain`, `outward` | Presa, esplosione ad area, guadagna una carica, lancia verso l'esterno |
 | `none` | Nessuna area di colpo |
 
-`import_creatures.gd` riscrive in `creature.tres` e `attacks/*.tres` tutto ciò che è nel `data.json`. Dall'Inspector conviene quindi ritoccare solo ciò che il JSON non indica: per una mossa senza `hit_shape`, `box` o `ring`, l'area del colpo ritoccata nell'Inspector resta. F1 in battaglia mostra le aree. I lottatori si guardano sempre: un'area solo alle spalle non colpisce mai, quindi gli attacchi "indietro" devono coprire i due lati.
+`import_creatures.gd` riscrive in `creature.tres` e `attacks/*.tres` tutto ciò che è nel `data.json`. Dall'Inspector conviene quindi ritoccare solo ciò che il JSON non indica: per una mossa senza `hit_shape`, `box` o `ring`, l'area del colpo ritoccata nell'Inspector resta. Restano anche gli effetti disegnati assegnati a mano (`effect_strip` e le altre voci `effect_*`, `impact_strip`); si perdono solo con `"rebuild": true`. F1 in battaglia mostra le aree. I lottatori si guardano sempre: un'area solo alle spalle non colpisce mai, quindi gli attacchi "indietro" devono coprire i due lati.
 
 ## La meccanica unica
 

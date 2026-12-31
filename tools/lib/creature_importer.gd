@@ -3,9 +3,11 @@ extends RefCounted
 ## effetti, colori e aree senza "hit_shape" gia' presenti nelle risorse si conservano ("rebuild": true li rifa').
 ##
 ## "shape" di una mossa descrive cio' che i numeri non dicono:
-## adv = pixel percorsi nei tick attivi, up = impulso (avanti, su), box = [da, a, altezza, y] in pixel dal centro
-## del corpo, ring = raggio, shot = [velocita', durata, diametro], none = nessuna hitbox, recoil = pixel
-## all'indietro in avvio, quills = [velocita', durata, gradi del ventaglio], counter = [attivi, recupero, avanzamento]
+## adv = pixel percorsi nei tick attivi (adv_air = in aria, se a terra li gestisce l'abilita'), up = impulso
+## (avanti, su), box = [da, a, altezza, y] in pixel dal centro del corpo, ring = raggio, shot = [velocita', durata,
+## diametro], none = nessuna hitbox, recoil = pixel all'indietro in avvio, fire = palla di fuoco (projectile =
+## [avanti, giu', x, altezza]), ma con un hit_shape e' un getto che colpisce da se', quills = [velocita', durata,
+## gradi del ventaglio], counter = [attivi, recupero, avanzamento]
 ## della risposta e answer la sua area. Senza box ne' hit_shape vale l'area predefinita della direzione.
 
 const Files := preload("res://tools/lib/creature_files.gd")
@@ -152,7 +154,7 @@ func _fill_attack(attack: AttackData, move: Dictionary, fresh: bool) -> void:
 	if fresh:
 		attack.animation = move.id
 		_default_shape(attack, move)
-	_apply_shape(attack, shape)
+	_apply_shape(attack, shape, move.get("hit_shape") != null)
 	if move.has("hit_shape"):
 		_set_hit_shape(attack, move.hit_shape)
 
@@ -187,7 +189,7 @@ func _default_shape(attack: AttackData, move: Dictionary) -> void:
 		attack.effect = F[String(_data.element).to_upper()]
 
 
-func _apply_shape(attack: AttackData, shape: Dictionary) -> void:
+func _apply_shape(attack: AttackData, shape: Dictionary, has_area: bool) -> void:
 	var w: float = _data.hurtbox_wh[0]
 	var h: float = _data.hurtbox_wh[1]
 	if shape.has("box"):
@@ -214,7 +216,7 @@ func _apply_shape(attack: AttackData, shape: Dictionary) -> void:
 	attack.grab = shape.get("grab", false)
 	attack.active_gravity_scale = shape.get("active_gravity", 1.0)
 	if shape.has("adv"):
-		attack.impulse = Vector2(shape.adv * 60.0 / attack.active, 0)
+		attack.impulse = Vector2(shape.get("adv_air", shape.adv) * 60.0 / attack.active, 0)
 		attack.impulse_frame = attack.startup
 		attack.hold_impulse = true
 		attack.stop_after_hold = true
@@ -226,14 +228,20 @@ func _apply_shape(attack: AttackData, shape: Dictionary) -> void:
 			# Pixel percorsi nei tick attivi, qualunque sia la loro durata.
 			attack.impulse.x = shape.leap * 60.0 / attack.active
 		attack.impulse_frame = attack.startup
-		attack.air_uses = 1
+		attack.air_uses = 1 if attack.usable_in_air else -1
 		if shape.has("steady"):
 			# Spinta orizzontale costante nei tick attivi, verticale una volta sola.
 			attack.hold_impulse = true
 			attack.hold_keeps_fall = true
 			attack.stop_after_hold = true
-	if shape.has("fire"):
+	if shape.has("fire") and has_area:
+		attack.projectile = null
+	elif shape.has("fire"):
 		attack.projectile = _fireball()
+		if shape.has("projectile"):
+			var path: Array = shape.projectile
+			attack.projectile.speed = Vector2(path[0], path[1])
+			attack.projectile.spawn_offset = Vector2(path[2], -path[3])
 		attack.hitbox_size = Vector2.ZERO
 		attack.hitbox_offset = Vector2.ZERO
 	if shape.has("quills"):

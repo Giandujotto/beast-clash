@@ -2941,6 +2941,37 @@ func test_classic_guard() -> void:
 
 
 ## Il danno che passa non mette KO; senza tenuta la guardia si rompe; prese e ruggiti non si parano.
+## Rilanciare l'importatore non deve cambiare nulla: ne' le mosse ne' gli effetti assegnati a mano.
+func test_importer_keeps_creatures() -> void:
+	var rules: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://rules/classic.json"))
+	for creature in CreatureRegistry.all():
+		var before := _stored(creature)
+		var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://creatures/%s/data.json" % creature.id))
+		var built: CreatureData = preload("res://tools/lib/creature_importer.gd").new(data, rules).build()
+		if data.has("set"):
+			check(preload("res://tools/lib/animated_set.gd").dress(built, data.set) == 0, "%s: tempi delle clip" % creature.id)
+		built.front = built.measure_front()
+		var after := _stored(built)
+		check(before.keys() == after.keys(), "%s: stesse voci" % creature.id)
+		for key: String in before:
+			check(before[key] == after.get(key), "%s %s: %s -> %s" % [creature.id, key, before[key], after.get(key)])
+
+
+## Tutti i valori salvati di una risorsa e di quelle contenute; le immagini valgono per il loro percorso.
+func _stored(source: Resource, prefix := "") -> Dictionary:
+	var result := {}
+	for property in source.get_property_list():
+		if not property.usage & PROPERTY_USAGE_STORAGE or String(property.name).begins_with("resource_"):
+			continue
+		var value: Variant = source.get(property.name)
+		var key: String = prefix + property.name
+		if value is AttackData or value is ProjectileData or value is CreatureStats or value is AtlasTexture:
+			result.merge(_stored(value, key + "."))
+		else:
+			result[key] = value.resource_path if value is Resource else var_to_str(value)
+	return result
+
+
 ## Un ruggito che stordisce senza danni: nessuna creatura lo usa piu', la regola resta.
 func _stunning_roar() -> AttackData:
 	var roar := _creature(&"dune_titan").special_neutral.duplicate() as AttackData

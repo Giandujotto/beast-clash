@@ -342,8 +342,11 @@
 				"fire": true,
 				"projectile": [
 					240,
-					180
-				]
+					180,
+					39,
+					22
+				],
+				"outward": true
 			},
 			"notes": "Arretra di 28 px con un battito d’ali. Spara una palla di fuoco in avanti verso il basso. Solo il proiettile colpisce, 8 PV o 10 in Rage."
 		}

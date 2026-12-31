@@ -48,14 +48,9 @@ static func dress(creature: CreatureData, look: Dictionary) -> int:
 		if attack.phase_sprites == Vector2i.ZERO:
 			printerr("%s: tempi diversi dalla clip %s" % [creature.id, attack.slot])
 			failed += 1
-		# Gli effetti li disegna DetailedAbility; resta solo l'aspetto dei proiettili.
+		# Gli effetti li disegna DetailedAbility; resta solo l'aspetto dei proiettili. Le strisce assegnate a mano
+		# (effect_strip e le altre voci effect_*) non si toccano.
 		attack.effect = AttackData.Effect[String(look.shot).to_upper()] if attack.projectile else AttackData.Effect.NONE
-		attack.effect_strip = null
-		attack.effect_columns = 1
-		attack.effect_ticks = 3
-		attack.effect_offset = Vector2.ZERO
-		attack.effect_at_mouth = false
-		attack.effect_linger = 0
 		attack.sound = load(SOUNDS + look.sounds[slot]) if look.get("sounds", {}).has(slot) else null
 		attack.hit_sound = load(SOUNDS + "impact.wav") if attack.damage > 0.0 else null
 		if attack.counter:
