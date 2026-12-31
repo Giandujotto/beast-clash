@@ -45,6 +45,8 @@ enum Effect { NONE, SLASH, BITE, FIRE, LIGHTNING, IMPACT, SPIKES, WIND, SAND, SH
 @export_range(-180, 180) var launch_angle := 45.0
 ## Se > 0 la mossa colpisce di nuovo ogni N frame attivi.
 @export var multi_hit_interval := 0
+## Secondo impatto distinto. damage rappresenta il totale delle due finestre.
+@export var second_strike := 0
 
 ## Se > 0 il bersaglio resta stordito per N frame invece di essere lanciato.
 @export var stun_frames := 0

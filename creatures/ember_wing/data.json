@@ -6,11 +6,33 @@
 	"home_stage": "plains",
 	"color": "#F26B50",
 	"role": "Controllo aereo",
-	"passive_name": "Planata",
-	"passive": "In discesa tieni premuto salto per planare fino a 1,4 s. Gli artigli infliggono veleno.",
-	"rage": "Ottieni 0,25 s extra di planata da usare durante la Rage.",
-	"hurtbox_wh": [46, 36],
-	"body_boxes": [[-15, 18, 0, 15], [-21, 20, 11, 38], [16, 34, 21, 35]],
+	"passive_name": "Volo",
+	"passive": "Al culmine del secondo salto voli per 3 s. Spazzata bassa e Artigli in affondo avvelenano: 1 PV al secondo per 3 s.",
+	"rage": "+3 s al volo in corso o al primo in Rage. Gli attacchi di fuoco infliggono 2 PV extra.",
+	"hurtbox_wh": [
+		46,
+		36
+	],
+	"body_boxes": [
+		[
+			-15,
+			18,
+			0,
+			15
+		],
+		[
+			-21,
+			20,
+			11,
+			38
+		],
+		[
+			16,
+			34,
+			21,
+			35
+		]
+	],
 	"stats": {
 		"weight": 90,
 		"move_speed": 96,
@@ -23,7 +45,9 @@
 		"air_control": 0.82,
 		"max_jumps": 2,
 		"hp": 142,
-		"glides": true
+		"glides": false,
+		"hover_ticks": 180,
+		"rage_hover_ticks": 180
 	},
 	"moves": [
 		{
@@ -37,15 +61,20 @@
 			"kb": 0.9,
 			"cooldown": 0,
 			"use": "TA",
-			"reach": 41,
-			"hit_shape": [10, 41, 17, 37],
+			"reach": 65,
+			"hit_shape": [
+				10,
+				65,
+				17,
+				37
+			],
 			"chain_opener": true,
-			"target_poses": 7,
-			"notes": "Chiudi le fauci davanti al muso. Portata corta."
+			"target_poses": 23,
+			"notes": "Scatta in avanti con il muso fino a 65 px. A terra puoi iniziare la catena."
 		},
 		{
 			"id": "normal_forward",
-			"name": "Artigli in affondo",
+			"name": "Carica in avanti",
 			"damage": 9,
 			"startup": 10,
 			"active": 5,
@@ -54,16 +83,24 @@
 			"kb": 1.2,
 			"cooldown": 0,
 			"use": "TA",
-			"reach": 44,
-			"hit_shape": [7, 44, 13, 39],
+			"reach": 67,
+			"hit_shape": [
+				7,
+				67,
+				13,
+				39
+			],
 			"chargeable": true,
-			"target_poses": 10,
-			"shape": {"adv": 16},
-			"notes": "Affondo di 16 px. Veleno per 3 s. A terra puoi caricarlo fino a 13,5 PV diretti."
+			"target_poses": 34,
+			"shape": {
+				"adv": 48,
+				"adv_air": 16
+			},
+			"notes": "Tre passi a terra (48 px), impatto sul terzo. Slancio aereo di 16 px. Tieni premuto A a terra per arrivare a 13,5 PV diretti."
 		},
 		{
 			"id": "normal_up",
-			"name": "Ala ascendente",
+			"name": "Atterraggio duro",
 			"damage": 8,
 			"startup": 9,
 			"active": 6,
@@ -72,10 +109,15 @@
 			"kb": 1.1,
 			"cooldown": 0,
 			"use": "TA",
-			"reach": 40,
-			"hit_shape": [3, 40, 16, 58],
-			"target_poses": 8,
-			"notes": "Descrivi un arco sopra la testa col bordo dell’ala."
+			"reach": 67,
+			"hit_shape": [
+				-17,
+				67,
+				0,
+				20
+			],
+			"target_poses": 33,
+			"notes": "Decolla sul posto e atterra con entrambe le zampe. Impatto solo al suolo. Dall’alto la discesa può richiedere tick aggiuntivi."
 		},
 		{
 			"id": "normal_down",
@@ -88,26 +130,36 @@
 			"kb": 1,
 			"cooldown": 0,
 			"use": "T",
-			"reach": 50,
-			"hit_shape": [4, 50, 0, 13],
-			"target_poses": 8,
-			"notes": "Porta la punta della coda da dietro fino a terra davanti alle zampe."
+			"reach": 79,
+			"hit_shape": [
+				4,
+				79,
+				0,
+				13
+			],
+			"target_poses": 36,
+			"notes": "Spazza il terreno con la coda. In Classic il veleno toglie 1 PV al secondo per 3 s. Le durate non si sommano."
 		},
 		{
 			"id": "normal_backward",
-			"name": "Spina caudale",
+			"name": "Artigli in affondo",
 			"damage": 9,
 			"startup": 10,
 			"active": 5,
 			"recovery": 20,
-			"angle_deg": 150,
+			"angle_deg": 30,
 			"kb": 1.2,
 			"cooldown": 0,
 			"use": "TA",
-			"reach": 50,
-			"hit_shape": [-50, 46, 3, 23],
-			"target_poses": 7,
-			"notes": "Giro di coda con la punta spinosa. Copre i due lati con un solo impatto."
+			"reach": 68,
+			"hit_shape": [
+				12,
+				68,
+				10,
+				39
+			],
+			"target_poses": 35,
+			"notes": "Proietta entrambe le zampe in avanti. Un solo impatto. In Classic infligge 1 PV al secondo per 3 s."
 		},
 		{
 			"id": "special_neutral",
@@ -122,8 +174,10 @@
 			"use": "TA",
 			"reach": 7,
 			"hit_shape": null,
-			"target_poses": 10,
-			"shape": {"fire": true},
+			"target_poses": 44,
+			"shape": {
+				"fire": true
+			},
 			"notes": "Al primo tick attivo genera un proiettile dalla bocca. Velocità 200 px/s, durata 54 tick. Distruggilo al primo impatto o fuori arena. Nessun danno aggiuntivo al muso.",
 			"behavior": "Al primo tick attivo genera un proiettile dalla bocca. Velocità 200 px/s, durata 54 tick. Distruggilo al primo impatto o fuori arena. Nessuna seconda hitbox alla bocca."
 		},
@@ -138,11 +192,19 @@
 			"kb": 1.4,
 			"cooldown": 120,
 			"use": "TA",
-			"reach": 43,
-			"hit_shape": [3, 43, 13, 39],
-			"target_poses": 13,
-			"shape": {"adv": 70, "falls": true},
-			"notes": "Avanza in volo per 70 px. Gli artigli avvelenano per 5 s. Un solo impatto diretto."
+			"reach": 61,
+			"hit_shape": [
+				3,
+				61,
+				13,
+				39
+			],
+			"target_poses": 55,
+			"shape": {
+				"adv": 70,
+				"falls": true
+			},
+			"notes": "Avanza in volo per 70 px. Un solo impatto diretto."
 		},
 		{
 			"id": "special_up",
@@ -154,12 +216,29 @@
 			"angle_deg": 84,
 			"kb": 1.25,
 			"cooldown": 0,
-			"use": "TA",
-			"reach": 40,
-			"hit_shape": [1, 40, 13, 53],
-			"target_poses": 12,
-			"shape": {"up": [0, 285]},
-			"notes": "Applica un impulso verticale di 285 px/s verso l’alto e colpisci con le ali. Una volta per fase aerea, poi caduta."
+			"use": "T",
+			"reach": 42,
+			"hit_shape": [
+				18,
+				32,
+				-3,
+				15
+			],
+			"target_poses": 48,
+			"shape": {
+				"up": [
+					0,
+					285
+				],
+				"fire": true,
+				"lower_area": [
+					0,
+					42,
+					3,
+					35
+				]
+			},
+			"notes": "Solo da terra. Decolla e soffia verso il basso. La fiammata si allarga fino al suolo, un singolo colpo da 10 PV, 12 in Rage."
 		},
 		{
 			"id": "special_down",
@@ -171,11 +250,77 @@
 			"angle_deg": -55,
 			"kb": 1.3,
 			"cooldown": 105,
-			"use": "A",
-			"reach": 56,
-			"hit_shape": [10, 56, -52, 10],
-			"target_poses": 11,
-			"notes": "Solo in aria. Frena e soffia fuoco verso il basso e in avanti fino a 52 px."
+			"use": "TA",
+			"reach": 69,
+			"hit_shape": [
+				38,
+				42,
+				8,
+				14
+			],
+			"target_poses": 50,
+			"shape": {
+				"fire": true,
+				"ground_rects": [
+					[
+						41,
+						-12,
+						9,
+						10
+					],
+					[
+						47,
+						-9,
+						12,
+						9
+					],
+					[
+						56,
+						-7,
+						13,
+						7
+					]
+				],
+				"air_rects": [
+					[
+						34,
+						-13,
+						9,
+						12
+					],
+					[
+						37,
+						-3,
+						11,
+						13
+					],
+					[
+						40,
+						9,
+						13,
+						12
+					],
+					[
+						43,
+						20,
+						16,
+						12
+					],
+					[
+						46,
+						31,
+						18,
+						12
+					],
+					[
+						50,
+						41,
+						19,
+						11
+					]
+				]
+			},
+			"notes": "A terra il getto si allarga sul suolo. In aria frena la caduta e soffia in diagonale fino a 52 px sotto i piedi. Un colpo da 12 PV, 14 in Rage."
 		},
 		{
 			"id": "special_backward",
@@ -188,11 +333,19 @@
 			"kb": 1,
 			"cooldown": 75,
 			"use": "TA",
-			"reach": 56,
-			"hit_shape": [14, 56, 10, 39],
-			"target_poses": 9,
-			"shape": {"adv": -28, "falls": true},
-			"notes": "Arretra di 28 px mentre esplode una fiammata davanti al petto. Mantieni il verso iniziale."
+			"reach": 74,
+			"hit_shape": null,
+			"target_poses": 38,
+			"shape": {
+				"adv": -28,
+				"falls": true,
+				"fire": true,
+				"projectile": [
+					240,
+					180
+				]
+			},
+			"notes": "Arretra di 28 px con un battito d’ali. Spara una palla di fuoco in avanti verso il basso. Solo il proiettile colpisce, 8 PV o 10 in Rage."
 		}
 	],
 	"tech": [
@@ -207,9 +360,14 @@
 			"kb": 0.2,
 			"cooldown": 0,
 			"use": "T",
-			"reach": 48,
-			"hit_shape": [3, 48, 13, 40],
-			"target_poses": 7,
+			"reach": 68,
+			"hit_shape": [
+				3,
+				68,
+				13,
+				40
+			],
+			"target_poses": 21,
 			"notes": "Seconda pressione dopo il primo impatto. Avanza di 5 px e trattieni il rivale vicino."
 		},
 		{
@@ -223,9 +381,14 @@
 			"kb": 1.35,
 			"cooldown": 0,
 			"use": "T",
-			"reach": 53,
-			"hit_shape": [0, 53, 11, 42],
-			"target_poses": 8,
+			"reach": 73,
+			"hit_shape": [
+				0,
+				73,
+				11,
+				42
+			],
+			"target_poses": 34,
 			"notes": "Terza pressione. Colpo frontale che separa i due combattenti. Fine della catena."
 		},
 		{
@@ -239,35 +402,81 @@
 			"kb": 1.1,
 			"cooldown": 0,
 			"use": "A",
-			"reach": 43,
-			"hit_shape": [-8, 43, -30, 17],
-			"target_poses": 9,
-			"notes": "Colpisci davanti e sotto il corpo durante il salto. Il pavimento ferma il lancio verso il basso."
+			"reach": 63,
+			"hit_shape": [
+				23,
+				63,
+				-2,
+				21
+			],
+			"target_poses": 31,
+			"notes": "Scatta in diagonale con entrambe le zampe in avanti. Fino a 48 px in avanti e 60 px in discesa. Il contatto col suolo chiude il colpo."
 		}
 	],
-	"rage_scene": {"cells": [0, 3, 1, 16, 16, 2, 3, 1, 0], "mouth": [43, -38], "pitch": 1.16},
+	"rage_scene": {
+		"cells": [
+			0,
+			3,
+			1,
+			16,
+			16,
+			2,
+			3,
+			1,
+			0
+		],
+		"mouth": [
+			43,
+			-38
+		],
+		"pitch": 1.16
+	},
 	"set": {
 		"frames": "frames.tres",
+		"levels": [
+			"frames.tres",
+			"frames_air.tres"
+		],
 		"portrait": "portrait.png",
-		"face": [23, 14, 36, 36],
+		"face": [
+			23,
+			14,
+			36,
+			36
+		],
 		"shot": "flame",
-		"sounds": {"special_neutral": "flame.wav", "special_down": "flame.wav", "special_back": "flame.wav"}
+		"sounds": {
+			"special_neutral": "flame.wav",
+			"special_down": "flame.wav",
+			"special_back": "flame.wav",
+			"special_up": "flame.wav"
+		}
 	},
 	"icon": {
 		"drawing": "res://concept/modelli/ember_wing.png",
-		"head": [0.755, 0.285, 0.255, 0.52, 0.44, 0.6, 0.55]
+		"head": [
+			0.755,
+			0.285,
+			0.255,
+			0.52,
+			0.44,
+			0.6,
+			0.55
+		]
 	},
 	"notes": {
-		"design": "Tieni la distanza con le palle di fuoco, plana oltre l’avversario e puniscilo con gli artigli velenosi.",
-		"rule": "In discesa tieni premuto salto per planare fino a 1,4 s. Gli artigli infliggono veleno.",
-		"test": "Controlla la durata della planata. Prova il veleno prima con un solo affondo, poi con la carica volante.",
-		"visual": "Fiamme tra le fauci.",
-		"future": "La beta usa gli artigli velenosi. Le varianti delle speciali in Rage restano da valutare.",
-		"question": "Come ti trovi con il veleno da 3 e 5 secondi, la planata e la fiammata in discesa?",
-		"route": "Morso → Unghiata → Colpo d’ala · 17 PV base. Con ↑A o ↓A al terzo comando chiudi con Ala ascendente o Spazzata bassa.",
-		"charged": "Artigli in affondo · da 9 a 13,5 PV a piena carica.",
-		"poses": 119,
-		"venom": {"normal_forward": 180, "special_forward": 300, "period": 60},
+		"design": "Sfrutta il doppio salto per attaccare da una quota stabile. Scendi con gli artigli o con il fuoco.",
+		"rule": "Al culmine del secondo salto voli per 3 s. Spazzata bassa e Artigli in affondo avvelenano: 1 PV al secondo per 3 s.",
+		"test": "Prova 180 tick di volo e 360 con la Rage. Confronta i danni di fuoco e il veleno.",
+		"visual": "Ali venate in volo. Due varianti di recupero per gli artigli in picchiata.",
+		"route": "Morso → Unghiata → Colpo d’ala · 17 PV base. Con ↑A o ↓A al terzo comando chiudi con Atterraggio duro o Spazzata bassa.",
+		"charged": "Carica in avanti · da 9 a 13,5 PV a piena carica.",
+		"poses": 482,
+		"venom": {
+			"normal_down": 180,
+			"normal_backward": 180,
+			"period": 60
+		},
 		"alias": "Ember Wing / Pyrax"
 	}
 }

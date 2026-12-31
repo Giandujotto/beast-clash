@@ -19,6 +19,11 @@ func tick() -> void:
 	pass
 
 
+## Chiamata una volta prima della gravità. Solo chi vola può mantenere la quota.
+func hold_altitude() -> bool:
+	return false
+
+
 func can_use(_attack: AttackData) -> bool:
 	return true
 

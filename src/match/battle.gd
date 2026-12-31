@@ -646,7 +646,7 @@ func _surface(fighter: Fighter, rival: Fighter) -> void:
 			side = -side
 		fighter.position.x = rival.position.x + side * gap
 		fighter.keep_inside()
-	fighter.facing = -int(side)
+	fighter.facing = fighter.runner.exit_direction if fighter.runner.exit_direction != 0 else -int(side)
 	if rival.is_free():
 		rival.facing = int(side)
 	if fighters[0].position.x != fighters[1].position.x:

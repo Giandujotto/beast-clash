@@ -712,7 +712,7 @@ func _check_window(ids: Array) -> void:
 
 
 func test_wild_exact_distances() -> void:
-	for row: Array in [[&"ember_wing", "normal_forward", 16.0], [&"ember_wing", "special_forward", 70.0],
+	for row: Array in [[&"ember_wing", "normal_forward", 48.0], [&"ember_wing", "special_forward", 70.0],
 			[&"ember_wing", "special_back", -28.0], [&"storm_fang", "special_forward", 56.0], [&"storm_fang", "special_back", -24.0],
 			[&"savage_rex", "special_forward", 96.0], [&"savage_rex", "normal_down", 16.0], [&"bubble_spirit", "special_forward", 52.0],
 			[&"thunder_ape", "special_back", -34.0], [&"solar_ram", "special_forward", 60.0], [&"dune_titan", "normal_forward", 18.0]]:
@@ -752,40 +752,44 @@ func test_wild_cooldown_starts_on_first_active_tick() -> void:
 	check(f().is_alive() and f().runner.cooldowns().is_empty(), "azzerata al respawn")
 
 
+func _b2_double_jump() -> void:
+	_tap([UP])
+	step(18)
+	_tap([UP])
+	check(f().jumps_left == 0 and f().velocity.y < 0, "secondo salto")
+
+
+func _b2_hover_count(limit: int) -> int:
+	var held := 0
+	var altitude := 0.0
+	for tick in limit:
+		step()
+		if f().gliding:
+			if held == 0:
+				altitude = f().position.y
+			held += 1
+			check(absf(f().position.y - altitude) < 0.01 and f().velocity.y == 0.0, "quota costante")
+			check(f().visual.animation == &"glide", "ali in volo")
+		elif held > 0:
+			check(f().velocity.y > 0.0, "riparte la caduta")
+			break
+	return held
+
+
 func test_ember_glide() -> void:
 	await start(&"ember_wing", &"pyrax")
 	_p1.hold([UP])
-	var glided := 0
-	var highest_fall := 0.0
-	for i in 200:
-		step()
-		if f().gliding:
-			glided += 1
-			highest_fall = maxf(highest_fall, f().velocity.y)
-		if f().state == Fighter.State.LAND:
-			break
-	check(glided > 5 and glided <= 84 and highest_fall <= 22.0, "planata: %d tick a %s" % [glided, highest_fall])
-	_p1.hold([]); step(20)
-	check(f().glide_left == 84, "ripristinata a terra")
-	# Budget cumulativo da grande altezza, e nessuna planata senza salto.
-	_p1.hold([UP]); step(6)
-	check(f().state == Fighter.State.AIR, "in volo dopo il salto")
-	f().position.y = 10
-	f().velocity.y = 0.0
-	glided = 0
-	for i in 260:
-		step()
-		glided += int(f().gliding)
-	check(glided == 84, "massimo 84 tick: %d" % glided)
-	await start(&"ember_wing", &"pyrax")
-	_place_in_air(f(), Vector2(240, 60))
-	f().jumps_left = 0
-	_p1.hold([UP]); step(40)
-	check(f().glide_left == 84, "serve un salto")
-	# Un colpo subito non ricarica la planata.
-	f().glide_left = 4
+	check(_b2_hover_count(75) == 0, "tenere Su dopo un salto non basta")
+	_p1.hold([])
+	step(12)
+	_b2_double_jump()
+	check(_b2_hover_count(230) == 180, "tre secondi senza tenere Su")
+	step(70)
+	check(f().is_on_floor(), "atterraggio dopo il volo")
+	_b2_double_jump()
+	step(35)
 	f().receive_hit(f(1).data.normal_neutral, 1)
-	check(f().glide_left == 4, "il colpo non la ripristina")
+	check(f().ability.status() == "", "il colpo interrompe il volo")
 
 
 func test_ember_fireball_and_dive() -> void:
@@ -1356,7 +1360,7 @@ func test_rage_is_optional() -> void:
 	await start(&"ember_wing", &"pyrax")
 	f().percent = 99.0
 	f().receive_hit(_dummy(5.0), 1)
-	check(f().rage_left == Fighter.RAGE_FRAMES and f().glide_left == 99, "+15 tick di planata")
+	check(f().rage_left == Fighter.RAGE_FRAMES and f().ability.get("_rage_flight_ready") == true, "riserva di volo")
 	step(400)
 	f().receive_hit(_dummy(5.0), 1)
 	check(f().rage_left == 0, "una volta per vita")
@@ -2584,7 +2588,7 @@ func test_classic_beta_clips() -> void:
 		for anim: String in clips:
 			for i in clips[anim].frames.size():
 				var texture := data.sprite_frames.get_frame_texture(anim, i) as AtlasTexture
-				var cell := int(clips[anim].frames[i][0])
+				var cell := int(clips[anim].frames[i][0]) - int(clips[anim].get("first_id", 0))
 				var columns := texture.atlas.get_width() / 192
 				check(texture.region == Rect2(cell % columns * 192, cell / columns * 128, 192, 128)
 					and data.sprite_frames.get_frame_duration(anim, i) == clips[anim].frames[i][1], "%s %s posa %d" % [id, anim, i])
@@ -2646,11 +2650,13 @@ func test_classic_beta_walk_run_land() -> void:
 
 
 func test_classic_beta_venom() -> void:
-	# Affondo: 9 subito e 3 in tre secondi. Carica volante: 13 e 5.
-	for row: Array in [[A, 58.0, 9.0, 180], [B, 100.0, 13.0, 300]]:
+	# Entrambi gli attacchi applicano il veleno per 180 tick.
+	for row: Array in [[DOWN, 67.0, 7.0, 180], [LEFT, 67.0, 9.0, 180]]:
 		await _classic_duel(&"ember_wing", &"dune_titan", row[1])
-		_tap([RIGHT, row[0]])
-		while f(1).percent == 0.0:
+		_tap([row[0], A])
+		for i in 45:
+			if f(1).percent > 0.0:
+				break
 			step()
 		check(f(1).percent == row[2] and f(1).poison_left == row[3], "colpo e veleno: %s %s" % [f(1).percent, f(1).poison_left])
 		_battle.freeze = 0
@@ -2682,7 +2688,7 @@ func test_classic_beta_venom() -> void:
 	step(Battle.ROUND_RESULT)
 	check(f(1).poison_left == 0 and f(1).percent == 0.0, "nessun residuo")
 	# Le altre mosse non avvelenano.
-	for slot: String in ["normal_neutral", "normal_up", "normal_down", "normal_back", "chain_3", "special_back", "special_up"]:
+	for slot: String in ["normal_neutral", "normal_up", "normal_forward", "special_forward", "chain_3", "special_back", "special_up"]:
 		await _classic_duel(&"ember_wing", &"savage_rex", 58.0)
 		f()._begin_attack(f().data.get(slot), Vector2.ZERO)
 		step(20)
@@ -2691,32 +2697,40 @@ func test_classic_beta_venom() -> void:
 
 func test_classic_beta_glide() -> void:
 	await _classic_duel(&"ember_wing", &"dune_titan", 300.0)
-	for reset in 2:
-		_tap([UP, B])
-		var glided := 0
-		var worst := 0.0
-		_p1.hold([JUMP])
-		for i in 200:
-			step()
-			if f().gliding:
-				glided += 1
-				worst = maxf(worst, f().velocity.y)
-				check(f().visual.animation == &"glide" and f().state == Fighter.State.AIR, "clip della planata")
-		_p1.hold([])
-		step(20)
-		check(glided == 84 and worst <= 22.0 and f().glide_left == 84, "84 tick a 22 px/s: %d %s" % [glided, worst])
-	# Durante un attacco non si plana.
-	f().position.y = 60; f()._set_state(Fighter.State.AIR)
-	f()._begin_attack(f().data.special_down, Vector2.ZERO)
-	_p1.hold([JUMP]); step(15)
-	check(f().glide_left == 84 and f().velocity.y <= 40.0, "fiammata: caduta frenata, planata intatta")
-	_p1.hold([])
-	GameSession.rage_enabled = true
-	await _classic_duel(&"ember_wing", &"dune_titan", 300.0)
-	f().percent = 99.0
-	step(55)
-	check(f().rage_left > 0 and f().glide_left == 84 and f().glide_reserve == 15, "Rage: 15 tick in riserva, %s" % f().glide_reserve)
-	GameSession.rage_enabled = false
+	_b2_double_jump()
+	check(_b2_hover_count(230) == 180, "volo di 180 tick")
+	step(60)
+	_b2_double_jump()
+	step(33)
+	var pos := f().position
+	_p1.hold([RIGHT])
+	step(24)
+	var ahead := f().position.x
+	_p1.hold([LEFT])
+	step(48)
+	check(ahead > pos.x and f().position.x < ahead and is_equal_approx(f().position.y, pos.y), "avanti e indietro a quota fissa")
+	_tap([B])
+	step(20)
+	check(f().gliding and is_equal_approx(f().position.y, pos.y), "palla di fuoco in volo")
+	step(28)
+	_tap([DOWN, A])
+	step(10)
+	check(not f().gliding and f().velocity.y > 0 and f().runner.attack == f().data.air_down, "la picchiata termina il volo")
+	step(60)
+	check(f().is_on_floor(), "picchiata fino al suolo")
+
+
+func test_classic_b2_bonus() -> void:
+	for slot: String in ["special_neutral", "special_up", "special_down", "special_back", "special_forward", "normal_neutral"]:
+		await _classic_duel(&"ember_wing", &"dune_titan", 300.0)
+		var attack: AttackData = f().data.get(slot)
+		f().rage_left = 120
+		f()._begin_attack(attack, Vector2.ZERO)
+		step(attack.startup)
+		var bonus := 0.0 if slot in ["special_forward", "normal_neutral"] else 2.0
+		check(f().runner.bonus_damage == bonus, slot + " bonus di fuoco")
+		if attack.projectile:
+			check(_battle.projectiles.size() == 1 and _battle.projectiles[0].bonus_damage == bonus, "bonus al lancio")
 
 
 func test_classic_beta_burrow() -> void:
@@ -2823,7 +2837,7 @@ func test_classic_beta_projectiles() -> void:
 
 
 func test_classic_beta_sounds_and_rounds() -> void:
-	var expected := {&"ember_wing": {"special_neutral": "flame", "special_down": "flame", "special_back": "flame"},
+	var expected := {&"ember_wing": {"special_neutral": "flame", "special_up": "flame", "special_down": "flame", "special_back": "flame"},
 		&"dune_titan": {"special_neutral": "rumble", "special_forward": "sand", "special_down": "sand", "normal_down": "sand", "special_back": "sand"},
 		&"savage_rex": {"special_neutral": "roar"}, &"storm_fang": {"special_neutral": "spark"}, &"inferno_blade": {}, &"shadow_razor": {"special_down": "rumble"}}
 	for id in COMPLETE:
@@ -3129,26 +3143,29 @@ func test_classic_rage_rounds() -> void:
 
 
 func test_classic_rage_glide_reserve() -> void:
-	GameSession.rage_enabled = true
 	await _classic_duel(&"ember_wing", &"dune_titan", 300.0)
-	f().percent = 80.0; step(55)
-	check(f().glide_left == 84 and f().glide_reserve == 15, "riserva separata")
-	for flight: Array in [[99, 0], [84, 0]]:
-		_tap([UP, B])
-		_p1.hold([JUMP])
-		var glided := 0
-		for i in 200:
-			step()
-			glided += int(f().gliding)
-			if f().is_on_floor() and i > 20:
-				break
-		_p1.hold([]); step(20)
-		check(glided == flight[0] and f().glide_left == 84 and f().glide_reserve == flight[1], "volo: %d tick" % glided)
+	f().rage_left = 360
+	f().ability.on_rage()
+	_b2_double_jump()
+	check(_b2_hover_count(410) == 360, "180 tick base e 180 extra")
+	step(60)
+	_b2_double_jump()
+	check(_b2_hover_count(230) == 180, "il bonus è già stato usato")
 	await _classic_duel(&"ember_wing", &"dune_titan", 300.0)
-	f().percent = 80.0; step(54 + 360)
-	check(f().glide_reserve == 15, "ancora disponibile")
-	step()
-	check(f().glide_reserve == 0 and f().rage_left == 0, "persa allo scadere")
+	_b2_double_jump()
+	var elapsed := 0
+	for i in 55:
+		step()
+		elapsed += int(f().gliding)
+	f().rage_left = 360
+	f().ability.on_rage()
+	check(elapsed > 0 and elapsed + _b2_hover_count(380) == 360, "Rage attivata durante il volo")
+	await _classic_duel(&"ember_wing", &"dune_titan", 300.0)
+	f().rage_left = 5
+	f().ability.on_rage()
+	step(10)
+	_b2_double_jump()
+	check(_b2_hover_count(230) == 180, "Rage scaduta prima del volo")
 
 
 func test_classic_rage_random_matches() -> void:
@@ -4172,14 +4189,14 @@ func test_classic_tuono_up_and_jump() -> void:
 		check(f().state == Fighter.State.AIR and f().jumps_left == 1, "%s: un salto" % key)
 		_p1.hold([]); step(); _p1.hold([key]); step()
 		check(f().jumps_left == 0 and f().velocity.y < -150.0, "%s: secondo salto" % key)
-	# Planata tenendo su.
+	# Tenere Su non attiva il volo senza secondo salto.
 	await _classic_duel(&"ember_wing", &"dune_titan", 250.0)
 	_p1.hold([UP])
 	var glided := 0
 	for i in 200:
 		step()
 		glided += int(f().gliding)
-	check(glided == 84, "planata con su: %d" % glided)
+	check(glided == 0, "nessun volo con un salto: %d" % glided)
 	# Il finale alto della catena non lascia un salto in sospeso.
 	await _classic_duel(&"ember_wing", &"dune_titan", 58.0)
 	for i in 70:
@@ -4213,7 +4230,8 @@ func _check_up_attack(button: StringName, slot: StringName) -> void:
 			check(f().jumps_left == f().stats.max_jumps - 1, "%s: nessun salto speso" % tag)
 			# Fino allo slancio previsto dalla mossa stessa si resta a terra, e dopo non parte un salto.
 			hops[0] = 0
-			while f().state == Fighter.State.ATTACK and (attack.impulse.y == 0.0 or f().runner.frame < attack.impulse_frame):
+			var lift_tick := 2 if id == &"ember_wing" and slot == &"normal_up" else (attack.impulse_frame if attack.impulse.y != 0.0 else 999)
+			while f().state == Fighter.State.ATTACK and f().runner.frame < lift_tick:
 				check(f().is_on_floor(), "%s: resta a terra" % tag)
 				step()
 			step(10)
@@ -4521,3 +4539,54 @@ func test_select_training() -> void:
 		_select_press(screen, 0, &"normal", pad)
 		check(screen._starting and GameSession.creatures[0].id == &"dune_titan" and GameSession.creatures[1].id == &"savage_rex", "avvio")
 		screen.free()
+
+
+func test_classic_diablos_a2() -> void:
+	for rage in [false, true]:
+		for row: Array in [[[B],12,14], [[RIGHT,B],16,18], [[LEFT,B],7,7], [[UP,B],12,14], [[A],6,8], [[DOWN,A],9,11], [[LEFT,A],8,8], [[UP,A],8,10]]:
+			await _classic_duel(&"dune_titan", &"ember_wing", 58.0)
+			f().rage_left = 400 if rage else 0
+			_tap(row[0])
+			step(100)
+			check(f(1).percent == row[2 if rage else 1], "%s rage %s danno %s" % [row[0],rage,f(1).percent])
+		await _classic_duel(&"dune_titan", &"ember_wing", 240.0)
+		f().rage_left = 400 if rage else 0
+		_tap([DOWN,B])
+		step(6)
+		var total := 0
+		while f().is_burrowed() and total < 165:
+			total += 1
+			step()
+		check(total == (150 if rage else 90), "durata %d" % total)
+	for dir in [-1,0,1]:
+		await _classic_duel(&"dune_titan", &"ember_wing", 160.0)
+		_tap([DOWN,B])
+		step(14)
+		var start_x := f().position.x
+		_p1.hold([RIGHT])
+		step(10)
+		check(f().position.x > start_x+10, "avanti")
+		_p1.hold([LEFT])
+		step(10)
+		check(absf(f().position.x-start_x)<2, "indietro")
+		_tap([B] if dir==0 else [B,LEFT if dir<0 else RIGHT])
+		check(f().runner.is_active() and not f().is_burrowed(), "uscita")
+		step(6)
+		check(absf(f().position.x-start_x)<2 if dir==0 else (f().position.x-start_x)*dir>26, "uscita %d" % dir)
+
+
+func test_classic_diablos_a2_chains() -> void:
+	await _all_chains([&"dune_titan"])
+
+
+func test_classic_diablos_a2_exit() -> void:
+	for dir in [-1,0,1]:
+		for rage in [false,true]:
+			await _classic_duel(&"dune_titan", &"ember_wing", 58.0, -1 if dir < 0 else 1)
+			f().rage_left = 400 if rage else 0
+			_tap([DOWN,B])
+			step(18)
+			_tap([B] if dir==0 else [B,LEFT if dir<0 else RIGHT])
+			step(12)
+			check(f(1).percent == (15 if rage else 13), "danno Scavo %s" % f(1).percent)
+			check(f(1).position.y < f().position.y if dir == 0 else f(1).velocity.x * dir > 0, "lancio %d" % dir)

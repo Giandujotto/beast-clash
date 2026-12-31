@@ -39,29 +39,69 @@ Com'è adesso ogni creatura. I numeri veri sono nei `creatures/<id>/data.json`; 
 
 ## Creature e mosse
 
-### DUNE TITAN
+### DUNE TITAN · Diablos A2
 
-Carica sotterranea: 36 tick sotto terra, da 84 a 162 px. Passa sotto il rivale e riemerge alle sue spalle, girata verso di lui; contro un muro esce dal lato libero. Imboscata: 48 tick sul posto. Sottoterra è colpibile solo la scia a terra. I colpi medi e la palla di fuoco passano sopra, un colpo basso lo interrompe.
+164 PV · Pesante da imboscata
 
-| Direzione | Attacco normale | Attacco speciale |
-|---|---|---|
-| Neutrale | Morso (6) | Ruggito stordente (0, stordisce 24 tick, solo a terra) |
-| Su | Cornata ascendente (8) | Eruzione verticale (12, una volta per salto) |
-| Giù | Schianto a terra (9, solo a terra) | Imboscata (13, solo a terra, sui due lati) |
-| Avanti | Cornata (10, fino a 15 caricata; avanza da 18 a 60 px) | Carica sotterranea (16, solo a terra) |
-| Indietro | Colpo di coda (8, sui due lati) | Raffica di sabbia (7, sui due lati) |
+Le frecce orizzontali indicano avanti e indietro rispetto al rivale. I tempi sono espressi in tick a 60 Hz. Il danno delle mosse doppie è complessivo.
 
-### EMBER WING
+| Comando | Mossa | PV | Uso | Avvio / attivi / recupero | Ricarica |
+|---|---|---:|---|---|---:|
+| A | Incornata | 6 | Terra e aria | 8 / 5 / 15 | — |
+| → A | Carica selvaggia | 10–15 | Terra e aria | 10 / 5 / 20 | — |
+| ↑ A | Cornata ascendente | 8 | Terra e aria | 9 / 5 / 17 | — |
+| ↓ A | Spallata | 9 | Terra | 13 / 3 / 23 | — |
+| ← A | Attacco con ala | 8 | Terra e aria | 9 / 6 / 18 | — |
+| B | Caduta cornuta | 12 | Terra | 19 / 10 / 37 | 300 |
+| → B | Doppia incornata | 8 + 8 | Terra | 40 / 15 / 30 | 180 |
+| ↑ B | Eruzione verticale | 12 | Terra e aria | 13 / 7 / 35 | — |
+| ↓ B | Scavo | 13 | Terra | 6 + permanenza / 7 / 25 | 240 |
+| ← B | Colpo di coda | 3 + 4 | Terra e aria | 10 / 8 / 22 | — |
+| A A | Colpo di spalla | 5 | Terra | 5 / 4 / 12 | — |
+| A A A | Incornata doppia | 4 + 4 | Terra | 8 / 5 / 21 | — |
+| ↓ A | Caduta cornuta | 10 | Aria | 8 / 6 / 17 | — |
 
-Planata: tieni premuto salto mentre scendi, 84 tick per volo a 22 px/s, più 15 in tutto durante la Rage. Gli artigli avvelenano: 1 PV al secondo.
+**Combo a terra** · A A A e A A ↑A infliggono 19 PV. A A ↓A infligge 20 PV. Premi il comando successivo al contatto. A terra tieni →A per caricare fino a 15 PV e avanzare fino a 60 px. B schianta le corna a terra senza stordire.
 
-| Direzione | Attacco normale | Attacco speciale |
-|---|---|---|
-| Neutrale | Morso (6) | Palla di fuoco (10) |
-| Su | Ala ascendente (8) | Battito ascendente (10, una volta per salto) |
-| Giù | Spazzata bassa (7, solo a terra) | Fiammata in picchiata (12, solo in aria) |
-| Avanti | Artigli in affondo (9, fino a 13,5 caricato, veleno 3 s) | Carica volante (13, veleno 5 s) |
-| Indietro | Spina caudale (9, sui due lati) | Rinculo ardente (8) |
+**Scavo** · Premi ↓B, poi muoviti liberamente a destra e sinistra per un massimo di 1,5 s. Solo la scia a terra rimane vulnerabile. Premi di nuovo B per riemergere lanciando in alto il rivale. B con destra o sinistra fa uscire in carica nella direzione scelta. Allo scadere Diablos riemerge in verticale. La ricarica parte alla riemersione.
+
+**Rage** · Scavo dura fino a 2,5 s. Scavo, cariche, Spallata e attacchi con le corna infliggono 2 PV extra per mossa. Le due incornate di →B e del finale A A A guadagnano 1 PV ciascuna. Le codate e i colpi d’ala semplici restano invariati.
+
+### EMBER WING · Rathalos B2
+
+**142 PV · Controllo aereo**
+
+**Volo.** Premi Salto o Su due volte, rilasciando il comando fra i due salti. Al culmine del secondo salto Rathalos resta in quota per 3 secondi. Puoi muoverti in entrambe le direzioni e attaccare. Il tempo continua a scorrere durante gli attacchi orizzontali. Subire un colpo o iniziare una mossa verticale interrompe il volo.
+
+**Rage.** Una volta per attivazione, il volo in corso guadagna 3 secondi. Se non stai volando, il bonus si applica al primo volo che raggiunge il culmine durante la Rage. Il tempo già assegnato resta disponibile anche se la Rage termina. I quattro attacchi di fuoco infliggono 2 PV extra se la Rage è attiva all'inizio della fase attiva. Per i proiettili conta il momento del lancio.
+
+**Veleno in Classic.** Spazzata bassa e Artigli in affondo applicano 1 PV al secondo per 3 secondi. Un altro colpo rinnova la durata senza sommarla. Carica volante non avvelena.
+
+Le frecce orizzontali indicano i comandi quando Rathalos guarda a destra. Invertile quando guarda a sinistra. Avvio, fase attiva, recupero e ricarica sono espressi in tick a 60 Hz. I danni base escludono veleno e carica.
+
+| Comando | Mossa | Uso | PV | PV in Rage | Avvio | Attivi | Recupero | Ricarica |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| A | Morso | Terra e aria | 6 | 6 | 6 | 4 | 13 | — |
+| → A | Carica in avanti | Terra e aria | 9–13,5 | 9–13,5 | 10 | 5 | 19 | — |
+| ↑ A | Atterraggio duro | Terra e aria | 8 | 8 | 9 | 6 | 18 | — |
+| ↓ A | Spazzata bassa | Terra | 7 | 7 | 11 | 7 | 18 | — |
+| ← A | Artigli in affondo | Terra e aria | 9 | 9 | 10 | 5 | 20 | — |
+| B | Palla di fuoco | Terra e aria | 10 | 12 | 18 | 1 | 25 | 90 |
+| → B | Carica volante | Terra e aria | 13 | 13 | 15 | 13 | 27 | 120 |
+| ↑ B | Battito ascendente | Terra | 10 | 12 | 11 | 9 | 28 | — |
+| ↓ B | Fiammata in picchiata | Terra e aria | 12 | 14 | 14 | 10 | 26 | 105 |
+| ← B | Rinculo ardente | Terra e aria | 8 | 10 | 10 | 6 | 22 | 75 |
+| A A | Unghiata | Terra | 4 | 4 | 5 | 4 | 12 | — |
+| A A A | Colpo d’ala | Terra | 7 | 7 | 8 | 5 | 21 | — |
+| ↓ A | Artigli in picchiata | Aria | 8 | 8 | 8 | 6 | 17 | — |
+
+**Combo a terra in Classic**
+
+- A A A infligge 17 PV con il Colpo d’ala.
+- A A ↑ A infligge 18 PV con Atterraggio duro.
+- A A ↓ A infligge 17 PV con Spazzata bassa, più il veleno.
+
+La Carica in avanti si può caricare a terra. La Carica volante percorre fino a 70 px. Rinculo ardente arretra di 28 px e lancia un solo proiettile. In aria, ↓ A scatta con gli artigli in diagonale fino a 48 px in avanti e 60 px in discesa. Il contatto col suolo porta al recupero. Da una quota maggiore il recupero può cominciare in aria.
 
 ### STORM FANG
 

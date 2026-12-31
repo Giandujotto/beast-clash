@@ -6,7 +6,7 @@
 
 [resource]
 script = ExtResource("1_idw0l")
-display_name = "Artigli in affondo"
+display_name = "Carica in avanti"
 animation = &"normal_forward"
 slot = &"normal_forward"
 cooldown_from_active = true
@@ -21,14 +21,14 @@ knockback_scaling = 0.84
 launch_multiplier = 1.2
 outward = true
 launch_angle = 35.0
-hitbox_size = Vector2(37, 26)
-hitbox_offset = Vector2(25.5, -26)
+hitbox_size = Vector2(60, 26)
+hitbox_offset = Vector2(37, -26)
 impulse = Vector2(192, 0)
 impulse_frame = 10
 hold_impulse = true
 hold_keeps_fall = true
 stop_after_hold = true
-phase_sprites = Vector2i(3, 2)
+phase_sprites = Vector2i(10, 5)
 effect = 0
 effect_color = Color(1, 0.8156863, 0.627451, 1)
 hit_sound = ExtResource("1_ht1do")

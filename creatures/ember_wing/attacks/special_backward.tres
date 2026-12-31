@@ -5,6 +5,18 @@
 [ext_resource type="Script" path="res://src/data/attack_data.gd" id="2_iouql"]
 [ext_resource type="AudioStream" path="res://assets/sounds/flame.wav" id="4_w7jtg"]
 
+[ext_resource type="Script" path="res://src/data/projectile_data.gd" id="5_proj"]
+[ext_resource type="Texture2D" path="res://creatures/ember_wing/art/rinculo_fx.png" id="6_fire"]
+
+[sub_resource type="Resource" id="Resource_recoil"]
+script = ExtResource("5_proj")
+speed = Vector2(240, 180)
+lifetime = 54
+size = Vector2(14, 14)
+spawn_offset = Vector2(39, -22)
+speeds = PackedVector2Array()
+single_hit = true
+
 [resource]
 script = ExtResource("2_iouql")
 display_name = "Rinculo ardente"
@@ -22,15 +34,19 @@ knockback_scaling = 0.7
 launch_multiplier = 1.0
 outward = true
 launch_angle = 40.0
-hitbox_size = Vector2(42, 29)
-hitbox_offset = Vector2(35, -24.5)
+hitbox_size = Vector2(0, 0)
+hitbox_offset = Vector2(0, 0)
 impulse = Vector2(-280, 0)
 impulse_frame = 10
 hold_impulse = true
 hold_keeps_fall = true
 stop_after_hold = true
-phase_sprites = Vector2i(3, 2)
-effect = 0
+phase_sprites = Vector2i(10, 6)
+effect = 12
+effect_strip = ExtResource("6_fire")
+effect_columns = 8
+effect_ticks = 2
+projectile = SubResource("Resource_recoil")
 effect_color = Color(1, 0.47843137, 0.13333334, 1)
 sound = ExtResource("4_w7jtg")
 hit_sound = ExtResource("1_e1dph")

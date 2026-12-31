@@ -6,7 +6,7 @@
 
 [resource]
 script = ExtResource("2_k27gb")
-display_name = "Ala ascendente"
+display_name = "Atterraggio duro"
 animation = &"normal_up"
 slot = &"normal_up"
 cooldown_from_active = true
@@ -21,9 +21,9 @@ knockback_scaling = 0.77
 launch_multiplier = 1.1
 outward = true
 launch_angle = 82.0
-hitbox_size = Vector2(37, 42)
-hitbox_offset = Vector2(21.5, -37)
-phase_sprites = Vector2i(2, 2)
+hitbox_size = Vector2(84, 20)
+hitbox_offset = Vector2(25, -10)
+phase_sprites = Vector2i(9, 6)
 effect = 0
 effect_color = Color(1, 0.9019608, 0.78431374, 1)
 hit_sound = ExtResource("1_k27gb")

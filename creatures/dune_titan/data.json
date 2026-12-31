@@ -7,10 +7,32 @@
 	"color": "#CDA569",
 	"role": "Pesante da imboscata",
 	"passive_name": "Scavo",
-	"passive": "Attraversa il rivale in scavo con →B e riemergi verso di lui. Solo la scia a terra resta vulnerabile.",
-	"rage": "Carica sotterranea e Imboscata infliggono 2 danni extra.",
-	"hurtbox_wh": [56, 40],
-	"body_boxes": [[-16, 22, 0, 16], [-24, 22, 10, 38], [17, 39, 22, 36]],
+	"passive": "↓B per scavare. Muoviti per 1,5 s. B lancia in alto, ←B o →B carica nella direzione scelta.",
+	"rage": "Scavo dura 2,5 s. Scavo, cariche e incornate guadagnano 2 PV per mossa, 1 per impatto doppio.",
+	"hurtbox_wh": [
+		56,
+		40
+	],
+	"body_boxes": [
+		[
+			-16,
+			22,
+			0,
+			16
+		],
+		[
+			-24,
+			22,
+			10,
+			38
+		],
+		[
+			17,
+			39,
+			22,
+			36
+		]
+	],
 	"stats": {
 		"weight": 144,
 		"move_speed": 75,
@@ -28,7 +50,7 @@
 	"moves": [
 		{
 			"id": "normal_neutral",
-			"name": "Morso",
+			"name": "Incornata",
 			"damage": 6,
 			"startup": 8,
 			"active": 5,
@@ -37,15 +59,20 @@
 			"kb": 1,
 			"cooldown": 0,
 			"use": "TA",
-			"reach": 50,
-			"hit_shape": [11, 50, 17, 36],
+			"reach": 73,
+			"hit_shape": [
+				8,
+				73,
+				11,
+				45
+			],
 			"chain_opener": true,
-			"target_poses": 7,
-			"notes": "Chiudi le mandibole al muso."
+			"target_poses": 28,
+			"notes": "Affondo delle corna. Avvia la combo."
 		},
 		{
 			"id": "normal_forward",
-			"name": "Cornata",
+			"name": "Carica selvaggia",
 			"damage": 10,
 			"startup": 10,
 			"active": 5,
@@ -54,12 +81,19 @@
 			"kb": 1.3,
 			"cooldown": 0,
 			"use": "TA",
-			"reach": 55,
-			"hit_shape": [6, 55, 14, 39],
+			"reach": 76,
+			"hit_shape": [
+				8,
+				76,
+				6,
+				42
+			],
 			"chargeable": true,
-			"target_poses": 9,
-			"shape": {"adv": 18},
-			"notes": "Cornata frontale. A terra caricala per passare da 18 a 60 px di avanzamento e da 10 a 15 PV."
+			"target_poses": 35,
+			"shape": {
+				"adv": 18
+			},
+			"notes": "Tieni →A per caricare da 10 a 15 PV e avanzare da 18 a 60 px."
 		},
 		{
 			"id": "normal_up",
@@ -68,18 +102,23 @@
 			"startup": 9,
 			"active": 5,
 			"recovery": 17,
-			"angle_deg": 85,
+			"angle_deg": 36,
 			"kb": 1.2,
 			"cooldown": 0,
 			"use": "TA",
-			"reach": 46,
-			"hit_shape": [3, 46, 16, 64],
-			"target_poses": 8,
-			"notes": "Solleva il capo sopra il dorso."
+			"reach": 64,
+			"hit_shape": [
+				4,
+				64,
+				14,
+				73
+			],
+			"target_poses": 31,
+			"notes": "Respingi il rivale in avanti."
 		},
 		{
 			"id": "normal_down",
-			"name": "Schianto a terra",
+			"name": "Spallata",
 			"damage": 9,
 			"startup": 13,
 			"active": 3,
@@ -88,14 +127,19 @@
 			"kb": 1.1,
 			"cooldown": 0,
 			"use": "T",
-			"reach": 51,
-			"hit_shape": [4, 51, 0, 15],
-			"target_poses": 8,
-			"notes": "Batti il suolo, polvere solo visiva."
+			"reach": 62,
+			"hit_shape": [
+				2,
+				62,
+				2,
+				43
+			],
+			"target_poses": 39,
+			"notes": "Spingi con la spalla e l’ala."
 		},
 		{
 			"id": "normal_backward",
-			"name": "Colpo di coda",
+			"name": "Attacco con ala",
 			"damage": 8,
 			"startup": 9,
 			"active": 6,
@@ -104,30 +148,40 @@
 			"kb": 1,
 			"cooldown": 0,
 			"use": "TA",
-			"reach": 54,
-			"hit_shape": [-54, 53, 5, 29],
-			"target_poses": 8,
-			"notes": "Ruota la mazza caudale. Copre i due lati e colpisce una volta."
+			"reach": 68,
+			"hit_shape": [
+				0,
+				68,
+				6,
+				53
+			],
+			"target_poses": 33,
+			"notes": "Colpisci aprendo l’ala."
 		},
 		{
 			"id": "special_neutral",
-			"name": "Ruggito stordente",
-			"damage": 0,
+			"name": "Caduta cornuta",
+			"damage": 12,
 			"startup": 19,
 			"active": 10,
 			"recovery": 37,
-			"angle_deg": null,
-			"kb": 0,
+			"angle_deg": 32,
+			"kb": 1.35,
 			"cooldown": 300,
 			"use": "T",
-			"reach": 58,
-			"hit_shape": [0, 24, 58],
-			"target_poses": 10,
-			"notes": "Raggio 58 px. Stordisci per 24 tick senza lancio e concedi immunità al solo ruggito per 120 tick dal contatto."
+			"reach": 65,
+			"hit_shape": [
+				1,
+				65,
+				0,
+				31
+			],
+			"target_poses": 66,
+			"notes": "Schianta le corna a terra senza stordire."
 		},
 		{
 			"id": "special_forward",
-			"name": "Carica sotterranea",
+			"name": "Doppia incornata",
 			"damage": 16,
 			"startup": 40,
 			"active": 15,
@@ -136,11 +190,15 @@
 			"kb": 1.6,
 			"cooldown": 180,
 			"use": "T",
-			"reach": 48,
-			"hit_shape": [-9, 48, 0, 56],
-			"target_poses": 12,
-			"shape": {"burrow": [4, 40], "crosses": true},
-			"notes": "Scava per 0,60 s fino a 162 px. Mira oltre il rivale al momento di entrare e girati alla riemersione. In Rage infliggi 18 PV."
+			"reach": 75,
+			"hit_shape": [
+				4,
+				75,
+				5,
+				52
+			],
+			"target_poses": 85,
+			"notes": "Due incornate in avanzamento da 8 PV."
 		},
 		{
 			"id": "special_up",
@@ -153,32 +211,52 @@
 			"kb": 1.4,
 			"cooldown": 0,
 			"use": "TA",
-			"reach": 46,
-			"hit_shape": [2, 46, 13, 60],
-			"target_poses": 10,
-			"shape": {"up": [0, 260]},
-			"notes": "Impulso 260 px/s verso l’alto. Polvere solo se parte dal suolo."
+			"reach": 59,
+			"hit_shape": [
+				0,
+				59,
+				12,
+				76
+			],
+			"target_poses": 55,
+			"shape": {
+				"up": [
+					0,
+					260
+				]
+			},
+			"notes": "Lancia verso l’alto con le corna."
 		},
 		{
 			"id": "special_down",
-			"name": "Imboscata",
+			"name": "Scavo",
 			"damage": 13,
-			"startup": 54,
+			"startup": 96,
 			"active": 7,
 			"recovery": 25,
-			"angle_deg": 75,
+			"angle_deg": 88,
 			"kb": 1.5,
 			"cooldown": 240,
 			"use": "T",
-			"reach": 46,
-			"hit_shape": [0, 17, 46],
-			"target_poses": 10,
-			"shape": {"burrow": [6, 54]},
-			"notes": "Resta sotto terra per 0,80 s. Colpisci sui due lati al ritorno, raggio 46 px. In Rage infliggi 15 PV."
+			"reach": 62,
+			"hit_shape": [
+				-62,
+				62,
+				0,
+				75
+			],
+			"target_poses": 128,
+			"notes": "↓B per scavare. Muoviti per 1,5 s. B lancia in alto, ←B o →B carica nella direzione scelta.",
+			"shape": {
+				"burrow": [
+					6,
+					96
+				]
+			}
 		},
 		{
 			"id": "special_backward",
-			"name": "Raffica di sabbia",
+			"name": "Colpo di coda",
 			"damage": 7,
 			"startup": 10,
 			"active": 8,
@@ -187,10 +265,15 @@
 			"kb": 1.1,
 			"cooldown": 0,
 			"use": "TA",
-			"reach": 55,
-			"hit_shape": [-55, 55, 0, 26],
-			"target_poses": 8,
-			"notes": "La mazza caudale alza sabbia sui due lati. La nube e la coda condividono un solo impatto."
+			"reach": 78,
+			"hit_shape": [
+				-48,
+				78,
+				2,
+				39
+			],
+			"target_poses": 40,
+			"notes": "Due codate da 3 e 4 PV."
 		}
 	],
 	"tech": [
@@ -205,10 +288,15 @@
 			"kb": 0.2,
 			"cooldown": 0,
 			"use": "T",
-			"reach": 49,
-			"hit_shape": [4, 49, 12, 39],
-			"target_poses": 6,
-			"notes": "Seconda pressione dopo il primo impatto. Avanza di 5 px e trattieni il rivale vicino."
+			"reach": 57,
+			"hit_shape": [
+				4,
+				57,
+				4,
+				43
+			],
+			"target_poses": 21,
+			"notes": "Secondo colpo di combo."
 		},
 		{
 			"id": "chain_3",
@@ -221,10 +309,15 @@
 			"kb": 1.35,
 			"cooldown": 0,
 			"use": "T",
-			"reach": 54,
-			"hit_shape": [3, 54, 10, 43],
-			"target_poses": 8,
-			"notes": "Terza pressione. Colpo frontale che separa i due combattenti. Fine della catena."
+			"reach": 72,
+			"hit_shape": [
+				3,
+				72,
+				8,
+				56
+			],
+			"target_poses": 34,
+			"notes": "Due colpi da 4 PV."
 		},
 		{
 			"id": "air_down",
@@ -237,16 +330,33 @@
 			"kb": 1.1,
 			"cooldown": 0,
 			"use": "A",
-			"reach": 46,
-			"hit_shape": [-8, 46, -30, 18],
-			"target_poses": 8,
-			"notes": "Colpisci davanti e sotto il corpo durante il salto. Il pavimento ferma il lancio verso il basso."
+			"reach": 61,
+			"hit_shape": [
+				-5,
+				61,
+				-30,
+				20
+			],
+			"target_poses": 31,
+			"notes": "Affonda le corna in diagonale verso il basso."
 		}
 	],
-	"rage_scene": {"cells": [0, 1, 12, 2, 2, 3, 12, 1, 0], "mouth": [27, -55], "pitch": 0.82},
+	"rage_scene": {
+		"clip": "rage",
+		"mouth": [
+			43,
+			-62
+		],
+		"pitch": 0.82
+	},
 	"set": {
 		"frames": "frames.tres",
-		"face": [122, 681, 36, 36],
+		"face": [
+			121,
+			49,
+			36,
+			36
+		],
 		"sounds": {
 			"special_neutral": "rumble.wav",
 			"special_forward": "sand.wav",
@@ -257,17 +367,20 @@
 	},
 	"icon": {
 		"drawing": "res://concept/modelli/dune_titan.png",
-		"head": [0.655, -0.02, 0.355, 0.52, 0.42, 0.56, 0.47]
+		"head": [
+			0.655,
+			-0.02,
+			0.355,
+			0.52,
+			0.42,
+			0.56,
+			0.47
+		]
 	},
 	"notes": {
-		"design": "Minaccia la corsia con le corna. Scava per evitare i colpi alti e riemergi sotto il rivale. I colpi bassi possono fermarti.",
-		"rule": "Attraversa il rivale in scavo con →B e riemergi verso di lui. Solo la scia a terra resta vulnerabile.",
-		"test": "Verifica lo scavo vicino ai muri. Contrasta la scia con ↓A e prova il ruggito a distanza ravvicinata.",
-		"visual": "Vapore dalle narici e occhi rossi.",
-		"future": "Possibile seconda carica concatenata. Da precisare se valga per B→ e con quale costo.",
-		"question": "Come trovi il tempo di stordimento e la vulnerabilità ai colpi bassi durante lo scavo?",
-		"route": "Morso → Colpo di spalla → Incornata doppia · 19 PV base. Con ↑A o ↓A al terzo comando chiudi con Cornata ascendente o Schianto a terra.",
-		"charged": "Cornata · da 10 a 15,0 PV a piena carica.",
-		"poses": 112
+		"design": "Usa le ali per spingere e le corna per punire. Solo la scia dello Scavo resta vulnerabile.",
+		"rule": "↓B per scavare. Muoviti per 1,5 s. B lancia in alto, ←B o →B carica nella direzione scelta.",
+		"route": "A A A 19 PV · A A ↑A 19 PV · A A ↓A 20 PV",
+		"charged": "Carica selvaggia da 10 a 15 PV."
 	}
 }

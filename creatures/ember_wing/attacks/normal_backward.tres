@@ -4,9 +4,11 @@
 [ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_ote1h"]
 [ext_resource type="Texture2D" path="res://creatures/ember_wing/art/impact.png" id="1_p3ses"]
 
+[ext_resource type="Texture2D" path="res://creatures/ember_wing/art/artigli_fx.png" id="4_claw"]
+
 [resource]
 script = ExtResource("1_ote1h")
-display_name = "Spina caudale"
+display_name = "Artigli in affondo"
 animation = &"normal_backward"
 slot = &"normal_backward"
 cooldown_from_active = true
@@ -21,10 +23,13 @@ knockback_scaling = 0.84
 launch_multiplier = 1.2
 outward = true
 launch_angle = 30.0
-hitbox_size = Vector2(96, 20)
-hitbox_offset = Vector2(-2, -13)
-phase_sprites = Vector2i(2, 2)
+hitbox_size = Vector2(56, 29)
+hitbox_offset = Vector2(40, -24.5)
+phase_sprites = Vector2i(10, 5)
 effect = 0
+effect_strip = ExtResource("4_claw")
+effect_columns = 5
+effect_ticks = 1
 effect_color = Color(0.84705883, 0.34509805, 0.2901961, 1)
 hit_sound = ExtResource("1_4dvat")
 impact_strip = ExtResource("1_p3ses")

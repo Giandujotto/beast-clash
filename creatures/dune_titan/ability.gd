@@ -1,15 +1,64 @@
 extends DetailedAbility
-## Scavo: con la Rabbia le riemersioni fanno 2 punti in piu'. La Cornata caricata avanza di piu'.
+## Diablos A2. Lo scavo conserva il cooldown della risorsa originale.
 
 const CHARGED_ADVANCE := 60.0
-const SAND_SLOTS := [&"special_forward", &"special_down", &"normal_down", &"special_backward"]
+const SAND_SLOTS := [&"special_neutral", &"special_forward", &"special_down", &"normal_down", &"special_backward"]
 const SAND_TICKS := 11
 const SAND := [Color("db9057"), Color("ffcf81"), Color("96564b")]
 
 
+var _extra := 0
+var _extended := false
+
+
+func on_start(attack: AttackData) -> void:
+	if attack == fighter.data.special_down:
+		_extended = fighter.rage_left > 0
+		_extra = 60 if _extended else 0
+
+
+func tick() -> void:
+	if not fighter.is_burrowed():
+		return
+	var run := fighter.runner
+	if not _extended and fighter.rage_left > 0:
+		_extended = true
+		_extra = 60
+	if fighter.controls_enabled and fighter.input.just_pressed(&"special"):
+		run.exit_direction = fighter.input.horizontal()
+		fighter.input.consume(&"special")
+		fighter.input.consume(&"up")
+		run.frame = run.attack.startup - 1
+		if run.exit_direction != 0:
+			fighter.facing = run.exit_direction
+			run.exit_hit = run.attack.duplicate() as AttackData
+			run.exit_hit.launch_angle = 30.0
+			run.exit_hit.hitbox_offset = Vector2(36, -22)
+			run.exit_hit.hitbox_size = Vector2(72, 44)
+	elif run.frame == run.attack.startup - 1 and _extra > 0:
+		_extra -= 1
+		run.frame -= 1
+
+
+func timer_ratio() -> float:
+	if not fighter.is_burrowed():
+		return 0.0
+	return (fighter.runner.attack.startup - fighter.runner.frame + _extra) / (150.0 if _extended else 90.0)
+
+
+func status() -> String:
+	return "SCAVO" if fighter.is_burrowed() else ""
+
+
 func on_active(attack: AttackData) -> void:
-	if fighter.rage_left > 0 and attack.burrow_end > attack.burrow_start:
+	var d := fighter.data
+	if fighter.rage_left > 0 and attack in [d.normal_neutral, d.normal_forward, d.normal_up, d.normal_down,
+			d.special_neutral, d.special_forward, d.special_up, d.special_down, d.air_down, d.chain_3]:
 		fighter.runner.bonus_damage += 2.0
+
+
+func roars(_attack: AttackData) -> bool:
+	return false
 
 
 func on_charge(attack: AttackData, ratio: float) -> void:
@@ -18,7 +67,7 @@ func on_charge(attack: AttackData, ratio: float) -> void:
 
 
 func spins(attack: AttackData) -> bool:
-	return super(attack) or attack.slot == &"special_backward"
+	return attack.slot == &"special_backward"
 
 
 func _draw_move(canvas: CanvasItem, attack: AttackData, at: int) -> void:

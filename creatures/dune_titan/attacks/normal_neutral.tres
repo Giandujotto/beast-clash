@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("2_usbd6")
-display_name = "Morso"
+display_name = "Incornata"
 animation = &"normal_neutral"
 slot = &"normal_neutral"
 cooldown_from_active = true
@@ -17,9 +17,9 @@ knockback_scaling = 0.7
 launch_multiplier = 1.0
 outward = true
 launch_angle = 30.0
-hitbox_size = Vector2(39, 19)
-hitbox_offset = Vector2(30.5, -26.5)
-phase_sprites = Vector2i(2, 2)
+hitbox_size = Vector2(65, 34)
+hitbox_offset = Vector2(40.5, -28)
+phase_sprites = Vector2i(8, 5)
 effect = 0
 effect_color = Color(0.8784314, 0.6901961, 0.41568628, 1)
 hit_sound = ExtResource("1_ja20g")

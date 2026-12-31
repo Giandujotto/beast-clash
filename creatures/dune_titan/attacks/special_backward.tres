@@ -6,7 +6,7 @@
 
 [resource]
 script = ExtResource("2_81xmr")
-display_name = "Raffica di sabbia"
+display_name = "Colpo di coda"
 animation = &"special_backward"
 slot = &"special_backward"
 cooldown_from_active = true
@@ -20,9 +20,10 @@ knockback_scaling = 0.77
 launch_multiplier = 1.1
 outward = true
 launch_angle = 25.0
-hitbox_size = Vector2(110, 26)
-hitbox_offset = Vector2(0, -13)
-phase_sprites = Vector2i(2, 3)
+second_strike = 4
+hitbox_size = Vector2(126, 37)
+hitbox_offset = Vector2(15, -20.5)
+phase_sprites = Vector2i(10, 8)
 dust = 16
 effect = 0
 effect_color = Color(0.8784314, 0.6901961, 0.41568628, 1)

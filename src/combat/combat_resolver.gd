@@ -38,7 +38,7 @@ func resolve(fighters: Array[Fighter], projectiles: Array[Projectile], zones: Ar
 	for attacker in fighters:
 		if attacker.hitstop > 0 or attacker.grab_target or not attacker.runner.is_active():
 			continue
-		var attack := attacker.runner.attack
+		var attack := attacker.runner.exit_hit if attacker.runner.exit_hit else attacker.runner.attack
 		for target in fighters:
 			if target == attacker or not (target.can_be_reached() if attack.grab else target.can_be_hit()) or not attacker.runner.can_hit(target):
 				continue
@@ -46,10 +46,10 @@ func resolve(fighters: Array[Fighter], projectiles: Array[Projectile], zones: Ar
 					return attacker.runner.overlaps(attacker.position, attacker.facing, box)):
 				continue
 			var hit := _make_hit(attack, attacker, target, attacker.facing,
-				attack.hitbox_at(attacker.position, attacker.facing), attacker.runner.bonus_damage)
-			hit.link = attacker.is_linking()
+				attack.hitbox_at(attacker.position, attacker.facing), attacker.runner.impact_bonus())
+			hit.link = attacker.is_linking() or attacker.runner.first_strike()
 			hit.direct = true
-			hit.finish = attacker.chain_stage == 3
+			hit.finish = attacker.chain_stage == 3 and not attacker.runner.first_strike()
 			if attack.grab:
 				if target.can_be_grabbed():
 					grabs.append(hit)

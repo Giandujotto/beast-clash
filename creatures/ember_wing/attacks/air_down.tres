@@ -3,6 +3,8 @@
 [ext_resource type="AudioStream" path="res://assets/sounds/impact.wav" id="1_8b8pg"]
 [ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_eal12"]
 
+[ext_resource type="Texture2D" path="res://creatures/ember_wing/art/artigli_aria_fx.png" id="3_claw"]
+
 [resource]
 script = ExtResource("1_eal12")
 display_name = "Artigli in picchiata"
@@ -18,9 +20,18 @@ damage = 8.0
 launch_multiplier = 1.1
 outward = true
 launch_angle = -60.0
-hitbox_size = Vector2(51, 47)
-hitbox_offset = Vector2(17.5, 6.5)
-phase_sprites = Vector2i(2, 2)
+hitbox_size = Vector2(40, 23)
+hitbox_offset = Vector2(43, -9.5)
+phase_sprites = Vector2i(8, 6)
+impulse = Vector2(480, 600)
+impulse_frame = 8
+hold_impulse = true
+hold_keeps_fall = false
+stop_after_hold = true
 effect = 0
+effect_strip = ExtResource("3_claw")
+effect_columns = 6
+effect_ticks = 1
+effect_offset = Vector2(4, -5.5)
 effect_color = Color(0.9490196, 0.41960785, 0.3137255, 1)
 hit_sound = ExtResource("1_8b8pg")

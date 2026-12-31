@@ -6,7 +6,7 @@
 
 [resource]
 script = ExtResource("2_fxvg6")
-display_name = "Carica sotterranea"
+display_name = "Doppia incornata"
 animation = &"special_forward"
 slot = &"special_forward"
 usable_in_air = false
@@ -22,13 +22,15 @@ knockback_scaling = 1.12
 launch_multiplier = 1.6
 outward = true
 launch_angle = 40.0
-hitbox_size = Vector2(57, 56)
-hitbox_offset = Vector2(19.5, -28)
-impulse_frame = 12
-burrow_start = 4
-burrow_end = 40
-burrow_range = Vector2(84, 162)
-phase_sprites = Vector2i(4, 4)
+second_strike = 8
+hitbox_size = Vector2(71, 47)
+hitbox_offset = Vector2(39.5, -28.5)
+impulse = Vector2(186, 0)
+impulse_frame = 40
+hold_impulse = true
+hold_keeps_fall = true
+stop_after_hold = true
+phase_sprites = Vector2i(40, 15)
 dust = 22
 effect = 0
 effect_color = Color(0.8784314, 0.6901961, 0.41568628, 1)

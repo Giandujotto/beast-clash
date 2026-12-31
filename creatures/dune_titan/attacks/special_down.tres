@@ -6,13 +6,13 @@
 
 [resource]
 script = ExtResource("2_p7yhn")
-display_name = "Imboscata"
+display_name = "Scavo"
 animation = &"special_down"
 slot = &"special_down"
 usable_in_air = false
 cooldown = 240
 cooldown_from_active = true
-startup = 54
+startup = 96
 active = 7
 recovery = 25
 landing_continues = true
@@ -21,13 +21,13 @@ base_knockback = 150.0
 knockback_scaling = 1.0499999999999998
 launch_multiplier = 1.5
 outward = true
-launch_angle = 75.0
-circular = true
-hitbox_size = Vector2(92, 92)
-hitbox_offset = Vector2(0, -17)
+launch_angle = 88.0
+hitbox_size = Vector2(124, 75)
+hitbox_offset = Vector2(0, -37.5)
 burrow_start = 6
-burrow_end = 54
-phase_sprites = Vector2i(4, 2)
+burrow_end = 96
+burrow_speed = 125.0
+phase_sprites = Vector2i(96, 7)
 dust = 26
 effect = 0
 effect_color = Color(0.8784314, 0.6901961, 0.41568628, 1)

@@ -12,6 +12,8 @@ var impulse_scale := 1.0
 var reach_bonus := 0.0
 ## Velocita' sottoterra, decisa quando si fissa il tragitto.
 var burrow_speed := 0.0
+var exit_direction := 0
+var exit_hit: AttackData
 var extra_areas: Array[Rect2] = []
 ## Area relativa ai piedi e al verso, aggiunta ai seguiti della catena.
 var chain_area := Rect2()
@@ -67,6 +69,8 @@ func _clear_modifiers() -> void:
 	extra_recovery = 0
 	impulse_scale = 1.0
 	reach_bonus = 0.0
+	exit_direction = 0
+	exit_hit = null
 	burrow_speed = 0.0
 	extra_areas = []
 	chain_area = Rect2()
@@ -82,6 +86,8 @@ func skip_to_recovery(frames: int) -> void:
 
 
 func overlaps(origin: Vector2, facing: int, target: Rect2) -> bool:
+	if exit_hit:
+		return exit_hit.overlaps(origin, facing, target)
 	if attack.overlaps(origin, facing, target, reach_bonus):
 		return true
 	if chain_area.has_area():
@@ -134,11 +140,24 @@ func is_armored(incoming_damage: float) -> bool:
 		and incoming_damage <= attack.armor
 
 
+func first_strike() -> bool:
+	return attack.second_strike > 0 and frame < attack.startup + attack.second_strike
+
+
+func impact_bonus() -> float:
+	if attack.second_strike == 0:
+		return bonus_damage
+	var half := (attack.damage + bonus_damage) * 0.5
+	return (floorf(half) if first_strike() else ceilf(half)) - attack.damage
+
+
 func can_hit(target: Node) -> bool:
 	if not is_active() or not attack.has_hitbox():
 		return false
 	if not _last_hit_frame.has(target):
 		return true
+	if attack.second_strike > 0:
+		return not first_strike() and _last_hit_frame[target] < attack.startup + attack.second_strike
 	return not single_hit and attack.multi_hit_interval > 0 \
 		and frame - _last_hit_frame[target] >= attack.multi_hit_interval
 

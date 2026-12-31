@@ -667,6 +667,10 @@ func _tick_attack() -> void:
 		return
 	if runner.frame == attack.burrow_end and attack.burrow_end > attack.burrow_start:
 		velocity.x = 0.0
+	if runner.exit_direction != 0 and runner.is_active():
+		velocity.x = runner.exit_direction * 330.0
+	elif runner.exit_direction != 0 and runner.frame == attack.startup + attack.active:
+		velocity.x = 0.0
 	if runner.frame == attack.startup and attack.projectile:
 		projectile_requested.emit(attack)
 	if is_on_floor():
@@ -1069,6 +1073,9 @@ func keep_inside() -> void:
 # --- Movimento -----------------------------------------------------------
 
 func _move() -> void:
+	if ability.hold_altitude():
+		gliding = true
+		velocity.y = 0.0
 	var gravity_scale := 1.0
 	if state == State.ATTACK:
 		gravity_scale = runner.attack.gravity_scale

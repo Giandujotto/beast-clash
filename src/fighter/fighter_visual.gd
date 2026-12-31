@@ -328,6 +328,8 @@ func _animation_for_state() -> StringName:
 			return &"jump" if _fighter.velocity.y < 0.0 or _fighter.flying else &"fall"
 		Fighter.State.ATTACK:
 			# Una clip con il nome della mossa (chain_2, air_down...) ha la precedenza sulla posa provvisoria.
+			if _fighter.runner.exit_direction != 0:
+				return &"dig_charge"
 			var slot := _fighter.runner.attack.slot
 			return slot if sprite_frames.has_animation(_fighter.data.clip(slot)) else _fighter.runner.attack.animation
 		Fighter.State.CHARGE:
