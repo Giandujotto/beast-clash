@@ -9,12 +9,12 @@ const NORMAL_SLOTS := [&"normal_neutral", &"normal_forward", &"normal_up", &"nor
 var fighter: Fighter
 
 
-## Inizio di ogni vita.
+## Inizio di ogni round.
 func reset() -> void:
 	pass
 
 
-## Ogni tick di gioco, esclusi hitstop e KO.
+## Ogni tick di gioco, esclusi fermo immagine e KO.
 func tick() -> void:
 	pass
 
@@ -60,12 +60,8 @@ func on_projectile_end(_projectile: Projectile) -> void:
 	pass
 
 
-## Fine di un round Classic, per chi vince e per chi perde.
+## Fine di un round, per chi vince e per chi perde.
 func on_round_over() -> void:
-	pass
-
-
-func on_opponent_ko() -> void:
 	pass
 
 

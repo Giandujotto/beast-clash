@@ -24,11 +24,9 @@ var _shared_rules: ClassicRules = GameSession.CLASSIC_RULES
 var _hitstop_growth := _shared_rules.hitstop_per_damage
 var _front_share := _shared_rules.front_share
 var _finish_push := _shared_rules.chain_finish_push
-## Le prove di combattimento usano l'arena predefinita, corta nella modalita' precedente; quelle delle arene la cambiano.
+## Le prove di combattimento usano l'arena predefinita; quelle delle arene la cambiano.
 var _stage := GameSession.DEFAULT_STAGE
-var _stage_width := 640
-## Falso = regole di espulsione precedenti, ancora coperte dai loro test.
-var _classic := false
+var _stage_width := GameSession.DEFAULT_WIDTH
 
 
 func _physics_process(_delta: float) -> void:
@@ -43,10 +41,8 @@ func _physics_process(_delta: float) -> void:
 		var test: String = method.name
 		if test.begins_with("test_") and _selected(test):
 			var before := _failures
-			_classic = test.begins_with("test_classic")
 			_stage = GameSession.DEFAULT_STAGE
-			_stage_width = 640 if _classic else 374
-			GameSession.classic = _classic
+			_stage_width = GameSession.DEFAULT_WIDTH
 			# I test che non parlano di Rage usano danni alti: la scena li fermerebbe.
 			GameSession.rage_enabled = false
 			GameSession.training = false
@@ -84,13 +80,11 @@ func _creature(id: StringName) -> CreatureData:
 	return found if found else load("res://tests/avversari/%s/creature.tres" % id) as CreatureData
 
 
-func start(p1 := &"pyrax", p2 := &"gorhorn", lives := 3) -> void:
+func start(p1 := &"pyrax", p2 := &"gorhorn") -> void:
 	if _battle:
 		_battle.free()
 	GameSession.creatures = [_creature(p1), _creature(p2)] as Array[CreatureData]
-	GameSession.starting_lives = lives
 	GameSession.set_stage(_stage, _stage_width)
-	GameSession.classic = _classic
 	GameSession.dodge_enabled = true
 	_battle = BATTLE.instantiate()
 	_battle.auto_step = false
@@ -101,7 +95,7 @@ func start(p1 := &"pyrax", p2 := &"gorhorn", lives := 3) -> void:
 	# Il terreno entra nel server fisico al frame successivo.
 	await get_tree().physics_frame
 	await get_tree().physics_frame
-	step((Battle.ROUND_INTRO if _classic else Battle.COUNTDOWN_FRAMES) + 1)
+	step(Battle.ROUND_INTRO + 1)
 
 
 func step(frames := 1) -> void:
@@ -137,23 +131,6 @@ func test_creature_data() -> void:
 			for i in creature.sprite_frames.get_frame_count(anim):
 				check(creature.sprite_frames.get_frame_texture(anim, i).get_size()
 					== creature.sprite_frames.get_frame_texture(&"idle", 0).get_size(), "tela non uniforme")
-
-
-func test_knockback_formula() -> void:
-	var light := _creature(&"voltyx").stats
-	var heavy := _creature(&"gorhorn").stats
-	var attack := _creature(&"pyrax").normal_forward
-	var previous := 0.0
-	for percent in range(0, 1000, 20):
-		var speed := Knockback.launch_speed(attack, percent, heavy)
-		check(speed >= previous, "il knockback deve crescere con il danno")
-		check(speed <= Knockback.HARD_CAP, "limite superato")
-		check(Knockback.launch_speed(attack, percent, light) >= speed, "chi pesa meno vola di piu'")
-		previous = speed
-	var strong := attack.duplicate() as AttackData
-	strong.damage *= 2.0
-	check(Knockback.launch_speed(strong, 50, heavy) > Knockback.launch_speed(attack, 50, heavy), "conta il danno della mossa")
-	check(Knockback.launch_velocity(100, 0, -1).x < 0, "angolo speculare")
 
 
 func test_default_bindings() -> void:
@@ -197,7 +174,7 @@ func test_walk_run_and_stop() -> void:
 	_p1.hold([]); step(20)
 	check(f().velocity.x == 0.0 and f().state == Fighter.State.IDLE, "si ferma")
 	_p1.hold([LEFT]); step(3)
-	check(f().facing == -1, "si gira")
+	check(f().facing == 1 and f().velocity.x < 0.0, "arretra guardando il rivale")
 
 
 func test_jumps_and_flight() -> void:
@@ -226,33 +203,23 @@ func test_every_attack_from_ground_and_air() -> void:
 			for button in 2:
 				for direction in 5:
 					await start(&"pyrax", &"gorhorn")
-					f(1).position.x = 400
 					f().position.x = 200
+					f(1).position.x = 200 + 260 * facing
+					_battle._order = facing
 					if airborne:
 						f().position.y = 90
 						step(2)
-					f().facing = facing
+					step()
 					var forward := RIGHT if facing == 1 else LEFT
 					var back := LEFT if facing == 1 else RIGHT
 					var keys: Array = [[], [UP], [DOWN], [forward], [back]][direction]
-					_p1.hold(keys + [A if button == 0 else B])
-					step()
-					check(f().runner.attack == f().data.get_attack(button, direction),
+					_launch(keys + [A if button == 0 else B])
+					var expected := f().data.get_attack(button, direction)
+					if airborne and button == 0 and direction == 2 and f().data.air_down:
+						expected = f().data.air_down
+					check(f().runner.attack == expected,
 						"%s aria=%s dir=%d" % [CreatureData.slot_name(button, direction), airborne, facing])
 					check(f().facing == facing, "l'attacco non cambia orientamento")
-
-
-func test_human_timing() -> void:
-	await start()
-	# Prima la direzione opposta, qualche frame dopo il pulsante: resta un attacco all'indietro.
-	_p1.hold([LEFT]); step(4); _p1.hold([LEFT, A]); step()
-	check(f().runner.attack == f().data.normal_back and f().facing == 1, "tolleranza all'indietro")
-	await start()
-	_p1.hold([UP]); step(2); _p1.hold([UP, A]); step()
-	check(f().runner.attack == f().data.normal_up and f().is_on_floor(), "SU + attacco da terra")
-	await start()
-	_p1.hold([A]); step(); _p1.hold([A, RIGHT]); step(2)
-	check(f().runner.attack == f().data.normal_forward, "direzione in ritardo")
 
 
 func test_attack_priority() -> void:
@@ -278,7 +245,7 @@ func test_hit_reaction() -> void:
 	var attack := f().data.normal_neutral
 	step(attack.startup)
 	check(is_equal_approx(f(1).percent, attack.damage), "danno: %s" % f(1).percent)
-	check(f(1).hitstop > 0 and f().hitstop > 0, "hitstop per entrambi")
+	check(_battle.freeze > 0, "fermo immagine")
 	check(f(1).state == Fighter.State.HITSTUN, "hitstun")
 	step(12)
 	check(f(1).position.x > 241.0, "spinto via")
@@ -305,119 +272,6 @@ func test_projectile() -> void:
 	check(_battle.projectiles.is_empty(), "proiettili rimossi")
 
 
-func test_lives_respawn_and_victory() -> void:
-	await start(&"pyrax", &"voltyx", 3)
-	for remaining: int in [2, 1]:
-		f(1).percent = 80.0
-		f(1).position = Vector2(600, 100)
-		step()
-		check(not f(1).is_alive() and f(1).lives == remaining, "perde una vita")
-		step(Battle.RESPAWN_FRAMES + 1)
-		check(f(1).is_alive() and f(1).percent == 0.0, "torna con 0%")
-		check(f(1).invulnerable > 0, "invulnerabile al ritorno")
-		check(f(1).position.distance_to(Arena.RESPAWN_POINTS[1]) < 10.0, "posizione ripristinata")
-	f(1).position = Vector2(240, 400)
-	step()
-	check(_battle.phase == Battle.Phase.FINISHED and _battle.winner == 0, "vince il giocatore 1")
-	step(200)
-	check(not f(1).is_alive(), "nessun ritorno a partita finita")
-
-
-func test_all_limits() -> void:
-	for point: Vector2 in [Vector2(-90, 100), Vector2(570, 100), Vector2(240, -90), Vector2(20, 380)]:
-		await start()
-		f().position = point
-		step()
-		check(not f().is_alive(), "limite %s" % point)
-
-
-## Ogni creatura deve poter tornare in campo da oltre il bordo con salti e speciale verso l'alto.
-func test_recovery() -> void:
-	for creature in CreatureRegistry.all():
-		await start(creature.id, &"pyrax")
-		f(1).position.x = 400
-		f().position = Vector2(12, 190)
-		f().velocity = Vector2.ZERO
-		f().facing = 1
-		_p1.hold([RIGHT]); step(2)
-		for i in f().stats.max_jumps - 1:
-			_p1.hold([RIGHT, UP]); step(14); _p1.hold([RIGHT]); step(2)
-		_p1.hold([RIGHT, UP, B]); step(2)
-		_p1.hold([RIGHT])
-		step(150)
-		check(f().lives == 3 and f().is_on_floor(), "%s non riesce a rientrare" % creature.id)
-
-
-## Percentuale a cui la mossa forte in avanti elimina dal centro: ne' troppo presto ne' mai.
-func test_knockout_early_roster() -> void:
-	await _check_knockouts(0, 6)
-
-
-func test_knockout_middle_roster() -> void:
-	await _check_knockouts(6, 12)
-
-
-func test_knockout_late_roster() -> void:
-	await _check_knockouts(12, 18)
-
-
-func _check_knockouts(from: int, to: int) -> void:
-	for attacker in CreatureRegistry.all().slice(from, to):
-		for victim: StringName in [&"voltyx", &"gorhorn"]:
-			var killed := -1
-			for percent in range(20, 300, 20):
-				await start(attacker.id, victim)
-				_face_off()
-				f(1).percent = percent
-				_p1.hold([RIGHT, A]); step(); _p1.hold([])
-				step(150)
-				if f(1).lives < 3:
-					killed = percent
-					break
-			print("      %s elimina %s dal centro al %d%%" % [attacker.id, victim, killed])
-			check(killed >= 60 and killed <= 240, "%s su %s: %d%%" % [attacker.id, victim, killed])
-
-
-## Partite intere con comandi casuali: nessuno stato bloccato, valori sempre validi.
-func test_random_matches_a() -> void:
-	await _play_random(0)
-
-
-func test_random_matches_b() -> void:
-	await _play_random(9)
-
-
-func _play_random(first: int) -> void:
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 12345 + first
-	var all := CreatureRegistry.all()
-	var completed := 0
-	for round_index in range(first, first + 9):
-		await start(all[round_index % all.size()].id, all[(round_index / all.size() + round_index) % all.size()].id, 2)
-		var frames := 0
-		while _battle.phase != Battle.Phase.FINISHED and frames < 14000:
-			for pair: Array in [[_p1, f(0), f(1)], [_p2, f(1), f(0)]]:
-				if rng.randf() < 0.2:
-					var keys: Array = []
-					var toward := RIGHT if pair[2].position.x > pair[1].position.x else LEFT
-					if absf(pair[1].position.x - 240.0) > 170.0:
-						toward = LEFT if pair[1].position.x > 240.0 else RIGHT
-					if rng.randf() < 0.7: keys.append(toward)
-					if rng.randf() < 0.25: keys.append([UP, DOWN, LEFT, RIGHT][rng.randi() % 4])
-					if rng.randf() < 0.4: keys.append(A)
-					if rng.randf() < 0.2: keys.append(B)
-					pair[0].hold(keys)
-			step()
-			frames += 1
-			for fighter in _battle.fighters:
-				if not fighter.position.is_finite() or fighter.velocity.length() > 1200.0:
-					check(false, "valori fuori controllo: %s" % fighter.velocity)
-					return
-		completed += int(_battle.phase == Battle.Phase.FINISHED)
-		print("      %s vs %s: vince P%d in %d s" % [f(0).data.id, f(1).data.id, _battle.winner + 1, frames / 60])
-	check(completed == 9, "partite concluse: %d/15" % completed)
-
-
 ## Le mosse iniziate e finite a terra durano esattamente quanto dichiarato.
 func test_ground_attacks_keep_full_recovery() -> void:
 	for creature in CreatureRegistry.all():
@@ -427,150 +281,21 @@ func test_ground_attacks_keep_full_recovery() -> void:
 				if attack.impulse.y != 0.0 or not attack.usable_on_ground:
 					continue
 				await start(creature.id, &"pyrax")
-				f(1).position.x = 60
+				f(1).position.x = 480
 				f().position.x = 240
 				_fill(f())
 				if attack.grants_charge:
 					f().set_charges(0)
-				_p1.hold([[], [UP], [DOWN], [RIGHT], [LEFT]][direction] + [A if button == 0 else B])
-				step()
-				_p1.hold([])
+				_launch([[], [UP], [DOWN], [RIGHT], [LEFT]][direction] + [A if button == 0 else B])
 				var frames := 0
 				while f().runner.is_running() and frames < 200:
+					# Il fermo immagine di un colpo a segno non fa parte della mossa.
+					frames += int(_battle.freeze == 0)
 					step()
-					# L'hitstop di un colpo a segno non fa parte della mossa.
-					frames += int(f().hitstop == 0)
 				# Lo Schianto di coda a vuoto resta incastrato 16 tick.
 				var expected := attack.total_frames() + (16 if creature.id == &"shadow_razor" and attack == creature.special_down else 0)
 				check(frames == expected, "%s %s: %d frame invece di %d"
 					% [creature.id, attack.display_name, frames, expected])
-
-
-# --- Dune Titan -----------------------------------------------------------
-
-func test_titan_specification() -> void:
-	var titan := _creature(&"dune_titan")
-	# danno, startup, active, recovery, angolo, cooldown, sprite
-	var expected := {
-		&"normal_neutral": [6, 8, 5, 15, 30, 0, 7], &"normal_forward": [10, 10, 5, 20, 35, 0, 9],
-		&"normal_up": [8, 9, 5, 17, 85, 0, 8], &"normal_down": [9, 13, 3, 23, null, 0, 8],
-		&"normal_back": [8, 9, 6, 18, null, 0, 8], &"special_neutral": [0, 19, 10, 37, null, 300, 10],
-		&"special_forward": [16, 40, 15, 30, 40, 180, 12], &"special_up": [12, 13, 7, 35, null, 0, 10],
-		&"special_back": [7, 10, 8, 22, null, 0, 8],
-	}
-	for slot: StringName in expected:
-		var attack: AttackData = titan.get(slot)
-		var row: Array = expected[slot]
-		check(attack.damage == row[0] and attack.startup == row[1] and attack.active == row[2]
-			and attack.recovery == row[3] and attack.cooldown == row[5], "%s: frame data" % slot)
-		check(row[4] == null or attack.launch_angle == row[4], "%s: angolo" % slot)
-		check(titan.sprite_frames.get_frame_count(attack.slot) == row[6], "%s: numero di sprite" % slot)
-	# Il peso entra una volta sola: la velocita' e' moltiplicata per radice(100 / peso).
-	var neutral := titan.stats.duplicate() as CreatureStats
-	neutral.weight = 100.0
-	var attack := titan.normal_neutral
-	check(is_equal_approx(Knockback.launch_speed(attack, 80, titan.stats) / Knockback.launch_speed(attack, 80, neutral),
-		sqrt(100.0 / titan.stats.weight)), "resistenza applicata una sola volta")
-	check(titan.stats.knockback_taken == 1.0, "nessun secondo moltiplicatore")
-
-
-func test_titan_roar_stuns_without_chaining() -> void:
-	await start(&"dune_titan", &"pyrax")
-	_face_off(-45) # Alle spalle: l'onda e' circolare.
-	_p1.hold([B]); step(); _p1.hold([])
-	var roar := f().data.special_neutral
-	step(roar.startup)
-	check(f(1).state == Fighter.State.STUNNED and f(1).percent == 0.0, "stordito senza danno")
-	_p2.hold([A])
-	step(Knockback.hitstop_frames(0.0) + roar.stun_frames - 1)
-	check(f(1).state == Fighter.State.STUNNED, "non puo' agire per 24 frame")
-	step(2)
-	check(f(1).state != Fighter.State.STUNNED, "poi torna libero")
-	_p2.hold([])
-	step(60)
-	# Anche senza cooldown un secondo ruggito ravvicinato non ha effetto.
-	f().runner.reset()
-	_face_off(-45)
-	_p1.hold([B]); step(); _p1.hold([])
-	step(roar.startup + roar.active)
-	check(f(1).state != Fighter.State.STUNNED, "immune allo stordimento ripetuto")
-	step(200)
-	f().runner.reset()
-	_face_off(-45)
-	_p1.hold([B]); step(); _p1.hold([])
-	step(roar.startup + 1)
-	check(f(1).state == Fighter.State.STUNNED, "l'immunita' finisce")
-	await start(&"dune_titan", &"pyrax")
-	_face_off(110)
-	_p1.hold([B]); step(40)
-	check(f(1).state != Fighter.State.STUNNED, "fuori portata")
-
-
-func test_titan_burrowing_charge() -> void:
-	await start(&"dune_titan", &"pyrax")
-	f(1).position.x = 60
-	f().position.x = 200
-	var body := f().hurtboxes()
-	check(body.size() == 3, "tre zone vulnerabili")
-	_p1.hold([RIGHT, B]); step(); _p1.hold([])
-	var charge := f().data.special_forward
-	step(charge.burrow_start)
-	check(f().is_burrowed() and f().visual.visible and f().visual.offset.y > -105.0, "affonda nel terreno")
-	check(f().hurtboxes() == ([Rect2(f().position + Vector2(-19, -9), Vector2(38, 9))] as Array[Rect2]) and f().can_be_hit(), "vulnerabile solo in basso")
-	step(36)
-	check(absf(f().position.x - 284.0) < 0.6, "almeno 84 px sottoterra: %s" % f().position.x)
-	check(not f().is_burrowed() and f().runner.is_active(), "riemerge al primo tick attivo")
-	step(70)
-	check(f().state == Fighter.State.IDLE and f().is_on_floor(), "torna neutrale")
-	_p1.hold([RIGHT, B]); step(); _p1.hold([])
-	check(not f().runner.is_running(), "cooldown di 3 secondi")
-	# Colpita durante lo scavo da un colpo basso: si interrompe e torna visibile.
-	await start(&"dune_titan", &"pyrax")
-	_p1.hold([RIGHT, B]); step(6); _p1.hold([])
-	check(f().is_burrowed(), "sottoterra")
-	f().receive_hit(f(1).data.normal_down, -1)
-	step()
-	check(not f().is_burrowed() and f().visual.visible and f().hurtboxes().size() == 3, "sprite e hurtbox ripristinati")
-	# In aria non parte.
-	await start(&"dune_titan", &"pyrax")
-	f().position.y = 100
-	step(2)
-	_p1.hold([RIGHT, B]); step(3)
-	check(not f().runner.is_running(), "solo a terra")
-	# Verso il vuoto il centro resta a 28 px dal bordo.
-	await start(&"dune_titan", &"pyrax")
-	f().position.x = 380
-	_p1.hold([RIGHT, B]); step(41); _p1.hold([])
-	check(absf(f().position.x - (_battle.arena.ground.end.x - 28.0)) < 0.6, "si ferma prima del bordo: %s" % f().position.x)
-
-
-func test_titan_never_burrows_off_the_edge() -> void:
-	for side: int in [1, -1]:
-		for keys: Array in [[RIGHT if side == 1 else LEFT, B], [DOWN, B]]:
-			await start(&"dune_titan", &"pyrax")
-			f(1).position.x = 240
-			f().facing = side
-			f().position.x = _battle.arena.ground.end.x - 22 if side == 1 else _battle.arena.ground.position.x + 22
-			_p1.hold(keys); step()
-			check(f().runner.is_running(), "scavo avviato")
-			_p1.hold([RIGHT if side == 1 else LEFT])
-			for i in 100:
-				if not f().runner.is_running():
-					break
-				step()
-			_p1.hold([])
-			step(40)
-			check(f().is_on_floor() and f().is_alive() and _battle.arena.ground.grow(1).has_point(f().position),
-				"resta sul terreno: %s" % f().position)
-
-
-func test_titan_ambush() -> void:
-	await start(&"dune_titan", &"pyrax")
-	_face_off(60)
-	_p1.hold([DOWN, B]); step(); _p1.hold([]); step(10)
-	check(f().is_burrowed(), "nascosto sul posto")
-	step(60)
-	check(is_equal_approx(f(1).percent, 13.0), "riemerge nel raggio: %s" % f(1).percent)
 
 
 func _keys_for(slot: String, facing: int) -> Array:
@@ -641,22 +366,24 @@ func _check_usage(ids: Array) -> void:
 				for move: Dictionary in roster[id].moves:
 					var slot := _slot(move)
 					# Stato libero con risorse piene, senza rifare il conto alla rovescia.
-					f(1).position = Vector2(60 if facing > 0 else 420, 204)
+					f(1).position = Vector2(480 if facing > 0 else 0, 204)
+					_battle._order = facing
 					f().spawn(Vector2(240, 80 if airborne else 204), facing)
 					_p1.hold([]); step(2)
 					if airborne:
 						f().position = Vector2(240, 80)
 						f().velocity = Vector2.ZERO
-					f().facing = facing
 					_fill(f())
 					var before := f().ability.icons()
-					_p1.hold(_keys_for(slot, facing)); step()
-					var allowed: bool = ("A" if airborne else "T") in move.use
+					_launch(_keys_for(slot, facing))
+					# In aria la normale bassa e' una mossa a parte.
+					var expected: AttackData = f().data.air_down if airborne and slot == "normal_down" else f().data.get(slot)
+					var allowed: bool = ("A" if airborne else "T") in move.use or expected == f().data.air_down
 					if move.id == "special_neutral" and f().runner.attack == null and allowed:
 						allowed = not f().data.special_neutral.grants_charge # Gia' al massimo.
 					check(f().runner.is_running() == allowed, "%s %s aria=%s verso=%d" % [id, slot, airborne, facing])
 					if allowed:
-						check(f().runner.attack == f().data.get(slot) and f().facing == facing, "%s %s: mossa sbagliata" % [id, slot])
+						check(f().runner.attack == expected and f().facing == facing, "%s %s: mossa sbagliata" % [id, slot])
 					else:
 						check(f().ability.icons() == before, "%s %s: spesa non dovuta" % [id, slot])
 
@@ -693,22 +420,21 @@ func _check_window(ids: Array) -> void:
 			var last := attack.startup + attack.active - 1
 			for tick: int in [attack.startup - 1, attack.startup, last, last + 1]:
 				await start(id, &"pyrax")
-				f(1).position = Vector2(60, 200)
+				f(1).position = Vector2(480, 200)
 				f().position.x = 240
 				if airborne:
 					_place_in_air(f(), Vector2(240, 60))
 				_fill(f())
-				_p1.hold(_keys_for(slot, 1)); step(); _p1.hold([])
-				step(tick - 1)
-				# Il bersaglio compare nella hitbox solo in questo tick.
+				_launch(_keys_for(slot, 1))
+				step(tick)
+				# Il bersaglio compare nella hitbox solo in questo tick, dopo il movimento: i corpi non si spingono.
 				f(1).position = attack.hitbox_at(f().position, 1).get_center() + Vector2(0, 19)
-				f(1).velocity = Vector2.ZERO
-				step()
+				_battle._resolver.resolve(_battle.fighters, _battle.projectiles, _battle.zones)
 				var expected := tick >= attack.startup and tick <= last
 				check((f(1).percent > 0.0) == expected, "%s %s tick %d: colpo=%s" % [id, slot, tick, f(1).percent])
 				var once := f(1).percent
-				step(attack.active)
-				check(f(1).percent == once or once == 0.0, "%s %s: piu' di un impatto" % [id, slot])
+				_battle._resolver.resolve(_battle.fighters, _battle.projectiles, _battle.zones)
+				check(f(1).percent == once, "%s %s: piu' di un impatto" % [id, slot])
 
 
 func test_wild_exact_distances() -> void:
@@ -718,13 +444,11 @@ func test_wild_exact_distances() -> void:
 			[&"thunder_ape", "special_back", -34.0], [&"solar_ram", "special_forward", 60.0], [&"dune_titan", "normal_forward", 18.0]]:
 		for facing: int in [1, -1]:
 			await start(row[0], &"pyrax")
-			f(1).position.x = 40 # Lontano: ricadendo addosso sposterebbe la creatura.
-			f(1).lives = 3
+			f(1).position.x = 240 + 280 * facing # Lontano: il corpo fermerebbe la mossa.
 			f().position.x = 240
-			f().facing = facing
-			var target := f(1)
-			target.invulnerable = 999
-			_p1.hold(_keys_for(row[1], facing)); step(); _p1.hold([])
+			_battle._order = facing
+			step()
+			_launch(_keys_for(row[1], facing))
 			while f().runner.is_running():
 				step()
 			check(absf((f().position.x - 240.0) * facing - row[2]) < 0.6, "%s %s: %.1f px invece di %.0f"
@@ -733,7 +457,7 @@ func test_wild_exact_distances() -> void:
 
 func test_wild_cooldown_starts_on_first_active_tick() -> void:
 	await start(&"ember_wing", &"pyrax")
-	f(1).position.x = 60
+	f(1).position.x = 480
 	var charge := f().data.special_forward
 	_p1.hold([RIGHT, B]); step(); _p1.hold([])
 	step(charge.startup - 1)
@@ -747,9 +471,8 @@ func test_wild_cooldown_starts_on_first_active_tick() -> void:
 	check(f().runner.cooldowns().is_empty(), "interrotta: nessuna ricarica")
 	f().runner.start(charge)
 	step(40)
-	f().position = Vector2(700, 100)
-	step(Battle.RESPAWN_FRAMES + 2)
-	check(f().is_alive() and f().runner.cooldowns().is_empty(), "azzerata al respawn")
+	f().spawn(Vector2(200, 204), 1)
+	check(f().runner.cooldowns().is_empty(), "azzerata a inizio round")
 
 
 func _b2_double_jump() -> void:
@@ -795,8 +518,7 @@ func test_ember_glide() -> void:
 func test_ember_fireball_and_dive() -> void:
 	await start(&"ember_wing", &"pyrax")
 	f().position.x = 100
-	f(1).position = Vector2(240, 40)
-	f(1).invulnerable = 999
+	f(1).position.x = 520
 	_p1.hold([B]); step(); _p1.hold([])
 	step(f().data.special_neutral.startup)
 	check(_battle.projectiles.size() == 1, "un proiettile al primo tick attivo")
@@ -811,7 +533,7 @@ func test_ember_fireball_and_dive() -> void:
 	check(age == 54, "dura 54 tick: %d" % age)
 	# Atterrando durante il cono il colpo si spegne ma il recupero resta intero.
 	await start(&"ember_wing", &"pyrax")
-	f(1).position.x = 60
+	f(1).position.x = 480
 	_place_in_air(f(), Vector2(240, 60))
 	var dive := f().data.special_down
 	_p1.hold([DOWN, B]); step(); _p1.hold([])
@@ -839,9 +561,8 @@ func test_storm_charges() -> void:
 		check(f().charges == expected, "carica %d" % expected)
 		step(60)
 	check(f().ability.power > 0, "elettrificato alla terza")
-	f().position = Vector2(700, 100)
-	step(Battle.RESPAWN_FRAMES + 2)
-	check(f().charges == 0 and f().ability.power == 0, "azzerate al respawn")
+	f().spawn(Vector2(120, 204), 1)
+	check(f().charges == 0 and f().ability.power == 0, "azzerate a inizio round")
 
 
 func test_wild_mirror_instances_are_independent() -> void:
@@ -856,22 +577,6 @@ func test_wild_mirror_instances_are_independent() -> void:
 		check(f(0).stats.max_charges == 0 or (f(0).charges == 1 and f(1).charges == 0), "cariche separate")
 		f(0).glide_left = 3
 		check(f(1).glide_left == f(1).stats.glide_frames, "planata separata")
-
-
-func test_wild_launch_at_low_and_high_percent() -> void:
-	for id: StringName in [&"ember_wing", &"storm_fang"]:
-		var distances: Array[float] = []
-		for percent: float in [0.0, 100.0]:
-			await start(id, &"dune_titan")
-			_face_off(44)
-			f(1).percent = percent
-			_p1.hold([RIGHT, A]); step(); _p1.hold([])
-			step(16)
-			var hit_at := f(1).position
-			step(25)
-			distances.append(f(1).position.distance_to(hit_at))
-		print("      %s: lancio %.0f px a 0%%, %.0f px a 100%%" % [id, distances[0], distances[1]])
-		check(distances[1] > distances[0] * 1.5, "%s: il lancio cresce" % id)
 
 
 func test_vertical_wins_on_diagonals() -> void:
@@ -937,17 +642,6 @@ func _dummy(damage: float) -> AttackData:
 	return attack
 
 
-func test_kit_launch_formula() -> void:
-	var stats := CreatureStats.new()
-	stats.weight = 100.0
-	var attack := _dummy(10.0)
-	check(is_equal_approx(Knockback.launch_speed(attack, 10.0, stats), 170.5), "0%% prima del colpo: 170,5")
-	check(is_equal_approx(Knockback.launch_speed(attack, 110.0, stats), 355.5), "100%% prima del colpo: 355,5")
-	stats.weight = 150.0
-	check(Knockback.launch_speed(attack, 110.0, stats) < 355.5, "piu' peso, meno lancio")
-	check(Knockback.launch_velocity(300.0, 150.0, 1).x < 0.0, "150 gradi lancia dietro")
-
-
 func test_gale_ring_reflects() -> void:
 	await start(&"gale_crown", &"ember_wing")
 	f().position.x = 200
@@ -982,7 +676,7 @@ func test_gale_ring_reflects() -> void:
 func test_ram_furnace() -> void:
 	await start(&"solar_ram", &"pyrax")
 	f().position.x = 200
-	f(1).position.x = 60
+	f(1).position.x = 480
 	f().set_charges(2)
 	_press([DOWN, B], 3)
 	check(not f().runner.is_running(), "con due finestre non parte")
@@ -1021,27 +715,6 @@ func test_blast_beats_counter() -> void:
 	step(26)
 	_press([LEFT, B], 6)
 	check(is_equal_approx(f().percent, 19.0), "la detonazione ad area supera la schivata: %s" % f().percent)
-
-
-func test_rex_frenzy() -> void:
-	for row: Array in [[83.0, 14.0, 28], [84.0, 16.0, 34]]:
-		for contact in [true, false]:
-			await start(&"savage_rex", &"pyrax")
-			f().position.x = 200
-			f(1).position.x = 260 if contact else 60
-			f().percent = row[0]
-			var charge := f().data.special_forward
-			_press([RIGHT, B], charge.startup + charge.active - 1)
-			while f().hitstop > 0:
-				step()
-			var recovery := 0
-			while f().runner.is_running() and recovery < 90:
-				step()
-				recovery += int(f().hitstop == 0)
-			if contact:
-				check(is_equal_approx(f(1).percent, row[1]), "danno a %d%%: %s" % [row[0], f(1).percent])
-			else:
-				check(absi(recovery - int(row[2])) <= 1, "recupero a vuoto a %d%%: %d" % [row[0], recovery])
 
 
 func test_razor_counter_window() -> void:
@@ -1110,7 +783,7 @@ func test_ape_grabs() -> void:
 	# KO di chi afferra: il bersaglio torna libero.
 	await _duel(&"thunder_ape", &"pyrax", 24)
 	_press([DOWN, B], 9)
-	_battle._eliminate(f())
+	f().knock_out()
 	step(2)
 	check(f(1).state != Fighter.State.GRABBED, "libero dopo il KO")
 	# Passo ombra non ferma le prese.
@@ -1170,7 +843,7 @@ func test_bubble_foam() -> void:
 	for own in [false, true]:
 		await start(&"bubble_spirit", &"pyrax")
 		f().position.x = 200
-		f(1).position = Vector2(60, 204)
+		f(1).position = Vector2(480, 204)
 		if own:
 			_battle.add_zone(FieldZone.Kind.FOAM, f(), 200, 88, 180, 1)
 		_press([RIGHT, B], 40)
@@ -1182,7 +855,7 @@ func test_bubble_foam() -> void:
 func test_blast_fuses() -> void:
 	await start(&"blast_fist", &"pyrax")
 	f().position.x = 200
-	f(1).position.x = 60
+	f(1).position.x = 480
 	check(f().charges == 1, "parte con una capsula")
 	_press([DOWN, B], 12)
 	check(f().charges == 0 and _battle.zones.size() == 1 and _battle.zones[0].position.x == 218.0, "mina posata")
@@ -1201,7 +874,7 @@ func test_blast_fuses() -> void:
 	check(is_equal_approx(f(1).percent, 16.0) and _battle.zones.is_empty(), "il marchio esplode una volta: %s" % f(1).percent)
 	await start(&"blast_fist", &"pyrax")
 	f().position.x = 200
-	f(1).position.x = 60
+	f(1).position.x = 480
 	_press([RIGHT, B], 20)
 	check(f().charges == 1, "a vuoto la capsula resta")
 
@@ -1272,11 +945,6 @@ func test_plague_seals() -> void:
 	f(1).percent = 0.0
 	_press([A], 12)
 	check(is_equal_approx(f(1).percent, 7.0) and f().ability.seals == 0, "+2 e nessun sigillo: %s" % f(1).percent)
-	step(230)
-	f().ability.seals = 2
-	f().ability._seal_left = 240
-	_battle._eliminate(f(1))
-	check(f().ability.seals == 0, "spariscono con il KO del bersaglio")
 
 
 func test_blocked_in_hitstun_and_cooldown() -> void:
@@ -1297,33 +965,6 @@ func test_blocked_in_hitstun_and_cooldown() -> void:
 		f().runner.cooldowns()[attack] = 50
 		_p1.hold([RIGHT, B]); step(2)
 		check(f().runner.attack != attack, "%s: bloccata dalla ricarica" % id)
-
-
-func test_respawn_protection_ends_on_attack() -> void:
-	await start(&"ember_wing", &"pyrax")
-	_battle._eliminate(f())
-	step(Battle.RESPAWN_FRAMES + 1)
-	check(f().is_alive() and f().invulnerable > 80, "protetta al rientro")
-	_press([A], 1)
-	check(f().invulnerable == 0, "la protezione finisce attaccando")
-
-
-func test_double_ko_is_a_draw() -> void:
-	await start(&"ember_wing", &"solar_ram", 1)
-	f(0).position = Vector2(700, 100)
-	f(1).position = Vector2(-300, 100)
-	step()
-	check(_battle.phase == Battle.Phase.FINISHED and _battle.winner == -1, "pareggio")
-
-
-func test_ko_clears_entities() -> void:
-	await start(&"abyss_leviathan", &"blast_fist")
-	_battle.add_zone(FieldZone.Kind.POOL, f(), 150, 44, 240, 2)
-	f(1).ability._light(150.0).bearer = f()
-	_battle._on_projectile_requested(f().data.special_neutral, f())
-	_battle._eliminate(f())
-	step()
-	check(_battle.zones.is_empty() and _battle.projectiles.is_empty(), "nessun residuo")
 
 
 func test_mirror_of_every_new_fighter() -> void:
@@ -1354,20 +995,20 @@ func test_pause_freezes_fuses_and_projectiles() -> void:
 func test_rage_is_optional() -> void:
 	await start(&"ember_wing", &"pyrax")
 	f().percent = 99.0
-	f().receive_hit(_dummy(5.0), 1)
+	step(2)
 	check(f().rage_left == 0, "senza modalita' non si attiva")
 	GameSession.rage_enabled = true
 	await start(&"ember_wing", &"pyrax")
+	var cut := _shared_rules.cut_ticks + 1
 	f().percent = 99.0
-	f().receive_hit(_dummy(5.0), 1)
-	check(f().rage_left == Fighter.RAGE_FRAMES and f().ability.get("_rage_flight_ready") == true, "riserva di volo")
+	step(cut)
+	check(f().rage_left == _shared_rules.rage_ticks and f().ability.get("_rage_flight_ready") == true, "riserva di volo")
 	step(400)
-	f().receive_hit(_dummy(5.0), 1)
-	check(f().rage_left == 0, "una volta per vita")
+	check(f().rage_left == 0, "una volta per round")
 	for row: Array in [[&"solar_ram", 1], [&"blast_fist", 2]]:
 		await start(row[0], &"pyrax")
 		f().percent = 99.0
-		f().receive_hit(_dummy(5.0), 1)
+		step(cut)
 		check(f().charges == row[1], "%s: risorsa all'attivazione" % row[0])
 	await start(&"plague_eclipse", &"pyrax")
 	_face_off(34)
@@ -1379,7 +1020,7 @@ func test_rage_is_optional() -> void:
 	_press([DOWN, B], 10)
 	check(f().ability.ring_left == 145, "anello piu' lungo")
 	f().spawn(Vector2(200, 204), 1)
-	check(f().rage_left == 0, "azzerata al rientro")
+	check(f().rage_left == 0, "azzerata a inizio round")
 	GameSession.rage_enabled = false
 
 
@@ -1468,10 +1109,9 @@ func test_stages_match_catalog_measures() -> void:
 			var left := 240.0 - width * 0.5
 			var right := 240.0 + width * 0.5
 			check(arena.ground.position == Vector2(left, 203) and arena.ground.end.x == right, "%s: piano" % tag)
-			check(arena.limits == Rect2(left - 85, -32, width + 170, 334), "%s: limiti %s" % [tag, arena.limits])
 			step(10)
 			for i in 2:
-				check(f(i).is_on_floor() and absf(f(i).position.y - 203.0) < 0.2 and absf(f(i).position.x - [128.0, 352.0][i]) < 1.0,
+				check(f(i).is_on_floor() and absf(f(i).position.y - 203.0) < 0.2 and absf(f(i).position.x - 240.0 - [-0.5, 0.5][i] * _shared_rules.starting_gap) < 1.0,
 					"%s: appoggio iniziale %s" % [tag, f(i).position])
 			# Ai due estremi restano appoggiati e inquadrati.
 			f().position = Vector2(left + 12, 203)
@@ -1481,10 +1121,6 @@ func test_stages_match_catalog_measures() -> void:
 			for i in 2:
 				check(f(i).is_on_floor() and f(i).is_alive(), "%s: in piedi sul bordo" % tag)
 				check(absf(f(i).position.x - arena.stage.cam.position.x) * zoom < 240.0, "%s: bordo inquadrato" % tag)
-			for point: Vector2 in [Vector2(left - 84, 100), Vector2(right + 84, 100), Vector2(240, -31), Vector2(240, 301)]:
-				check(not arena.is_out(point), "%s: ancora dentro %s" % [tag, point])
-			for point: Vector2 in [Vector2(left - 86, 100), Vector2(right + 86, 100), Vector2(240, -33), Vector2(240, 303)]:
-				check(arena.is_out(point), "%s: fuori %s" % [tag, point])
 
 
 func test_stage_platform_is_one_way() -> void:
@@ -1504,30 +1140,6 @@ func test_stage_platform_is_one_way() -> void:
 		step()
 		highest = minf(highest, f().position.y)
 	check(highest < 200.0 and f().is_on_floor(), "risale dal basso e si appoggia: %s" % highest)
-
-
-func test_stage_knockout_and_camera() -> void:
-	_stage = "moga"
-	_stage_width = 640
-	await start(&"pyrax", &"gorhorn")
-	f().position = Vector2(-60, 203)
-	step(60)
-	check(f().is_alive(), "fuori dal vecchio schermo ma ancora in gioco")
-	var before: Vector2 = _battle.arena.stage.cam.position
-	f().position = Vector2(-200, 150)
-	step(2)
-	check(not f().is_alive() and f().lives == 2 and before != Vector2.ZERO, "eliminato oltre il limite")
-	step(80)
-	check(absf(_battle.arena.stage.cam.position.x - f(1).position.x) < 4.0, "segue il superstite: %s" % _battle.arena.stage.cam.position)
-	step(30)
-	check(f().is_alive() and f().percent == 0.0 and f().position.x > 0.0, "rientra")
-	# Eliminazione simultanea all'ultima vita: pareggio.
-	await start(&"pyrax", &"gorhorn", 1)
-	f().position = Vector2(-200, 100)
-	f(1).position = Vector2(700, 100)
-	step(2)
-	check(_battle.phase == Battle.Phase.FINISHED and _battle.winner == -1, "pareggio")
-	step(60)
 
 
 func test_stage_choice_is_kept_and_validated() -> void:
@@ -1628,6 +1240,13 @@ func _tap(keys: Array, who: ScriptedInput = null) -> void:
 	pad.hold(keys)
 	step()
 	pad.hold([])
+
+
+## Preme e rilascia; la normale in avanti da terra parte al rilascio, senza carica.
+func _launch(keys: Array) -> void:
+	_tap(keys)
+	if f().state == Fighter.State.CHARGE:
+		step()
 
 
 func _touching(id: StringName, rival: StringName) -> float:
@@ -2265,7 +1884,6 @@ func test_classic_rex_rocks() -> void:
 		step()
 	while f(1).position.x - _battle.projectiles[0].position.x > 56.0:
 		step()
-	f(1).input.cancel_opposites = true
 	_tap([DODGE], _p2)
 	step(3)
 	var at_dodge := f(1).percent
@@ -2584,7 +2202,7 @@ func test_classic_beta_clips() -> void:
 	for id in COMPLETE:
 		var data := _creature(id)
 		var clips: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(_set_folder(id) + "clips.json"))
-		check(data.sprite_frames.get_animation_names().size() == clips.size() and clips.size() == {&"ember_wing": 25, &"inferno_blade": 25, &"shadow_razor": 26}.get(id, 24), "%s: clip" % id)
+		check(data.sprite_frames.get_animation_names().size() == clips.size() and clips.size() == {&"ember_wing": 25, &"inferno_blade": 25, &"shadow_razor": 26, &"dune_titan": 26}.get(id, 24), "%s: clip" % id)
 		for anim: String in clips:
 			for i in clips[anim].frames.size():
 				var texture := data.sprite_frames.get_frame_texture(anim, i) as AtlasTexture
@@ -2735,10 +2353,9 @@ func test_classic_b2_bonus() -> void:
 
 func test_classic_beta_burrow() -> void:
 	for side: int in [1, -1]:
-		var ahead := RIGHT if side > 0 else LEFT
-		# Passa sotto la palla di fuoco e sbuca oltre il rivale, girata verso di lui.
+		# La palla di fuoco passa sopra; allo scadere riemerge sul posto.
 		await _classic_duel(&"dune_titan", &"ember_wing", 110.0, side)
-		_tap([ahead, B]); step(4)
+		_tap([DOWN, B]); step(8)
 		check(f().is_burrowed() and f().visual.visible, "affonda")
 		_battle._on_projectile_requested(f(1).data.special_neutral, f(1))
 		var ball := _battle.projectiles[0]
@@ -2748,7 +2365,7 @@ func test_classic_beta_burrow() -> void:
 			step()
 			passed = passed or absf(ball.position.x - f().position.x) < 28.0
 		check(passed and f().percent == 0.0, "la palla di fuoco passa sopra")
-		check((f().position.x - f(1).position.x) * side > 50.0 and f().facing == -side and f(1).facing == side, "sbuca oltre il rivale")
+		check(f().facing == side and f().runner.is_active(), "riemerge verso il rivale")
 		# Colpo basso contro immersione: si interrompe tutto. Colpo medio: passa sopra.
 		for low in [true, false]:
 			await _classic_duel(&"dune_titan", &"ember_wing", 58.0, side)
@@ -2759,7 +2376,7 @@ func test_classic_beta_burrow() -> void:
 			check(f().percent == (7.0 if low else 0.0), "%s: %s" % ["basso" if low else "medio", f().percent])
 			if low:
 				check(not f().is_burrowed() and f().hurtbox().size.y == 40.0 and f().visual.offset.y == -105.0, "corpo ripristinato")
-			step(60)
+			step(110)
 			check(f(1).percent == (0.0 if low else 13.0), "riemersione: %s" % f(1).percent)
 	# Contro i due muri, in tutte le lunghezze.
 	for width: int in [374, 640, 800]:
@@ -2770,46 +2387,11 @@ func test_classic_beta_burrow() -> void:
 			f().position.x = ground.end.x - 40 if side > 0 else ground.position.x + 40
 			f(1).position.x = ground.get_center().x
 			step(2)
-			f().facing = side
-			f()._begin_attack(f().data.special_forward, Vector2.ZERO)
-			for i in 90:
+			f()._begin_attack(f().data.special_down, Vector2.ZERO)
+			_p1.hold([RIGHT if side > 0 else LEFT])
+			for i in 130:
 				step()
 				check(f().position.x >= ground.position.x + 27.9 and f().position.x <= ground.end.x - 27.9, "dentro i muri")
-	# Rage: 18 e 15.
-	GameSession.rage_enabled = true
-	for row: Array in [["special_forward", 110.0, 18.0], ["special_down", 58.0, 15.0]]:
-		await _classic_duel(&"dune_titan", &"savage_rex", row[1])
-		f().percent = 99.0
-		step(55)
-		f()._begin_attack(f().data.get(row[0]), Vector2.ZERO)
-		step(60)
-		check(f(1).percent == row[2], "%s in Rage: %s" % [row[0], f(1).percent])
-	GameSession.rage_enabled = false
-
-
-func test_classic_beta_roar() -> void:
-	for rival in BETA:
-		for side: int in [1, -1]:
-			await _classic_duel(&"dune_titan", rival, _touching(&"dune_titan", rival), side)
-			_tap([B])
-			while f(1).state != Fighter.State.STUNNED and f().runner.is_running():
-				step()
-			var at := f(1).position
-			check(f(1).percent == 0.0 and f(1).stun_immunity == 120, "0 danni, immune 120 tick")
-			_battle.freeze = 0
-			_p2.hold([A])
-			step(23)
-			check(f(1).state == Fighter.State.STUNNED and f(1).position == at, "fermo per 24 tick")
-			step(3)
-			_p2.hold([])
-			check(f(1).state != Fighter.State.STUNNED, "poi libero")
-			step(40)
-			f().runner.reset()
-			_place_duel(58.0, side)
-			_tap([B]); step(70)
-			check(f(1).state != Fighter.State.STUNNED, "protetto dal secondo ruggito")
-			_tap([A]); step(12)
-			check(f(1).percent == 6.0, "la protezione vale solo per il ruggito")
 
 
 func test_classic_beta_projectiles() -> void:
@@ -3009,7 +2591,7 @@ func _snapshot() -> Array:
 	for i in 2:
 		var who := f(i)
 		world.append([who.position, who.velocity, who.facing, who.state, who.state_frame, who.percent, who.runner.attack, who.runner.frame,
-			who.runner.cooldowns().duplicate(), who.stun_immunity, who.invulnerable, who.dodge_cooldown, who.rage_left, who.poison_left,
+			who.runner.cooldowns().duplicate(), who.stun_immunity, who.dodge_cooldown, who.rage_left, who.poison_left,
 			who.charges, who.glide_left, who.input._press_age.duplicate(), who.visual.animation, who.visual.frame])
 	for projectile in _battle.projectiles:
 		world.append([projectile.position, projectile.velocity])
@@ -3097,7 +2679,7 @@ func test_classic_rage_input_and_pause() -> void:
 	check(f().state == Fighter.State.ATTACK, "poi attacca")
 	# Una pressione gia' in coda resta valida dopo la scena.
 	await _classic_duel(&"storm_fang", &"savage_rex", 200.0)
-	f()._set_state(Fighter.State.LAND); f()._lag_frames = 5
+	f()._set_state(Fighter.State.LAND)
 	f().percent = 80.0
 	_tap([A])
 	check(_battle.in_cut() and f().state == Fighter.State.LAND, "in coda")
@@ -3359,6 +2941,14 @@ func test_classic_guard() -> void:
 
 
 ## Il danno che passa non mette KO; senza tenuta la guardia si rompe; prese e ruggiti non si parano.
+## Un ruggito che stordisce senza danni: nessuna creatura lo usa piu', la regola resta.
+func _stunning_roar() -> AttackData:
+	var roar := _creature(&"dune_titan").special_neutral.duplicate() as AttackData
+	roar.damage = 0.0
+	roar.stun_frames = 24
+	return roar
+
+
 func test_classic_guard_limits() -> void:
 	var rules := GameSession.rules()
 	await _classic_duel(&"ember_wing", &"dune_titan", 60.0)
@@ -3396,7 +2986,7 @@ func test_classic_guard_limits() -> void:
 	# Ruggito.
 	await _classic_duel(&"dune_titan", &"ember_wing", 60.0)
 	_p2.hold([GUARD]); step(10)
-	f()._begin_attack(f().data.special_neutral, Vector2.ZERO)
+	f()._begin_attack(_stunning_roar(), Vector2.ZERO)
 	step(40)
 	check(f(1).stun_immunity > 0 and f(1).guard_left == rules.guard_stamina, "il ruggito stordisce")
 
@@ -4129,48 +3719,47 @@ func test_classic_tuono_bodies() -> void:
 	check(f(1).percent == 0.0, "colpo basso sotto chi salta")
 
 
+## Chi scava passa sotto il rivale e riemerge accanto a lui, mai dentro; al muro resta dal lato libero.
 func test_classic_tuono_dig() -> void:
 	for player in 2:
 		for side: int in [1, -1]:
 			for rival in BETA:
-				for gap: float in [58.0, 135.0, 270.0]:
-					for corner in [false, true]:
-						await _classic_duel(&"dune_titan" if player == 0 else rival, rival if player == 0 else &"dune_titan")
-						_dig(f(player), f(1 - player), player, side, gap, corner)
-						_battle.free()
-						_battle = null
+				for corner in [false, true]:
+					await _classic_duel(&"dune_titan" if player == 0 else rival, rival if player == 0 else &"dune_titan")
+					_dig(f(player), f(1 - player), player, side, corner)
 	# In volo sopra la testa si passa e non si viene spostati.
 	await _classic_duel(&"dune_titan", &"ember_wing", 110.0)
-	_tap([RIGHT, B]); step(38)
+	_tap([DOWN, B]); step(10)
 	f(1).position = f().position - Vector2(0, 90)
 	f(1).velocity = Vector2.ZERO
-	step(3)
-	check(not f().is_burrowed() and f(1).position.y < 203.0 - 60.0, "rivale in aria")
+	var above := f(1).position.x
+	_tap([B])
+	check(not f().is_burrowed() and f(1).position.x == above and f(1).position.y < 203.0 - 60.0, "rivale in aria")
 
 
-func _dig(digger: Fighter, rival: Fighter, player: int, side: int, gap: float, corner: bool) -> void:
+func _dig(digger: Fighter, rival: Fighter, player: int, side: int, corner: bool) -> void:
 	var ground := _battle.arena.ground
-	var half := rival.stats.hurtbox_size.x * 0.5
+	var half := rival.half_width()
 	rival.position.x = 240.0 if not corner else ground.end.x - half if side > 0 else ground.position.x + half
-	digger.position.x = rival.position.x - side * gap
+	digger.position.x = rival.position.x - side * 100.0
 	_battle._order = signf(f(1).position.x - f().position.x)
 	step(2)
-	var tag := "g%d %s a %d lato %d%s" % [player, rival.data.id, gap, side, " angolo" if corner else ""]
+	var tag := "g%d %s lato %d%s" % [player, rival.data.id, side, " angolo" if corner else ""]
 	var still := rival.position.x
 	var pad := _p1 if player == 0 else _p2
-	_tap([RIGHT if side > 0 else LEFT, B], pad)
-	for i in 39:
+	_tap([DOWN, B], pad)
+	pad.hold([RIGHT if side > 0 else LEFT])
+	for i in 70:
 		step()
-		if rival.position.x != still or i > 3 and not digger.is_burrowed():
-			check(false, "%s: tick %d" % [tag, i])
-	step()
+	check(digger.is_burrowed() and rival.position.x == still, "%s: sottoterra non sposta" % tag)
+	_tap([B], pad)
 	var away := (digger.position.x - rival.position.x) * side
-	var body := digger.half_width() + rival.half_width()
-	check(not digger.is_burrowed() and rival.position.x == still and absf(away) >= body - 0.01, "%s: corpi separati (%s)" % [tag, away])
-	check((away > 0.0) == (gap < 200.0 and not corner), "%s: lato di uscita" % tag)
-	check(digger.facing == (-side if away > 0.0 else side) and rival.facing == -digger.facing, "%s: di fronte" % tag)
-	step(45)
-	check(rival.percent == (16.0 if gap < 200.0 else 0.0), "%s: danno %s" % [tag, rival.percent])
+	check(not digger.is_burrowed() and rival.position.x == still
+		and absf(away) >= digger.half_width() + half - 0.01, "%s: corpi separati (%s)" % [tag, away])
+	check((away > 0.0) == not corner, "%s: lato di uscita" % tag)
+	check(digger.facing == (-side if away > 0.0 else side), "%s: di fronte" % tag)
+	step(30)
+	check(rival.percent == 13.0, "%s: danno %s" % [tag, rival.percent])
 
 
 func test_classic_tuono_up_and_jump() -> void:
@@ -4305,7 +3894,7 @@ func test_classic_tuono_panels() -> void:
 
 func test_classic_burrow_lengths() -> void:
 	for side: int in [1, -1]:
-		for row: Array in [["special_forward", 36, 162.0], ["special_down", 48, 0.0]]:
+		for row: Array in [["special_down", 90, 0.0]]:
 			await _classic_duel(&"dune_titan", &"ember_wing", 300.0, side)
 			var from := f().position.x
 			f()._begin_attack(f().data.get(row[0]), Vector2.ZERO)
@@ -4330,7 +3919,6 @@ func _bot_duel(p1: StringName, p2: StringName, mode: BotInput.Mode, level: BotIn
 		var bot := BotInput.new(i)
 		bot.random.seed = seed_value * 10 + i
 		bot.fighter = f(i)
-		bot.cancel_opposites = true
 		f(i).input = bot
 
 
@@ -4456,7 +4044,7 @@ func test_classic_bot_guards() -> void:
 				break
 	check(guards > 10 and guards < 50, "il bot para a volte: %d su 60" % guards)
 	var bot := f(1).input as BotInput
-	check(not bot._can_guard(_creature(&"thunder_ape").special_down) and not bot._can_guard(_creature(&"dune_titan").special_neutral), "prese e ruggiti no")
+	check(not bot._can_guard(_creature(&"thunder_ape").special_down) and not bot._can_guard(_stunning_roar()), "prese e ruggiti no")
 	GameSession.bot_mode = BotInput.Mode.FIGHT
 
 

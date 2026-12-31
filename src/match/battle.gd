@@ -1,25 +1,23 @@
 class_name Battle
 extends Node2D
-## Regole della partita: ordine di aggiornamento, vite, eliminazioni, fine del gioco.
+## Regole della partita: ordine di aggiornamento, round, muri, fine del gioco.
 
 signal phase_changed(phase: Phase)
-signal life_lost(player: int, lives_left: int)
 signal finished(winner: int) ## -1 = pareggio
 
 enum Phase { COUNTDOWN, FIGHTING, FINISHED, ROUND_OVER }
 
 const FIGHTER_SCENE := preload("res://scenes/fighter.tscn")
-const COUNTDOWN_FRAMES := 180
-## Annuncio del round e pausa sul risultato, in Classic.
+## Annuncio del round e pausa sul risultato.
 const ROUND_INTRO := 90
 const ROUND_RESULT := 130
 ## Dopo il KO, dentro ROUND_RESULT: fermo immagine, poi un tick mostrato ogni KO_SLOW_RATE.
 const KO_HOLD := 12
 const KO_SLOW := 48
 const KO_SLOW_RATE := 3
-const RESPAWN_FRAMES := 90
-const PUSH_SPEED := 0.6
 const REFILL_DELAY := 120
+## Un pixel sopra il terreno: le creature si appoggiano da sole nel primo frame.
+const SPAWN_LIFT := 1.0
 ## Fermo immagine di una parata perfetta e di una guardia rotta.
 const PERFECT_FREEZE := 9
 const RAGE_ROAR := preload("res://assets/sounds/roar.wav")
@@ -30,7 +28,6 @@ const RAGE_ROAR := preload("res://assets/sounds/roar.wav")
 var phase := Phase.COUNTDOWN
 var phase_frame := 0
 var winner := -1
-## Regole Classic, oppure null nella modalita' precedente.
 var rules: ClassicRules
 var round_number := 1
 var rounds_won: Array[int] = [0, 0]
@@ -141,36 +138,6 @@ func set_test_models(enabled: bool) -> void:
 	add_child(_models_notice)
 
 
-## Avanza la partita di un frame.
-func step() -> void:
-	if rules:
-		_step_classic()
-		return
-	stage_tick += 1
-	phase_frame += 1
-	if phase == Phase.COUNTDOWN:
-		_step_countdown()
-	_apply_ground_effects()
-	for fighter in fighters:
-		fighter.tick()
-	_aim_burrows()
-	_separate_fighters()
-	_raise_dust()
-	for projectile in projectiles:
-		projectile.tick()
-	# Anche micce e piste si fermano durante l'hitstop.
-	if not fighters.any(func(fighter: Fighter) -> bool: return fighter.hitstop > 0):
-		for zone in zones:
-			zone.tick()
-	if phase == Phase.FIGHTING:
-		_resolver.resolve(fighters, projectiles, zones)
-	_remove_expired_zones()
-	_remove_expired_projectiles()
-	_check_limits()
-	particles.tick()
-	_update_camera()
-
-
 func _update_camera() -> void:
 	_shake = maxf(_shake * 0.86 - 0.05, 0.0)
 	# Trema solo l'inquadratura: spostare il nodo World muoverebbe anche i corpi fisici.
@@ -194,7 +161,6 @@ func _add_fighter(player: int) -> void:
 	if fighter_input is BotInput:
 		fighter_input.fighter = fighter
 	fighter.setup(GameSession.creature_for(player), player, fighter_input)
-	fighter.lives = GameSession.starting_lives
 	fighter.controls_enabled = false
 	fighter.ground_limits = Vector2(arena.ground.position.x, arena.ground.end.x)
 	fighter.spawn(_spawn_point(player), 1 if player == 0 else -1)
@@ -269,31 +235,14 @@ func _apply_ground_effects() -> void:
 
 
 func _step_countdown() -> void:
-	if phase_frame < COUNTDOWN_FRAMES and (phase_frame == 1 if rules else phase_frame % 60 == 1):
+	if phase_frame == 1:
 		Sfx.play(&"count", 0.0)
-	if phase_frame >= (ROUND_INTRO if rules else COUNTDOWN_FRAMES):
+	if phase_frame >= ROUND_INTRO:
 		Sfx.play(&"fight", 0.0)
 		for fighter in fighters:
 			fighter.controls_enabled = true
 			fighter.input.clear_buffer()
 		_set_phase(Phase.FIGHTING)
-
-
-## Impedisce alle creature a terra di restare perfettamente sovrapposte.
-func _separate_fighters() -> void:
-	var a := fighters[0]
-	var b := fighters[1]
-	if a.is_burrowed() or b.is_burrowed() or a.grab_target or b.grab_target:
-		return
-	if not a.is_alive() or not b.is_alive() or not a.is_on_floor() or not b.is_on_floor():
-		return
-	var distance := b.position.x - a.position.x
-	var minimum := (a.stats.hurtbox_size.x + b.stats.hurtbox_size.x) * 0.4
-	if absf(distance) >= minimum:
-		return
-	var direction := signf(distance) if distance != 0.0 else 1.0
-	a.position.x -= direction * PUSH_SPEED
-	b.position.x += direction * PUSH_SPEED
 
 
 func _on_attack_started(attack: AttackData, fighter: Fighter) -> void:
@@ -304,7 +253,7 @@ func _on_attack_started(attack: AttackData, fighter: Fighter) -> void:
 ## Scia di chi scava e polvere sollevata dai colpi a terra.
 func _raise_dust() -> void:
 	for fighter in fighters:
-		if fighter.state != Fighter.State.ATTACK or fighter.hitstop > 0 or not fighter.is_on_floor():
+		if fighter.state != Fighter.State.ATTACK or not fighter.is_on_floor():
 			continue
 		var runner := fighter.runner
 		var attack := runner.attack
@@ -362,7 +311,7 @@ func _on_hit_landed(at: Vector2, attack: AttackData, target: Fighter, bonus := 0
 	if attack.stun_frames > 0 and target.state != Fighter.State.STUNNED:
 		return # Immune: il ruggito non ha avuto effetto.
 	var damage := attack.damage + bonus
-	if rules and (damage > 0.0 or attack.stun_frames > 0):
+	if damage > 0.0 or attack.stun_frames > 0:
 		freeze = maxi(freeze, rules.hitstop_for(damage))
 	if attack.impact_strip:
 		var impact := ImpactFx.new()
@@ -393,66 +342,14 @@ func _on_hit_guarded(at: Vector2, attack: AttackData, target: Fighter, bonus: fl
 		Sfx.play_guard(&"guard")
 
 
-func _check_limits() -> void:
-	for fighter in fighters:
-		if fighter.is_alive():
-			if arena.is_out(fighter.center()):
-				_eliminate(fighter)
-		elif phase == Phase.FIGHTING and fighter.lives > 0 and fighter.state_frame >= RESPAWN_FRAMES:
-			fighter.spawn(arena.respawn_points[fighter.player], 1 if fighter.player == 0 else -1, true)
-	if phase == Phase.FIGHTING:
-		_check_victory()
-
-
-func _eliminate(fighter: Fighter) -> void:
-	var inward := arena.inward_from(fighter.center())
-	fighter.knock_out()
-	# Spariscono le sue entita' e gli effetti che portava addosso.
-	for zone in zones:
-		if zone.source == fighter or zone.bearer == fighter:
-			zone.expired = true
-			zone.exploding = false
-	for projectile in projectiles.duplicate():
-		if projectile.shooter == fighter:
-			projectiles.erase(projectile)
-			projectile.queue_free()
-	for other in fighters:
-		if other != fighter:
-			other.ability.on_opponent_ko()
-	# L'animazione di eliminazione si vede sul bordo dello schermo, non oltre.
-	var view := get_viewport().canvas_transform.affine_inverse()
-	fighter.position = fighter.position.clamp(view * Vector2(24, 50), view * Vector2(456, 262))
-	particles.blast(fighter.center() - inward * 24.0, inward, GameSession.PLAYER_COLORS[fighter.player])
-	_shake = 7.0
-	Sfx.play(&"ko")
-	# A partita finita chi cade non perde altre vite: il risultato e' gia' deciso.
-	if phase == Phase.FIGHTING:
-		fighter.lives -= 1
-		life_lost.emit(fighter.player, fighter.lives)
-
-
-func _check_victory() -> void:
-	var standing := fighters.filter(func(f: Fighter) -> bool: return f.lives > 0)
-	if standing.size() > 1:
-		return
-	winner = -1 if standing.is_empty() else (standing[0] as Fighter).player
-	for fighter in fighters:
-		fighter.controls_enabled = false
-		fighter.celebrating = fighter.player == winner
-	_set_phase(Phase.FINISHED)
-	finished.emit(winner)
-
-
 func _set_phase(new_phase: Phase) -> void:
 	phase = new_phase
 	phase_frame = 0
 	phase_changed.emit(phase)
 
 
-# --- Classic -------------------------------------------------------------
-
-## Un tick di Classic: fermo immagine, movimento, muri, corpi, contatti, fine del round.
-func _step_classic() -> void:
+## Avanza la partita di un tick: fermo immagine, movimento, muri, corpi, contatti, fine del round.
+func step() -> void:
 	if in_cut():
 		_step_cut()
 		return
@@ -469,7 +366,7 @@ func _step_classic() -> void:
 		for fighter in fighters:
 			fighter.tick_frozen(freeze)
 	else:
-		_simulate_classic()
+		_simulate()
 	if not (_slowed and phase in [Phase.ROUND_OVER, Phase.FINISHED]):
 		particles.tick()
 	_update_camera()
@@ -494,7 +391,7 @@ static func result_age(tick: int) -> int:
 	return mini(tick - KO_HOLD, KO_SLOW) / KO_SLOW_RATE + maxi(tick - KO_HOLD - KO_SLOW, 0)
 
 
-func _simulate_classic() -> void:
+func _simulate() -> void:
 	_apply_ground_effects()
 	for fighter in fighters:
 		fighter.tick()
@@ -581,10 +478,8 @@ func _touches_arena(at: Vector2) -> bool:
 
 
 func _spawn_point(player: int) -> Vector2:
-	if rules == null:
-		return arena.spawn_points[player]
 	var side := -0.5 if player == 0 else 0.5
-	return Vector2(arena.ground.get_center().x + side * rules.starting_gap, arena.spawn_points[player].y)
+	return Vector2(arena.ground.get_center().x + side * rules.starting_gap, arena.ground.position.y - SPAWN_LIFT)
 
 
 ## I corpi non si compenetrano e mantengono l'ordine; chi e' al muro resta fermo e si sposta l'altro.

@@ -1,7 +1,7 @@
 class_name FighterInput
 extends RefCounted
 ## Legge i comandi di un giocatore a ogni tick e tiene un breve buffer delle pressioni.
-## In diagonale prevale la verticale; tra due direzioni opposte vince l'ultima premuta.
+## In diagonale prevale la verticale; due direzioni opposte si annullano.
 
 const BUFFER_FRAMES := 7
 const DOUBLE_TAP_FRAMES := 15
@@ -12,8 +12,6 @@ const DIRECTIONS := {
 
 var player := 0
 var running := false
-## Classic: due direzioni opposte si annullano invece di dare la precedenza all'ultima.
-var cancel_opposites := false
 
 var _held: Dictionary[StringName, bool] = {}
 var _order: Array[StringName] = []
@@ -84,7 +82,7 @@ func is_held(action: StringName) -> bool:
 
 
 func horizontal() -> int:
-	if cancel_opposites and _held[&"left"] and _held[&"right"]:
+	if _held[&"left"] and _held[&"right"]:
 		return 0
 	for i in range(_order.size() - 1, -1, -1):
 		if _order[i] == &"left":
@@ -95,20 +93,12 @@ func horizontal() -> int:
 
 
 func aim() -> Vector2:
-	if cancel_opposites and _held[&"up"] and _held[&"down"]:
+	if _held[&"up"] and _held[&"down"]:
 		return Vector2(horizontal(), 0)
 	for i in range(_order.size() - 1, -1, -1):
 		if _order[i] == &"up" or _order[i] == &"down":
 			return DIRECTIONS[_order[i]]
 	return Vector2(horizontal(), 0)
-
-
-## Somma delle direzioni tenute, per influenzare il lancio.
-func held_vector() -> Vector2:
-	var total := Vector2.ZERO
-	for action in _order:
-		total += DIRECTIONS[action]
-	return total.normalized()
 
 
 ## Vero solo nel tick della pressione, finche' nessuno la consuma.

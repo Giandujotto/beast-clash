@@ -32,12 +32,9 @@ extends Resource
 @export_group("Risorse")
 ## Tacche di carica accumulabili; 0 = nessuna.
 @export_range(0, 4) var max_charges := 0
-## Se falso, planata, volo e mosse a uso aereo limitato tornano solo a terra o al respawn.
-@export var restore_air_on_hit := true
 
 @export_group("Resistenza")
 @export var max_hp := 150.0 ## Punti vita di un round.
 @export var weight := 100.0 ## 100 = medio
-@export var knockback_taken := 1.0
 ## Corpo solido: tiene separati i lottatori e li ferma ai muri.
 @export var hurtbox_size := Vector2(30, 34)

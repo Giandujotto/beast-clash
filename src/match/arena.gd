@@ -4,20 +4,15 @@ extends Node2D
 
 const PLATFORM := preload("res://scenes/stage_platform.tscn")
 
-## Un pixel sopra il terreno: le creature si appoggiano da sole nel primo frame.
-const SPAWN_LIFT := Vector2.UP
-const RESPAWN_POINTS: Array[Vector2] = [Vector2(190, 110), Vector2(290, 110)]
 const TICK := 1.0 / 60.0
-## Dopo un'eliminazione l'inquadratura aspetta, cosi' l'animazione sul bordo si vede.
+## Dopo un KO l'inquadratura aspetta prima di seguire chi resta.
 const KO_HOLD := 20
+const TOP := -32.0
+const BOTTOM := 302.0
 ## Spazio lasciato sopra i piedi di chi salta.
 const HEADROOM := 76.0
 
 var ground := Rect2()
-## Superare questo rettangolo elimina la creatura, nella modalita' precedente.
-var limits := Rect2()
-var spawn_points: Array[Vector2] = []
-var respawn_points := RESPAWN_POINTS
 ## Piano e telecamera.
 var stage: StagePlatform
 var backdrop: Backdrop
@@ -29,10 +24,6 @@ func _ready() -> void:
 	add_child(stage)
 	var edges := stage.ground
 	ground = Rect2(edges.x, edges.y, edges.z - edges.x, stage.surface.shape.size.y)
-	var kill := stage.kill_rect_ltrb
-	limits = Rect2(kill.x, kill.y, kill.z - kill.x, kill.w - kill.y)
-	for point in stage.SPAWNS:
-		spawn_points.append(point + SPAWN_LIFT)
 	backdrop = Backdrop.new()
 	backdrop.name = &"Backdrop"
 	backdrop.battle = owner as Battle
@@ -44,20 +35,12 @@ func _ready() -> void:
 	stage.cam.position.y = _level_height(1.0)
 
 
+## Troppo in alto o in basso: i proiettili arrivati qui spariscono. Ai lati ci sono i muri.
 func is_out(point: Vector2) -> bool:
-	return stage.outside(point)
+	return point.y < TOP or point.y > BOTTOM
 
 
-## Direzione dal limite superato verso l'interno dello schermo.
-func inward_from(point: Vector2) -> Vector2:
-	if point.x < limits.position.x:
-		return Vector2.RIGHT
-	if point.x > limits.end.x:
-		return Vector2.LEFT
-	return Vector2.DOWN if point.y < limits.position.y else Vector2.UP
-
-
-## Inquadra i combattenti in gioco; chi e' eliminato non conta finche' non rientra.
+## Inquadra i combattenti in gioco; chi e' KO non conta.
 func follow(fighters: Array[Fighter]) -> void:
 	var feet: Array[Vector2] = []
 	for fighter in fighters:

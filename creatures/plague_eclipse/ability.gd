@@ -42,10 +42,6 @@ func on_hit(attack: AttackData, _target: Fighter) -> void:
 		_seal_left = SEAL_TIME
 
 
-func on_opponent_ko() -> void:
-	seals = 0
-
-
 func icons() -> Vector2i:
 	return Vector2i(seals, MAX_SEALS)
 

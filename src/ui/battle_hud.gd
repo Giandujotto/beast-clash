@@ -47,26 +47,17 @@ func _ready() -> void:
 
 ## Dopo Battle, che crea regole e lottatori: sopra i pannelli, sotto il menu di pausa.
 func _add_rage_cut() -> void:
-	if _battle.rules:
-		var cut := RageCut.new()
-		cut.name = &"RageCut"
-		cut.battle = _battle
-		add_child(cut)
+	var cut := RageCut.new()
+	cut.name = &"RageCut"
+	cut.battle = _battle
+	add_child(cut)
 
 
 func _process(_delta: float) -> void:
 	_panel.queue_redraw()
 	if _finished:
 		return
-	if _battle.rules:
-		_message.text = _round_message()
-		return
-	match _battle.phase:
-		Battle.Phase.COUNTDOWN:
-			@warning_ignore("integer_division")
-			_message.text = str(3 - mini(_battle.phase_frame / 60, 2))
-		Battle.Phase.FIGHTING:
-			_message.text = "CLASH!" if _battle.phase_frame < 45 else ""
+	_message.text = _round_message()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -143,28 +134,23 @@ func _draw_side(player: int, fighter: Fighter) -> void:
 	var color := GameSession.PLAYER_COLORS[player]
 	_draw_portrait(player, color)
 	_write(player, 39, 12, "%s %s" % [GameSession.player_tag(player), fighter.data.title()], color)
-	if _battle.rules:
-		var ratio := fighter.hit_points() / fighter.stats.max_hp
-		var low := ratio <= LOW_LIFE
-		_meter(player, 14, BAR_WIDTH, 11, ratio, Color("ed7645") if low else Color("58bb70"), Color("ffc078") if low else Color("c4f886"))
-		# Meta' vita: sotto questa tacca scatta la Rage.
-		@warning_ignore("integer_division")
-		_bar(player, BAR_LEFT + BAR_WIDTH / 2, 16, 1, 7, Color("24152b9f"))
-		# I decimali restano interni: il testo arrotonda in alto.
-		_write(player, BAR_LEFT + BAR_WIDTH - 2, 12, "%d PV" % ceili(fighter.hit_points()), PALE, true)
-		# Tenuta della guardia, poi ricarica della schivata.
-		var guard := clampf(fighter.guard_left / _battle.rules.guard_stamina, 0.0, 1.0)
-		var weak := guard <= 0.4
-		var half := (BAR_WIDTH - 4) / 2.0
-		_meter(player, 25, half if GameSession.dodge_enabled else half * 2.0, 7, guard,
-			Color("e2623c") if weak else Color("4fa8dc"), Color("ffab84") if weak else Color("a8e6ff"))
-		if GameSession.dodge_enabled:
-			var ready := 1.0 - float(fighter.dodge_cooldown) / _battle.rules.dodge_cooldown
-			_meter(player, 25, half, 7, ready, Color("ebb446"), Color("ffe47b"), BAR_LEFT + int(half))
-	else:
-		_write(player, BAR_LEFT + BAR_WIDTH - 2, 12, "%d%%" % int(fighter.percent), PALE, true)
-		for life in fighter.lives:
-			_plate(player, 39 + (life % 10) * 12, 17 + int(life / 10.0) * 8, 9, 7, color)
+	var ratio := fighter.hit_points() / fighter.stats.max_hp
+	var low := ratio <= LOW_LIFE
+	_meter(player, 14, BAR_WIDTH, 11, ratio, Color("ed7645") if low else Color("58bb70"), Color("ffc078") if low else Color("c4f886"))
+	# Meta' vita: sotto questa tacca scatta la Rage.
+	@warning_ignore("integer_division")
+	_bar(player, BAR_LEFT + BAR_WIDTH / 2, 16, 1, 7, Color("24152b9f"))
+	# I decimali restano interni: il testo arrotonda in alto.
+	_write(player, BAR_LEFT + BAR_WIDTH - 2, 12, "%d PV" % ceili(fighter.hit_points()), PALE, true)
+	# Tenuta della guardia, poi ricarica della schivata.
+	var guard := clampf(fighter.guard_left / _battle.rules.guard_stamina, 0.0, 1.0)
+	var weak := guard <= 0.4
+	var half := (BAR_WIDTH - 4) / 2.0
+	_meter(player, 25, half if GameSession.dodge_enabled else half * 2.0, 7, guard,
+		Color("e2623c") if weak else Color("4fa8dc"), Color("ffab84") if weak else Color("a8e6ff"))
+	if GameSession.dodge_enabled:
+		var ready := 1.0 - float(fighter.dodge_cooldown) / _battle.rules.dodge_cooldown
+		_meter(player, 25, half, 7, ready, Color("ebb446"), Color("ffe47b"), BAR_LEFT + int(half))
 	_draw_states(player, fighter, _draw_gems(player, fighter))
 
 
@@ -228,14 +214,12 @@ func _draw_states(player: int, fighter: Fighter, x: float) -> void:
 		_bar(player, x, 34, width, 12, Color("170f23e6"))
 		_write(player, x + 3, 43, states[i][0], states[i][1])
 		if i == 0 and fighter.rage_left > 0:
-			var total := _battle.rules.rage_ticks if _battle.rules else Fighter.RAGE_FRAMES
+			var total := _battle.rules.rage_ticks
 			_bar(player, x, 46, ceilf(width * fighter.rage_left / total), 2, Color("ff9348"))
 		x += width + 3
 
 
 func _draw_score() -> void:
-	if _battle.rules == null:
-		return
 	var font := _panel.get_theme_default_font()
 	_panel.draw_rect(Rect2(214, 2, 52, 38), Color("171421"))
 	for y: int in [2, 39]:

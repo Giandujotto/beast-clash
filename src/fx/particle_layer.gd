@@ -34,12 +34,6 @@ func burst(at: Vector2, count: int, speed: float, color: Color, gravity := 0.0,
 		_particles.append(particle)
 
 
-## Colonna di energia dal bordo verso il centro dello schermo.
-func blast(at: Vector2, inward: Vector2, color: Color) -> void:
-	for i in 5:
-		burst(at, 26, 120.0 + i * 110.0, color if i % 2 == 0 else Color.WHITE, 0.0, inward, 0.12 + i * 0.05)
-
-
 func tick() -> void:
 	for particle in _particles:
 		particle.age += 1

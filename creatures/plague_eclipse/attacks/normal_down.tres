@@ -11,7 +11,6 @@ usable_in_air = false
 cooldown_from_active = true
 startup = 8
 recovery = 14
-landing_continues = true
 damage = 7.0
 launch_multiplier = 0.98
 launch_angle = 25.0

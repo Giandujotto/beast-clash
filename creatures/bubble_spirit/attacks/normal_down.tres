@@ -11,7 +11,6 @@ usable_in_air = false
 cooldown_from_active = true
 active = 6
 recovery = 14
-landing_continues = true
 launch_multiplier = 0.9
 launch_angle = 18.0
 hitbox_size = Vector2(36, 12)

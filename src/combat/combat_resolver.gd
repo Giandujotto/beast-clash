@@ -21,7 +21,7 @@ class Hit:
 	var facing: int
 	var at: Vector2
 	var bonus := 0.0
-	## Primo o secondo colpo di una catena Classic: trattiene invece di lanciare.
+	## Primo o secondo colpo di una catena: trattiene invece di lanciare.
 	var link := false
 	## Dato con il corpo, non da un proiettile o da una trappola.
 	var direct := false
@@ -36,7 +36,7 @@ func resolve(fighters: Array[Fighter], projectiles: Array[Projectile], zones: Ar
 	var grabs: Array[Hit] = []
 	var counters: Array[Hit] = []
 	for attacker in fighters:
-		if attacker.hitstop > 0 or attacker.grab_target or not attacker.runner.is_active():
+		if attacker.grab_target or not attacker.runner.is_active():
 			continue
 		var attack := attacker.runner.exit_hit if attacker.runner.exit_hit else attacker.runner.attack
 		for target in fighters:
@@ -63,7 +63,7 @@ func resolve(fighters: Array[Fighter], projectiles: Array[Projectile], zones: Ar
 		intercepted.emit(hit.at, hit.target)
 	for hit in hits:
 		hit.source.runner.register_hit(hit.target)
-		hit.source.confirm_hit(hit.attack)
+		hit.source.confirm_hit()
 	_resolve_grabs(grabs, hits)
 	for projectile in projectiles:
 		if projectile.expired:
@@ -94,7 +94,7 @@ func resolve(fighters: Array[Fighter], projectiles: Array[Projectile], zones: Ar
 	# Piu' fonti nello stesso tick: i danni si sommano e resta il lancio piu' forte, applicato per ultimo.
 	hits.sort_custom(func(a: Hit, b: Hit) -> bool: return _strength(a) < _strength(b))
 	for hit in hits:
-		if hit.target.rules and hit.target.guards(hit.attack):
+		if hit.target.guards(hit.attack):
 			var perfect := hit.target.is_perfect_guard()
 			var held := hit.target.receive_guarded(hit.attack, hit.facing, hit.bonus, hit.link)
 			if perfect and hit.direct:
@@ -111,9 +111,7 @@ func resolve(fighters: Array[Fighter], projectiles: Array[Projectile], zones: Ar
 
 
 func _strength(hit: Hit) -> float:
-	if hit.target.rules:
-		return Knockback.classic_speed(hit.attack, hit.attack.damage + hit.bonus, hit.target.stats)
-	return Knockback.launch_speed(hit.attack, hit.target.percent, hit.target.stats, hit.bonus)
+	return Knockback.classic_speed(hit.attack, hit.attack.damage + hit.bonus, hit.target.stats)
 
 
 func _resolve_grabs(grabs: Array[Hit], hits: Array[Hit]) -> void:

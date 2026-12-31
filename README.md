@@ -106,8 +106,6 @@ Il gioco parte a schermo intero. **F11**, **Alt+Invio** o la voce **SCHERMO INTE
 | `bubble_spirit` | Mizutsune | 138 |
 | `shadow_razor` | Nargacuga | 134 |
 
-Le regole di espulsione precedenti restano nel codice (`GameSession.classic = false`), solo per i loro test.
-
 ### Allenamento contro il bot
 
 **ALLENAMENTO** nel menu principale: il giocatore 1 sceglie la propria creatura e poi, con gli stessi comandi, quella del bot. In pausa si cambiano, anche a partita in corso:

@@ -34,7 +34,7 @@ Com'è adesso ogni creatura. I numeri veri sono nei `creatures/<id>/data.json`; 
 - **Planata** (`glide_frames`): tieni premuto salto o su mentre scendi, da libero.
 - **Cariche** (`max_charges`, `grants_charge`): tacche mostrate nel pannello del giocatore.
 - **Ricarica** (`cooldown_from_active`): parte dal primo frame attivo invece che dalla fine della mossa.
-- **Lancio del kit** (`launch_multiplier` = KB): `min(720, (92 + 6·danno + 1,85·percentuale)·KB·√(100/peso))`. Se è 0 valgono `base_knockback` e `knockback_scaling`.
+- **Lancio del kit** (`launch_multiplier` = KB): `min(250, (90 + 5·danno)·KB·√(100/peso))` px/s, qualunque sia la vita rimasta. Se è 0 vale 1.
 - **Rage** (`GameSession.rage_enabled`, attiva): una volta per round, con meno di metà dei PV. La partita si ferma per 54 tick con un primo piano, poi 6 secondi con il bonus proprio della creatura; tempo rimasto nel pannello. Soglia e durate sono in `rules/classic.json`; pose, punto del ruggito e intonazione in `rage_scene` del `data.json` (senza, si usa l'attesa). Richiesta originale e prova nel browser in `concept/rage/`.
 
 ## Creature e mosse

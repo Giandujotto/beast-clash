@@ -14,7 +14,6 @@ grants_charge = true
 startup = 17
 active = 1
 recovery = 13
-landing_continues = true
 damage = 0.0
 launch_angle = 0.0
 hitbox_size = Vector2(0, 0)

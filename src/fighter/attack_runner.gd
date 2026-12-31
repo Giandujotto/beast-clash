@@ -17,8 +17,6 @@ var exit_hit: AttackData
 var extra_areas: Array[Rect2] = []
 ## Area relativa ai piedi e al verso, aggiunta ai seguiti della catena.
 var chain_area := Rect2()
-## Classic: un solo impatto per attivazione, anche per le mosse nate a colpi multipli.
-var single_hit := false
 
 var _cooldowns: Dictionary[AttackData, int] = {}
 var _air_uses: Dictionary[AttackData, int] = {}
@@ -158,8 +156,7 @@ func can_hit(target: Node) -> bool:
 		return true
 	if attack.second_strike > 0:
 		return not first_strike() and _last_hit_frame[target] < attack.startup + attack.second_strike
-	return not single_hit and attack.multi_hit_interval > 0 \
-		and frame - _last_hit_frame[target] >= attack.multi_hit_interval
+	return false
 
 
 func register_hit(target: Node) -> void:

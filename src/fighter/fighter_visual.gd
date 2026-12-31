@@ -4,7 +4,6 @@ extends AnimatedSprite2D
 
 const FLASH_FRAMES := 4
 ## Dopo questi frame la creatura eliminata scompare.
-const KO_VISIBLE_FRAMES := 36
 const COLLAPSE_TICKS := 20.0
 const COLLAPSE_SLIDE := 14.0
 const COLLAPSE_DEPTH := 13.0
@@ -76,8 +75,7 @@ func refresh() -> void:
 	_since_landing = _fighter.state_frame if _fighter.state == Fighter.State.LAND else _since_landing + 1
 	# Con il set completo chi scava affonda nel terreno invece di sparire.
 	var sinking := _fighter.is_burrowed() and _fighter.data.detailed_motion
-	visible = (sinking or not _fighter.is_burrowed()) \
-		and (_fighter.rules != null or _fighter.state != Fighter.State.KO or _fighter.state_frame < _ko_frames())
+	visible = sinking or not _fighter.is_burrowed()
 	flip_h = _fighter.shown_side() < 0
 	var level := _fighter.ability.art_level()
 	if _levels and sprite_frames != _levels[level]:
@@ -110,14 +108,13 @@ func refresh() -> void:
 	(material as ShaderMaterial).set_shader_parameter(&"flash", 1.0 if _flash > 0 else 0.0)
 	@warning_ignore("integer_division")
 	modulate = _fighter.ability.tint().lerp(CHARGE_COLOR, _fighter.charge_ratio()).darkened(0.35 * collapse)
-	@warning_ignore("integer_division")
-	modulate.a = 0.45 if _fighter.is_evading() else 0.35 if _fighter.invulnerable > 0 and (_fighter.invulnerable / 4) % 2 == 0 else 1.0
+	modulate.a = 0.45 if _fighter.is_evading() else 1.0
 	_update_model()
 
 
 ## Avanzamento del crollo dopo il KO, da 0 a 1; sempre 0 per chi ha l'animazione.
 func _collapse() -> float:
-	if not _fighter.data.static_pose or _fighter.rules == null or _fighter.state != Fighter.State.KO:
+	if not _fighter.data.static_pose or _fighter.state != Fighter.State.KO:
 		return 0.0
 	return minf(_fighter.state_frame / COLLAPSE_TICKS, 1.0)
 
@@ -188,13 +185,6 @@ func mouth() -> Vector2:
 		return _fighter.center()
 	var local := sockets[mini(frame, sockets.size() - 1)]
 	return _fighter.position + Vector2(local.x * _fighter.shown_side(), local.y)
-
-
-func _ko_frames() -> int:
-	var anim := _fighter.data.clip(&"ko")
-	if _fighter.data.timed_frames and sprite_frames.has_animation(anim):
-		return maxi(KO_VISIBLE_FRAMES, _ticks(anim, 0, sprite_frames.get_frame_count(anim)))
-	return KO_VISIBLE_FRAMES
 
 
 ## Pixel percorsi nel verso dello sguardo da quando si cammina o corre.

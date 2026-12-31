@@ -33,7 +33,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.is_action_pressed(InputConfig.action_name(player, &"normal")):
 			_confirm()
 			return
-		if GameSession.classic and event.is_action_pressed(InputConfig.action_name(player, &"dodge")):
+		if event.is_action_pressed(InputConfig.action_name(player, &"dodge")):
 			GameSession.dodge_enabled = not GameSession.dodge_enabled
 			Sfx.play(&"move")
 			queue_redraw()
@@ -87,10 +87,8 @@ func _draw() -> void:
 		if i != _choice:
 			draw_rect(cell, Color(0.05, 0.03, 0.1, 0.35))
 	text.call(254, "SINISTRA/DESTRA: ARENA    SU/GIÙ: LUNGHEZZA", 10, Color("d8cce6"))
-	var help := "ATTACCO: CONFERMA    SPECIALE: INDIETRO"
-	if GameSession.classic:
-		help += "    SCHIVATA: " + ("ATTIVA" if GameSession.dodge_enabled else "SPENTA")
-	text.call(266, help, 10, Color("a898b8"))
+	var dodge := "ATTIVA" if GameSession.dodge_enabled else "SPENTA"
+	text.call(266, "ATTACCO: CONFERMA    SPECIALE: INDIETRO    SCHIVATA: " + dodge, 10, Color("a898b8"))
 
 
 ## Riquadro della miniatura, a meta' grandezza.

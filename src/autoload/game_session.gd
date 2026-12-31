@@ -10,9 +10,6 @@ const PLAYER_COLORS: Array[Color] = [Color("5ac8ff"), Color("ff7a6b")]
 
 const CLASSIC_RULES := preload("res://rules/classic.tres")
 
-## Classic e' la modalita' del gioco: vita, round e muri. Falso riporta alle regole di espulsione
-## precedenti, conservate per i test e senza voci nei menu.
-var classic := true
 ## Opzione della partita, si cambia nella scelta dell'arena.
 var dodge_enabled := CLASSIC_RULES.dodge_enabled
 
@@ -26,7 +23,6 @@ var stage_width := DEFAULT_WIDTH
 ## Falso ferma acqua, scintille, sabbia e lampi dei fondali.
 var stage_effects := true
 var creatures: Array[CreatureData] = [null, null]
-var starting_lives := 3
 ## Rage automatica sotto meta' vita, una volta per round.
 var rage_enabled := true
 ## Allenamento: il secondo lottatore e' un BotInput. Comportamento e livello si cambiano anche in pausa.
@@ -44,9 +40,9 @@ func player_tag(player: int) -> String:
 	return "BOT" if training and player == 1 else "P%d" % (player + 1)
 
 
-## Regole Classic, oppure null nella modalita' precedente.
+## Regole della partita: vita, round e muri.
 func rules() -> ClassicRules:
-	return CLASSIC_RULES if classic else null
+	return CLASSIC_RULES
 
 
 ## Creatura scelta, con un ripiego per avviare la battaglia direttamente dall'editor.

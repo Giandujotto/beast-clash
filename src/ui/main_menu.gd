@@ -17,12 +17,6 @@ func _ready() -> void:
 	box.custom_minimum_size.x = 130
 	box.add_theme_constant_override("separation", 4)
 	add_child(box)
-	var lives := UiKit.button("", func() -> void: pass)
-	var update_lives := func() -> void: lives.text = "VITE: %d" % GameSession.starting_lives
-	lives.pressed.connect(func() -> void:
-		GameSession.starting_lives = GameSession.starting_lives % 5 + 1
-		update_lives.call())
-	update_lives.call()
 	var play := UiKit.button("GIOCA IN DUE", _play.bind(false))
 	var moving := UiKit.button("", func() -> void: pass)
 	var update_moving := func() -> void: moving.text = "SFONDI ANIMATI: %s" % ("SÌ" if GameSession.stage_effects else "NO")
@@ -35,9 +29,7 @@ func _ready() -> void:
 	ScreenMode.changed.connect(update_screen)
 	screen.tree_exiting.connect(func() -> void: ScreenMode.changed.disconnect(update_screen))
 	update_screen.call()
-	# Le vite esistono solo nella modalita' precedente.
-	lives.visible = not GameSession.classic
-	for button: Button in [play, UiKit.button("ALLENAMENTO", _play.bind(true)), lives,
+	for button: Button in [play, UiKit.button("ALLENAMENTO", _play.bind(true)),
 			UiKit.button("COMANDI", GameSession.go_to.bind(GameSession.CONTROLS)), moving, screen,
 			UiKit.button("ESCI", func() -> void: get_tree().quit())]:
 		box.add_child(button)

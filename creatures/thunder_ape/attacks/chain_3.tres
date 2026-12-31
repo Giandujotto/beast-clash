@@ -10,7 +10,6 @@ slot = &"chain_3"
 usable_in_air = false
 cooldown_from_active = true
 recovery = 17
-landing_keeps_recovery = true
 damage = 7.0
 launch_multiplier = 1.35
 launch_angle = 22.0

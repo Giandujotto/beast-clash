@@ -13,7 +13,6 @@ cooldown_from_active = true
 startup = 13
 active = 8
 recovery = 32
-landing_continues = true
 damage = 10.0
 launch_multiplier = 1.25
 outward = true

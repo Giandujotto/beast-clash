@@ -32,7 +32,6 @@ gravity = 780.0
 max_fall_speed = 360.0
 air_control = 0.42
 air_speed = 153.0
-restore_air_on_hit = false
 max_hp = 154.0
 weight = 121.0
 hurtbox_size = Vector2(50, 34)

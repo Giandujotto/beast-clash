@@ -10,7 +10,6 @@ slot = &"normal_forward"
 cooldown_from_active = true
 startup = 7
 recovery = 13
-landing_continues = true
 damage = 7.0
 launch_multiplier = 1.0
 outward = true

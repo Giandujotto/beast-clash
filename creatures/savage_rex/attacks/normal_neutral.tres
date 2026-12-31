@@ -10,7 +10,6 @@ animation = &"normal_neutral"
 slot = &"normal_neutral"
 cooldown_from_active = true
 recovery = 14
-landing_continues = true
 launch_multiplier = 0.95
 outward = true
 launch_angle = 28.0

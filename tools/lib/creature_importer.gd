@@ -128,8 +128,6 @@ func _fill_stats() -> void:
 	stats.air_control = source.air_control
 	stats.max_jumps = int(source.max_jumps)
 	stats.hurtbox_size = Vector2(_data.hurtbox_wh[0], _data.hurtbox_wh[1])
-	stats.knockback_taken = 1.0 # Conta solo il peso.
-	stats.restore_air_on_hit = false
 	stats.glide_frames = int(_rules.glide_ticks) if source.get("glides", false) else 0
 	if source.get("glides", false):
 		stats.glide_fall_speed = _rules.glide_speed
@@ -151,8 +149,6 @@ func _fill_attack(attack: AttackData, move: Dictionary, fresh: bool) -> void:
 	attack.cooldown_from_active = true
 	attack.usable_on_ground = "T" in move.use
 	attack.usable_in_air = "A" in move.use
-	# Solo la fiammata di Ember Wing si spegne toccando terra; le altre mosse proseguono.
-	attack.landing_continues = not attack.landing_keeps_recovery
 	if fresh:
 		attack.animation = move.id
 		_default_shape(attack, move)
@@ -360,7 +356,6 @@ func _fill_tech(attack: AttackData, move: Dictionary, fresh: bool) -> void:
 	attack.cooldown_from_active = true
 	attack.usable_on_ground = "T" in move.use
 	attack.usable_in_air = "A" in move.use
-	attack.landing_keeps_recovery = true
 	if fresh:
 		var pose: AttackData = creature.get(TECH[move.id])
 		attack.animation = pose.animation

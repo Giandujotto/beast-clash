@@ -26,25 +26,15 @@ enum Effect { NONE, SLASH, BITE, FIRE, LIGHTNING, IMPACT, SPIKES, WIND, SAND, SH
 @export_range(1, 60) var startup := 6
 @export_range(1, 60) var active := 4
 @export_range(0, 90) var recovery := 12
-## Frame di recupero se si atterra durante la mossa.
-@export var landing_lag := 6
-## Atterrando si interrompe solo il colpo: il recupero prosegue per intero a terra.
-@export var landing_keeps_recovery := false
-## Atterrare non cambia nulla: la mossa prosegue con i suoi tempi.
-@export var landing_continues := false
 
 @export_group("Danno e knockback")
 @export var damage := 6.0
-@export var base_knockback := 100.0
-@export var knockback_scaling := 1.0
-## Se > 0 sostituisce i due valori sopra: (92 + 6 danno + 1,85 percentuale) x moltiplicatore x radice(100 / peso).
+## Moltiplica la spinta calcolata da Knockback; 0 vale 1.
 @export var launch_multiplier := 0.0
 ## Lancia verso l'esterno rispetto al centro di chi colpisce.
 @export var outward := false
 ## 0 = avanti, 90 = su, 180 = indietro, -90 = giu'.
 @export_range(-180, 180) var launch_angle := 45.0
-## Se > 0 la mossa colpisce di nuovo ogni N frame attivi.
-@export var multi_hit_interval := 0
 ## Secondo impatto distinto. damage rappresenta il totale delle due finestre.
 @export var second_strike := 0
 

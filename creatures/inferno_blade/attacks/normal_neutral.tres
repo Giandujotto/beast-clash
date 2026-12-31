@@ -12,7 +12,6 @@ cooldown_from_active = true
 startup = 8
 active = 3
 recovery = 15
-landing_continues = true
 launch_multiplier = 0.95
 outward = true
 launch_angle = 26.0

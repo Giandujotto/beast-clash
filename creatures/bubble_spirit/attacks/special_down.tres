@@ -13,7 +13,6 @@ cooldown_from_active = true
 startup = 13
 active = 1
 recovery = 16
-landing_continues = true
 damage = 0.0
 launch_angle = 0.0
 hitbox_size = Vector2(0, 0)
