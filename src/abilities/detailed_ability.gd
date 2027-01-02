@@ -11,8 +11,10 @@ const DUST := Color("e1ac79")
 const ROAR_TICKS := 18
 
 
+## Chi mostra la Rage con fiamme o fumo dalla bocca tiene i suoi colori.
 func tint() -> Color:
-	return RAGE_TINT if fighter.rage_left > 0 and fighter.is_alive() else Color.WHITE
+	var tinted := fighter.rage_left > 0 and fighter.is_alive() and fighter.data.rage_breath == null
+	return RAGE_TINT if tinted else Color.WHITE
 
 
 ## Mosse disegnate con un giro completo attorno al corpo.

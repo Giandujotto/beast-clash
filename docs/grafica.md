@@ -64,10 +64,11 @@ Ember Wing ha fiammelle e braci dalla bocca, Dune Titan sbuffi di fumo scuro.
 L'effetto segue la Rage individuale, la posa effettiva (anche le varianti aeree),
 il verso del disegno e il primo piano dopo il ruggito. Sparisce alla fine della
 Rage, al KO e durante lo scavo; non modifica danni, proiettili o hitbox.
+Chi ha un `RageBreath` tiene i suoi colori: la tinta rossa della Rage resta solo agli altri.
 
 In `art/rage_breath.tres` i punti sono associati ai nomi degli atlanti.
 Ogni `PackedVector3Array` contiene una voce per cella, in ordine di lettura:
-x/y sono coordinate locali nella cella 192x128, z e' l'angolo del muso in gradi
+x/y sono coordinate locali nella cella 192x128 e cadono dentro la bocca, non sul naso; z e' l'angolo del muso in gradi
 (0 = destra, 90 = basso). Il valore (-1, -1, 0) indica una bocca coperta o una cella
 non utilizzata. Se si cambia un atlante, aggiornare i punti delle celle modificate.
 La posa statica di debug (F2) non usa l'accessorio delle animazioni. Non sovrascrivere

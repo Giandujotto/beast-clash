@@ -2733,6 +2733,7 @@ func test_classic_rage_breath_lifecycle() -> void:
 		f().rage_left = 2
 		f().visual.refresh_rage_breath()
 		check(first.visible and not second.visible, "%s: Rage individuale" % id)
+		check(f().ability.tint() == Color.WHITE, "%s: in Rage tiene i suoi colori" % id)
 		step()
 		check(first.visible and f().rage_left == 1, "%s: resta fino all'ultimo tick" % id)
 		step()
@@ -2742,6 +2743,9 @@ func test_classic_rage_breath_lifecycle() -> void:
 		check(not first.visible and second.visible and f(1).visual.flip_h, "%s: anche rivolto a sinistra" % id)
 		f(1).knock_out()
 		check(not second.visible, "%s: niente respiro al KO" % id)
+	await _classic_duel(&"savage_rex", &"ember_wing", 200.0)
+	f().rage_left = 30
+	check(f().ability.tint() == DetailedAbility.RAGE_TINT, "chi non ha il respiro conserva la tinta")
 	await _classic_duel(&"dune_titan", &"ember_wing", 200.0)
 	var smoke := f().visual.get_node("RageBreath") as Node2D
 	f().rage_left = 400

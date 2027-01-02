@@ -10,12 +10,18 @@ enum Style { FIRE, SMOKE }
 @export var anchors: Dictionary[String, PackedVector3Array] = {}
 
 const NO_MOUTH := Vector3(-1, -1, 0)
-const FIRE_EDGE := Color("bd3829")
-const FIRE_BODY := Color("ff792b")
-const FIRE_CORE := Color("ffdf80")
-const SMOKE_EDGE := Color("29252c")
-const SMOKE_BODY := Color("40383d")
-const SMOKE_LIGHT := Color("62535a")
+const FIRE_EDGE := Color("c4311f")
+const FIRE_BODY := Color("ff7a1f")
+const FIRE_HOT := Color("ffc23d")
+const FIRE_CORE := Color("fff3b8")
+## Le forme cambiano ogni tre tick, come un'animazione disegnata a mano.
+const FIRE_STEP := 3
+const FIRE_LENGTH := 18.0
+const SMOKE_EDGE := Color("17141b")
+const SMOKE_BODY := Color("3a353f")
+const SMOKE_LIGHT := Color("77707c")
+const SMOKE_PUFFS := 5
+const SMOKE_LIFE := 50
 
 
 ## Legge il fotogramma effettivo: le versioni a terra e in aria possono usare celle diverse.
@@ -38,47 +44,91 @@ func draw_pose(canvas: CanvasItem, texture: Texture2D, origin: Vector2, side: in
 	if socket.x < 0.0:
 		return
 	var root := Vector2((socket.x - origin.x) * side, socket.y - origin.y)
+	# Le forme si calcolano rivolte a destra e si specchiano un pixel alla volta.
 	var outward := Vector2.from_angle(deg_to_rad(socket.z))
-	outward.x *= side
+	if outward.x < 0.0:
+		# Testa girata all'indietro nel disegno: si specchia ancora.
+		outward.x = -outward.x
+		side = -side
 	if style == Style.FIRE:
-		_draw_fire(canvas, root, outward, tick)
+		_draw_fire(canvas, root, outward, side, tick)
 	else:
-		_draw_smoke(canvas, root, outward, tick)
+		_draw_smoke(canvas, root, outward, side, tick)
 
 
-static func _pixel(canvas: CanvasItem, at: Vector2, size: Vector2, color: Color) -> void:
-	canvas.draw_rect(Rect2((at - size * 0.5).round(), size), color)
+static func _pixel(canvas: CanvasItem, root: Vector2, at: Vector2, side: int, color: Color, width := 1) -> void:
+	var x := roundf(at.x)
+	# Specchiata, la riga occupa le stesse colonne lette da destra.
+	var left := x if side > 0 else -x - width
+	canvas.draw_rect(Rect2(root.round() + Vector2(left, roundf(at.y)), Vector2(width, 1)), color)
 
 
-## Una brace presso la mandibola e lingue brevi, animate in pixel interi.
+## Una lingua di fuoco che esce dalle fauci e si piega verso l'alto, con qualche scintilla.
 ## Non usare i proiettili: l'effetto non si stacca dal mostro e non infligge danni.
-func _draw_fire(canvas: CanvasItem, root: Vector2, outward: Vector2, tick: int) -> void:
+func _draw_fire(canvas: CanvasItem, root: Vector2, outward: Vector2, side: int, tick: int) -> void:
+	var time := floori(float(tick) / FIRE_STEP)
 	var normal := outward.orthogonal()
-	for i in 4:
-		var age := float(posmod(tick + i * 5, 20)) / 20.0
-		var sway := sin((tick + i * 11) * 0.32) * (1.0 + age * 2.0)
-		var at := root + outward * (2.0 + age * 12.0) + normal * sway + Vector2.UP * age * 5.0
-		var size := maxf(2.0, roundf(6.0 * (1.0 - age)))
-		_pixel(canvas, at, Vector2(size + 2.0, size), FIRE_EDGE)
-		_pixel(canvas, at + Vector2.UP, Vector2(size, maxf(1.0, size - 1.0)), FIRE_BODY)
-		if age < 0.5:
-			_pixel(canvas, at, Vector2(3, 2), FIRE_CORE)
-		else:
-			_pixel(canvas, at + normal * 2.0, Vector2.ONE, FIRE_BODY)
-	_pixel(canvas, root + outward, Vector2(4, 3), FIRE_BODY)
-	_pixel(canvas, root + outward, Vector2(2, 2), FIRE_CORE)
+	# orthogonal() punta verso l'alto per un muso rivolto a destra: la fiamma sale da quella parte.
+	var reach := FIRE_LENGTH + 3.0 * sin(time * 1.9) + 1.5 * sin(time * 3.1)
+	for y in range(floori(minf(outward.y * reach, 0.0)) - 9, ceili(maxf(outward.y * reach, 0.0)) + 7):
+		for x in range(-6, ceili(reach) + 4):
+			var point := Vector2(x, y)
+			var along := point.dot(outward) + 2.0
+			if along < 0.0 or along > reach:
+				continue
+			var t := along / reach
+			var centre := t * t * 6.0 + sin(along * 0.55 - time * 1.3) * t * 1.8
+			var half := lerpf(2.4, 4.6, minf(t * 4.0, 1.0)) * pow(1.0 - t, 0.75) + 0.6 * sin(along * 1.1 - time * 2.1) * t
+			var off := absf(point.dot(normal) - centre)
+			if off > half:
+				continue
+			var heat := (1.0 - off / maxf(half, 0.5)) * (1.0 - t * 0.85)
+			var color := FIRE_EDGE
+			if heat > 0.62:
+				color = FIRE_CORE
+			elif heat > 0.4:
+				color = FIRE_HOT
+			elif heat > 0.16:
+				color = FIRE_BODY
+			_pixel(canvas, root, point, side, color)
+	for i in 3:
+		var age := float(posmod(tick + i * 9, 27)) / 27.0
+		var spark := outward * (8.0 + age * 12.0) + Vector2(sin(i * 2.1 + age * 6.0) * 2.0, -age * 13.0 - 2.0)
+		_pixel(canvas, root, spark, side, FIRE_HOT if age < 0.45 else (FIRE_BODY if age < 0.75 else FIRE_EDGE))
 
 
-## Sbuffi scuri, stretti alla bocca, che crescono e si dissolvono verso l'alto.
-func _draw_smoke(canvas: CanvasItem, root: Vector2, outward: Vector2, tick: int) -> void:
-	var breath := 0.75 + 0.25 * sin(tick * 0.12)
-	for i in range(4, -1, -1):
-		var age := float(posmod(tick + i * 7, 35)) / 35.0
-		var at := root + outward * (2.0 + age * 13.0) + Vector2.UP * (age * age * 17.0)
-		at += outward.orthogonal() * sin(i * 2.3 + tick * 0.09) * age * 2.0
-		var size := roundf((4.0 + age * 7.0) * breath)
-		var alpha := (1.0 - age) * 0.92
-		_pixel(canvas, at, Vector2(size + 2, size - 1), Color(SMOKE_EDGE, alpha))
-		_pixel(canvas, at + Vector2.UP, Vector2(size, size + 1), Color(SMOKE_BODY, alpha))
-		_pixel(canvas, at + Vector2(-1, -2), Vector2(maxf(size - 3, 1), 2), Color(SMOKE_LIGHT, alpha * 0.7))
-	_pixel(canvas, root + outward, Vector2(3, 3), SMOKE_EDGE)
+## Sbuffi tondi di fumo nero: escono dalla bocca, rallentano, si gonfiano e salgono.
+func _draw_smoke(canvas: CanvasItem, root: Vector2, outward: Vector2, side: int, tick: int) -> void:
+	@warning_ignore("integer_division")
+	var gap := SMOKE_LIFE / SMOKE_PUFFS
+	var puffs := []
+	for i in SMOKE_PUFFS:
+		var clock := tick + i * gap
+		var age := float(posmod(clock, SMOKE_LIFE)) / SMOKE_LIFE
+		# Ogni sbuffo nuovo ha la sua deriva, costante finche' dura.
+		var drift := sin(floorf(float(clock) / SMOKE_LIFE) * 2.7 + i * 1.9)
+		var slowing := 1.0 - (1.0 - age) * (1.0 - age)
+		var at := outward * (1.0 + slowing * 15.0) + Vector2(drift * age * 4.0, -age * age * 24.0)
+		puffs.append([age, at.round(), 1.2 + 3.0 * sqrt(age)])
+	puffs.sort_custom(func(a: Array, b: Array) -> bool: return a[0] > b[0])
+	# Prima tutti i contorni, poi i corpi: gli sbuffi vicini si fondono in una sola nuvola.
+	for puff: Array in puffs:
+		_disc(canvas, root, puff[1], puff[2] + 1.0, side, Color(SMOKE_EDGE, _smoke_alpha(puff[0])))
+	for puff: Array in puffs:
+		_disc(canvas, root, puff[1], puff[2], side, Color(SMOKE_BODY, _smoke_alpha(puff[0])))
+	for puff: Array in puffs:
+		if puff[2] > 2.0:
+			_pixel(canvas, root, puff[1] + Vector2(-1, -2), side, Color(SMOKE_LIGHT, _smoke_alpha(puff[0])), 2)
+
+
+## Pieno per meta' della vita, poi si dirada a gradini.
+static func _smoke_alpha(age: float) -> float:
+	return 0.9 if age < 0.5 else (0.65 if age < 0.7 else (0.4 if age < 0.86 else 0.2))
+
+
+static func _disc(canvas: CanvasItem, root: Vector2, center: Vector2, radius: float, side: int, color: Color) -> void:
+	for y in range(-ceili(radius), ceili(radius) + 1):
+		if absf(y) > radius:
+			continue
+		var half := roundf(sqrt(radius * radius - y * y))
+		_pixel(canvas, root, center + Vector2(-half, y), side, color, int(half) * 2 + 1)
