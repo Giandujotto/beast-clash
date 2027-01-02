@@ -36,10 +36,10 @@ L'arena cambia solo l'aspetto. Piano, muri e punti di partenza sono uguali per t
 
 | Arena | ID | In movimento |
 |---|---|---|
-| Villaggio di Moga | `moga` | Riflessi sul mare e gabbiani |
-| Foresta Inondata | `forest` | Cascata, foglie e lucciole |
-| Landa dei Cristalli | `crystal` | Faville, scintille e scariche |
-| Piane ventose (predefinita) | `plains` | Sabbia, erba e lampi |
+| Villaggio di Moga | `moga` | Onde, increspature ai moli, riflessi e gabbiani |
+| Foresta Inondata | `forest` | Cascata, spruzzi, cerchi sull’acqua, foglie e lucciole |
+| Landa dei Cristalli | `crystal` | Faville, bagliori e scariche tra i cristalli |
+| Piane ventose (predefinita) | `plains` | Raffiche di sabbia, erba e fulmini ramificati |
 | Arena | `arena` | Torce, braci, cascata e sabbia |
 
 Le arene senza effetti (Cascate di Giada, Dune dei Giganti, Caldera Cremisi, Fiordo delle Aurore, Santuario dei Ciliegi, Grotta di Ametista e Collina al tramonto) sono state tolte: si recuperano dal commit `1598b15`, in `bc_arenas/`.
