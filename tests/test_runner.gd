@@ -2272,6 +2272,29 @@ func test_classic_beta_clips() -> void:
 				check(f().visual.flip_h == (side < 0) and f().visual.offset == Vector2(-96, -105), "%s %s: piedi e verso" % [id, slot])
 
 
+func test_classic_diablos_refined_motion() -> void:
+	var creature := _creature(&"dune_titan")
+	var frames := creature.sprite_frames
+	var clips: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(_set_folder(&"dune_titan") + "clips.json"))
+	for row: Array in [[&"ko", 14, 28], [&"normal_down", 39, 39], [&"special_backward", 40, 40]]:
+		var anim: StringName = row[0]
+		check(frames.get_frame_count(anim) == row[1] and clips[String(anim)].ticks == row[2],
+			"Diablos %s: pose e durata" % anim)
+		var total := 0.0
+		for i in frames.get_frame_count(anim):
+			var texture := frames.get_frame_texture(anim, i) as AtlasTexture
+			total += frames.get_frame_duration(anim, i)
+			check(texture.atlas.resource_path.get_file() == "motion_refined.png"
+				and texture.region.size == Vector2(192, 128), "Diablos %s: nuova cella" % anim)
+			var mouth := creature.rage_breath.socket_for(texture)
+			if anim == &"ko":
+				check(mouth.x < 0, "Diablos KO: niente respiro")
+			else:
+				check(mouth.x >= 0 and mouth.x < 192 and mouth.y >= 0 and mouth.y < 128,
+					"Diablos %s: fumo ancorato alla posa %d" % [anim, i])
+		check(total == row[2], "Diablos %s: tick invariati" % anim)
+
+
 func test_classic_beta_walk_run_land() -> void:
 	for id in COMPLETE:
 		var steps := _creature(id).sprite_frames.get_frame_count(&"walk")
