@@ -186,7 +186,7 @@
 			"id": "special_forward",
 			"name": "Doppia incornata",
 			"damage": 16,
-			"startup": 40,
+			"startup": 34,
 			"active": 15,
 			"recovery": 30,
 			"angle_deg": 40,
@@ -200,7 +200,7 @@
 				5,
 				52
 			],
-			"target_poses": 85,
+			"target_poses": 79,
 			"notes": "Due incornate da 8 PV avanzando di 80 px.",
 			"shape": {
 				"adv": 80

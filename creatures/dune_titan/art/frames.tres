@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=861 format=3]
+[gd_resource type="SpriteFrames" load_steps=855 format=3]
 
 [ext_resource type="Texture2D" path="res://creatures/dune_titan/art/atlas.png" id="1_rex"]
 
@@ -1362,10 +1362,6 @@ region = Rect2(3456, 2048, 192, 128)
 atlas = ExtResource("1_rex")
 region = Rect2(3648, 2048, 192, 128)
 
-[sub_resource type="AtlasTexture" id="A340"]
-atlas = ExtResource("1_rex")
-region = Rect2(0, 2176, 192, 128)
-
 [sub_resource type="AtlasTexture" id="A341"]
 atlas = ExtResource("1_rex")
 region = Rect2(192, 2176, 192, 128)
@@ -1389,10 +1385,6 @@ region = Rect2(960, 2176, 192, 128)
 [sub_resource type="AtlasTexture" id="A346"]
 atlas = ExtResource("1_rex")
 region = Rect2(1152, 2176, 192, 128)
-
-[sub_resource type="AtlasTexture" id="A347"]
-atlas = ExtResource("1_rex")
-region = Rect2(1344, 2176, 192, 128)
 
 [sub_resource type="AtlasTexture" id="A348"]
 atlas = ExtResource("1_rex")
@@ -1418,10 +1410,6 @@ region = Rect2(2304, 2176, 192, 128)
 atlas = ExtResource("1_rex")
 region = Rect2(2496, 2176, 192, 128)
 
-[sub_resource type="AtlasTexture" id="A354"]
-atlas = ExtResource("1_rex")
-region = Rect2(2688, 2176, 192, 128)
-
 [sub_resource type="AtlasTexture" id="A355"]
 atlas = ExtResource("1_rex")
 region = Rect2(2880, 2176, 192, 128)
@@ -1441,10 +1429,6 @@ region = Rect2(3456, 2176, 192, 128)
 [sub_resource type="AtlasTexture" id="A359"]
 atlas = ExtResource("1_rex")
 region = Rect2(3648, 2176, 192, 128)
-
-[sub_resource type="AtlasTexture" id="A360"]
-atlas = ExtResource("1_rex")
-region = Rect2(0, 2304, 192, 128)
 
 [sub_resource type="AtlasTexture" id="A361"]
 atlas = ExtResource("1_rex")
@@ -1470,10 +1454,6 @@ region = Rect2(960, 2304, 192, 128)
 atlas = ExtResource("1_rex")
 region = Rect2(1152, 2304, 192, 128)
 
-[sub_resource type="AtlasTexture" id="A367"]
-atlas = ExtResource("1_rex")
-region = Rect2(1344, 2304, 192, 128)
-
 [sub_resource type="AtlasTexture" id="A368"]
 atlas = ExtResource("1_rex")
 region = Rect2(1536, 2304, 192, 128)
@@ -1493,10 +1473,6 @@ region = Rect2(2112, 2304, 192, 128)
 [sub_resource type="AtlasTexture" id="A372"]
 atlas = ExtResource("1_rex")
 region = Rect2(2304, 2304, 192, 128)
-
-[sub_resource type="AtlasTexture" id="A373"]
-atlas = ExtResource("1_rex")
-region = Rect2(2496, 2304, 192, 128)
 
 [sub_resource type="AtlasTexture" id="A374"]
 atlas = ExtResource("1_rex")
@@ -3779,40 +3755,34 @@ animations = [{"name": &"idle", "speed": 60.0, "loop": true, "frames": [{"durati
 {"name": &"special_forward", "speed": 60.0, "loop": false, "frames": [{"duration": 1.0, "texture": SubResource("A337")},
 {"duration": 1.0, "texture": SubResource("A338")},
 {"duration": 1.0, "texture": SubResource("A339")},
-{"duration": 1.0, "texture": SubResource("A340")},
 {"duration": 1.0, "texture": SubResource("A341")},
 {"duration": 1.0, "texture": SubResource("A342")},
 {"duration": 1.0, "texture": SubResource("A343")},
 {"duration": 1.0, "texture": SubResource("A344")},
 {"duration": 1.0, "texture": SubResource("A345")},
 {"duration": 1.0, "texture": SubResource("A346")},
-{"duration": 1.0, "texture": SubResource("A347")},
 {"duration": 1.0, "texture": SubResource("A348")},
 {"duration": 1.0, "texture": SubResource("A349")},
 {"duration": 1.0, "texture": SubResource("A350")},
 {"duration": 1.0, "texture": SubResource("A351")},
 {"duration": 1.0, "texture": SubResource("A352")},
 {"duration": 1.0, "texture": SubResource("A353")},
-{"duration": 1.0, "texture": SubResource("A354")},
 {"duration": 1.0, "texture": SubResource("A355")},
 {"duration": 1.0, "texture": SubResource("A356")},
 {"duration": 1.0, "texture": SubResource("A357")},
 {"duration": 1.0, "texture": SubResource("A358")},
 {"duration": 1.0, "texture": SubResource("A359")},
-{"duration": 1.0, "texture": SubResource("A360")},
 {"duration": 1.0, "texture": SubResource("A361")},
 {"duration": 1.0, "texture": SubResource("A362")},
 {"duration": 1.0, "texture": SubResource("A363")},
 {"duration": 1.0, "texture": SubResource("A364")},
 {"duration": 1.0, "texture": SubResource("A365")},
 {"duration": 1.0, "texture": SubResource("A366")},
-{"duration": 1.0, "texture": SubResource("A367")},
 {"duration": 1.0, "texture": SubResource("A368")},
 {"duration": 1.0, "texture": SubResource("A369")},
 {"duration": 1.0, "texture": SubResource("A370")},
 {"duration": 1.0, "texture": SubResource("A371")},
 {"duration": 1.0, "texture": SubResource("A372")},
-{"duration": 1.0, "texture": SubResource("A373")},
 {"duration": 1.0, "texture": SubResource("A374")},
 {"duration": 1.0, "texture": SubResource("A375")},
 {"duration": 1.0, "texture": SubResource("A376")},

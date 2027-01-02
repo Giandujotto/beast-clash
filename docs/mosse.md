@@ -53,7 +53,7 @@ Le frecce orizzontali indicano avanti e indietro rispetto al rivale. I tempi son
 | ↓ A | Spallata | 9 | Terra | 13 / 3 / 23 | — |
 | ← A | Attacco con ala | 8 | Terra e aria | 9 / 6 / 18 | — |
 | B | Caduta cornuta | 12 | Terra | 19 / 10 / 37 | 300 |
-| → B | Doppia incornata | 8 + 8 | Terra | 40 / 15 / 30 | 180 |
+| → B | Doppia incornata | 8 + 8 | Terra | 34 / 15 / 30 | 180 |
 | ↑ B | Eruzione verticale | 12 | Terra e aria | 13 / 7 / 35 | — |
 | ↓ B | Scavo | 13 | Terra | 6 + permanenza / 7 / 25 | 240 |
 | ← B | Colpo di coda | 3 + 4 | Terra e aria | 10 / 8 / 22 | — |
