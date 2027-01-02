@@ -45,6 +45,8 @@ extends Resource
 @export var stride: Dictionary[StringName, float] = {}
 ## Posizione della bocca rispetto ai piedi, per animazione e fotogramma.
 @export var mouth_sockets: Dictionary[StringName, PackedVector2Array] = {}
+## Effetto visivo persistente durante la Rage, opzionale; separato dalle bocche dei proiettili.
+@export var rage_breath: RageBreath
 ## Icona 28x28 della selezione e dei pannelli; se assente si usa il ritratto.
 @export var icon: Texture2D
 ## Ritratto dedicato 36x36; se assente si usa portrait_region.

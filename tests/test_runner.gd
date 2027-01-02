@@ -2687,6 +2687,72 @@ func test_classic_rage_threshold_and_scene() -> void:
 			check(not _battle.in_cut() and who.rage_left == 0, "%s: una volta per round" % id)
 
 
+func test_classic_rage_breath_data() -> void:
+	for id in FOURTEEN:
+		var creature := _creature(id)
+		var breath := creature.rage_breath
+		if id not in [&"ember_wing", &"dune_titan"]:
+			check(breath == null, "%s: nessun accessorio non richiesto" % id)
+			continue
+		check(breath != null, "%s: accessorio Rage" % id)
+		if breath == null:
+			continue
+		check(breath.style == (RageBreath.Style.FIRE if id == &"ember_wing" else RageBreath.Style.SMOKE),
+			"%s: tipo di respiro" % id)
+		var sets: Array[SpriteFrames] = [creature.shown_frames()]
+		for path in creature.level_frames:
+			var version := load(path) as SpriteFrames
+			if version not in sets:
+				sets.append(version)
+		for frames in sets:
+			var visible_poses := 0
+			var total_poses := 0
+			for animation_name in frames.get_animation_names():
+				if animation_name in [&"ko", &"win"]:
+					continue
+				for i in frames.get_frame_count(animation_name):
+					var texture := frames.get_frame_texture(animation_name, i)
+					var socket := breath.socket_for(texture)
+					total_poses += 1
+					if socket.x < 0:
+						continue # Testa nascosta da un'ala o dalla rotazione.
+					visible_poses += 1
+					check(socket.x < texture.get_width() and socket.y >= 0 and socket.y < texture.get_height(),
+						"%s: punto nella cella %s %d" % [id, animation_name, i])
+			check(visible_poses > total_poses * 0.9, "%s: punti nella quasi totalita' delle pose" % id)
+		for pose: Array in RageCut.poses_for(creature):
+			check(breath.socket_for(pose[0]).x >= 0, "%s: bocca nel primo piano" % id)
+
+
+func test_classic_rage_breath_lifecycle() -> void:
+	for id: StringName in [&"ember_wing", &"dune_titan"]:
+		await _classic_duel(id, id, 200.0)
+		var first := f().visual.get_node("RageBreath") as Node2D
+		var second := f(1).visual.get_node("RageBreath") as Node2D
+		check(not first.visible and not second.visible, "%s: assente fuori dalla Rage" % id)
+		f().rage_left = 2
+		f().visual.refresh_rage_breath()
+		check(first.visible and not second.visible, "%s: Rage individuale" % id)
+		step()
+		check(first.visible and f().rage_left == 1, "%s: resta fino all'ultimo tick" % id)
+		step()
+		check(not first.visible and f().rage_left == 0, "%s: scompare subito" % id)
+		f(1).rage_left = 30
+		f(1).visual.refresh_rage_breath()
+		check(not first.visible and second.visible and f(1).visual.flip_h, "%s: anche rivolto a sinistra" % id)
+		f(1).knock_out()
+		check(not second.visible, "%s: niente respiro al KO" % id)
+	await _classic_duel(&"dune_titan", &"ember_wing", 200.0)
+	var smoke := f().visual.get_node("RageBreath") as Node2D
+	f().rage_left = 400
+	_tap([DOWN, B]); step(6)
+	check(f().is_burrowed() and not smoke.visible, "Diablos non emette fumo sottoterra")
+	_tap([B])
+	check(not f().is_burrowed() and smoke.visible, "Diablos riprende a fumare quando riemerge")
+	f().spawn(f().position, 1)
+	check(f().rage_left == 0 and not smoke.visible, "reset fra i round")
+
+
 func test_classic_rage_poses() -> void:
 	for id in FOURTEEN:
 		check(_creature(id).rage_mouth != Vector2.ZERO, "%s: punto del ruggito assegnato" % id)

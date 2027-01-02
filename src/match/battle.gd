@@ -447,6 +447,7 @@ func _update_rage() -> void:
 	for fighter in fighters:
 		if fighter.update_rage():
 			cut_sides.append(fighter.player)
+		fighter.visual.refresh_rage_breath()
 	if not cut_sides.is_empty():
 		cut_tick = 0
 		_show_cut(true)

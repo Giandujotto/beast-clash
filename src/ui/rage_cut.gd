@@ -154,6 +154,17 @@ func _draw() -> void:
 
 func _draw_front() -> void:
 	var k := _blend()
+	# Dopo il ruggito si vede lo stesso accessorio che restera' in campo,
+	# agganciato al fotogramma del primo piano e ingrandito con il disegno.
+	if _phase() >= 0:
+		for i in battle.cut_sides:
+			var fighter := battle.fighters[i]
+			if fighter.data.rage_breath == null:
+				continue
+			var sprite := _sprites[i]
+			_front.draw_set_transform(sprite.position, 0.0, sprite.scale)
+			fighter.data.rage_breath.draw_pose(_front, sprite.texture, -sprite.offset, 1, _phase())
+		_front.draw_set_transform(Vector2.ZERO)
 	for y: float in [0.0, SCREEN.y - BAR]:
 		_front.draw_rect(Rect2(0, y, SCREEN.x, BAR), Color(0.07, 0.05, 0.11, k))
 	for y: float in [BAR - 1.0, SCREEN.y - BAR]:

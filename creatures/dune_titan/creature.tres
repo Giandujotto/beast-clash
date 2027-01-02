@@ -20,6 +20,8 @@
 [ext_resource type="Resource" path="res://creatures/dune_titan/attacks/special_neutral.tres" id="16_fcjfw"]
 [ext_resource type="Resource" path="res://creatures/dune_titan/attacks/special_up.tres" id="17_e55u2"]
 
+[ext_resource type="Resource" path="res://creatures/dune_titan/art/rage_breath.tres" id="rage_breath"]
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_yndfx"]
 atlas = ExtResource("8_m3ycr")
 region = Rect2(121, 49, 36, 36)
@@ -69,6 +71,7 @@ animation_names = Dictionary[StringName, StringName]({
 })
 timed_frames = true
 detailed_motion = true
+rage_breath = ExtResource("rage_breath")
 stride = Dictionary[StringName, float]({
 &"run": 26.4,
 &"walk": 30.0

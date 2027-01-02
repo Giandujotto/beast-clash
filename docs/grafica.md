@@ -57,6 +57,24 @@ Due set si ricavano dai sorgenti, quindi non modificarne a mano atlanti e `ancho
 
 Dopo uno dei due: `build_icons.gd`, `--import`, `import_creatures.gd`.
 
+## Aspetto durante la Rage
+
+La scheda `creature.tres` puo' collegare una risorsa `RageBreath` alla grafica animata.
+Ember Wing ha fiammelle e braci dalla bocca, Dune Titan sbuffi di fumo scuro.
+L'effetto segue la Rage individuale, la posa effettiva (anche le varianti aeree),
+il verso del disegno e il primo piano dopo il ruggito. Sparisce alla fine della
+Rage, al KO e durante lo scavo; non modifica danni, proiettili o hitbox.
+
+In `art/rage_breath.tres` i punti sono associati ai nomi degli atlanti.
+Ogni `PackedVector3Array` contiene una voce per cella, in ordine di lettura:
+x/y sono coordinate locali nella cella 192x128, z e' l'angolo del muso in gradi
+(0 = destra, 90 = basso). Il valore (-1, -1, 0) indica una bocca coperta o una cella
+non utilizzata. Se si cambia un atlante, aggiornare i punti delle celle modificate.
+La posa statica di debug (F2) non usa l'accessorio delle animazioni. Non sovrascrivere
+`mouth_sockets`, che e' riservato ai proiettili.
+
+Test mirati dopo l'importazione: `godot --headless res://tests/test_runner.tscn -- rage_breath`.
+
 ## Icone e ritratti
 
 Puoi disegnare `icon.png` (28x28) a mano, oppure ricavarla da un disegno grande:

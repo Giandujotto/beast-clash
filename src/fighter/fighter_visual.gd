@@ -32,6 +32,7 @@ var _since_landing := 999
 var _levels: Array[SpriteFrames] = []
 var _trails: Array[SpriteFrames] = []
 var _trail: Sprite2D
+var _rage_breath_canvas: Node2D
 
 
 func setup(fighter: Fighter) -> void:
@@ -49,6 +50,12 @@ func setup(fighter: Fighter) -> void:
 		_trail.centered = false
 		_trail.material = material.duplicate()
 		add_child(_trail)
+	if fighter.data.rage_breath:
+		_rage_breath_canvas = Node2D.new()
+		_rage_breath_canvas.name = "RageBreath"
+		_rage_breath_canvas.visible = false
+		add_child(_rage_breath_canvas)
+		_rage_breath_canvas.draw.connect(_draw_rage_breath)
 
 
 ## Colora la seconda creatura quando i giocatori scelgono la stessa.
@@ -110,6 +117,27 @@ func refresh() -> void:
 	modulate = _fighter.ability.tint().lerp(CHARGE_COLOR, _fighter.charge_ratio()).darkened(0.35 * collapse)
 	modulate.a = 0.45 if _fighter.is_evading() else 1.0
 	_update_model()
+	refresh_rage_breath()
+
+
+## Separato da refresh(): Battle lo richiama anche dopo avere aggiornato il timer
+## della Rage, senza far avanzare una seconda volta la posa, il tremolio o la camminata.
+func refresh_rage_breath() -> void:
+	if _rage_breath_canvas == null:
+		return
+	_rage_breath_canvas.visible = visible and _fighter.rage_left > 0 \
+		and _fighter.controls_enabled and _fighter.state != Fighter.State.KO \
+		and not _fighter.is_burrowed()
+	if _rage_breath_canvas.visible:
+		_rage_breath_canvas.queue_redraw()
+
+
+func _draw_rage_breath() -> void:
+	if not _rage_breath_canvas.visible:
+		return
+	var texture := sprite_frames.get_frame_texture(animation, frame)
+	_fighter.data.rage_breath.draw_pose(_rage_breath_canvas, texture,
+		_fighter.data.origin_for(animation), -1 if flip_h else 1, -_fighter.rage_left)
 
 
 ## Avanzamento del crollo dopo il KO, da 0 a 1; sempre 0 per chi ha l'animazione.

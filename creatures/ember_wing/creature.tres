@@ -20,6 +20,8 @@
 [ext_resource type="Script" path="res://src/data/creature_stats.gd" id="13_iiu8a"]
 [ext_resource type="SpriteFrames" path="res://creatures/ember_wing/art/frames.tres" id="17_0rtik"]
 
+[ext_resource type="Resource" path="res://creatures/ember_wing/art/rage_breath.tres" id="rage_breath"]
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_mejb3"]
 atlas = ExtResource("10_5jh4j")
 region = Rect2(23, 14, 36, 36)
@@ -70,6 +72,7 @@ animation_names = Dictionary[StringName, StringName]({
 })
 timed_frames = true
 detailed_motion = true
+rage_breath = ExtResource("rage_breath")
 stride = Dictionary[StringName, float]({
 &"run": 37.75,
 &"walk": 40.0
