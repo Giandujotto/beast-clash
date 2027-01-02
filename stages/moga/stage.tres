@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1")
 id = "moga"
-display_name = "Moga Village"
+display_name = "Villaggio di Moga"
 sort_order = 1
 backdrop = ExtResource("2")
 floor_texture = ExtResource("3")
