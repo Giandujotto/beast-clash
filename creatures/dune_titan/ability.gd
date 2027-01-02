@@ -74,7 +74,14 @@ func spins(attack: AttackData) -> bool:
 
 
 func _draw_move(canvas: CanvasItem, attack: AttackData, at: int) -> void:
-	super(canvas, attack, at)
+	# La spallata non e' una falciata d'ala: mostra una breve scia d'urto
+	# orizzontale all'altezza del petto, invece dell'arco basso generico.
+	if attack.slot == &"normal_down":
+		if at >= 0 and at < attack.active:
+			for i in 3:
+				canvas.draw_rect(Rect2(24 + at * 4 - i * 4, -30 + i * 7, 9 + at * 2 - i * 2, 1), PALE if i == 1 else GOLD)
+	else:
+		super(canvas, attack, at)
 	var buried := fighter.is_burrowed()
 	if not buried and not (attack.slot in SAND_SLOTS and at >= 0 and at < SAND_TICKS):
 		return

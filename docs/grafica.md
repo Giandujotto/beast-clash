@@ -57,6 +57,22 @@ Due set si ricavano dai sorgenti, quindi non modificarne a mano atlanti e `ancho
 
 Dopo uno dei due: `build_icons.gd`, `--import`, `import_creatures.gd`.
 
+## Rifinitura di Dune Titan
+
+KO, Spallata (`normal_down`) e Colpo di coda (`special_backward`) usano
+`art/motion_refined.png`: 93 celle da 192x128, con lo stesso perno (96, 105).
+Le altre clip continuano a usare `atlas.png`. I tempi restano 28, 39 e 40 tick.
+
+Per rigenerare il nuovo atlante dall'originale e aggiornare le clip, i
+fotogrammi e i punti del fumo, eseguire dalla radice con Node.js e il modulo
+`pngjs` installato:
+
+```
+node tools/art/rework_dune_motion.cjs
+godot --headless --import
+godot --headless res://tests/test_runner.tscn -- diablos_refined_motion
+```
+
 ## Aspetto durante la Rage
 
 La scheda `creature.tres` puo' collegare una risorsa `RageBreath` alla grafica animata.
