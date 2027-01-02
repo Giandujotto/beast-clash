@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1")
 id = "plains"
-display_name = "Windward Plains"
+display_name = "Piane ventose"
 sort_order = 4
 backdrop = ExtResource("2")
 floor_texture = ExtResource("3")

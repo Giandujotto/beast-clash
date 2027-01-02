@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1")
 id = "crystal"
-display_name = "Valle dei cristalli"
+display_name = "Landa dei Cristalli"
 sort_order = 3
 backdrop = ExtResource("2")
 floor_texture = ExtResource("3")

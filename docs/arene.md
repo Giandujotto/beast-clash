@@ -16,7 +16,7 @@ stages/moga/
 godot --headless --script res://tools/new_content.gd -- arena vulcano "Vulcano"
 ```
 
-Copia Windward Plains e la mette in fondo alla scelta. Sostituisci i due PNG con altri delle **stesse dimensioni** e apri l'editor. Per partire da un'altra arena aggiungi il suo id in fondo.
+Copia Piane ventose e la mette in fondo alla scelta. Sostituisci i due PNG con altri delle **stesse dimensioni** e apri l'editor. Per partire da un'altra arena aggiungi il suo id in fondo.
 
 La copia ha anche gli effetti dell'originale (sabbia, erba e lampi): svuota il campo `effects` in `stage.tres` per un fondale fermo.
 
@@ -36,10 +36,11 @@ L'arena cambia solo l'aspetto. Piano, muri e punti di partenza sono uguali per t
 
 | Arena | ID | In movimento |
 |---|---|---|
-| Moga Village | `moga` | Riflessi sul mare e gabbiani |
-| Flooded Forest | `forest` | Cascata, foglie e lucciole |
-| Valle dei cristalli | `crystal` | Faville, scintille e scariche |
-| Windward Plains (predefinita) | `plains` | Sabbia, erba e lampi |
+| Villaggio di Moga | `moga` | Onde, increspature ai moli, riflessi e gabbiani |
+| Foresta Inondata | `forest` | Cascata, spruzzi, cerchi sull’acqua, foglie e lucciole |
+| Landa dei Cristalli | `crystal` | Faville, bagliori e scariche tra i cristalli |
+| Piane ventose (predefinita) | `plains` | Raffiche di sabbia, erba e fulmini ramificati |
+| Arena | `arena` | Torce, braci, cascata e sabbia |
 
 Le arene senza effetti (Cascate di Giada, Dune dei Giganti, Caldera Cremisi, Fiordo delle Aurore, Santuario dei Ciliegi, Grotta di Ametista e Collina al tramonto) sono state tolte: si recuperano dal commit `1598b15`, in `bc_arenas/`.
 
